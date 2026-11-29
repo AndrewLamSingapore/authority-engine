@@ -1,7 +1,7 @@
 {
   "schema_version": "authority-evidence-v1",
   "product_id": "GAME-PLATFORM",
-  "product_name": "Game Platform",
+  "product_name": "Living Worlds",
   "role": "BUILD",
   "evidence_level": "E2",
   "claim": "Working independently deployed prototype for persistent AI-native role-playing with bounded GM reasoning and server-authoritative game state.",
@@ -24,7 +24,7 @@
     "commercial viability",
     "production reliability at meaningful scale"
   ],
-  "authority_boundary": "Authority Engine may publish inspectable evidence and evidence level only. It does not approve Game Platform actions, mutate campaign state, change trust, or share runtime/data access with the product.",
-  "product_url": "https://game-platform-wine-nine.vercel.app",
-  "source_repository": "AndrewLamSingapore/game-platform"
+  "authority_boundary": "Authority Engine may publish inspectable evidence and evidence level only. It does not approve Living Worlds actions, mutate campaign state, change trust, or share runtime/data access with the product.",
+  "product_url": "https://living-worlds-andrew-lam-singapore.vercel.app",
+  "source_repository": "AndrewLamSingapore/living-worlds"
 }

@@ -19,7 +19,7 @@ const projects = [
   ['Authority Engine', 'Meet Andrew and inspect the operating evidence.', '/'],
   ['The Portal', 'Explore connections, sources and ideas.', '/portal'],
   ['VELYQUA', 'Explore evidence-led living-water software.', '/velyqua'],
-  ['Living Worlds', 'Experience choices inside an interactive world.', '/game-platform'],
+  ['Living Worlds', 'Experience choices inside an interactive world.', '/living-worlds'],
   ['Sky Tablet', 'Explore an ancient city beneath a living sky.', '/sky-tablet'],
 ];
 

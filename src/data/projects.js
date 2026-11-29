@@ -19,10 +19,10 @@ export const projects = [
     path: '/portal', href: 'https://the-portal-ten.vercel.app/', external: true, linkLabel: 'Open The Portal',
   },
   {
-    id: 'game-platform', name: 'Living Worlds', category: 'Decisions with consequences',
+    id: 'living-worlds', name: 'Living Worlds', category: 'Decisions with consequences',
     description: 'Enter an interactive story where choices shape a persistent world and its next turn.',
     status: 'Working prototype', boundary: 'Guest continuity is tied to the browser; this is an evolving preview.',
-    path: '/game-platform', href: 'https://game-platform-wine-nine.vercel.app/', external: true, linkLabel: 'Play Living Worlds',
+    path: '/living-worlds', href: 'https://living-worlds-andrew-lam-singapore.vercel.app/', external: true, linkLabel: 'Play Living Worlds',
   },
   {
     id: 'sky-tablet', name: 'The Sky Tablet', category: 'A different view of history',

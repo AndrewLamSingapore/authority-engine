@@ -1,12 +1,15 @@
-const ALLOWED_ORIGIN = 'https://game-platform-wine-nine.vercel.app';
+const ALLOWED_ORIGINS = new Set([
+  'https://living-worlds-andrew-lam-singapore.vercel.app',
+  'https://game-platform-wine-nine.vercel.app', // Compatibility for existing clients.
+]);
 
 export default function handler(req, res) {
   res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
   res.setHeader('Vary', 'Origin');
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
-  if (req.headers.origin === ALLOWED_ORIGIN) {
-    res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGIN);
+  if (ALLOWED_ORIGINS.has(req.headers.origin)) {
+    res.setHeader('Access-Control-Allow-Origin', req.headers.origin);
   }
 
   if (req.method !== 'GET') {
@@ -19,12 +22,12 @@ export default function handler(req, res) {
     linked: true,
     product: {
       id: 'GAME-PLATFORM',
-      name: 'Game Platform',
+      name: 'Living Worlds',
       evidence_level: 'E2',
       publication_status: 'published',
-      evidence_url: 'https://authority-engine-app.vercel.app/game-platform',
-      product_url: ALLOWED_ORIGIN,
-      source_repository: 'AndrewLamSingapore/game-platform'
+      evidence_url: 'https://authority-engine-app.vercel.app/living-worlds',
+      product_url: 'https://living-worlds-andrew-lam-singapore.vercel.app',
+      source_repository: 'AndrewLamSingapore/living-worlds'
     },
     authority: {
       service: 'authority-engine',
@@ -38,7 +41,7 @@ export default function handler(req, res) {
       accepts_secrets: false,
       permits_mutation: false,
       permits_approval: false,
-      statement: 'Authority Engine publishes evidence only. Game Platform remains authoritative for its own runtime and state.'
+      statement: 'Authority Engine publishes evidence only. Living Worlds remains authoritative for its own runtime and state.'
     }
   });
 }
