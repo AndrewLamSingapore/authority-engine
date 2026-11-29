@@ -40,7 +40,7 @@ test('the home evidence band states the recorded figures and its own limit', () 
 });
 
 test('all five public builds have distinct, safe destinations and explicit evidence boundaries', () => {
-  assert.deepEqual(buildItems.map((item) => item.id), ['velyqua', 'orqevia', 'portal', 'game-platform', 'sky-tablet']);
+  assert.deepEqual(buildItems.map((item) => item.id), ['velyqua', 'orqevia', 'portal', 'living-worlds', 'sky-tablet']);
   assert.equal(new Set(buildItems.map((item) => item.path)).size, 5);
   for (const item of buildItems) {
     assert.ok(item.path.startsWith('/'));
@@ -220,6 +220,7 @@ test('every existing public route still resolves in the redesigned app', () => {
     'portal',
     'velyqua',
     'game-platform',
+    'living-worlds',
     'sky-tablet',
     'orqevia',
     'orqevia/agents',

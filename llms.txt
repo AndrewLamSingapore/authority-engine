@@ -12,7 +12,7 @@ Public profile review: 26 November 2026.
 - /portal — THE PORTAL: guided solo discovery, collective discussion rooms, hybrid retrieval and the Open Intelligence Observatory.
 - /orqevia — Curated public decision walkthrough; operational work uses the authenticated ORQEVIA workspace.
 - /velyqua — VELYQUA product website, working aquarium app, Architecture Studio and research goals.
-- /game-platform — Living Worlds: AI-assisted persistent role-playing prototype with deterministic game authority.
+- /living-worlds — Living Worlds: AI-assisted persistent role-playing prototype with deterministic game authority.
 - /sky-tablet — Interactive 3D interpretation of ancient Mesopotamia, cuneiform and astronomy.
 - /contact — Career opportunities, practical operating problems and project collaboration.
 
@@ -34,5 +34,5 @@ Each product owns its source, configuration, contracts and domain data. Source, 
 - velyqua-website: https://github.com/AndrewLamSingapore/velyqua-website — https://velyqua-website.vercel.app/
 - the-portal: https://github.com/AndrewLamSingapore/the-portal — https://the-portal-ten.vercel.app/
 - orqevia: https://github.com/AndrewLamSingapore/orqevia — https://authority-engine-app.vercel.app/orqevia
-- game-platform: https://github.com/AndrewLamSingapore/game-platform — https://game-platform-wine-nine.vercel.app/
+- Living Worlds: https://github.com/AndrewLamSingapore/living-worlds — https://living-worlds-andrew-lam-singapore.vercel.app/
 - sky-tablet: https://github.com/AndrewLamSingapore/sky-tablet — https://sky-tablet.vercel.app/

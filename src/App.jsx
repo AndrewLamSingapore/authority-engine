@@ -16,7 +16,7 @@ const Demo = lazy(() => import('./pages/Demo'));
 const GatedDemo = lazy(() => import('./pages/GatedDemo'));
 const Portal = lazy(() => import('./pages/Portal'));
 const Velyqua = lazy(() => import('./pages/Velyqua'));
-const GamePlatform = lazy(() => import('./pages/GamePlatform'));
+const LivingWorlds = lazy(() => import('./pages/LivingWorlds'));
 const OrqeviaControl = lazy(() => import('./pages/OrqeviaControl'));
 const AgentNetwork = lazy(() => import('./pages/AgentNetwork'));
 const SkyTablet = lazy(() => import('./pages/SkyTablet'));
@@ -109,7 +109,8 @@ export default function App() {
           <Route path="demo" element={<Demo />} />
           <Route path="portal" element={<><SEO title="THE PORTAL — Open Collective Evolutionary Intelligence" description="Explore guided solo discovery, collective discussion rooms and the Open Intelligence Observatory. Inspect hypotheses, sources and evidence." /><Portal /></>} />
           <Route path="velyqua" element={<><SEO title="VELYQUA — Aquatic Monitoring & Decision Support" description="Explore the VELYQUA product website, working aquarium app, Architecture Studio and research direction for animal–environment intelligence." /><Velyqua /></>} />
-          <Route path="game-platform" element={<GamePlatform />} />
+          <Route path="living-worlds" element={<LivingWorlds />} />
+          <Route path="game-platform" element={<Navigate to="/living-worlds" replace />} />
           <Route
             path="sky-tablet"
             element={

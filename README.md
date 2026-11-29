@@ -77,7 +77,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 | **VELYQUA · Product website** | Product introduction | https://velyqua-website.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua-website |
 | **THE PORTAL** | Discovery and research prototype | https://the-portal-ten.vercel.app/ | https://github.com/AndrewLamSingapore/the-portal |
 | **ORQEVIA** | AI orchestration workspace | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
-| **Living Worlds** | Persistent role-playing prototype | https://game-platform-wine-nine.vercel.app/ | https://github.com/AndrewLamSingapore/game-platform |
+| **Living Worlds** | Persistent role-playing prototype | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
 | **The Sky Tablet** | Interactive cultural storytelling | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
 
 The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.

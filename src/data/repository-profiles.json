@@ -54,13 +54,13 @@
     "repository": "https://github.com/AndrewLamSingapore/orqevia"
   },
   {
-    "slug": "game-platform",
+    "slug": "living-worlds",
     "name": "Living Worlds",
     "kind": "Persistent role-playing prototype",
-    "site": "https://game-platform-wine-nine.vercel.app/",
-    "details": "/game-platform",
+    "site": "https://living-worlds-andrew-lam-singapore.vercel.app/",
+    "details": "/living-worlds",
     "description": "Living Worlds: a world that remembers your choices. Explore an AI-assisted RPG prototype with persistent campaigns, living characters, deterministic rules and server-authoritative game state.",
-    "repository": "https://github.com/AndrewLamSingapore/game-platform"
+    "repository": "https://github.com/AndrewLamSingapore/living-worlds"
   },
   {
     "slug": "sky-tablet",

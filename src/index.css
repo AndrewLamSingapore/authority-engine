@@ -578,7 +578,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 .ecosystem-project h3 { font-size:1.75rem;line-height:1.1;letter-spacing:-.035em;font-weight:800;margin:2.5rem 0 .75rem; }
 .ecosystem-project p { color:#b0beb7;font-size:1rem;line-height:1.6;margin-bottom:2rem; }
 .ecosystem-project strong { color:var(--project-accent);font-size:.875rem;margin-top:auto;display:flex;justify-content:space-between; }
-.ecosystem-portal { --project-accent:#c4b5fd; }.ecosystem-velyqua { --project-accent:#67e8f9; }.ecosystem-game-platform { --project-accent:#fcd34d; }.ecosystem-sky-tablet { --project-accent:#b9c6ff; }
+.ecosystem-portal { --project-accent:#c4b5fd; }.ecosystem-velyqua { --project-accent:#67e8f9; }.ecosystem-living-worlds { --project-accent:#fcd34d; }.ecosystem-sky-tablet { --project-accent:#b9c6ff; }
 .ecosystem-conversation { display:flex;justify-content:space-between;align-items:center;gap:2rem;margin-top:2rem;padding-top:2rem;border-top:1px solid #ffffff1a; }
 .ecosystem-conversation p { color:#adbbb4;font-size:1rem;line-height:1.7; }.ecosystem-conversation strong { display:block;color:#fff; }
 .ecosystem-conversation > a { padding:.9rem 1.3rem;border-radius:999px;font-weight:700;white-space:nowrap; }

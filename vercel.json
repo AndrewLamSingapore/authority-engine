@@ -31,6 +31,11 @@
       "source": "/jarvis/:path*",
       "destination": "/orqevia/:path*",
       "permanent": true
+    },
+    {
+      "source": "/game-platform",
+      "destination": "/living-worlds",
+      "permanent": true
     }
   ],
   "headers": [
@@ -115,8 +120,8 @@
       "destination": "/velyqua.html"
     },
     {
-      "source": "/game-platform",
-      "destination": "/game-platform.html"
+      "source": "/living-worlds",
+      "destination": "/living-worlds.html"
     },
     {
       "source": "/sky-tablet",
