@@ -82,6 +82,8 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
+Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
+
 ## Technical implementation
 
 - **React 19 + Vite** — frontend application

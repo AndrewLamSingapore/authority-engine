@@ -13,7 +13,13 @@ test('Authority Engine links to the canonical Living Worlds product', () => {
   assert.equal(world.name, 'Living Worlds');
   assert.equal(world.path, '/living-worlds');
   assert.equal(world.href, `${host}/`);
+  assert.equal(world.status, 'Live narrative guest preview');
+  assert.match(world.boundary, /not yet a saved or playable game/);
   assert.ok(read('src/pages/LivingWorlds.jsx').includes('https://github.com/AndrewLamSingapore/living-worlds'));
+  assert.match(read('src/pages/LivingWorlds.jsx'), /not yet a saved or playable tabletop game/);
+  assert.match(read('src/pages/LivingWorlds.jsx'), /PRODUCTION_DEPLOYMENT_STATUS_20261129\.md/);
+  assert.doesNotMatch(read('src/pages/LivingWorlds.jsx'), /Public production-front-end promotion/);
+  assert.match(read('src/data/public-pages.json'), /Saved tabletop play is not yet released/);
   assert.ok(read('README.md').includes(`${host}/`));
   assert.ok(read('llms.txt').includes('https://github.com/AndrewLamSingapore/living-worlds'));
 });
