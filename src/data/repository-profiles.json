@@ -59,7 +59,7 @@
     "kind": "Persistent role-playing prototype",
     "site": "https://living-worlds-andrew-lam-singapore.vercel.app/",
     "details": "/living-worlds",
-    "description": "Living Worlds: explore a deployed narrative guest preview with persistent campaigns, living characters and governed game state. The original tabletop board is a read-only preview, not yet a saved playable session.",
+    "description": "Living Worlds: a world that remembers your choices. Explore an AI-assisted RPG prototype with persistent campaigns, living characters, deterministic rules and server-authoritative game state.",
     "repository": "https://github.com/AndrewLamSingapore/living-worlds"
   },
   {
