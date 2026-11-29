@@ -18,15 +18,16 @@ test('Authority Engine links to the canonical Living Worlds product', () => {
   assert.ok(read('llms.txt').includes('https://github.com/AndrewLamSingapore/living-worlds'));
 });
 
-test('the retired public route redirects while canonical pages are published', () => {
+test('the retired public route is gone while canonical pages are published', () => {
   const vercel = JSON.parse(read('vercel.json'));
-  assert.ok(vercel.redirects.some((entry) => entry.source === '/game-platform' && entry.destination === '/living-worlds' && entry.permanent));
+  assert.ok(!vercel.redirects.some((entry) => entry.source === '/game-platform'));
+  assert.ok(!read('src/App.jsx').includes('path="game-platform"'));
   assert.ok(vercel.rewrites.some((entry) => entry.source === '/living-worlds' && entry.destination === '/living-worlds.html'));
   assert.ok(JSON.parse(read('src/data/public-pages.json'))['/living-worlds']);
 });
 
 test('evidence reads use the new brand while preserving the wire contract', () => {
-  for (const origin of [host, 'https://game-platform-wine-nine.vercel.app']) {
+  for (const origin of [host]) {
     const headers = {};
     const res = {
       setHeader(key, value) { headers[key] = value; return this; },
@@ -41,4 +42,11 @@ test('evidence reads use the new brand while preserving the wire contract', () =
     assert.equal(res.body.product.source_repository, 'AndrewLamSingapore/living-worlds');
     assert.equal(res.body.product.product_url, host);
   }
+  const headers = {};
+  evidenceHandler({method:'GET', headers:{origin:'https://game-platform-wine-nine.vercel.app'}}, {
+    setHeader(key, value) { headers[key] = value; return this; },
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return this; },
+  });
+  assert.equal(headers['Access-Control-Allow-Origin'], undefined);
 });

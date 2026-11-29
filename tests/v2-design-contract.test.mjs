@@ -219,7 +219,6 @@ test('every existing public route still resolves in the redesigned app', () => {
     'demo',
     'portal',
     'velyqua',
-    'game-platform',
     'living-worlds',
     'sky-tablet',
     'orqevia',

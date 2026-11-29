@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { careerInquiryType, contactContext, inquiryTypes } from '../src/lib/contact-context.js';
 test('external project links carry a valid, relevant enquiry and source', () => {
-  for (const source of ['github','portal','velyqua','living-worlds','game-platform','sky-tablet','maxwell-excel','orqevia']) {
+  for (const source of ['github','portal','velyqua','living-worlds','sky-tablet','maxwell-excel','orqevia']) {
     const result = contactContext(`?source=${source}`);
     assert.ok(inquiryTypes.includes(result.inquiryType));
     assert.notEqual(result.source,'Authority Engine');
@@ -18,7 +18,7 @@ test('existing question handoffs remain intact', () => {
   assert.equal(contactContext('', {inquiryType:'Professional Inquiry',message:'A specific question'}).message,'A specific question');
 });
 test('relationship intents preserve the originating project and reject unknown intent values', () => {
-  for (const source of ['portal','velyqua','living-worlds','game-platform','sky-tablet']) {
+  for (const source of ['portal','velyqua','living-worlds','sky-tablet']) {
     const plain=contactContext(`?source=${source}`),intent=contactContext(`?source=${source}&intent=collaboration`);
     assert.equal(intent.source,plain.source);
     assert.equal(intent.inquiryType,plain.inquiryType);

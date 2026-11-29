@@ -1,6 +1,5 @@
 const ALLOWED_ORIGINS = new Set([
   'https://living-worlds-andrew-lam-singapore.vercel.app',
-  'https://game-platform-wine-nine.vercel.app', // Compatibility for existing clients.
 ]);
 
 export default function handler(req, res) {
