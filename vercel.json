@@ -31,11 +31,6 @@
       "source": "/jarvis/:path*",
       "destination": "/orqevia/:path*",
       "permanent": true
-    },
-    {
-      "source": "/game-platform",
-      "destination": "/living-worlds",
-      "permanent": true
     }
   ],
   "headers": [

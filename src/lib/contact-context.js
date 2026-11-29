@@ -5,7 +5,6 @@ const sources = {
   github: ['GitHub','Professional Inquiry',''],
   portal: ['The Portal','The Portal / Discovery Collaboration','I’d like to explore a connection or collaboration around The Portal.'],
   velyqua: ['VELYQUA','VELYQUA / Water Intelligence','I’d like to discuss an aquarium or aquaculture monitoring problem and a potential VELYQUA pilot. The current problem is: '],
-  'game-platform': ['Living Worlds','Living Worlds / Creative Collaboration','I’d like to discuss Living Worlds, world-building or a creative collaboration.'],
   'living-worlds': ['Living Worlds','Living Worlds / Creative Collaboration','I’d like to discuss Living Worlds, world-building or a creative collaboration.'],
   'sky-tablet': ['The Sky Tablet','Sky Tablet / Research Conversation','I’d like to share a question, source or collaboration idea about The Sky Tablet.'],
   'maxwell-excel': ['Maxwell Excel','Maxwell Container Service','I’d like to discuss a container-handling requirement.'],
