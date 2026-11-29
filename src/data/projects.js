@@ -20,9 +20,9 @@ export const projects = [
   },
   {
     id: 'living-worlds', name: 'Living Worlds', category: 'Decisions with consequences',
-    description: 'Enter an interactive story where choices shape a persistent world and its next turn.',
-    status: 'Working prototype', boundary: 'Guest continuity is tied to the browser; this is an evolving preview.',
-    path: '/living-worlds', href: 'https://living-worlds-andrew-lam-singapore.vercel.app/', external: true, linkLabel: 'Play Living Worlds',
+    description: 'Explore a live narrative guest preview where choices shape a persistent world, plus an original read-only tabletop board preview.',
+    status: 'Live narrative guest preview', boundary: 'Guest continuity is browser-bound. The tabletop board is inspectable, not yet a saved or playable game.',
+    path: '/living-worlds', href: 'https://living-worlds-andrew-lam-singapore.vercel.app/', external: true, linkLabel: 'Explore Living Worlds',
   },
   {
     id: 'sky-tablet', name: 'The Sky Tablet', category: 'A different view of history',
