@@ -2,12 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { careerInquiryType, contactContext, inquiryTypes } from '../src/lib/contact-context.js';
 test('external project links carry a valid, relevant enquiry and source', () => {
-  for (const source of ['github','portal','velyqua','living-worlds','sky-tablet','maxwell-excel','orqevia']) {
+  for (const source of ['github','portal','velyqua','living-worlds','sky-tablet','maxwell-excel','maxwell-analytics','orqevia']) {
     const result = contactContext(`?source=${source}`);
     assert.ok(inquiryTypes.includes(result.inquiryType));
     assert.notEqual(result.source,'Authority Engine');
   }
   assert.equal(contactContext('?source=maxwell-excel').inquiryType,'Maxwell Container Service');
+  const planning = contactContext('?source=maxwell-analytics');
+  assert.equal(planning.source, 'Maxwell Excel');
+  assert.equal(planning.inquiryType, 'Supply Chain or Analytics Collaboration');
+  assert.match(planning.message, /container-planning/);
 });
 test('untrusted query strings cannot inject copy, destinations or unsupported inquiry types', () => {
   assert.equal(contactContext('?source=https://evil.test&message=malicious').source,'Authority Engine');
