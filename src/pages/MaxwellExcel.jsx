@@ -84,6 +84,36 @@ export default function MaxwellExcel() {
         </div>
       </section>
 
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="maxwell-operations-heading">
+        <div className="grid lg:grid-cols-[1.08fr_.92fr] gap-10 lg:gap-16 items-center">
+          <figure className="overflow-hidden rounded-[2rem] border border-white/[0.12] bg-[#111916] shadow-2xl shadow-black/40">
+            <img
+              src="/maxwell-container-operations-collage.webp"
+              alt="Six views of containers with stacked cartons during Maxwell container handling operations; container identification numbers are concealed."
+              width="1254"
+              height="1254"
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <figcaption className="border-t border-white/[0.08] px-5 py-4 text-xs leading-relaxed text-slate-400">
+              Composite based on operations photographs. Container and customer identifiers are concealed; some details have been adjusted in the image edit.
+            </figcaption>
+          </figure>
+          <div>
+            <div className="eyebrow">Singapore container operations</div>
+            <h2 id="maxwell-operations-heading" className="mt-4 text-4xl sm:text-5xl font-black tracking-[-0.04em] text-white">See the work behind the service.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-400">From tightly packed cartons to different load configurations, practical container handling starts with understanding the work on the ground.</p>
+            <p className="mt-4 text-base leading-relaxed text-slate-400">Maxwell coordinates stuffing and unstuffing services for <span className="font-semibold text-slate-100">20ft and 40ft containers</span> in Singapore. Job requirements, access, timing and handling complexity shape each quotation.</p>
+            <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
+              <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-4 py-2 text-emerald-200">20ft &amp; 40ft handling</span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-slate-300">Stuffing &amp; unstuffing</span>
+            </div>
+            <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Enquire about a container job <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="company-particulars-heading">
         <div className="grid lg:grid-cols-[.72fr_1.28fr] gap-10 lg:gap-16 items-start">
           <div>
