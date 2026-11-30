@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BadgeCheck, Boxes, Building2, CheckCircle2, ClipboardCheck, Container, MapPin, ShieldCheck, TimerReset } from 'lucide-react';
+import { ArrowRight, BadgeCheck, BarChart3, Boxes, Building2, CheckCircle2, ClipboardCheck, Container, MapPin, ShieldCheck, TimerReset } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 
@@ -43,8 +43,8 @@ export default function MaxwellExcel() {
   return (
     <div className="bg-[#050807] min-h-screen pt-28 pb-24 text-slate-100 overflow-hidden">
       <SEO
-        title="Maxwell Excel Service — Singapore Container Operations"
-        description="Registered company particulars and operating evidence for Maxwell Excel Service Pte. Ltd. (UEN 202441264C), a Singapore container-handling service."
+        title="Maxwell Excel Service — Container Operations & Operational Intelligence"
+        description="Maxwell Excel Service Pte. Ltd. (UEN 202441264C): Singapore container stuffing and unstuffing coordination, operating evidence and an emerging analytics development direction."
       />
       <section className="relative px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="absolute inset-0 pointer-events-none">
@@ -59,10 +59,14 @@ export default function MaxwellExcel() {
               className="mb-8 h-32 w-32 rounded-2xl bg-white object-contain shadow-2xl shadow-blue-950/30 ring-1 ring-white/15 sm:h-36 sm:w-36"
             />
             <div className="eyebrow">Maxwell Excel Service Pte. Ltd.</div>
-            <h1 className="mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white">Container work.<br /><span className="text-gradient">Clearly scoped.</span></h1>
-            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Stuffing and unstuffing services for 20ft and 40ft containers in Singapore, structured around the actual job rather than generic manpower supply.</p>
+            <h1 className="mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white">Container work.<br /><span className="text-gradient">Clear decisions.</span></h1>
+            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Singapore container stuffing and unstuffing, with each job scoped around its actual handling requirements. Our next direction is practical operational analytics and AI-assisted planning, built on the discipline of real job records.</p>
+            <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
+              <span className="rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] px-3 py-2 text-emerald-200">Established work · Container operations</span>
+              <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">Development direction · Analytics & AI</span>
+            </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request container service <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request container service <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View operating leadership</Link>
             </div>
           </div>
@@ -121,6 +125,32 @@ export default function MaxwellExcel() {
         </div>
       </section>
 
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="intelligence-heading">
+        <div className="grid lg:grid-cols-[.88fr_1.12fr] gap-10 lg:gap-16 items-start">
+          <div>
+            <BarChart3 className="w-8 h-8 text-amber-300" />
+            <div className="mt-8 eyebrow">Operational intelligence · Development direction</div>
+            <h2 id="intelligence-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">From job records to better planning questions.</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-400">Real container operations create useful evidence about workload, job complexity and service variation. We are exploring how structured data, simple dashboards and AI-assisted analysis can support clearer future decisions.</p>
+            <p className="mt-4 text-sm leading-relaxed text-amber-200/80">This is a development direction, not a claim that Maxwell currently delivers a commercial AI product or measured AI-driven performance gains.</p>
+            <Link to="/contact?source=maxwell-analytics" className="mt-8 ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Discuss an operational data challenge <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+          <div className="grid gap-4">
+            <div className="signal-card rounded-3xl p-7">
+              <div className="text-xs font-bold tracking-[.16em] text-emerald-300">REAL OPERATING EVIDENCE</div>
+              <h3 className="mt-3 text-2xl font-black text-white">391 anonymised container jobs</h3>
+              <p className="mt-3 leading-relaxed text-slate-400">Seven reporting periods show how job volume, handling complexity and amendments can become traceable management information. Customer and worker details remain private.</p>
+              <Link to="/evidence" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200">Explore the evidence <ArrowRight className="w-4 h-4" /></Link>
+            </div>
+            <div className="signal-card rounded-3xl p-7">
+              <div className="text-xs font-bold tracking-[.16em] text-amber-300">ILLUSTRATIVE ANALYTICS WORK</div>
+              <h3 className="mt-3 text-2xl font-black text-white">Complexity-aware manpower planning</h3>
+              <p className="mt-3 leading-relaxed text-slate-400">A separate synthetic case study explores container complexity scoring and capacity planning. It is a portfolio demonstration—not a workplace deployment or a measured service result.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12 lg:gap-20 items-start">
           <div>
@@ -154,7 +184,7 @@ export default function MaxwellExcel() {
           <div className="eyebrow">Request a quotation</div>
           <h2 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.05em] text-white">Start with the container job.</h2>
           <p className="mt-5 text-lg text-slate-400">Provide the operation, container size, quantity, location, required date and handling conditions.</p>
-          <Link to="/contact" className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">Request container service <ArrowRight className="w-4 h-4" /></Link>
+          <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">Request container service <ArrowRight className="w-4 h-4" /></Link>
           <div className="mt-8 text-sm text-slate-600">Maxwell Excel Service Pte. Ltd. · Singapore UEN 202441264C</div>
         </div>
       </section>

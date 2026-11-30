@@ -10,6 +10,7 @@ export default function Contact() {
 }
 
 function ContactForm({ context }) {
+  const isMaxwellInquiry = context.source === 'Maxwell Excel';
   const [formData, setFormData] = useState(() => ({
     name: '',
     email: '',
@@ -85,12 +86,12 @@ function ContactForm({ context }) {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-32">
-            <div className="eyebrow">Start a conversation</div>
-            <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.055em] leading-[.94] text-white">Let’s find a <span className="text-gradient">useful connection.</span></h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-xl">I’m open to Singapore-based operations intelligence, AI-enabled operations, analytics and cloud support opportunities. I also welcome conversations with aquarium and aquaculture operators about monitoring problems and potential VELYQUA pilots.</p>
+            <div className="eyebrow">{isMaxwellInquiry ? 'Maxwell Excel Service · Singapore' : 'Start a conversation'}</div>
+            <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.055em] leading-[.94] text-white">{isMaxwellInquiry ? <>Let’s scope the <span className="text-gradient">real operating need.</span></> : <>Let’s find a <span className="text-gradient">useful connection.</span></>}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-xl">{isMaxwellInquiry ? 'For container services, share the operation, size, quantity, location, date and handling requirements. For an analytics conversation, describe the decision or planning problem. Development ideas are discussed separately from confirmed service capabilities.' : 'I’m open to Singapore-based operations intelligence, AI-enabled operations, analytics and cloud support opportunities. I also welcome conversations with aquarium and aquaculture operators about monitoring problems and potential VELYQUA pilots.'}</p>
             <div className="mt-9 hidden lg:grid gap-3">
-              <div className="signal-card rounded-2xl p-5 flex gap-4"><MapPin className="w-5 h-5 text-amber-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">Singapore</div><div className="text-sm text-slate-500 mt-1">On-site, hybrid and remote opportunities</div></div></div>
-              <div className="signal-card rounded-2xl p-5 flex gap-4"><ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">20+ years in operations</div><div className="text-sm text-slate-500 mt-1">Frontline experience combined with analytics and AI</div></div></div>
+              <div className="signal-card rounded-2xl p-5 flex gap-4"><MapPin className="w-5 h-5 text-amber-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">Singapore</div><div className="text-sm text-slate-500 mt-1">{isMaxwellInquiry ? 'Service availability is confirmed against the job location and date' : 'On-site, hybrid and remote opportunities'}</div></div></div>
+              <div className="signal-card rounded-2xl p-5 flex gap-4"><ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">{isMaxwellInquiry ? 'Clear job accountability' : '20+ years in operations'}</div><div className="text-sm text-slate-500 mt-1">{isMaxwellInquiry ? 'Scope and operating conditions reviewed before confirmation' : 'Frontline experience combined with analytics and AI'}</div></div></div>
             </div>
             <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200 transition-colors">Connect on LinkedIn <ArrowUpRight className="w-4 h-4"/></a>
           </div>
