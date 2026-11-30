@@ -69,6 +69,7 @@ export default function MaxwellExcel() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request container service <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View operating leadership</Link>
+              <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Maxwell on LinkedIn <ArrowRight className="w-4 h-4" /></a>
             </div>
           </div>
           <div className="signal-card rounded-[2rem] p-7 sm:p-9">
