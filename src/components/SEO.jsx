@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import publicPages from '../data/public-pages.json';
 
-export default function SEO({ title, description, image, favicon, canonical, noindex = false, type = 'website' }) {
+export default function SEO({ title, description, image, favicon, canonical, noindex = false, type = 'website', overridePage = false, standaloneTitle = false }) {
   const location = useLocation();
   const baseUrl = 'https://authority-engine-app.vercel.app';
   const cleanPath = location.pathname === '/' ? '' : location.pathname.replace(/\/$/, '');
@@ -11,9 +11,9 @@ export default function SEO({ title, description, image, favicon, canonical, noi
   const defaultDescription = 'Andrew Lam in Singapore: operations experience, analytics, cloud training and applied AI. Explore career evidence, verified credentials and VELYQUA.';
   const defaultImage = `${baseUrl}/og-preview.png`;
   const page = publicPages[cleanPath || '/'];
-  const pageTitle = page?.title || title;
-  const metaTitle = pageTitle ? `${pageTitle} | Andrew Lam` : defaultTitle;
-  const metaDescription = page?.description || description || defaultDescription;
+  const pageTitle = overridePage ? title : page?.title || title;
+  const metaTitle = pageTitle ? (standaloneTitle ? pageTitle : `${pageTitle} | Andrew Lam`) : defaultTitle;
+  const metaDescription = overridePage ? description || defaultDescription : page?.description || description || defaultDescription;
   const metaImage = image || defaultImage;
 
   useEffect(() => {
