@@ -15,7 +15,7 @@ export default function RepositoryDirectory() {
         <p className="v2-kicker">Public source · {repositoryProfiles.length} repositories</p>
         <h2 id="repository-directory-title">Explore the work. Inspect the source.</h2>
         <p className="v2-lede" style={{ marginTop: '20px' }}>
-          Six main projects, the VELYQUA product website and the GitHub profile repository. Each repository has a distinct role in the work.
+          Five flagship projects lead the journey, followed by five supporting repositories. Each has a distinct role in the work.
         </p>
         <div className="v2-repository-list">
           {repositoryProfiles.map(({ slug, name, kind, description, repository, site, details }) => (
@@ -28,7 +28,7 @@ export default function RepositoryDirectory() {
               <div>
                 <p className="v2-prose">{description}</p>
                 <div className="v2-repository-links">
-                  <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a>
+                  {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
                   <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
                   <Link className="v2-link" to={details}>Project context</Link>
                 </div>
@@ -37,7 +37,7 @@ export default function RepositoryDirectory() {
           ))}
         </div>
         <p className="v2-note" style={{ marginTop: '24px' }}>
-          Reviewed 26 November 2026. Product features, research goals and evidence limits are described in each owning repository.
+          Repository directory refreshed 1 December 2026. Product features, research goals and evidence limits are described in each owning repository.
         </p>
       </div>
     </section>
