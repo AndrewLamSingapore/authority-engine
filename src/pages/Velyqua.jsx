@@ -53,7 +53,7 @@ export default function Velyqua() {
                 Inspect the source <ExternalLink className="w-4 h-4" />
               </a>
             </div>
-            <p className="mt-5 text-base leading-relaxed text-slate-400"><a className="font-semibold text-emerald-300" href="https://velyqua-workspace.five12345.chatgpt.site/" target="_blank" rel="noreferrer">Architecture Studio</a> · <a className="font-semibold text-emerald-300" href="https://github.com/AndrewLamSingapore/velyqua-website" target="_blank" rel="noreferrer">Product website source</a></p>
+            <p className="mt-5 text-base leading-relaxed text-slate-400"><a className="font-semibold text-emerald-300" href="https://github.com/AndrewLamSingapore/velyqua/blob/main/docs/ARCHITECTURE_DECISIONS.md" target="_blank" rel="noreferrer">Architecture decisions</a> · <a className="font-semibold text-emerald-300" href="https://github.com/AndrewLamSingapore/velyqua-website" target="_blank" rel="noreferrer">Product website source</a></p>
           </div>
           <div className="signal-card rounded-[2rem] p-7 sm:p-9">
             <div className="flex items-start justify-between gap-6">

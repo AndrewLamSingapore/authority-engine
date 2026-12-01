@@ -11,7 +11,7 @@ Public profile review: 26 November 2026.
 - /evidence — Anonymised operating records, synthetic demonstrations and concepts with separate evidence labels.
 - /portal — THE PORTAL: guided solo discovery, collective discussion rooms, hybrid retrieval and the Open Intelligence Observatory.
 - /orqevia — Curated public decision walkthrough; operational work uses the authenticated ORQEVIA workspace.
-- /velyqua — VELYQUA product website, working aquarium app, Architecture Studio and research goals.
+- /velyqua — VELYQUA product website, working aquarium app, architecture decisions and research goals.
 - /living-worlds — Living Worlds: live narrative guest preview with browser-bound continuity; its original tabletop board is a read-only interface preview, not yet saved or playable.
 - /sky-tablet — Interactive 3D interpretation of ancient Mesopotamia, cuneiform and astronomy.
 - /contact — Career opportunities, practical operating problems and project collaboration.
