@@ -45,7 +45,7 @@ export default function MaxwellExcel() {
     <div className="bg-[#050807] min-h-screen pt-28 pb-24 text-slate-100 overflow-hidden">
       <SEO
         title="Maxwell Excel Service — Container Operations & Operational Intelligence"
-        description="Maxwell Excel Service Pte. Ltd. (UEN 202441264C): Singapore container stuffing and unstuffing coordination, operating evidence and an emerging analytics development direction."
+        description="Maxwell Excel Service Pte. Ltd. (UEN 202441264C): job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore. Analytics and AI remain exploratory."
       />
       <section className="relative px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="absolute inset-0 pointer-events-none">
@@ -61,7 +61,7 @@ export default function MaxwellExcel() {
             />
             <div className="eyebrow">Maxwell Excel Service Pte. Ltd.</div>
             <h1 className="mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white">Container work.<br /><span className="text-gradient">Clear decisions.</span></h1>
-            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Singapore container stuffing and unstuffing, with each job scoped around its actual handling requirements. Our next direction is practical operational analytics and AI-assisted planning, built on the discipline of real job records.</p>
+            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Maxwell Excel Service Pte. Ltd. supports job-based 20ft and 40ft container stuffing and unstuffing in Singapore. We scope each assignment around container quantity, SKU and handling complexity, work location, timing and site access. Operational analytics and AI-assisted planning remain a development direction.</p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
               <span className="rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] px-3 py-2 text-emerald-200">Established work · Container operations</span>
               <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">Development direction · Analytics & AI</span>
