@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import TalkSection from '../components/TalkSection';
+import AboutFieldGallery from '../components/AboutFieldGallery';
 import ProfessionalDirection from '../components/ProfessionalDirection';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 import { about, credentials } from '../data/content';
@@ -39,6 +40,7 @@ export default function AboutV2() {
           <Link className="v2-link" to="/evidence?grade=real">Inspect the operating evidence ↗</Link>
         </div>
       </section>
+      <AboutFieldGallery />
       <ProfessionalDirection id="about-direction-title" />
 
       <section className="v2-section-tight" aria-labelledby="about-pillars-title">

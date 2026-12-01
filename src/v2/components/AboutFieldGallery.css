@@ -1,0 +1,10 @@
+.v2-field-gallery .v2-lede { margin-top: 14px; }
+.v2-field-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); gap: clamp(14px,2vw,24px); align-items: start; margin-top: 28px; }
+.v2-field-photo { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+.v2-field-photo img { display: block; width: 100%; height: auto; }
+.v2-field-photo figcaption { display: grid; gap: 5px; padding: 16px; color: var(--ink); }
+.v2-field-photo figcaption strong { font-size: 1rem; line-height: 1.35; }
+.v2-field-photo figcaption span { color: var(--ink2); font-size: .88rem; line-height: 1.55; }
+.v2-field-note { margin-top: 18px; }
+@media(max-width:900px) { .v2-field-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .v2-field-photo:first-child { grid-column: 1 / -1; } }
+@media(max-width:600px) { .v2-field-grid { grid-template-columns: minmax(0,1fr); } .v2-field-photo:first-child { grid-column: auto; } }
