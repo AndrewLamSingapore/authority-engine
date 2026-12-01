@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Send, ShieldCheck, CheckCircle2, Loader2, ArrowUpRight } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
+import SEO from '../components/SEO';
 import { contactContext, inquiryTypes } from '../lib/contact-context';
 import { containerOperations, containerSizes, emptyContainerDetails, isMaxwellServiceRequest, prepareContainerDetails } from '../lib/maxwell-inquiry';
 
 export default function Contact() {
   const location = useLocation();
   const context = contactContext(location.search, location.state);
-  return <ContactForm key={location.key} context={context} />;
+  const isMaxwellInquiry = context.source === 'Maxwell Excel';
+  return (
+    <>
+      <SEO
+        title={isMaxwellInquiry ? 'Contact Maxwell Excel Service' : 'Contact Andrew Lam'}
+        description={isMaxwellInquiry
+          ? 'Contact Maxwell Excel Service Pte. Ltd. about 20ft and 40ft container stuffing and unstuffing in Singapore. Share the job details for a service quotation.'
+          : 'Discuss Singapore operations intelligence, AI-enabled operations, analytics and cloud roles, or a potential VELYQUA customer pilot with Andrew Lam.'}
+        overridePage={isMaxwellInquiry}
+        standaloneTitle={isMaxwellInquiry}
+      />
+      <ContactForm key={location.key} context={context} />
+    </>
+  );
 }
 
 function ContactForm({ context }) {
@@ -101,7 +115,7 @@ function ContactForm({ context }) {
         <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-12 lg:gap-20 items-start">
           <div className="lg:sticky lg:top-32">
             <div className="eyebrow">{isMaxwellInquiry ? 'Maxwell Excel Service · Singapore' : 'Start a conversation'}</div>
-            <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.055em] leading-[.94] text-white">{isMaxwellInquiry ? <>Let’s scope the <span className="text-gradient">real operating need.</span></> : <>Let’s find a <span className="text-gradient">useful connection.</span></>}</h1>
+            <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.055em] leading-[.94] text-white">{isMaxwellInquiry ? <>Contact <span className="text-gradient">Maxwell Excel Service.</span></> : <>Let’s find a <span className="text-gradient">useful connection.</span></>}</h1>
             <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-xl">{isMaxwellInquiry ? 'For container services, share the operation, size, quantity, location, date and handling requirements. For an analytics conversation, describe the decision or planning problem. Development ideas are discussed separately from confirmed service capabilities.' : 'I’m open to Singapore-based operations intelligence, AI-enabled operations, analytics and cloud support opportunities. I also welcome conversations with aquarium and aquaculture operators about monitoring problems and potential VELYQUA pilots.'}</p>
             <div className="mt-9 hidden lg:grid gap-3">
               <div className="signal-card rounded-2xl p-5 flex gap-4"><MapPin className="w-5 h-5 text-amber-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">Singapore</div><div className="text-sm text-slate-500 mt-1">{isMaxwellInquiry ? 'Service availability is confirmed against the job location and date' : 'On-site, hybrid and remote opportunities'}</div></div></div>
