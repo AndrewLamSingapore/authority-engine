@@ -20,7 +20,7 @@ export default function AboutV2() {
             <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Cinematic Collection ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link></div>
           </div>
           <figure className="v2-about-portrait">
-            <img src="/andrew-lam-profile.png" alt="Andrew Lam’s current professional profile picture" width="460" height="460" />
+            <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
             <figcaption>Lam Teck Sing Andrew · Based in Singapore</figcaption>
           </figure>
         </div>
