@@ -9,21 +9,36 @@ export default function AboutV2() {
   return (
     <>
       <section className="v2-section" aria-labelledby="about-title">
-        <div className="v2-wrap v2-about-intro">
+        <div className="v2-wrap v2-about-intro v2-about-refresh">
           <div>
             <p className="v2-kicker">Andrew Lam · Singapore</p>
             <h1 id="about-title">{about.h1}</h1>
             <p className="v2-lede" style={{ marginTop: '24px', maxWidth: '62ch' }}>
               {about.lede}
             </p>
+            <p className="v2-about-credential">BCG RISE · Capstone Top 2 · Applied AI and Data Analytics</p>
+            <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Cinematic Collection ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link></div>
           </div>
           <figure className="v2-about-portrait">
-            <img src="/andrew-lam-profile.png" alt="Illustrated portrait of Andrew Lam" width="460" height="460" />
+            <img src="/andrew-lam-profile.png" alt="Andrew Lam’s current professional profile picture" width="460" height="460" />
             <figcaption>Lam Teck Sing Andrew · Based in Singapore</figcaption>
           </figure>
         </div>
       </section>
 
+      <section className="v2-band v2-about-proof" aria-labelledby="about-proof-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">Real operating evidence</p>
+          <h2 id="about-proof-title">Evidence, not just claims.</h2>
+          <dl className="v2-about-metrics">
+            <div><dt>391</dt><dd>Anonymised container jobs</dd></div>
+            <div><dt>7</dt><dd>Reporting periods</dd></div>
+            <div><dt>S$75,720</dt><dd>Recorded revenue</dd></div>
+          </dl>
+          <p className="v2-note">Dataset coverage, not claimed savings, profit or production impact.</p>
+          <Link className="v2-link" to="/evidence?grade=real">Inspect the operating evidence ↗</Link>
+        </div>
+      </section>
       <ProfessionalDirection id="about-direction-title" />
 
       <section className="v2-section-tight" aria-labelledby="about-pillars-title">

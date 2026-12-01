@@ -65,8 +65,8 @@ export const professionalDirection = {
 };
 
 export const about = {
-  h1: 'Operations experience. A practical path into AI.',
-  lede: "I'm Lam Teck Sing Andrew, based in Singapore. I bring more than 20 years across cold-chain warehousing, grocery distribution, container operations and international freight forwarding. My emerging focus is Industrial AI and Operations Intelligence, combining operational judgement with analytics, cloud training and applied AI projects.",
+  h1: 'Operations Intelligence & Applied AI.',
+  lede: "I'm Lam Teck Sing Andrew, based in Singapore. I bring more than 20 years in logistics and supply-chain operations, combining operational judgement with Power BI, SQL, Python and applied AI. I'm building toward Industrial AI and AI-enabled operations, grounded in practical evidence.",
   pillars: [
     {
       word: 'Think',
