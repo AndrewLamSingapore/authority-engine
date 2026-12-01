@@ -224,21 +224,9 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
   .v2-brand-detail { font-size: .75rem; max-width: 160px; }
 }
 
-/* The cinematic collection is a first-screen entry, not a blocking intro. */
-.v2-cinematic-front-door { padding-top: clamp(14px, 2vw, 24px); }
-.v2-cinematic-feature { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:150px; padding:clamp(18px,3vw,34px); overflow:hidden; border:1px solid #b88e52; border-radius:14px; background:#15120e; color:#fff5e4; text-decoration:none; }
-.v2-cinematic-feature img { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:65% 51%; }
-.v2-cinematic-feature::before { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#100d0bea 0%,#100d0bd9 43%,#100d0b55 77%,#100d0b9c 100%); }
-.v2-cinematic-feature-copy { display:grid; gap:4px; min-width:0; }
-.v2-cinematic-feature-kicker { color:#edc78e; font-size:.75rem; letter-spacing:.08em; font-weight:700; text-transform:uppercase; }
-.v2-cinematic-feature strong { font-family:var(--font-display); font-size:clamp(1.65rem,3.4vw,2.9rem); line-height:1.1; letter-spacing:-.035em; color:#fff5e4; }
-.v2-cinematic-feature-description { color:#f3e6d4; font-size:clamp(.88rem,1.3vw,1.05rem); }
-.v2-cinematic-feature-action { flex-shrink:0; display:inline-flex; gap:10px; align-items:center; min-height:44px; padding:10px 18px; border-radius:8px; background:#e8c48b; color:#20160c; font-weight:750; }
-.v2-cinematic-feature:hover { border-color:#f2ce93; }
-.v2-cinematic-feature:focus-visible { outline:3px solid #eac58d; outline-offset:4px; }
+/* Dedicated cinematic navigation and responsive header. */
 .v2-nav a.v2-nav-cinematic { color:#eac58d; font-weight:750; }
 @media (min-width:1101px) and (max-width:1300px) { .v2-header-inner { flex-wrap:wrap; gap:12px; } .v2-brand { order:1; } .v2-header-actions { order:2; } .v2-menu-toggle { display:inline-flex; } .v2-nav { display:none; order:3; flex-basis:100%; border-top:1px solid var(--bk-line); padding-block:10px; } .v2-nav[data-open='true'] { display:block; } .v2-nav ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; } .v2-project-menu-panel { position:static; width:auto; margin-block:8px; } .v2-nav li:has(.v2-project-menu[open]) { grid-column:1 / -1; } }
-@media(max-width:600px) { .v2-cinematic-feature { min-height:0; padding:16px; gap:12px; flex-wrap:wrap; } .v2-cinematic-feature::before { background:linear-gradient(90deg,#100d0bf2,#100d0b9c); } .v2-cinematic-feature-kicker { font-size:.65rem; } .v2-cinematic-feature-action { padding:8px 14px; font-size:.88rem; } }
 
 /* Compact professional About introduction with early evidence and accessible actions. */
 .v2-root .v2-about-refresh h1 { font-size:clamp(2.25rem,5vw,4.15rem); max-width:18ch; }
