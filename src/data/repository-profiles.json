@@ -66,7 +66,7 @@
     "slug": "AndrewLamSingapore",
     "name": "Andrew Lam · GitHub profile",
     "kind": "Profile and shared contracts",
-    "site": "https://authority-engine-app.vercel.app/",
+    "site": "https://github.com/AndrewLamSingapore",
     "details": "/about",
     "description": "Andrew Lam | Operations intelligence, analytics and applied AI. Project directory, live experiences and source shaped by 20+ years in supply chain and operations in Singapore.",
     "repository": "https://github.com/AndrewLamSingapore/AndrewLamSingapore"
@@ -75,7 +75,7 @@
     "slug": "maxwell-operations-toolkit",
     "name": "Maxwell Operations Toolkit",
     "kind": "Container operations learning prototype",
-    "site": "https://authority-engine-app.vercel.app/maxwell-excel",
+    "site": "https://maxwell-operations-toolkit.vercel.app/",
     "details": "/maxwell-excel",
     "description": "A Python learning prototype for transparent Singapore 20ft/40ft container stuffing and unstuffing workload estimates. Illustrative rates only; not a customer quotation system.",
     "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit"
@@ -84,9 +84,9 @@
     "slug": "lam-flask-portfolio",
     "name": "Lam's Flask Portfolio",
     "kind": "Flask and SQLite demonstration",
-    "site": "",
+    "site": "https://lamportfolio.pythonanywhere.com/",
     "details": "/",
-    "description": "Mini Project A – Flask portfolio website with SQLite guestbook",
+    "description": "Live Flask learning portfolio with an SQLite-backed public guestbook. Coursework demonstration; do not post private information.",
     "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio"
   }
 ]
