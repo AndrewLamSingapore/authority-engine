@@ -239,3 +239,18 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-nav a.v2-nav-cinematic { color:#eac58d; font-weight:750; }
 @media (min-width:1101px) and (max-width:1300px) { .v2-header-inner { flex-wrap:wrap; gap:12px; } .v2-brand { order:1; } .v2-header-actions { order:2; } .v2-menu-toggle { display:inline-flex; } .v2-nav { display:none; order:3; flex-basis:100%; border-top:1px solid var(--bk-line); padding-block:10px; } .v2-nav[data-open='true'] { display:block; } .v2-nav ul { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; } .v2-project-menu-panel { position:static; width:auto; margin-block:8px; } .v2-nav li:has(.v2-project-menu[open]) { grid-column:1 / -1; } }
 @media(max-width:600px) { .v2-cinematic-feature { min-height:0; padding:16px; gap:12px; flex-wrap:wrap; } .v2-cinematic-feature::before { background:linear-gradient(90deg,#100d0bf2,#100d0b9c); } .v2-cinematic-feature-kicker { font-size:.65rem; } .v2-cinematic-feature-action { padding:8px 14px; font-size:.88rem; } }
+
+/* Compact professional About introduction with early evidence and accessible actions. */
+.v2-root .v2-about-refresh h1 { font-size:clamp(2.25rem,5vw,4.15rem); max-width:18ch; }
+.v2-about-refresh .v2-lede { font-size:clamp(1rem,1.4vw,1.15rem); line-height:1.6; }
+.v2-about-refresh .v2-about-portrait { justify-self:center; width:100%; max-width:250px; }
+.v2-about-refresh .v2-about-portrait img { aspect-ratio:1; object-fit:cover; object-position:center; }
+.v2-about-credential { margin-top:18px; font-size:.9rem; font-weight:650; color:var(--ink2); }
+.v2-about-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 18px; margin-top:24px; }
+.v2-about-proof { padding-block:clamp(28px,4vw,48px); }
+.v2-about-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 16px; }
+.v2-about-metrics > div { padding:14px 0; border-top:1px solid var(--bk-line); min-width:0; }
+.v2-about-metrics dt { font-size:clamp(1.65rem,4vw,3rem); font-weight:700; line-height:1.15; font-variant-numeric:tabular-nums; }
+.v2-about-metrics dd { margin:8px 0 0; font-size:.87rem; }
+@media(max-width:900px) { .v2-about-refresh { gap:24px; } .v2-about-refresh .v2-about-portrait { grid-row:1; max-width:144px; justify-self:start; } .v2-about-refresh .v2-about-portrait figcaption { font-size:.7rem; margin-top:8px; } }
+@media(max-width:600px) { .v2-root .v2-about-refresh h1 { font-size:clamp(2.05rem,8vw,2.7rem); } .v2-about-refresh .v2-about-portrait { max-width:112px; } .v2-about-refresh .v2-about-portrait figcaption { display:none; } .v2-about-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; } .v2-about-metrics > div:last-child { grid-column:1/-1; } }
