@@ -15,4 +15,4 @@ const png=canvas.toBuffer('image/png');
 await fs.writeFile('public/andrew-lam-profile.png',png);
 const encoded=png.toString('base64');
 console.log('PUBLIC_AVATAR_SHA256 '+createHash('sha256').update(png).digest('hex')+' '+png.length);
-for(let i=0;i<encoded.length;i+=3000)console.log('PUBLIC_AVATAR_CHUNK '+String(i/3000).padStart(4,'0')+' '+encoded.slice(i,i+3000));
+for(let i=0;i<encoded.length;i+=1200)console.log('PUBLIC_AVATAR_CHUNK '+String(i/1200).padStart(4,'0')+' '+encoded.slice(i,i+1200));
