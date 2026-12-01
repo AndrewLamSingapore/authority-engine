@@ -173,7 +173,7 @@ export default function MaxwellExcel() {
             <h2 id="intelligence-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">From job records to better planning questions.</h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-400">Real container operations create useful evidence about workload, job complexity and service variation. We are exploring how structured data, simple dashboards and AI-assisted analysis can support clearer future decisions.</p>
             <p className="mt-4 text-sm leading-relaxed text-amber-200/80">This is a development direction, not a claim that Maxwell currently delivers a commercial AI product or measured AI-driven performance gains.</p>
-            <Link to="/contact?source=maxwell-analytics" className="mt-8 ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Discuss an operational data challenge <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/contact?source=maxwell-analytics" className="mt-8 ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Contact Maxwell Excel Service <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid gap-4">
             <div className="signal-card rounded-3xl p-7">
