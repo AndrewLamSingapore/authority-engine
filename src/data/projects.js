@@ -1,10 +1,10 @@
 /** Public navigation only. This registry does not assert private runtime health. */
 export const projects = [
   {
-    id: 'velyqua', name: 'VELYQUA', category: 'Flagship project · Intelligence for living water',
-    description: 'Explore the cinematic product site and working aquarium app: manual water tests, observations, care history and private account sync. The research direction connects aquatic observations, environmental change and care outcomes.',
-    status: 'Working software prototype', boundary: 'AI-assisted monitoring, physical sensor performance, early-warning outcomes and commercial demand remain development and validation goals.',
-    path: '/velyqua', href: 'https://velyqua.vercel.app/', external: true, linkLabel: 'Open VELYQUA',
+    id: 'portal', name: 'The Portal', category: 'Unexpected connections',
+    description: 'Turn an idea into a guided discovery, develop a question in a collective discussion room, and inspect hypothesis histories, hybrid retrieval and living-engine runs in the open Observatory.',
+    status: 'Working research prototype', boundary: 'Generated hypotheses and internal benchmarks do not establish scientific discovery or independently validated collaboration.',
+    path: '/portal', href: 'https://the-portal-ten.vercel.app/', external: true, linkLabel: 'Open The Portal',
   },
   {
     id: 'orqevia', name: 'ORQEVIA', category: 'Decisions with a record',
@@ -13,10 +13,10 @@ export const projects = [
     path: '/orqevia', href: '/orqevia', external: false, linkLabel: 'Explore the walkthrough',
   },
   {
-    id: 'portal', name: 'The Portal', category: 'Unexpected connections',
-    description: 'Turn an idea into a guided discovery, develop a question in a collective discussion room, and inspect hypothesis histories, hybrid retrieval and living-engine runs in the open Observatory.',
-    status: 'Working research prototype', boundary: 'Generated hypotheses and internal benchmarks do not establish scientific discovery or independently validated collaboration.',
-    path: '/portal', href: 'https://the-portal-ten.vercel.app/', external: true, linkLabel: 'Open The Portal',
+    id: 'velyqua', name: 'VELYQUA', category: 'Flagship project · Intelligence for living water',
+    description: 'Explore the cinematic product site and working aquarium app: manual water tests, observations, care history and private account sync. The research direction connects aquatic observations, environmental change and care outcomes.',
+    status: 'Working software prototype', boundary: 'AI-assisted monitoring, physical sensor performance, early-warning outcomes and commercial demand remain development and validation goals.',
+    path: '/velyqua', href: 'https://velyqua.vercel.app/', external: true, linkLabel: 'Open VELYQUA',
   },
   {
     id: 'living-worlds', name: 'Living Worlds', category: 'Decisions with consequences',
