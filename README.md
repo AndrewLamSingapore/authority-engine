@@ -69,16 +69,25 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Public projects and source
 
+Five flagship projects follow a discovery-to-exploration journey. Each product retains its own source, deployment, data and runtime authority.
+
 | Repository | Purpose | Public destination | Source |
 | --- | --- | --- | --- |
-| **Andrew Lam · GitHub profile** | Profile and shared contracts | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/AndrewLamSingapore |
-| **Authority Engine** | Portfolio and evidence hub | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/authority-engine |
-| **VELYQUA · Application** | Aquarium software | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
-| **VELYQUA · Product website** | Product introduction | https://velyqua-website.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua-website |
 | **THE PORTAL** | Discovery and research prototype | https://the-portal-ten.vercel.app/ | https://github.com/AndrewLamSingapore/the-portal |
 | **ORQEVIA** | AI orchestration workspace | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
+| **VELYQUA · Application** | Aquarium software | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
 | **Living Worlds** | Persistent role-playing prototype | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
 | **The Sky Tablet** | Interactive cultural storytelling | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
+
+### Supporting repositories
+
+| Repository | Purpose | Public destination | Source |
+| --- | --- | --- | --- |
+| **Authority Engine** | Portfolio and evidence hub | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/authority-engine |
+| **VELYQUA · Product website** | Product introduction | https://velyqua-website.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua-website |
+| **Andrew Lam · GitHub profile** | Profile and shared contracts | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/AndrewLamSingapore |
+| **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://authority-engine-app.vercel.app/maxwell-excel | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
+| **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | No deployed public destination | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
 The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
