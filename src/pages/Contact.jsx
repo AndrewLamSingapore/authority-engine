@@ -158,7 +158,7 @@ function ContactForm({ context }) {
                 )}
                 <div><label htmlFor="message" className="block text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Message *</label><textarea id="message" name="message" required rows="5" maxLength="4000" value={formData.message} onChange={handleChange} className="w-full bg-[#080F0E] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-400/60 resize-y" placeholder="The situation, challenge, opportunity or decision you are working through..."/></div>
                 {error && <div role="alert" className="text-rose-300 text-sm bg-rose-950/30 p-4 rounded-xl border border-rose-900/60">{error}</div>}
-                <button type="submit" disabled={isSubmitting} className="premium-button w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-50">{isSubmitting ? <><Loader2 className="w-5 h-5 animate-spin"/> Sending…</> : <><Send className="w-4 h-4"/> {serviceRequest ? 'Send service enquiry' : 'Start the conversation'}</>}</button>
+                <button type="submit" disabled={isSubmitting} className="premium-button w-full py-4 rounded-xl font-bold flex items-center justify-center gap-2 disabled:opacity-50">{isSubmitting ? <><Loader2 className="w-5 h-5 animate-spin"/> Sending…</> : <><Send className="w-4 h-4"/> {isMaxwellInquiry ? 'Contact Maxwell Excel Service' : 'Start the conversation'}</>}</button>
                 <p className="text-center text-sm text-slate-600">This form uses Formspree to deliver your enquiry. Your details are used to respond and continue this conversation; this does not subscribe you to marketing.</p>
               </form>
             )}
