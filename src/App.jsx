@@ -96,15 +96,7 @@ export default function App() {
             }
           />
           <Route path="insights/:slug" element={<SingleInsight />} />
-          <Route
-            path="contact"
-            element={
-              <>
-                <SEO title="Contact Andrew Lam" description="Discuss Singapore operations intelligence, AI-enabled operations, analytics and cloud roles, or a potential VELYQUA customer pilot with Andrew Lam." />
-                <Contact />
-              </>
-            }
-          />
+          <Route path="contact" element={<Contact />} />
           <Route path="maxwell-excel" element={<MaxwellExcel />} />
           <Route path="demo" element={<Demo />} />
           <Route path="portal" element={<><SEO title="THE PORTAL — Open Collective Evolutionary Intelligence" description="Explore guided solo discovery, collective discussion rooms and the Open Intelligence Observatory. Inspect hypotheses, sources and evidence." /><Portal /></>} />

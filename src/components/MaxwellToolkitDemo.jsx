@@ -117,7 +117,7 @@ export default function MaxwellToolkitDemo() {
             </div>
           ) : <p className="mt-8 rounded-xl border border-amber-300/20 bg-amber-300/[0.06] p-5 text-sm text-amber-200">Enter valid quantities to calculate the example workload. SKU count cannot exceed carton count.</p>}
           <div className="mt-8 flex items-start gap-3 border-t border-white/10 pt-6"><ShieldCheck className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" /><p className="text-xs leading-relaxed text-slate-300">Teaching demonstration only. This model uses invented productivity assumptions and does not calculate actual Maxwell prices, job commitments or quotations. Inputs stay in your browser.</p></div>
-          <Link to="/contact?source=maxwell-toolkit" className="mt-6 premium-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold">Request an actual service quotation <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to="/contact?source=maxwell-toolkit" className="mt-6 premium-button inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-bold">Contact Maxwell Excel Service <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

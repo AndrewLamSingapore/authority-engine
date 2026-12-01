@@ -8,6 +8,7 @@ const sources = {
   'living-worlds': ['Living Worlds','Living Worlds / Creative Collaboration','I’d like to discuss Living Worlds, world-building or a creative collaboration.'],
   'sky-tablet': ['The Sky Tablet','Sky Tablet / Research Conversation','I’d like to share a question, source or collaboration idea about The Sky Tablet.'],
   'maxwell-excel': ['Maxwell Excel','Maxwell Container Service','I’d like to discuss a container-handling requirement.'],
+  'maxwell-toolkit': ['Maxwell Excel','Maxwell Container Service','I’d like to discuss an actual container service requirement. The toolkit is a learning demonstration.'],
   'maxwell-analytics': ['Maxwell Excel','Supply Chain or Analytics Collaboration','I’d like to discuss an operational data or container-planning challenge.'],
   orqevia: ['ORQEVIA','ORQEVIA / Governed AI Conversation','I’d like to discuss a practical governed-AI use case.'],
 };

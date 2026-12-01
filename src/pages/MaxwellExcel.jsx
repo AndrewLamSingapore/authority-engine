@@ -67,7 +67,7 @@ export default function MaxwellExcel() {
               <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">Development direction · Analytics & AI</span>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request container service <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Contact Maxwell Excel Service <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View operating leadership</Link>
               <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Maxwell on LinkedIn <ArrowRight className="w-4 h-4" /></a>
             </div>
@@ -117,7 +117,7 @@ export default function MaxwellExcel() {
               <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-4 py-2 text-emerald-200">20ft &amp; 40ft handling</span>
               <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-slate-300">Stuffing &amp; unstuffing</span>
             </div>
-            <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Enquire about a container job <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Contact Maxwell Excel Service <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
       </section>
@@ -224,7 +224,7 @@ export default function MaxwellExcel() {
           <div className="eyebrow">Request a quotation</div>
           <h2 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.05em] text-white">Start with the container job.</h2>
           <p className="mt-5 text-lg text-slate-400">Provide the operation, container size, quantity, location, required date and handling conditions.</p>
-          <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">Request container service <ArrowRight className="w-4 h-4" /></Link>
+          <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">Contact Maxwell Excel Service <ArrowRight className="w-4 h-4" /></Link>
           <p className="mt-6 text-sm text-slate-300">Or contact Maxwell directly: <a href="tel:+6594452260" className="text-emerald-200 underline underline-offset-4">+65 9445 2260</a> · <a href="mailto:maxwell1008acc@gmail.com" className="text-emerald-200 underline underline-offset-4 break-all">maxwell1008acc@gmail.com</a></p>
           <div className="mt-8 text-sm text-slate-600">Maxwell Excel Service Pte. Ltd. · Singapore UEN 202441264C</div>
         </div>
