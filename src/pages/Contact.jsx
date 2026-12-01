@@ -3,6 +3,7 @@ import { MapPin, Send, ShieldCheck, CheckCircle2, Loader2, ArrowUpRight } from '
 import { useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { contactContext, inquiryTypes } from '../lib/contact-context';
+import { resolveContactFormId } from '../lib/contact-form-routing';
 import { containerOperations, containerSizes, emptyContainerDetails, isMaxwellServiceRequest, prepareContainerDetails } from '../lib/maxwell-inquiry';
 
 export default function Contact() {
@@ -45,7 +46,10 @@ function ContactForm({ context }) {
     if (submitted) successRef.current?.focus();
   }, [submitted]);
 
-  const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID || 'xljrreep';
+  const FORMSPREE_ID = resolveContactFormId(context.source, {
+    authority: import.meta.env.VITE_FORMSPREE_ID,
+    maxwell: import.meta.env.VITE_MAXWELL_FORMSPREE_ID,
+  });
   const linkedinUrl = 'https://www.linkedin.com/in/lam-teck-sing-andrew-79886719';
   const companyLinkedinUrl = 'https://www.linkedin.com/company/144171349/';
   const serviceRequest = isMaxwellServiceRequest(context.source, formData.inquiryType);
