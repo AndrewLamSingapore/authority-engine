@@ -8,6 +8,7 @@ import EcosystemLinks from '../../components/EcosystemLinks';
 
 const navItems = [
   { label: 'Home', to: '/' },
+  { label: 'Cinematic', to: '/cinematic' },
   { label: 'About', to: '/about' },
   { label: 'Evidence', to: '/evidence' },
   { label: 'Frameworks', to: '/frameworks' },
@@ -63,7 +64,7 @@ function V2Header({ theme, onToggle, legacy }) {
           <ul>
             {navItems.map(({ label, to }) => (
               <li key={to}>
-                <Link to={to} onClick={closeMenu} aria-current={isCurrent(to) ? 'page' : undefined}>
+                <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} onClick={closeMenu} aria-current={isCurrent(to) ? 'page' : undefined}>
                   {label}
                 </Link>
               </li>
