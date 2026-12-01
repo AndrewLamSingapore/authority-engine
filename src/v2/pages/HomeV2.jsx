@@ -94,6 +94,7 @@ export default function HomeV2() {
           <p className="v2-lede" style={{ marginTop: '16px' }}>
             Follow the question that interests you. Each project has a clear purpose and an honest evidence boundary.
           </p>
+          <p style={{ marginTop: "18px" }}><Link className="v2-btn v2-btn-accent" to="/cinematic">Explore the cinematic collection ↗</Link></p>
           <div className="v2-project-grid">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>

@@ -45,7 +45,7 @@
   },
   "/sky-tablet": {
     "title": "The Sky Tablet — An Ancient City, An Open Sky",
-    "description": "Journey from an ancient Mesopotamian city into an interactive sky. Explore cuneiform, astronomy and the interpretation behind this 3D storytelling experiment."
+    "description": "Journey through an ancient Mesopotamian city and the open sky with pre-rendered cinematic scenes and clearly labelled cultural interpretation."
   },
   "/orqevia": {
     "title": "ORQEVIA — Work You Can Inspect",
@@ -59,5 +59,9 @@
     "title": "Private Demonstration",
     "description": "This demonstration requires authorised access.",
     "noindex": true
+  },
+  "/cinematic": {
+    "title": "Cinematic Experiences — Authority Engine",
+    "description": "Explore the five flagship projects through original artwork, visual storytelling and evidence-aware design."
   }
 }

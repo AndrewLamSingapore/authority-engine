@@ -135,6 +135,10 @@
       "destination": "/locked-demo.html"
     },
     {
+      "source": "/cinematic",
+      "destination": "/cinematic.html"
+    },
+    {
       "source": "/((?!api/.*).*)",
       "destination": "/index.html"
     }
