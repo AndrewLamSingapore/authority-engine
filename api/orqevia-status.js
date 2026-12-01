@@ -38,24 +38,24 @@ export default async function handler(req, res) {
   const expectedPortal = process.env.EXPECTED_PORTAL_REVISION || null;
   // A source revision cannot establish an independently accepted ABEX receipt.
   // Legacy environment values and historical Dell identities cannot establish one.
-  const prime = primeSignal();
+  const orqevia = orqeviaSignal();
   const drift = [];
   if (portal.state !== 'ready') drift.push({ component: 'portal', kind: 'availability', state: portal.state });
   if (expectedPortal && portal.revision && !portal.revision.startsWith(expectedPortal)) drift.push({ component: 'portal', kind: 'revision', expected: expectedPortal, actual: portal.revision });
-  drift.push({ component: 'prime', kind: 'runtime_receipt', state: 'unverified' });
+  drift.push({ component: 'orqevia', kind: 'runtime_receipt', state: 'unverified' });
   return res.status(200).json({
     ok: true,
     generated_at: new Date().toISOString(),
     self: { state: 'ready', revision: process.env.VERCEL_GIT_COMMIT_SHA || null },
     portal,
-    prime,
+    orqevia,
     drift: { state: 'unverified', items: drift },
     boundary: 'sanitized public operational metadata only',
   });
 }
 
-function primeSignal() {
-  return { state: 'unverified', source_revision: null, source_observation: 'independent_runtime_receipt_required', runtime_revision: null, runtime_host: 'ABEX', verified_at: null, private_network_exposure: false, note: 'Current ABEX deployment requires independent host evidence. Historical Dell data is superseded for current status.' };
+function orqeviaSignal() {
+  return { state: 'unverified', source_revision: null, source_observation: 'independent_runtime_receipt_required', runtime_revision: null, runtime_host: 'ABEX', verified_at: null, private_network_exposure: false, note: 'Current ORQEVIA private runtime requires an independently observed host receipt. Former PRIME and Dell status values cannot establish current acceptance.' };
 }
 
-export { portalSignal, primeSignal };
+export { portalSignal, orqeviaSignal };
