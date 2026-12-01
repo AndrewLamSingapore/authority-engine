@@ -15,7 +15,7 @@ export default function LivingWorlds() {
   return <>
     <SEO
       title="Living Worlds — Persistent AI Storytelling"
-      description="Explore the live Living Worlds narrative guest preview and its original read-only tabletop board concept. Saved tabletop play remains in staged development."
+      description="Explore the live narrative guest preview, read-only tabletop board, and playable browser-only tabletop practice. Saved tabletop sessions remain in staged development."
     />
     <section className="max-w-6xl mx-auto px-6 py-20">
       <div className="eyebrow">BUILD · E2 WORKING PROTOTYPE</div>
@@ -42,10 +42,10 @@ export default function LivingWorlds() {
             <a className="mt-4 inline-block text-emerald-200 underline underline-offset-4" href={live} target="_blank" rel="noopener noreferrer">Explore the narrative experience</a>
           </article>
           <article className="p-6 rounded-2xl border border-amber-300/20 bg-amber-300/[.04]">
-            <div className="eyebrow">Live · Read-only interface preview</div>
+            <div className="eyebrow">Live · Read-only board + playable local practice</div>
             <h3 className="mt-3 text-xl font-bold text-white">The Broken Seal tabletop</h3>
-            <p className="mt-3 text-slate-300">Inspect an original six-region board, skill cards and rule-verified sample moments. This is not yet a saved or playable tabletop game.</p>
-            <a className="mt-4 inline-block text-amber-200 underline underline-offset-4" href={`${live}tabletop/`} target="_blank" rel="noopener noreferrer">Inspect the tabletop board</a>
+            <p className="mt-3 text-slate-300">Inspect the original six-region board and rule-verified sample moments, then play a separate browser-only practice adventure with moves and skill cards. Practice has no login, network game actions or saves; reloading resets progress.</p>
+            <div className="mt-4 flex flex-wrap gap-4"><a className="inline-block text-amber-200 underline underline-offset-4" href={`${live}tabletop/practice`} target="_blank" rel="noopener noreferrer">Play free browser practice</a><a className="inline-block text-amber-200 underline underline-offset-4" href={`${live}tabletop/`} target="_blank" rel="noopener noreferrer">Inspect the read-only board</a></div>
           </article>
         </div>
         <p className="mt-5 max-w-4xl text-slate-400">

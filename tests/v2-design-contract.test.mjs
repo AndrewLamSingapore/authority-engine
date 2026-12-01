@@ -40,7 +40,7 @@ test('the home evidence band states the recorded figures and its own limit', () 
 });
 
 test('all five public builds have distinct, safe destinations and explicit evidence boundaries', () => {
-  assert.deepEqual(buildItems.map((item) => item.id), ['velyqua', 'orqevia', 'portal', 'living-worlds', 'sky-tablet']);
+  assert.deepEqual(buildItems.map((item) => item.id), ['portal', 'orqevia', 'velyqua', 'living-worlds', 'sky-tablet']);
   assert.equal(new Set(buildItems.map((item) => item.path)).size, 5);
   for (const item of buildItems) {
     assert.ok(item.path.startsWith('/'));
@@ -49,7 +49,7 @@ test('all five public builds have distinct, safe destinations and explicit evide
   }
   assert.equal(buildItems[1].external, false, 'ORQEVIA remains a local public walkthrough');
   assert.match(buildItems[1].boundary, /does not execute private/);
-  assert.match(buildItems[0].boundary, /development and validation goals/);
+  assert.match(buildItems[2].boundary, /development and validation goals/);
 });
 
 test('about copy matches the supplied brief and only links LinkedIn when configured', () => {
