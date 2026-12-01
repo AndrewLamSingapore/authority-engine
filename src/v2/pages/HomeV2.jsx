@@ -15,17 +15,6 @@ export default function HomeV2() {
   return (
     <>
       <section className="v2-hero" aria-labelledby="home-title">
-        <div className="v2-wrap v2-cinematic-front-door">
-          <Link to="/cinematic" className="v2-cinematic-feature" aria-label="Enter the cinematic collection — five flagship projects">
-            <img src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
-            <div className="v2-cinematic-feature-copy">
-              <span className="v2-cinematic-feature-kicker">Authority Engine · Five flagships</span>
-              <strong>Cinematic Collection</strong>
-              <span className="v2-cinematic-feature-description">Enter five worlds of discovery, intelligence and storytelling.</span>
-            </div>
-            <span className="v2-cinematic-feature-action">Explore <span aria-hidden="true">↗</span></span>
-          </Link>
-        </div>
         <div className="v2-wrap v2-hero-inner">
           <div>
             <p className="v2-kicker v2-hero-kicker">{home.kicker}</p>
@@ -105,7 +94,6 @@ export default function HomeV2() {
           <p className="v2-lede" style={{ marginTop: '16px' }}>
             Follow the question that interests you. Each project has a clear purpose and an honest evidence boundary.
           </p>
-          <p style={{ marginTop: "18px" }}><Link className="v2-btn v2-btn-accent" to="/cinematic">Explore the cinematic collection ↗</Link></p>
           <div className="v2-project-grid">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>
