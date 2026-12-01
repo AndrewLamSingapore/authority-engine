@@ -71,6 +71,12 @@ export default function MaxwellExcel() {
               <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View operating leadership</Link>
               <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Maxwell on LinkedIn <ArrowRight className="w-4 h-4" /></a>
             </div>
+            <address className="mt-7 not-italic text-sm leading-relaxed text-slate-300">
+              <span className="block font-semibold text-emerald-200">Direct Maxwell business enquiries</span>
+              <a className="mt-2 inline-block hover:text-white underline underline-offset-4" href="tel:+6594452260">+65 9445 2260</a>
+              <span className="mx-3 text-slate-600" aria-hidden="true">·</span>
+              <a className="inline-block hover:text-white underline underline-offset-4 break-all" href="mailto:maxwell1008acc@gmail.com">maxwell1008acc@gmail.com</a>
+            </address>
           </div>
           <div className="signal-card rounded-[2rem] p-7 sm:p-9">
             <Building2 className="w-8 h-8 text-emerald-300" />
@@ -219,6 +225,7 @@ export default function MaxwellExcel() {
           <h2 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.05em] text-white">Start with the container job.</h2>
           <p className="mt-5 text-lg text-slate-400">Provide the operation, container size, quantity, location, required date and handling conditions.</p>
           <Link to="/contact?source=maxwell-excel" className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">Request container service <ArrowRight className="w-4 h-4" /></Link>
+          <p className="mt-6 text-sm text-slate-300">Or contact Maxwell directly: <a href="tel:+6594452260" className="text-emerald-200 underline underline-offset-4">+65 9445 2260</a> · <a href="mailto:maxwell1008acc@gmail.com" className="text-emerald-200 underline underline-offset-4 break-all">maxwell1008acc@gmail.com</a></p>
           <div className="mt-8 text-sm text-slate-600">Maxwell Excel Service Pte. Ltd. · Singapore UEN 202441264C</div>
         </div>
       </section>
