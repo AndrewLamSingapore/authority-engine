@@ -79,5 +79,14 @@
     "details": "/maxwell-excel",
     "description": "A Python learning prototype for transparent Singapore 20ft/40ft container stuffing and unstuffing workload estimates. Illustrative rates only; not a customer quotation system.",
     "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit"
+  },
+  {
+    "slug": "lam-flask-portfolio",
+    "name": "Lam's Flask Portfolio",
+    "kind": "Flask and SQLite demonstration",
+    "site": "",
+    "details": "/",
+    "description": "Mini Project A – Flask portfolio website with SQLite guestbook",
+    "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio"
   }
 ]
