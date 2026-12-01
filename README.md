@@ -85,9 +85,9 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | --- | --- | --- | --- |
 | **Authority Engine** | Portfolio and evidence hub | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/authority-engine |
 | **VELYQUA · Product website** | Product introduction | https://velyqua-website.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua-website |
-| **Andrew Lam · GitHub profile** | Profile and shared contracts | https://authority-engine-app.vercel.app/ | https://github.com/AndrewLamSingapore/AndrewLamSingapore |
-| **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://authority-engine-app.vercel.app/maxwell-excel | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
-| **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | No deployed public destination | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
+| **Andrew Lam · GitHub profile** | Profile and shared contracts | https://github.com/AndrewLamSingapore | https://github.com/AndrewLamSingapore/AndrewLamSingapore |
+| **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
+| **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
 The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
