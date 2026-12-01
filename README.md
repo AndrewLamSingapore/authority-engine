@@ -6,6 +6,10 @@
 
 > Repository slug: `authority-engine`
 
+## Cinematic experiences
+
+[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). Image-led presentations preserve each product's identity and evidence boundary.
+
 ## Start here
 
 | You want to… | Go to |
