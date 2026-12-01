@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
 
-const MODES = ['Hierarchy', 'Network', 'Execution'];
+const MODES = ['Execution', 'Historical hierarchy', 'Historical network'];
 const EMPTY_SUMMARY = {
   registered_agents: null,
   active_agents: null,
@@ -17,7 +17,7 @@ export default function AgentNetwork() {
   const [registry, setRegistry] = useState(null);
   const [selected, setSelected] = useState(null);
   const [division, setDivision] = useState('All');
-  const [mode, setMode] = useState('Hierarchy');
+  const [mode, setMode] = useState('Execution');
   const [trace, setTrace] = useState(null);
   const [error, setError] = useState('');
 
@@ -72,7 +72,7 @@ export default function AgentNetwork() {
     return <>{metadata}<Shell><h1 className="text-4xl font-black">Agent registry unavailable</h1><p className="text-slate-400 mt-4">{error}</p></Shell></>;
   }
   if (!registry) {
-    return <>{metadata}<div className="min-h-[70vh] flex items-center justify-center text-slate-500 uppercase tracking-[.25em] text-sm">Loading canonical registry…</div></>;
+    return <>{metadata}<div className="min-h-[70vh] flex items-center justify-center text-slate-500 uppercase tracking-[.25em] text-sm">Loading dated capability inventory…</div></>;
   }
 
   return <>
@@ -81,8 +81,8 @@ export default function AgentNetwork() {
       <div className="eyebrow">ORQEVIA / CAPABILITY INVENTORY</div>
       <div className="mt-5 grid lg:grid-cols-[1fr_auto] gap-8 items-end">
         <div>
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight">{registry.agents.length} recorded capabilities.<br /><span className="text-emerald-400">Explore their connections.</span></h1>
-          <p className="mt-5 text-slate-400 max-w-3xl text-lg">This dated registry preserves capability identities and recorded relationships. It does not define the current reporting structure or live worker count. Execution View shows scoped relay reports.</p>
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight">{registry.agents.length} recorded capabilities.<br /><span className="text-emerald-400">Inspect their evidence.</span></h1>
+          <p className="mt-5 text-slate-400 max-w-3xl text-lg">This dated registry preserves capability identities and recorded relationships. It does not define the current reporting structure or live worker count. Execution shows only scoped relay reports, not private runtime acceptance. The September 2026 hierarchy and network are retired archival views.</p>
         </div>
         <div className="border border-emerald-500/20 bg-emerald-500/5 rounded-2xl p-4 text-sm">
           <div className="text-slate-500 uppercase tracking-widest text-sm">Dated source inventory</div>
@@ -94,8 +94,8 @@ export default function AgentNetwork() {
       <div className="mt-10 flex gap-2 flex-wrap">
         {MODES.map((item) => <button key={item} onClick={() => setMode(item)} className={`px-5 py-2.5 rounded-full border text-sm font-semibold transition ${mode === item ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-white/10 text-slate-400 hover:border-white/30'}`}>{item}</button>)}
       </div>
-      {mode === 'Hierarchy' && <Hierarchy registry={registry} divisions={divisions} division={division} setDivision={setDivision} visible={visible} selected={selected} setSelected={setSelected} />}
-      {mode === 'Network' && <Network registry={registry} relationships={relationships} setSelected={setSelected} />}
+      {mode === 'Historical hierarchy' && <Hierarchy registry={registry} divisions={divisions} division={division} setDivision={setDivision} visible={visible} selected={selected} setSelected={setSelected} />}
+      {mode === 'Historical network' && <Network registry={registry} relationships={relationships} setSelected={setSelected} />}
       {mode === 'Execution' && <Execution trace={trace} />}
       <div className="mt-10 border border-white/10 rounded-3xl p-6">
         <div className="text-sm tracking-[.2em] uppercase text-slate-500">Disclosure boundary</div>
@@ -115,6 +115,7 @@ function Hierarchy({ registry, divisions, division, setDivision, visible, select
   const leads = visible.filter((agent) => agent.can_delegate === true || agent.role === 'Lead');
   const details = selected || registry.orchestrator;
   return <>
+    <p className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/5 px-5 py-4 text-sm text-amber-200">Historical September 2026 model only. ORQEVIA no longer uses this lead/reporting hierarchy as its execution authority.</p>
     <div className="mt-8 flex gap-2 flex-wrap">
       {divisions.map((item) => <button key={item} onClick={() => setDivision(item)} className={`px-4 py-2 rounded-full border text-sm transition ${division === item ? 'border-emerald-400 bg-emerald-400/10 text-emerald-300' : 'border-white/10 text-slate-400 hover:border-white/30'}`}>{item}</button>)}
     </div>
@@ -158,9 +159,9 @@ function Network({ registry, relationships, setSelected }) {
   const consult = relationships.filter((edge) => edge.type === 'may_consult');
   return <div className="mt-10 grid lg:grid-cols-[.8fr_1.2fr] gap-6">
     <div className="border border-emerald-500/20 bg-emerald-500/[.04] rounded-3xl p-6">
-      <div className="text-sm tracking-[.2em] uppercase text-emerald-400">Enforced relationship policy</div>
-      <h2 className="text-2xl font-black mt-3">Bounded hand-offs, not a free mesh.</h2>
-      <p className="text-slate-400 mt-3">ORQEVIA delegates to registered leads; leads delegate only to direct children. Agents may consult their own lead; leads may consult peer leads. Consequential external action still requires owner approval.</p>
+      <div className="text-sm tracking-[.2em] uppercase text-emerald-400">Retired relationship map · September 2026</div>
+      <h2 className="text-2xl font-black mt-3">Historical links, not current routing policy.</h2>
+      <p className="text-slate-400 mt-3">These archived lead/consult links described an earlier policy. Current ORQEVIA source uses direct capability handoffs without a mandatory lead hierarchy. Historical edges grant no present permissions or execution authority.</p>
       <div className="grid grid-cols-2 gap-3 mt-6"><Info label="Delegation edges" value={String(delegation.length)} /><Info label="Consult edges" value={String(consult.length)} /></div>
     </div>
     <div className="border border-white/10 rounded-3xl p-5 max-h-[620px] overflow-auto">
