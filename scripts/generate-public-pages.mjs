@@ -22,7 +22,7 @@ for (const [route, page] of Object.entries(pages)) {
     ['name', 'twitter:title', title], ['name', 'twitter:description', page.description],
   ]) html = meta(html, attribute, key, value);
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, () => `<link rel="canonical" href="${url}">`);
-  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p><nav aria-label="Explore the portfolio"><a href="/evidence">Explore the evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p><nav aria-label="Explore the portfolio"><a href="/cinematic">Explore the cinematic collection</a> · <a href="/evidence">Explore the evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
   const file = route === '/' ? 'dist/index.html' : path.join('dist', `${route.slice(1)}.html`);
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html);
