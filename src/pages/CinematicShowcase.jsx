@@ -19,7 +19,7 @@ export default function CinematicShowcase(){
  const [selected,setSelected]=useState(0);
  const [motion,setMotion]=useState(false);
  const world=worlds[selected];
- return <main className="cine-showcase" data-motion={motion?'on':'off'}>
+ return <div className="cine-showcase" data-motion={motion?'on':'off'}>
   <section className="cine-hero" aria-labelledby="cine-title">
    <img className="cine-hero-art" src={root+'portal.webp'} alt="" width="1600" height="900" fetchPriority="high"/>
    <div className="cine-hero-copy">
@@ -44,5 +44,5 @@ export default function CinematicShowcase(){
    <p>These are prepared illustrations, not dynamically rendered 3D environments. The original Living Worlds experience uses the artwork for stable character portraits and browser-driven cinematic sequences.</p>
   </section>
   <section className="cine-section cine-end"><p className="cine-kicker">From art to useful experiences</p><h2>Build with purpose.</h2><p>Image-led, responsive, accessible and evidence-aware. No WebGL or image-generation service is required by this showcase.</p><div className="cine-actions"><Link to="/evidence">Inspect the operating evidence</Link><a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/CINEMATIC-STANDARD.md">Cinematic design standard ↗</a><Link to="/contact?intent=collaboration">Start a conversation</Link></div></section>
- </main>;
+ </div>;
 }
