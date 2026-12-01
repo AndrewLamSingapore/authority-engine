@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { portalSignal, primeSignal } from '../api/orqevia-status.js';
+import { portalSignal, orqeviaSignal } from '../api/orqevia-status.js';
 
 const ready = await portalSignal(async () => ({ ok: true, json: async () => ({
   ok: true, revision: 'abc', portfolio_relay: true, portfolio_outbox_schema: true,
@@ -19,14 +19,14 @@ const previous = { source: process.env.PRIME_SOURCE_REVISION, runtime: process.e
 process.env.PRIME_SOURCE_REVISION = 'daeeb30';
 process.env.PRIME_RUNTIME_REVISION = 'daeeb30';
 process.env.PRIME_VERIFIED_AT = '2026-09-02T06:27:00Z';
-const prime = primeSignal();
-assert.equal(prime.state, 'unverified');
-assert.equal(prime.runtime_host, 'ABEX');
-assert.equal(prime.runtime_revision, null);
-assert.equal(prime.verified_at, null);
-assert.equal(prime.source_revision, null);
-assert.equal(prime.source_observation, 'independent_runtime_receipt_required');
-assert.equal('accelerator' in prime, false);
+const orqevia = orqeviaSignal();
+assert.equal(orqevia.state, 'unverified');
+assert.equal(orqevia.runtime_host, 'ABEX');
+assert.equal(orqevia.runtime_revision, null);
+assert.equal(orqevia.verified_at, null);
+assert.equal(orqevia.source_revision, null);
+assert.equal(orqevia.source_observation, 'independent_runtime_receipt_required');
+assert.equal('accelerator' in orqevia, false);
 for (const [key, value] of Object.entries({ PRIME_SOURCE_REVISION: previous.source, PRIME_RUNTIME_REVISION: previous.runtime, PRIME_VERIFIED_AT: previous.verified })) {
   if (value === undefined) delete process.env[key]; else process.env[key] = value;
 }
