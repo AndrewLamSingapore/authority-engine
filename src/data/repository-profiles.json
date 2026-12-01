@@ -70,5 +70,14 @@
     "details": "/sky-tablet",
     "description": "The Sky Tablet: journey from an ancient Mesopotamian city into a sky of stars and cuneiform. An interactive 3D storytelling experiment built with Three.js/WebGL, with clearly labelled historical interpretation.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet"
+  },
+  {
+    "slug": "maxwell-operations-toolkit",
+    "name": "Maxwell Operations Toolkit",
+    "kind": "Container operations learning prototype",
+    "site": "https://authority-engine-app.vercel.app/maxwell-excel",
+    "details": "/maxwell-excel",
+    "description": "A Python learning prototype for transparent Singapore 20ft/40ft container stuffing and unstuffing workload estimates. Illustrative rates only; not a customer quotation system.",
+    "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit"
   }
 ]
