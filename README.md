@@ -161,3 +161,7 @@ Copyright © 2026 Andrew Lam. All rights reserved.
 
 ## Whole-site assessment
 [Route-by-route evaluation](docs/WHOLE-SITE-EVALUATION-20261202.md) and [growth framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Source, build, public runtime and actual visitor outcomes remain separate.
+
+## Public Trust Centre
+
+The [public Trust Centre](/src/v2/components/PublicTrustCentre.jsx) is integrated into About, with entry points from Home and Cinematic. Its [dated evidence snapshot](src/v2/data/public-trust.js) links twelve recorded successful workflows across four reviewed source candidates; earlier CI does not establish the current revision, live runtime or independent outcomes. Inspect credentials, real versus synthetic evidence, every public engine, change history and correction pathways. AI-assisted development is disclosed. The new section adds no tracking or private operational data. [Trust Centre website destination](https://authority-engine-app.vercel.app/about#trust) requires verified publication of this candidate.
