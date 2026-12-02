@@ -3,6 +3,7 @@ import { ArrowRight, BadgeCheck, BarChart3, Boxes, Building2, CheckCircle2, Clip
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import MaxwellToolkitDemo from '../components/MaxwellToolkitDemo';
+import MaxwellClientsPartners from '../components/MaxwellClientsPartners';
 
 const services = [
   {
@@ -44,10 +45,20 @@ export default function MaxwellExcel() {
   return (
     <div className="bg-[#050807] min-h-screen pt-28 pb-24 text-slate-100 overflow-hidden">
       <SEO
-        title="Maxwell Excel Service — Container Operations & Operational Intelligence"
+        title="Maxwell Excel Service — Singapore Container Stuffing & Unstuffing"
         description="Maxwell Excel Service Pte. Ltd. (UEN 202441264C): job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore. Analytics and AI remain exploratory."
       />
-      <section className="relative px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <nav aria-label="Maxwell company navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 border-b border-white/10">
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-200">
+          <li><a href="#maxwell-home" className="hover:text-emerald-200">Overview</a></li>
+          <li><a href="#maxwell-company" className="hover:text-emerald-200">About us</a></li>
+          <li><a href="#maxwell-services" className="hover:text-emerald-200">Our services</a></li>
+          <li><a href="#maxwell-clients-partners" className="hover:text-emerald-200">Our clients &amp; partners</a></li>
+          <li><a href="#maxwell-approach" className="hover:text-emerald-200">Our approach</a></li>
+          <li><Link to="/contact?source=maxwell-excel" className="text-emerald-200 underline underline-offset-4">Request a quote</Link></li>
+        </ul>
+      </nav>
+      <section id="maxwell-home" className="relative scroll-mt-28 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-[-20%] right-[-12%] h-[520px] w-[520px] rounded-full bg-emerald-500/[0.08] blur-[130px]" />
           <div className="hero-grid absolute inset-0 opacity-25" />
@@ -60,15 +71,15 @@ export default function MaxwellExcel() {
               className="mb-8 h-32 w-32 rounded-2xl bg-white object-contain shadow-2xl shadow-blue-950/30 ring-1 ring-white/15 sm:h-36 sm:w-36"
             />
             <div className="eyebrow">Maxwell Excel Service Pte. Ltd.</div>
-            <h1 className="mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white">Container work.<br /><span className="text-gradient">Clear decisions.</span></h1>
-            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Maxwell Excel Service Pte. Ltd. supports job-based 20ft and 40ft container stuffing and unstuffing in Singapore. We scope each assignment around container quantity, SKU and handling complexity, work location, timing and site access. Operational analytics and AI-assisted planning remain a development direction.</p>
+            <h1 className="mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white">Container handling.<br /><span className="text-gradient">Built around your job.</span></h1>
+            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">Singapore container stuffing and unstuffing, coordinated around your cargo, site and schedule. We review each 20ft or 40ft container assignment with you, from quantities and SKU complexity to timing and access, before confirming the scope.</p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
               <span className="rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] px-3 py-2 text-emerald-200">Established work · Container operations</span>
               <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">Development direction · Analytics & AI</span>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Contact Maxwell Excel Service <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View operating leadership</Link>
+              <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request a quote <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Meet our operating leadership</Link>
               <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Maxwell on LinkedIn <ArrowRight className="w-4 h-4" /></a>
             </div>
             <address className="mt-7 not-italic text-sm leading-relaxed text-slate-300">
@@ -122,9 +133,7 @@ export default function MaxwellExcel() {
         </div>
       </section>
 
-      <MaxwellToolkitDemo />
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="company-particulars-heading">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" id="maxwell-company" style={{ scrollMarginTop: "7rem" }} aria-labelledby="company-particulars-heading">
         <div className="grid lg:grid-cols-[.72fr_1.28fr] gap-10 lg:gap-16 items-start">
           <div>
             <BadgeCheck className="w-8 h-8 text-emerald-300" />
@@ -152,8 +161,8 @@ export default function MaxwellExcel() {
         <p className="mt-5 text-sm leading-relaxed text-slate-600">Company particulars reproduced from the registry record supplied for this Authority Engine entry.</p>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]">
-        <div className="max-w-3xl"><div className="eyebrow">Service scope</div><h2 className="mt-4 text-4xl sm:text-5xl font-black text-white">The job defines the service.</h2><p className="mt-5 text-lg text-slate-400">The quotation begins with the real operating conditions so expectations are clear before deployment.</p></div>
+      <section id="maxwell-services" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-28 border-t border-white/[0.07]" aria-labelledby="maxwell-service-title">
+        <div className="max-w-3xl"><div className="eyebrow">Our services</div><h2 id="maxwell-service-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">The job defines the service.</h2><p className="mt-5 text-lg text-slate-400">The quotation begins with the real operating conditions so expectations are clear before deployment.</p></div>
         <div className="mt-12 grid md:grid-cols-3 gap-4">
           {services.map(({ Icon, title, text }) => (
             <div key={title} className="system-card rounded-3xl p-7">
@@ -163,6 +172,22 @@ export default function MaxwellExcel() {
             </div>
           ))}
         </div>
+      </section>
+
+      <MaxwellClientsPartners />
+
+      <section id="maxwell-approach" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-28 border-t border-white/[0.07]" aria-labelledby="maxwell-approach-title">
+        <div className="eyebrow">Our approach</div>
+        <h2 id="maxwell-approach-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">From your enquiry to a clear work scope.</h2>
+        <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            ['01', 'Understand the job', 'Share operation, container size, quantity, cargo and site requirements.'],
+            ['02', 'Review the scope', 'Discuss SKU complexity, access, schedule and any special handling conditions.'],
+            ['03', 'Confirm quotation', 'Agree the scope and commercial terms before scheduling work.'],
+            ['04', 'Coordinate the assignment', 'Confirm operational arrangements and communicate any changes with the relevant parties.'],
+          ].map(([step,title,copy])=><li key={step} className="system-card rounded-3xl p-6"><span className="text-sm font-bold text-emerald-300">{step}</span><h3 className="mt-5 text-xl font-black text-white">{title}</h3><p className="mt-3 leading-relaxed text-slate-400">{copy}</p></li>)}
+        </ol>
+        <p className="mt-6 text-sm text-slate-400">Availability, terms and work arrangements are confirmed per assignment. This is a service enquiry process, not a guaranteed booking.</p>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="intelligence-heading">
@@ -218,6 +243,8 @@ export default function MaxwellExcel() {
           <div><MapPin className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">Singapore operations</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">Service availability depends on the requested location, date and operating requirements.</p></div>
         </div>
       </section>
+
+      <MaxwellToolkitDemo />
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16">
         <div className="max-w-5xl mx-auto text-center rounded-[2.2rem] border border-white/[0.08] bg-gradient-to-br from-emerald-400/[0.08] to-white/[0.02] p-10 sm:p-16">

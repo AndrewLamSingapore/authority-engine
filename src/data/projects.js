@@ -25,9 +25,9 @@ export const projects = [
     path: '/living-worlds', href: 'https://living-worlds-andrew-lam-singapore.vercel.app/', external: true, linkLabel: 'Explore Living Worlds',
   },
   {
-    id: 'sky-tablet', name: 'The Sky Tablet', category: 'A different view of history',
+    id: 'sky-tablet', name: 'Sky Tablet — Project Genesis', category: 'A different view of history',
     description: 'Explore cinematic Mesopotamia and the development of Project Genesis: research, immersive learning and mission-aligned collections.',
-    status: 'Working prototype', boundary: 'Historical scenes are artistic interpretations; Genesis is a development candidate, not a trading store or verified scientific discovery.',
+    status: 'Working prototype', boundary: 'Historical scenes are artistic interpretations; Genesis source is merged; research and educational collections remain in development, not a trading store or verified scientific discovery.',
     path: '/sky-tablet', href: 'https://sky-tablet.vercel.app/', external: true, linkLabel: 'Explore The Sky Tablet',
   },
 ];

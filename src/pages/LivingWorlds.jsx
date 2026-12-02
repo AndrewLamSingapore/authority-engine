@@ -1,5 +1,6 @@
 import React from 'react';
 import SEO from '../components/SEO';
+import { Link } from 'react-router-dom';
 
 const live = 'https://living-worlds-andrew-lam-singapore.vercel.app/';
 const repo = 'https://github.com/AndrewLamSingapore/living-worlds';
@@ -80,6 +81,7 @@ export default function LivingWorlds() {
         <a className="premium-button px-6 py-3 rounded-full font-semibold" href={live} target="_blank" rel="noopener noreferrer">Explore Living Worlds</a>
         <a className="px-6 py-3 rounded-full border border-white/15 text-slate-200" href={`${live}product-previews.html`} target="_blank" rel="noopener noreferrer">Explore worlds & previews</a>
         <a className="px-6 py-3 rounded-full border border-white/15 text-slate-200" href={repo} target="_blank" rel="noopener noreferrer">Inspect the source</a>
+        <Link className="px-6 py-3 rounded-full border border-white/15 text-slate-200" to="/contact?source=living-worlds&intent=collaboration">Discuss creative collaboration</Link>
       </div>
     </section>
   </>;

@@ -55,7 +55,9 @@ test('all five public builds have distinct, safe destinations and explicit evide
 test('about copy matches the supplied brief and only links LinkedIn when configured', () => {
   assert.equal(about.h1, 'Operations Intelligence & Applied AI.');
   assert.match(about.lede, /20 years.*Power BI, SQL, Python and applied AI/);
-  assert.ok(about.lede.startsWith("I'm Lam Teck Sing Andrew, based in Singapore."));
+  assert.ok(about.lede.startsWith("I'm Lam Teck Sing Andrew,"));
+  assert.match(about.lede, /living between Singapore and China/);
+  assert.match(about.lede, /Singapore as my professional base/);
   assert.deepEqual(about.pillars.map((pillar) => pillar.word), ['Think', 'Prove', 'Build']);
   const linkedin = about.pillars.find((pillar) => pillar.linkLabel === 'Read on LinkedIn');
   assert.ok(linkedin, 'the Think row offers the LinkedIn link when configured');

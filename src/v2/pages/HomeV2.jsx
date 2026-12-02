@@ -28,10 +28,11 @@ export default function HomeV2() {
               <Link className="v2-btn v2-btn-ghost" to="/velyqua">
                 {home.secondaryAction}
               </Link>
+              <Link className="v2-btn v2-btn-ghost" to="/cinematic">Follow the cinematic journey</Link>
             </div>
             <p className="v2-hero-meta">{home.meta}</p>
             <p className="v2-note v2-hero-credentials">
-              {home.credential} · <Link className="v2-link" to="/about#credentials">View credentials</Link>
+              {home.credential} · <Link className="v2-link" to="/about#credentials">View credentials</Link> · <Link className="v2-link" to="/about#trust">Public Trust Centre</Link>
             </p>
             <button className="v2-hero-conversation" type="button" onClick={() => scrollToTalk(navigate)}>Discuss an opportunity </button>
           </div>

@@ -23,7 +23,103 @@ export const chapters = [
         "Python toolkit"
       ]
     ],
-    "bridge": "From records to accountable decisions."
+    "bridge": "Operating experience provides the foundation for a new learning journey."
+  },
+  {
+    "id": "study",
+    "name": "Applied AI & Data Analytics",
+    "title": "Experience meets new knowledge.",
+    "copy": "Completed Applied AI and Data Analytics through RISE by BCG U in October 2026, with Capstone Top 2, Python Expert and Machine Learning Expert credentials.",
+    "status": "Completed training · October 2026",
+    "boundary": "Credentials establish training achievements, not production engineering or independent business impact.",
+    "art": null,
+    "alt": null,
+    "links": [
+      [
+        "/about#credentials",
+        "View credentials"
+      ],
+      [
+        "/evidence?grade=synth",
+        "Explore analytical demonstrations"
+      ]
+    ],
+    "bridge": "Learning becomes useful when it addresses a real question."
+  },
+  {
+    "id": "applied",
+    "name": "Applied analytics",
+    "title": "Turn learning into inspectable work.",
+    "copy": "Use Python, SQL, Power BI and Excel to explore operating decisions, including a Python container-workload estimator and cold-chain risk demonstration.",
+    "status": "Real records and separate learning demonstrations",
+    "boundary": "The cold-chain dataset is synthetic; toolkit assumptions are illustrative, not actual quotes or verified savings.",
+    "art": null,
+    "alt": null,
+    "links": [
+      [
+        "/evidence",
+        "Explore the evidence"
+      ],
+      [
+        "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit",
+        "Python learning project"
+      ],
+      [
+        "/demo",
+        "Multi-signal risk simulator"
+      ]
+    ],
+    "bridge": "Reliable tools need reliable engineering."
+  },
+  {
+    "id": "cloud",
+    "name": "Cloud engineering",
+    "title": "Learn it. Build it. Test it.",
+    "copy": "Ongoing Cloud Support & DevOps study through Generation Singapore in partnership with Temasek Polytechnic connects Linux, Python, Azure and automation to practical projects: Flask and SQLite coursework, Genesis HTTP services, container tests, database recovery and infrastructure design.",
+    "status": "Training ongoing · Cloud Support & DevOps",
+    "boundary": "Docker and Bicep compilation passed Genesis candidate CI; learning exercises are not cloud certification, Azure deployment or independent operational acceptance.",
+    "art": null,
+    "alt": null,
+    "links": [
+      [
+        "/about",
+        "About and credentials"
+      ],
+      [
+        "https://github.com/AndrewLamSingapore/sky-tablet/blob/genesis/publications-education-v7/docs/GENESIS-CLOUD-V5.md",
+        "Genesis cloud lab source"
+      ],
+      [
+        "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
+        "Flask coursework"
+      ]
+    ],
+    "bridge": "These skills support a portfolio of practical and exploratory products."
+  },
+  {
+    "id": "velyqua",
+    "name": "VELYQUA",
+    "title": "Notice subtle change in living water.",
+    "copy": "Start with aquarium observations, manual water tests and care history. Explore how better observations could support better care.",
+    "status": "Software prototype; pilot direction",
+    "boundary": "Guest records are device-local by default. Sensor and AI monitoring outcomes require validation.",
+    "art": "velyqua.svg",
+    "alt": "Official VELYQUA symbol",
+    "links": [
+      [
+        "/velyqua",
+        "Project and evidence"
+      ],
+      [
+        "https://velyqua-website.vercel.app/",
+        "Discover VELYQUA"
+      ],
+      [
+        "https://velyqua.vercel.app/",
+        "Try the app"
+      ]
+    ],
+    "bridge": "Better observations raise a wider question: how can intelligence be accountable?"
   },
   {
     "id": "orqevia",
@@ -69,32 +165,7 @@ export const chapters = [
         "Source"
       ]
     ],
-    "bridge": "Apply curiosity to the living environment."
-  },
-  {
-    "id": "velyqua",
-    "name": "VELYQUA",
-    "title": "Notice subtle change in living water.",
-    "copy": "Start with aquarium observations, manual water tests and care history. Explore how better observations could support better care.",
-    "status": "Software prototype; pilot direction",
-    "boundary": "Guest records are device-local by default. Sensor and AI monitoring outcomes require validation.",
-    "art": "velyqua.svg",
-    "alt": "Official VELYQUA symbol",
-    "links": [
-      [
-        "/velyqua",
-        "Project and evidence"
-      ],
-      [
-        "https://velyqua-website.vercel.app/",
-        "Discover VELYQUA"
-      ],
-      [
-        "https://velyqua.vercel.app/",
-        "Try the app"
-      ]
-    ],
-    "bridge": "Intelligence also involves choices and consequences."
+    "bridge": "Discovery also invites us to explore choices and imagined worlds."
   },
   {
     "id": "living-worlds",
@@ -125,9 +196,9 @@ export const chapters = [
     "id": "genesis",
     "name": "Sky Tablet · Project Genesis",
     "title": "From ancient cities to the foundations of reality.",
-    "copy": "The cinematic Mesopotamian journey and interactive education form the foundation for Genesis research, immersive experiences and mission-aligned collections.",
-    "status": "Genesis development candidate",
-    "boundary": "Research tools and collections are in development, not verified science or a trading store. Artwork is interpretive.",
+    "copy": "The cinematic Mesopotamian journey grows into seven research programmes, a source-linked graph, Observatory, research API, cloud engineering exercises and a free educational edition.",
+    "status": "Consolidated Genesis V1–V7 source candidate",
+    "boundary": "The consolidated public candidate is not yet verified live. Research is exploratory, not verified science or a trading store. Artwork is interpretive and physical collections are unqualified.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
     "links": [
@@ -140,36 +211,11 @@ export const chapters = [
         "Visit Sky Tablet"
       ],
       [
-        "https://github.com/AndrewLamSingapore/sky-tablet/pull/40",
-        "Genesis candidate"
+        "https://github.com/AndrewLamSingapore/sky-tablet/pull/45",
+        "Genesis V1–V7 release candidate"
       ]
     ],
-    "bridge": "Make the engineering as reliable as the ideas are ambitious."
-  },
-  {
-    "id": "cloud",
-    "name": "Cloud engineering",
-    "title": "Learn it. Build it. Test it.",
-    "copy": "Completed applied AI and data analytics training; ongoing Cloud Support & DevOps study connects Linux, Python, Azure and automation to practical projects.",
-    "status": "Training ongoing; applied AI completed October 2026",
-    "boundary": "Learning exercises are not cloud certification, production migration or operational acceptance.",
-    "art": null,
-    "alt": null,
-    "links": [
-      [
-        "/about",
-        "About and credentials"
-      ],
-      [
-        "https://github.com/AndrewLamSingapore/sky-tablet/blob/62795ec5bf5a451def7adf8721f3756ecbf3abc5/docs/CLOUD-ENGINEERING-LAB.md",
-        "Genesis cloud lab candidate"
-      ],
-      [
-        "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
-        "Flask coursework"
-      ]
-    ],
-    "bridge": "The next chapter begins with a useful problem we can work on together."
+    "bridge": "Research, education and engineering meet in a journey that is still evolving."
   }
 ];
 export const invitations = [

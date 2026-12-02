@@ -3,17 +3,18 @@
 > Operations intelligence, supply-chain analytics and applied AI, grounded in more than 20 years of operating experience in Singapore.
 
 Canonical: https://authority-engine-app.vercel.app/
-Public profile review: 26 November 2026.
+Public profile source review: 2 December 2026.
 
 ## Core pages
-- / — Operating evidence, project introductions and all eight public repository profiles at #repositories.
+- / — Operating evidence, project introductions and all ten public repository profiles at #repositories.
+- /cinematic — Nine chapters connecting operations experience, completed applied AI study, applied analytics, ongoing cloud learning and five flagship projects.
 - /about — Background, completed credentials, ongoing cloud training and repository directory.
 - /evidence — Anonymised operating records, synthetic demonstrations and concepts with separate evidence labels.
 - /portal — THE PORTAL: guided solo discovery, collective discussion rooms, hybrid retrieval and the Open Intelligence Observatory.
 - /orqevia — Curated public decision walkthrough; operational work uses the authenticated ORQEVIA workspace.
 - /velyqua — VELYQUA product website, working aquarium app, architecture decisions and research goals.
-- /living-worlds — Living Worlds: live narrative guest preview with browser-bound continuity; its original tabletop board is a read-only interface preview, not yet saved or playable.
-- /sky-tablet — Interactive 3D interpretation of ancient Mesopotamia, cuneiform and astronomy.
+- /living-worlds — Living Worlds: live narrative guest preview with browser-bound continuity; the original tabletop board is read-only, with a separate browser-only practice experience; saved tabletop sessions are not established.
+- /sky-tablet — Project Genesis: research, cinematic education, non-transactional educational collection concepts and practical cloud learning.
 - /contact — Career opportunities, practical operating problems and project collaboration.
 
 ## Evidence boundaries
@@ -23,7 +24,7 @@ Public profile review: 26 November 2026.
 - THE PORTAL: a working research prototype. Persistence, model generations and internal benchmarks do not prove scientific discovery, superiority or independently validated collaboration. Current run and budget states are available at the owning live site.
 - ORQEVIA: public illustrations do not execute private tasks or establish private runtime health. ORQEVIA-CURRENT-STATE.md is the source-state pointer reached through STATUS.md; the operational manifest is historical context.
 - Living Worlds: the narrative guest preview and tabletop inspection route are deployed. Saved tabletop play, complete multi-user acceptance and commercial outcomes remain separate release and validation questions.
-- The Sky Tablet: historical interpretation and illustrative astronomy, not a surveyed reconstruction or date-accurate sky chart.
+- Sky Tablet Project Genesis: historical interpretation and exploratory mathematics, not a surveyed reconstruction, verified scientific discovery or trading store.
 
 Each product owns its source, configuration, contracts and domain data. Source, CI, deployment and runtime acceptance are separate evidence.
 
@@ -36,3 +37,6 @@ Each product owns its source, configuration, contracts and domain data. Source, 
 - orqevia: https://github.com/AndrewLamSingapore/orqevia — https://authority-engine-app.vercel.app/orqevia
 - Living Worlds: https://github.com/AndrewLamSingapore/living-worlds — https://living-worlds-andrew-lam-singapore.vercel.app/
 - sky-tablet: https://github.com/AndrewLamSingapore/sky-tablet — https://sky-tablet.vercel.app/
+
+- Maxwell Operations Toolkit: https://github.com/AndrewLamSingapore/maxwell-operations-toolkit
+- Flask Portfolio: https://github.com/AndrewLamSingapore/lam-flask-portfolio

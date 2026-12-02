@@ -6,9 +6,21 @@
 
 > Repository slug: `authority-engine`
 
+## How it works — public engine and evidence
+
+**Operations intelligence and applied AI portfolio — operating evidence, explainable frameworks, cinematic journey and source directory.**
+
+**Decision/data flow:** Operating records or synthetic examples → evidence classification → calculations and presentation → visitor decision → independently measured outcome.
+
+**Inspect the implementation:** [Content and credentials](src/v2/data/content.js), [project directory](src/data/repository-profiles.json), [journey](src/data/cinematic-journey.js), [frameworks](src/v2/data/frameworks.js), [public insights reads](src/lib/insights.js).
+
+**Reproduce and understand the limits:** Run `npm run lint`, `npm run check:server`, `npm run test:authority`, and `npm run build`. The 391 anonymised jobs and S$75,720 recorded revenue are dataset coverage, not profit or savings. Synthetic data remains labelled.
+
+[Public CI history](https://github.com/AndrewLamSingapore/authority-engine/actions). Source, automated checks, live deployment and independent real-world outcomes are separate. Public source is inspectable; secrets, private records and authenticated runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
+
 ## Cinematic experiences
 
-[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A seven-chapter, image-led journey connects operational evidence, ORQEVIA, THE PORTAL, VELYQUA, Living Worlds, Sky Tablet Project Genesis and ongoing cloud learning. Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
+[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
 ## Start here
 
@@ -73,7 +85,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Public projects and source
 
-Five flagship projects follow a discovery-to-exploration journey. Each product retains its own source, deployment, data and runtime authority.
+Five flagship projects follow the work-and-study journey, beginning with applied product development and progressing through intelligence, discovery and imagination. Each product retains its own source, deployment, data and runtime authority.
 
 | Repository | Purpose | Public destination | Source |
 | --- | --- | --- | --- |
@@ -81,7 +93,7 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **ORQEVIA** | AI orchestration workspace | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
 | **VELYQUA · Application** | Aquarium software | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
 | **Living Worlds** | Persistent role-playing prototype | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
-| **The Sky Tablet** | Interactive cultural storytelling | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
+| **Sky Tablet — Project Genesis** | Research, cinematic education and collection concepts | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
 
 ### Supporting repositories
 
@@ -93,9 +105,9 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
 | **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
-The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform, evolving into Project Genesis (research, immersive education, qualification-stage collections and cloud learning) in [candidate PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40). Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
+Sky Tablet — Project Genesis integrates research, immersive education, qualification-stage collections and cloud learning in [merged source PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40). Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
-Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
+Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; a separate browser-only practice adventure is available, while hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
 
 ## Technical implementation
 
@@ -114,7 +126,7 @@ Living Worlds' narrative guest preview is publicly deployed. Its original six-re
 - `src/lib/insights.js` owns public Sanity reads, bounded request cancellation, article normalisation and controlled evidence wording. Browser routes use native fetch; write credentials and publication authority remain server-side.
 - Article outages show a retry state. Missing articles return a real HTTP 404; upstream failures return HTTP 503. Direct article responses include escaped title, description and canonical metadata.
 - Unused legacy homepage components and starter assets are removed; the active homepage, about and evidence routes use `src/v2`.
-- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries retain their behavior.
+- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries remain separate. The former client-side access simulation is retired in this candidate; the route now directs visitors to public evidence or a legitimate enquiry.
 
 Repository inventory refreshed: 1 December 2026. `src/data/repository-profiles.json` lists all ten public repositories and their canonical destinations; the homepage and About page render that same directory. Owning sources reviewed: ORQEVIA `ced0853b9bd903ea6b2b82bde8a7aca7de73abcb`, VELYQUA `017393cd79f98ab9b9b5194643991b033389acf2`, its website `446b07420ba53ef9a65b6e132f1c4ea14e0005f7`, and THE PORTAL `b463131ba587a55e78b54923f9c4904224893af3`. These are source references, not private runtime acceptance claims.
 
@@ -146,3 +158,10 @@ Copyright © 2026 Andrew Lam. All rights reserved.
 ## Status and evidence
 
 > Current ORQEVIA source: [ORQEVIA-CURRENT-STATE.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md), reached through the portfolio pointer [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md). Each product owns its source, configuration, contracts and domain records. The [operational manifest](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json) is a dated historical reference. Source, CI, deployment and runtime acceptance are separate evidence.
+
+## Whole-site assessment
+[Route-by-route evaluation](docs/WHOLE-SITE-EVALUATION-20261202.md) and [growth framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Source, build, public runtime and actual visitor outcomes remain separate.
+
+## Public Trust Centre
+
+The [public Trust Centre](/src/v2/components/PublicTrustCentre.jsx) is integrated into About, with entry points from Home and Cinematic. Its [dated evidence snapshot](src/v2/data/public-trust.js) links twelve recorded successful workflows across four reviewed source candidates; earlier CI does not establish the current revision, live runtime or independent outcomes. Inspect credentials, real versus synthetic evidence, every public engine, change history and correction pathways. AI-assisted development is disclosed. The new section adds no tracking or private operational data. [Trust Centre website destination](https://authority-engine-app.vercel.app/about#trust) requires verified publication of this candidate.

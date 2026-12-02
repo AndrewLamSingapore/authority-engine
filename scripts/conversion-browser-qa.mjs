@@ -27,17 +27,25 @@ await page.route('**/api/orqevia-status', route => route.fulfill({ json: { prime
 const overflow = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1);
 const open = async path => { await page.goto(base + path, { waitUntil: 'domcontentloaded' }); await page.locator('h1').first().waitFor(); };
 try {
-  for (const path of ['/', '/about', '/evidence', '/frameworks', '/contact', '/orqevia', '/orqevia/agents', '/portal', '/velyqua', '/living-worlds', '/sky-tablet', '/maxwell-excel', '/insights', '/demo', '/locked-demo', '/missing-route']) {
+  for (const path of ['/', '/cinematic', '/about', '/evidence', '/frameworks', '/contact', '/orqevia', '/orqevia/agents', '/portal', '/velyqua', '/living-worlds', '/sky-tablet', '/maxwell-excel', '/insights', '/demo', '/locked-demo', '/missing-route']) {
     await open(path);
     check(`Route ${path}`, await page.locator('h1').count() === 1 && await overflow());
   }
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/frameworks', '/evidence', '/contact']) {
+    for (const path of ['/', '/cinematic', '/about', '/frameworks', '/evidence', '/contact']) {
       await open(path);
       check(`No overflow ${width}px ${path}`, await overflow());
     }
   }
+  await open('/cinematic');
+  check('Nine cinematic chapters', await page.locator('.cine-chapter').count() === 9);
+  check('Study precedes products', await page.locator('.cine-chapter').evaluateAll(nodes => nodes.map(n => n.id).join(',') === 'chapter-operations,chapter-study,chapter-applied,chapter-cloud,chapter-velyqua,chapter-orqevia,chapter-portal,chapter-living-worlds,chapter-genesis'));
+  await page.locator('#chapter-study').getByRole('link', { name: 'View credentials' }).click();
+  await page.locator('#credentials').waitFor();
+  check('Credential deep link', new URL(page.url()).hash === '#credentials');
+  await open('/locked-demo');
+  check('No personal input or simulated unlock', await page.locator('main input').count() === 0);
   await open('/');
   check('All five projects in homepage body', await page.locator('#builds article').count() === 5);
   await page.getByRole('tab', { name: "I'm hiring", exact: true }).click();

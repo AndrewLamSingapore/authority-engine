@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Demo() {
   const [inventoryCover, setInventoryCover] = useState(15);
@@ -62,6 +63,7 @@ export default function Demo() {
           <p><strong className="text-slate-300">What it does not prove:</strong> predictive accuracy, causal relationships, a fixed lead time to failure, or suitability for production decisions.</p>
           <p className="text-slate-500">A claim of prediction would require a defined outcome, historical labelled data, calibration, holdout validation, error metrics and monitoring for drift.</p>
         </section>
+        <div className="flex flex-wrap gap-4"><Link className="text-emerald-300 underline" to="/evidence?grade=synth">Inspect related synthetic evidence</Link><Link className="text-emerald-300 underline" to="/frameworks">Try a decision framework</Link><Link className="text-emerald-300 underline" to="/contact?source=authority-engine&intent=collaboration">Discuss an operating problem</Link></div>
       </div>
     </div>
   );
