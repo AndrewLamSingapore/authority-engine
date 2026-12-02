@@ -1,0 +1,32 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { receipts, reviewedOn, principles } from '../data/public-trust.js';
+
+export default function PublicTrustCentre() {
+  return <section className="v2-section" id="trust" aria-labelledby="public-trust-title">
+    <div className="v2-wrap">
+      <p className="v2-kicker">Public Trust Centre</p>
+      <h2 id="public-trust-title">Inspect the work. Challenge the claims.</h2>
+      <p className="v2-lede">An ordinary person learning and building in public. Trust is earned through evidence, openness to correction and respect for privacy, not promised by a badge.</p>
+      <dl className="v2-defs">
+        {principles.map(([title,copy,to,label])=><div key={title}><dt>{title}</dt><dd><p className="v2-prose">{copy}</p><Link className="v2-link" to={to}>{label}</Link></dd></div>)}
+      </dl>
+      <h3>Reviewed engineering evidence</h3>
+      <p className="v2-note">Dated snapshot: {reviewedOn}. These are specific historical CI receipts, not a live status dashboard. Check each owning repository for subsequent changes.</p>
+      <div className="v2-repository-list">
+        {receipts.map(r=>{
+          const repo='https://github.com/AndrewLamSingapore/'+r.slug;
+          return <article className="v2-repository-entry" key={r.slug}>
+            <div><h4>{r.name}</h4><p className="v2-note">Reviewed revision: <code>{r.revision.slice(0,7)}</code></p></div>
+            <div><p className="v2-prose">{r.boundary}</p>
+              <details><summary>{r.runs.length} recorded successful workflows</summary><ul>{r.runs.map(([name,id])=><li key={id}><a className="v2-link" href={repo+'/actions/runs/'+id}>{name}</a></li>)}</ul></details>
+              <div className="v2-repository-links"><a className="v2-link" href={repo+'/commit/'+r.revision}>Reviewed source</a><a className="v2-link" href={repo+'/pull/'+r.pr}>Change history</a>{r.mergedRevision&&<a className="v2-link" href={repo+'/commit/'+r.mergedRevision}>Merge receipt</a>}<a className="v2-link" href={repo+'/actions'}>Current CI history</a></div>
+            </div>
+          </article>;
+        })}
+      </div>
+      <p className="v2-note">Public code and documented logic are inspectable. Personal data, credentials, private workspaces and operational secrets remain protected. No user tracking or additional data collection is introduced by this section.</p>
+      <a className="v2-link" href="https://github.com/AndrewLamSingapore">All ten public repositories</a>
+    </div>
+  </section>;
+}
