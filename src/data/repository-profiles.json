@@ -38,10 +38,10 @@
   {
     "slug": "sky-tablet",
     "name": "The Sky Tablet",
-    "kind": "Interactive cultural storytelling",
+    "kind": "Cultural education and Genesis development",
     "site": "https://sky-tablet.vercel.app/",
     "details": "/sky-tablet",
-    "description": "The Sky Tablet: journey from an ancient Mesopotamian city into a sky of stars and cuneiform. An interactive 3D storytelling experiment built with Three.js/WebGL, with clearly labelled historical interpretation.",
+    "description": "Sky Tablet: cinematic Mesopotamia and interactive education, evolving through Project Genesis into research, immersive experiences, mission-aligned collections and practical cloud engineering. Genesis is a development candidate, not an active store.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet"
   },
   {
