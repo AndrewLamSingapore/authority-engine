@@ -4,6 +4,7 @@ import TalkSection from '../components/TalkSection';
 import AboutFieldGallery from '../components/AboutFieldGallery';
 import ProfessionalDirection from '../components/ProfessionalDirection';
 import RepositoryDirectory from '../components/RepositoryDirectory';
+import PublicTrustCentre from '../components/PublicTrustCentre';
 import { about, credentials } from '../data/content';
 
 export default function AboutV2() {
@@ -12,7 +13,7 @@ export default function AboutV2() {
       <section className="v2-section" aria-labelledby="about-title">
         <div className="v2-wrap v2-about-intro v2-about-refresh">
           <div>
-            <p className="v2-kicker">Andrew Lam · Singapore</p>
+            <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
             <h1 id="about-title">{about.h1}</h1>
             <p className="v2-lede" style={{ marginTop: '24px', maxWidth: '62ch' }}>
               {about.lede}
@@ -22,7 +23,7 @@ export default function AboutV2() {
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
-            <figcaption>Lam Teck Sing Andrew · Based in Singapore</figcaption>
+            <figcaption>Lam Teck Sing Andrew · Singapore professional base</figcaption>
           </figure>
         </div>
       </section>
@@ -136,6 +137,7 @@ export default function AboutV2() {
         </div>
       </section>
 
+      <PublicTrustCentre />
       <RepositoryDirectory />
       <TalkSection />
     </>
