@@ -82,6 +82,16 @@ export default function AboutV2() {
         </div>
       </section>
 
+      <section className="v2-section" aria-labelledby="about-transparency-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">Study, work and public evidence</p>
+          <h2 id="about-transparency-title">How learning becomes useful work.</h2>
+          <p className="v2-lede">Operations experience shapes the questions; completed applied AI study and ongoing cloud training help me build and evaluate tools. The projects are AI-assisted engineering and research work, not a claim of unaided authorship or production mastery.</p>
+          <p className="v2-prose">Genesis brings Python, SQLite, graph traversal, numerical modelling, HTTP services, Docker and Bicep exercises together. Candidate CI verified container execution and infrastructure compilation; Azure deployment and independent scientific validation remain outstanding.</p>
+          <p className="v2-note">Inspect the owning code, assumptions, tests and limitations before drawing conclusions. Source, deployment, physical validation and commercial outcomes are separate.</p>
+          <a className="v2-link" href="https://github.com/AndrewLamSingapore/sky-tablet/pull/45">Inspect Genesis V1–V7 candidate</a> · <Link className="v2-link" to="/cinematic">Follow the work-and-study journey</Link>
+        </div>
+      </section>
       <AboutFieldGallery />
       <ProfessionalDirection id="about-direction-title" />
 
