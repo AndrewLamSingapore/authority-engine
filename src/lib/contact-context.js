@@ -1,12 +1,12 @@
 export const careerInquiryType = 'Operations Intelligence or AI Opportunity';
-export const inquiryTypes = [careerInquiryType,'Operations Excellence Opportunity','Supply Chain or Analytics Collaboration','ORQEVIA / Governed AI Conversation','VELYQUA / Water Intelligence','The Portal / Discovery Collaboration','Living Worlds / Creative Collaboration','Sky Tablet / Research Conversation','Professional Inquiry','Maxwell Container Service'];
+export const inquiryTypes = [careerInquiryType,'Operations Excellence Opportunity','Supply Chain or Analytics Collaboration','ORQEVIA / Governed AI Conversation','VELYQUA / Water Intelligence','The Portal / Discovery Collaboration','Living Worlds / Creative Collaboration','Sky Tablet / Research Conversation','Sky Tablet / Commerce Collaboration','Professional Inquiry','Maxwell Container Service'];
 const sources = {
   'authority-engine': ['Authority Engine',careerInquiryType,''],
   github: ['GitHub','Professional Inquiry',''],
   portal: ['The Portal','The Portal / Discovery Collaboration','I’d like to explore a connection or collaboration around The Portal.'],
   velyqua: ['VELYQUA','VELYQUA / Water Intelligence','I’d like to discuss an aquarium or aquaculture monitoring problem and a potential VELYQUA pilot. The current problem is: '],
   'living-worlds': ['Living Worlds','Living Worlds / Creative Collaboration','I’d like to discuss Living Worlds, world-building or a creative collaboration.'],
-  'sky-tablet': ['The Sky Tablet','Sky Tablet / Research Conversation','I’d like to share a question, source or collaboration idea about The Sky Tablet.'],
+  'sky-tablet': ['Sky Tablet','Sky Tablet / Commerce Collaboration','I’d like to discuss product discovery, selection standards or a potential Sky Tablet commerce collaboration.'],
   'maxwell-excel': ['Maxwell Excel','Maxwell Container Service','I’d like to discuss a container-handling requirement.'],
   'maxwell-toolkit': ['Maxwell Excel','Maxwell Container Service','I’d like to discuss an actual container service requirement. The toolkit is a learning demonstration.'],
   'maxwell-analytics': ['Maxwell Excel','Supply Chain or Analytics Collaboration','I’d like to discuss an operational data or container-planning challenge.'],
