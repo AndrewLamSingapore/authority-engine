@@ -5,7 +5,7 @@ const browser=await chromium.launch({headless:true});
 const routes=['/','/about','/evidence','/frameworks','/cinematic','/contact','/portal','/velyqua','/living-worlds','/sky-tablet'];
 const report=[];
 try {
- for(const viewport of [{width:1440,height:900},{width:390,height:844}])for(const theme of ['light','dark']){
+ for(const viewport of [{width:1440,height:900},{width:768,height:1024},{width:390,height:844}])for(const theme of ['light','dark']){
   const context=await browser.newContext({viewport,colorScheme:theme,reducedMotion:'reduce'});
   await context.addInitScript(t=>localStorage.setItem('authority-engine-theme',t),theme);
   const page=await context.newPage();
