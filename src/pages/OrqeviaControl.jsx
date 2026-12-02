@@ -20,7 +20,7 @@ const projects = [
   ['The Portal', 'Explore connections, sources and ideas.', '/portal'],
   ['VELYQUA', 'Explore evidence-led living-water software.', '/velyqua'],
   ['Living Worlds', 'Experience choices inside an interactive world.', '/living-worlds'],
-  ['Sky Tablet', 'Explore an ancient city beneath a living sky.', '/sky-tablet'],
+  ['Sky Tablet', 'Explore independent curated commerce in development.', '/sky-tablet'],
 ];
 
 export default function OrqeviaControl() {
