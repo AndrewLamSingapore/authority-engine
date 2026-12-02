@@ -26,8 +26,12 @@ const projects = [
 export default function OrqeviaControl() {
   const [selected, setSelected] = useState('operations');
   const [showReasoning, setShowReasoning] = useState(false);
+  const [evidenceMissing, setEvidenceMissing] = useState(false);
   const [systemSignal, setSystemSignal] = useState(null);
   const scenario = scenarios.find(item => item.id === selected);
+  const receipt = evidenceMissing
+    ? { state: 'Evidence incomplete', evidence: 'The supporting source is unavailable in this fictional example.', gap: 'Do not substitute a model guess for the missing source.', next: 'Request the original evidence. Keep the decision open until it can be reviewed.' }
+    : { state: 'Next step proposed', evidence: scenario.evidence, gap: scenario.gap, next: scenario.next };
   useEffect(() => {
     const controller = new AbortController();
     fetch('/api/orqevia-status', { headers: { accept: 'application/json' }, signal: controller.signal })
@@ -59,16 +63,25 @@ export default function OrqeviaControl() {
             <div className="flex justify-between gap-3 items-center"><span className="text-sm font-bold tracking-[.15em] text-emerald-300">QUESTION → EVIDENCE → NEXT STEP</span><BrainCircuit className="w-7 h-7 shrink-0 text-emerald-300" /></div>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">Illustrative walkthrough · Curated examples, not live AI output.</p>
             <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label="Choose a decision example">
-              {scenarios.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setShowReasoning(false); }} className={`rounded-full border px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 ${selected === item.id ? 'bg-emerald-200 text-[#07110f] border-emerald-200' : 'border-white/15 text-slate-300 hover:border-emerald-300/60'}`}>{item.label}</button>)}
+              {scenarios.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setShowReasoning(false); setEvidenceMissing(false); }} className={`rounded-full border px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300 ${selected === item.id ? 'bg-emerald-200 text-[#07110f] border-emerald-200' : 'border-white/15 text-slate-300 hover:border-emerald-300/60'}`}>{item.label}</button>)}
             </div>
             <div className="mt-7" aria-live="polite" aria-atomic="true">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{scenario.question}</h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-300">{scenario.context}</p>
             </div>
+            <div className="mt-6 rounded-2xl border border-emerald-300/20 bg-[#03100d] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2"><span className="text-xs font-bold uppercase tracking-[.16em] text-emerald-200">Decision pathway</span><span className="text-xs text-slate-300">Illustrative · no execution</span></div>
+              <div className="relative mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2" aria-label="Decision pathway">
+                {[["01", "Question", "Objective"], ["02", "Evidence", evidenceMissing ? "Unavailable" : "Example source"], ["03", "Next step", evidenceMissing ? "Review required" : "Proposed"]].map(([number, label, detail]) => <div key={number} className="rounded-xl border border-emerald-300/20 bg-gradient-to-br from-emerald-300/10 to-transparent p-3"><span aria-hidden="true" className="text-xs font-mono text-emerald-200">{number}</span><p className="mt-2 font-bold text-white">{label}</p><p className="mt-1 text-xs text-slate-300">{detail}</p></div>)}
+              </div>
+              <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-slate-200"><input type="checkbox" checked={evidenceMissing} onChange={event => { setEvidenceMissing(event.target.checked); setShowReasoning(true); }} className="h-5 w-5 shrink-0 accent-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300" /> Simulate an unavailable source</label>
+              <p role="status" className="mt-2 text-sm font-semibold text-emerald-200">{receipt.state} · no action authorized</p>
+            </div>
             <button type="button" aria-expanded={showReasoning} aria-controls="decision-reasoning" onClick={() => setShowReasoning(!showReasoning)} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-emerald-300 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-300">{showReasoning ? 'Hide the reasoning' : 'See how to approach it'} <ArrowRight className={`w-4 h-4 transition-transform ${showReasoning ? 'rotate-90' : ''}`} /></button>
             <div id="decision-reasoning" hidden={!showReasoning} className="mt-3 space-y-4 border-t border-white/10 pt-5">
-              {[["01 · Check the evidence", scenario.evidence], ["02 · Name what is missing", scenario.gap], ["03 · Define a next step", scenario.next]].map(([label, text]) => <div key={label}><h3 className="text-sm uppercase tracking-wide font-bold text-emerald-200">{label}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p></div>)}
+              {[["01 · Check the evidence", receipt.evidence], ["02 · Name what is missing", receipt.gap], ["03 · Define a next step", receipt.next]].map(([label, text]) => <div key={label}><h3 className="text-sm uppercase tracking-wide font-bold text-emerald-200">{label}</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{text}</p></div>)}
               <Link to={CONTACT_URL} state={{ inquiryType: 'ORQEVIA / Governed AI Conversation', message: scenario.message }} className="inline-flex gap-2 items-center rounded-xl bg-emerald-200 px-4 py-3 text-sm font-bold text-[#07110f]">Explore a challenge like this with Andrew <ArrowUpRight className="w-4 h-4" /></Link>
+              <p className="text-xs leading-relaxed text-slate-300">Illustrative decision record only. No task is dispatched, no private record is read or written, and no permission is granted.</p>
             </div>
           </section>
         </div>
