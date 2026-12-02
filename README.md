@@ -8,7 +8,7 @@
 
 ## Cinematic experiences
 
-[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A seven-chapter, image-led journey connects operational evidence, ORQEVIA, THE PORTAL, VELYQUA, Living Worlds, Sky Tablet Project Genesis and ongoing cloud learning. Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
+[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
 ## Start here
 
