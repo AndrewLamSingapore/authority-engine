@@ -8,8 +8,8 @@ import EcosystemLinks from '../../components/EcosystemLinks';
 
 const navItems = [
   { label: 'Home', to: '/' },
-  { label: 'Cinematic', to: '/cinematic' },
   { label: 'About', to: '/about' },
+  { label: 'Cinematic', to: '/cinematic' },
   { label: 'Evidence', to: '/evidence' },
   { label: 'Frameworks', to: '/frameworks' },
   { label: 'Insights', to: '/insights' },
@@ -50,7 +50,7 @@ function ThemeToggle({ theme, onToggle }) {
 function V2Header({ theme, onToggle, legacy }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname.startsWith(to));
+  const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(`${to}/`));
   const closeMenu = () => setMenuOpen(false);
 
   return (
