@@ -28,6 +28,7 @@ export default function HomeV2() {
               <Link className="v2-btn v2-btn-ghost" to="/velyqua">
                 {home.secondaryAction}
               </Link>
+              <Link className="v2-btn v2-btn-ghost" to="/cinematic">Follow the cinematic journey</Link>
             </div>
             <p className="v2-hero-meta">{home.meta}</p>
             <p className="v2-note v2-hero-credentials">
