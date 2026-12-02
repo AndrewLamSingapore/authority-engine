@@ -18,7 +18,7 @@ export default function RepositoryDirectory() {
           Five flagship projects lead the journey, followed by five supporting repositories. Each has a distinct role in the work.
         </p>
         <div className="v2-repository-list">
-          {repositoryProfiles.map(({ slug, name, kind, description, repository, site, details }) => (
+          {repositoryProfiles.map(({ slug, name, kind, description, displayDescription, repository, site, details }) => (
             <article className="v2-repository-entry" key={slug}>
               <div>
                 <p className="v2-kicker">{kind}</p>
@@ -26,7 +26,7 @@ export default function RepositoryDirectory() {
                 <p className="v2-note v2-repository-slug">AndrewLamSingapore/{slug}</p>
               </div>
               <div>
-                <p className="v2-prose">{description}</p>
+                <p className="v2-prose">{displayDescription || description}</p>
                 <div className="v2-repository-links">
                   {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
                   <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
@@ -37,7 +37,7 @@ export default function RepositoryDirectory() {
           ))}
         </div>
         <p className="v2-note" style={{ marginTop: '24px' }}>
-          Repository directory refreshed 1 December 2026. Product features, research goals and evidence limits are described in each owning repository.
+          Repository directory refreshed 2 December 2026. Product features, research goals and evidence limits are described in each owning repository.
         </p>
       </div>
     </section>
