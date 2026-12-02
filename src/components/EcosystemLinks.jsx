@@ -1,11 +1,13 @@
 import { Link, useLocation } from 'react-router-dom';
 import { projects } from '../data/projects';
+
 export default function EcosystemLinks() {
   const { pathname } = useLocation();
-  if (pathname === '/contact') return null;
+  if (pathname === '/contact' || pathname === '/locked-demo') return null;
+  const project = projects.find(item => item.path === pathname);
+  const source = project?.id || (pathname === '/orqevia/agents' ? 'orqevia' : 'authority-engine');
   return <section className="ecosystem-section" aria-labelledby="ecosystem-title">
-    <div className="ecosystem-heading"><div><p className="eyebrow">Built by Andrew Lam</p><h2 id="ecosystem-title">There’s more to explore.</h2></div><p>Open a working prototype. Follow the idea. Start a conversation.</p></div>
-    <div className="ecosystem-grid">{projects.filter(project => project.path !== pathname).map(({id,name,description,category,path}) => <Link key={id} to={path} className={`ecosystem-project ecosystem-${id}`}><span>{category}</span><h3>{name}</h3><p>{description}</p><strong>Explore the project <span aria-hidden="true">↗</span></strong></Link>)}</div>
-    <div className="ecosystem-conversation"><p><strong>See a connection to your work?</strong> Bring the question worth exploring.</p><Link to={`/contact?source=${projects.find(project => project.path === pathname)?.id || 'authority-engine'}`} className="premium-button">Talk with Andrew <span aria-hidden="true">↗</span></Link></div>
+    <div className="ecosystem-heading"><div><p className="eyebrow">One connected body of work</p><h2 id="ecosystem-title">Continue the journey.</h2></div><p>See how professional experience, learning and the projects fit together.</p></div>
+    <div className="ecosystem-conversation"><Link to="/cinematic" className="premium-button">Explore the cinematic journey <span aria-hidden="true">↗</span></Link><Link to="/evidence" className="ghost-button px-6 py-3">Inspect the evidence</Link><Link to={`/contact?source=${source}`} className="ghost-button px-6 py-3">Discuss a useful connection</Link></div>
   </section>;
 }
