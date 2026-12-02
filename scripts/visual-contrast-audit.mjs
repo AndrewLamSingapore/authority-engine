@@ -28,6 +28,8 @@ try {
     await page.getByRole('button',{name:'Switch to '+(theme==='light'?'dark':'light')+' theme'}).click();
     await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme==='light'?'dark':'light');
     assert.equal(await page.locator('#cine-title').evaluate(n=>getComputedStyle(n).color),'rgb(247, 242, 232)');
+    await page.getByRole('button',{name:'Switch to '+theme+' theme'}).click();
+    await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme);
     await page.screenshot({path:'visual-audit/cinematic-'+theme+'-'+viewport.width+'.png',fullPage:true});
    }
   }
