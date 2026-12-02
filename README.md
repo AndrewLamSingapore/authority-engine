@@ -81,7 +81,7 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **ORQEVIA** | AI orchestration workspace | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
 | **VELYQUA · Application** | Aquarium software | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
 | **Living Worlds** | Persistent role-playing prototype | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
-| **The Sky Tablet** | Interactive cultural storytelling | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
+| **Sky Tablet** | Curated commerce in development | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
 
 ### Supporting repositories
 
@@ -93,7 +93,7 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
 | **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
-The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
+Sky Tablet is being repositioned toward curated commerce, with initial research collections and a transparent selection standard. The original pre-rendered Mesopotamian cinematic and learning experience is preserved as heritage. No live checkout, qualified suppliers or commercial outcomes are claimed.
 
 Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
 

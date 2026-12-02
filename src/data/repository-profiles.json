@@ -37,11 +37,11 @@
   },
   {
     "slug": "sky-tablet",
-    "name": "The Sky Tablet",
-    "kind": "Interactive cultural storytelling",
+    "name": "Sky Tablet",
+    "kind": "Curated commerce in development",
     "site": "https://sky-tablet.vercel.app/",
     "details": "/sky-tablet",
-    "description": "The Sky Tablet: journey from an ancient Mesopotamian city into a sky of stars and cuneiform. An interactive 3D storytelling experiment built with Three.js/WebGL, with clearly labelled historical interpretation.",
+    "description": "Sky Tablet — The art of choosing well. A developing curated commerce venture; the original pre-rendered cinematic and historical learning experience is preserved as heritage. Products, fulfilment and checkout remain unvalidated.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet"
   },
   {

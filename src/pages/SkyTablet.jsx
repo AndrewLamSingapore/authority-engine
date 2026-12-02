@@ -1,41 +1,17 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink, Orbit, Star, Languages } from 'lucide-react';
+import { ArrowLeft, ExternalLink, PackageCheck, Compass, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const liveUrl='https://sky-tablet.vercel.app/';
 const repoUrl='https://github.com/AndrewLamSingapore/sky-tablet';
 
 export default function SkyTablet(){
- return <div className="min-h-screen bg-[#050807] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8">
-  <div className="max-w-6xl mx-auto">
-   <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/>Back to Authority Engine</Link>
-   <div className="mt-10 grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-start">
-    <div>
-     <div className="eyebrow">PUBLIC BUILD · E2 WORKING PROTOTYPE</div>
-     <h1 className="mt-4 text-5xl sm:text-7xl font-black tracking-[-0.055em] leading-[.94]">The Sky Tablet</h1>
-     <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">Enter an ancient city at dusk. Follow a cinematic journey through its gate, encounter a clay tablet and look up into the night sky. This is my exploration of how technology can make history and ideas tangible.</p>
-     <div className="mt-8 flex flex-wrap gap-3">
-      <a href={liveUrl} target="_blank" rel="noreferrer" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Open live experience <ExternalLink className="w-4 h-4"/></a>
-      <a href={repoUrl} target="_blank" rel="noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold"><ExternalLink className="w-4 h-4"/>Inspect source</a>
-     </div>
-    </div>
-    <div className="rounded-[2rem] border border-white/[0.09] bg-white/[0.025] p-7 sm:p-9">
-     <div className="text-sm font-bold tracking-[.18em] text-amber-300">WHAT IS INSPECTABLE</div>
-     <div className="mt-7 space-y-6">
-      <div className="flex gap-4"><Orbit className="w-6 h-6 shrink-0 text-emerald-300"/><div><h2 className="font-bold">A city you can explore</h2><p className="mt-1 text-sm text-slate-400">A guided camera journey and free exploration through an interpreted Mesopotamian setting.</p></div></div>
-      <div className="flex gap-4"><Star className="w-6 h-6 shrink-0 text-emerald-300"/><div><h2 className="font-bold">The night sky</h2><p className="mt-1 text-sm text-slate-400">A naturalistic star field and an educational Three Paths reveal. The sky is artistic, not a dated astronomical reconstruction.</p></div></div>
-      <div className="flex gap-4"><Languages className="w-6 h-6 shrink-0 text-emerald-300"/><div><h2 className="font-bold">A tablet encounter</h2><p className="mt-1 text-sm text-slate-400">A spatial introduction to cuneiform, with interpretation and historical evidence clearly distinguished.</p></div></div>
-     </div>
-    </div>
-   </div>
-   <section className="mt-12 rounded-[2rem] border border-amber-300/25 bg-amber-300/[0.04] p-7 sm:p-10">
-    <div className="eyebrow">A conversation beyond the screen</div><h2 className="mt-3 text-3xl font-black">What would you like to bring to life?</h2><p className="mt-4 max-w-2xl text-slate-300 leading-relaxed">A research question, a learning experience or an idea for a useful tool. Tell me what caught your interest and what you have in mind.</p><Link to="/contact?source=sky-tablet&intent=collaboration" className="premium-button mt-6 inline-flex rounded-full px-6 py-3 font-semibold">Discuss an idea with Andrew ↗</Link>
-   </section>
-   <section className="mt-16 rounded-[2rem] border border-emerald-300/15 bg-emerald-300/[0.035] p-7 sm:p-10">
-    <div className="text-sm font-bold tracking-[.18em] text-amber-300">EVIDENCE BOUNDARY</div>
-    <h2 className="mt-3 text-2xl sm:text-3xl font-black">A working interface is not automatically a scholarly source.</h2>
-    <p className="mt-4 max-w-4xl text-slate-400 leading-relaxed">The prototype is public and functional, so the software itself is E2 evidence. Historical mappings and astronomical simplifications remain educational until individually verified against credible editions and scholarship. The live experience keeps that limitation visible.</p>
-   </section>
-  </div>
- </div>
+ const pillars=[{Icon:Compass,title:'Curated discovery',copy:'Workspace, everyday carry and discovery are initial research collections, not a verified product catalogue.'},{Icon:PackageCheck,title:'Selection with evidence',copy:'Assess utility, design, materials, lawful sourcing and sample quality before approving products.'},{Icon:Truck,title:'Commercial validation',copy:'Confirm delivered costs, suppliers, merchant eligibility, payment and fulfilment before accepting orders.'}];
+ return <main className="min-h-screen bg-[#050807] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8"><div className="max-w-6xl mx-auto">
+ <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/>Back to Authority Engine</Link>
+ <div className="mt-10 grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-start"><div><div className="eyebrow">CURATED COMMERCE · DEVELOPMENT PREVIEW</div><h1 className="mt-4 text-5xl sm:text-7xl font-black tracking-tight">Sky Tablet</h1><p className="mt-6 text-xl text-slate-300">The art of choosing well.</p><p className="mt-4 text-lg leading-relaxed text-slate-300">An emerging curated commerce venture bringing thoughtful design, product discovery and practical supply-chain knowledge together.</p><div className="mt-8 flex flex-wrap gap-3"><a href={liveUrl} target="_blank" rel="noreferrer" className="premium-button rounded-full px-6 py-3 font-semibold inline-flex gap-2">Explore Sky Tablet <ExternalLink className="w-4 h-4"/></a><a href={repoUrl} target="_blank" rel="noreferrer" className="ghost-button rounded-full px-6 py-3 font-semibold">Inspect source</a></div></div>
+ <section className="rounded-[2rem] border border-white/10 p-7 sm:p-9"><h2 className="text-xl font-bold">What we intend to build</h2><div className="mt-7 space-y-6">{pillars.map(({Icon,title,copy})=><div key={title} className="flex gap-4"><Icon className="w-6 h-6 shrink-0 text-emerald-300"/><div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm text-slate-400">{copy}</p></div></div>)}</div></section></div>
+ <section className="mt-12 rounded-[2rem] border border-amber-300/25 p-7 sm:p-10"><div className="eyebrow">COLLABORATION</div><h2 className="mt-3 text-3xl font-bold">Thoughtful objects. Responsible sourcing.</h2><p className="mt-4 text-slate-300">Conversations with manufacturers, designers, sourcing and fulfilment partners are welcome.</p><Link to="/contact?source=sky-tablet&intent=collaboration" className="premium-button mt-6 inline-flex rounded-full px-6 py-3 font-semibold">Discuss a collaboration ↗</Link></section>
+ <section className="mt-12 rounded-[2rem] border border-emerald-300/15 p-7 sm:p-10"><h2 className="text-2xl font-bold">Heritage and evidence boundary</h2><p className="mt-4 text-slate-400">The original historical learning and cinematic project is preserved. Its artistic interpretation is not archaeological evidence. The commercial direction is in development; no live checkout, qualified suppliers, sales or validated commercial outcomes are claimed.</p><a className="inline-block mt-4 underline" href="https://github.com/AndrewLamSingapore/sky-tablet/tree/archive/cinematic-20261202">Inspect the preserved cinematic release</a></section>
+ </div></main>;
 }
