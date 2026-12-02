@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Network, Search, Sparkles } from 'lucide-react';
 
 const portalUrl = 'https://the-portal-ten.vercel.app/';
@@ -113,6 +114,7 @@ export default function Portal() {
         <div className="mt-14 grid md:grid-cols-3 gap-4">
           {[['Encounter creation','Capture what happened before its meaning disappears.'],['Evidence-aware artifacts','Keep sources, claims and uncertainty visible together.'],['Browser-private cabinet','Let useful context compound without turning memory into surveillance.']].map(([title,text]) => <div key={title} className="system-card rounded-3xl p-7"><div className="text-sm tracking-[.18em] uppercase text-emerald-300">Portal principle</div><h3 className="mt-8 text-xl font-black text-white">{title}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{text}</p></div>)}
         </div>
+        <section className="mt-12 system-card rounded-3xl p-7"><h2 className="text-2xl font-bold text-white">Bring a question worth exploring.</h2><p className="mt-3 text-slate-300">Discuss a research or discovery collaboration. The prototype is not evidence of a scientific breakthrough.</p><Link className="mt-5 inline-block text-emerald-300 font-semibold underline" to="/contact?source=portal&intent=collaboration">Discuss a discovery project</Link></section>
       </div>
     </div>
   );
