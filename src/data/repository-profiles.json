@@ -66,7 +66,7 @@
     "slug": "AndrewLamSingapore",
     "name": "Andrew Lam · GitHub profile",
     "kind": "Profile and shared contracts",
-    "site": "https://github.com/AndrewLamSingapore",
+    "site": "https://authority-engine-app.vercel.app/",
     "details": "/about",
     "description": "Andrew Lam | Operations intelligence, analytics and applied AI. Project directory, live experiences and source shaped by 20+ years in supply chain and operations in Singapore.",
     "repository": "https://github.com/AndrewLamSingapore/AndrewLamSingapore"
@@ -84,9 +84,9 @@
     "slug": "lam-flask-portfolio",
     "name": "Lam's Flask Portfolio",
     "kind": "Flask and SQLite demonstration",
-    "site": "https://lamportfolio.pythonanywhere.com/",
+    "site": "",
     "details": "/",
-    "description": "Live Flask learning portfolio with an SQLite-backed public guestbook. Coursework demonstration; do not post private information.",
+    "description": "Flask and SQLite coursework portfolio with guestbook, validation, security headers and PythonAnywhere deployment notes.",
     "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio"
   }
 ]

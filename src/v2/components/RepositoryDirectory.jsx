@@ -28,7 +28,7 @@ export default function RepositoryDirectory() {
               <div>
                 <p className="v2-prose">{description}</p>
                 <div className="v2-repository-links">
-                  {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
+                  {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No homepage configured in GitHub</span>}
                   <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
                   <Link className="v2-link" to={details}>Project context</Link>
                 </div>
@@ -37,7 +37,7 @@ export default function RepositoryDirectory() {
           ))}
         </div>
         <p className="v2-note" style={{ marginTop: '24px' }}>
-          Repository directory refreshed 1 December 2026. Product features, research goals and evidence limits are described in each owning repository.
+          Repository directory refreshed 2 December 2026. Product features, research goals and evidence limits are described in each owning repository.
         </p>
       </div>
     </section>
