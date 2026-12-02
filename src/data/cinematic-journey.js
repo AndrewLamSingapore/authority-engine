@@ -126,7 +126,7 @@ export const chapters = [
     "name": "Sky Tablet · Project Genesis",
     "title": "From ancient cities to the foundations of reality.",
     "copy": "The cinematic Mesopotamian journey and interactive education form the foundation for Genesis research, immersive experiences and mission-aligned collections.",
-    "status": "Genesis development candidate",
+    "status": "Genesis source merged; research and collections in development",
     "boundary": "Research tools and collections are in development, not verified science or a trading store. Artwork is interpretive.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
@@ -141,7 +141,7 @@ export const chapters = [
       ],
       [
         "https://github.com/AndrewLamSingapore/sky-tablet/pull/40",
-        "Genesis candidate"
+        "Genesis source and release history"
       ]
     ],
     "bridge": "Make the engineering as reliable as the ideas are ambitious."
@@ -161,8 +161,8 @@ export const chapters = [
         "About and credentials"
       ],
       [
-        "https://github.com/AndrewLamSingapore/sky-tablet/blob/62795ec5bf5a451def7adf8721f3756ecbf3abc5/docs/CLOUD-ENGINEERING-LAB.md",
-        "Genesis cloud lab candidate"
+        "https://github.com/AndrewLamSingapore/sky-tablet/blob/main/docs/CLOUD-ENGINEERING-LAB.md",
+        "Genesis cloud lab source"
       ],
       [
         "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
