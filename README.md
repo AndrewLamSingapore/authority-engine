@@ -8,7 +8,7 @@
 
 ## Cinematic experiences
 
-[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). Image-led presentations preserve each product's identity and evidence boundary.
+[Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A seven-chapter, image-led journey connects operational evidence, ORQEVIA, THE PORTAL, VELYQUA, Living Worlds, Sky Tablet Project Genesis and ongoing cloud learning. Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
 ## Start here
 
@@ -93,7 +93,7 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
 | **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
-The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform. Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
+The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform, evolving into Project Genesis (research, immersive education, qualification-stage collections and cloud learning) in [candidate PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40). Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
 Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
 
