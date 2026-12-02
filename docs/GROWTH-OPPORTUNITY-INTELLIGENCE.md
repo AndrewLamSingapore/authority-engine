@@ -23,3 +23,6 @@ Record weekly: qualified role conversations, applications, interviews, independe
 
 ## Release checks
 Unit tests assert all five audience paths, evidence limitations and plan semantics. Existing lint/build/server/portfolio checks remain required. Desktop and narrow-screen keyboard, contrast, links and reduced-motion checks; verify served revision and contact form route without sending test enquiries to real recipients. No production claim from merge alone. Keep exact revision and rollback reference.
+
+## Narrative sequence refinement
+Nine chapters: operations foundation → completed applied AI/data analytics study → applied analytics evidence → ongoing cloud and DevOps study → VELYQUA → ORQEVIA → THE PORTAL → Living Worlds → Sky Tablet Project Genesis. This is an explanatory sequence, not a claim about project creation dates. Credentials remain dated; cloud training remains ongoing. Audience shortcuts precede the full journey. Public page describes collaboration priorities, not personal application quotas or private pipeline information. Weekly action targets stay in the planning document; no personal opportunity data is committed.
