@@ -18,7 +18,7 @@ export default function AboutV2() {
               {about.lede}
             </p>
             <p className="v2-about-credential">BCG RISE · Capstone Top 2 · Applied AI and Data Analytics</p>
-            <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Cinematic Collection ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link></div>
+            <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Follow my work and study journey ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link></div>
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
@@ -40,6 +40,48 @@ export default function AboutV2() {
           <Link className="v2-link" to="/evidence?grade=real">Inspect the operating evidence ↗</Link>
         </div>
       </section>
+      <section className="v2-band v2-section" aria-labelledby="about-band-title">
+        <div className="v2-wrap v2-band-grid">
+          <div>
+            <h2 id="about-band-title">{about.bandH2}</h2>
+            <p className="v2-lede">{about.bandLede}</p>
+          </div>
+          <div>
+            {about.bandText.map((paragraph) => (
+              <p className="v2-prose" key={paragraph} style={{ marginBottom: '18px' }}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="v2-section" id="credentials" aria-labelledby="credentials-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">Learning put into practice</p>
+          <h2 id="credentials-title">Credentials you can verify.</h2>
+          <p className="v2-lede" style={{ marginTop: '20px' }}>
+            Completed training and awards, backed by issuer-linked certificates and badges. Cloud Support & DevOps remains in progress.
+          </p>
+          <dl className="v2-defs" style={{ marginTop: '28px' }}>
+            {credentials.map((credential) => (
+              <div key={credential.href}>
+                <dt>{credential.name}</dt>
+                <dd>
+                  <p className="v2-prose">{credential.issuer} · {credential.date}</p>
+                  <a className="v2-link" href={credential.href} target="_blank" rel="noreferrer">
+                    Verify on {credential.platform} ↗
+                  </a>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="v2-note" style={{ marginTop: '28px' }}>
+            In progress: Cloud Support &amp; DevOps through Generation Singapore in partnership with Temasek Polytechnic, covering Linux, Python, Microsoft Azure and automation. <a className="v2-link" href="https://github.com/AndrewLamSingapore/sky-tablet/blob/main/docs/CLOUD-ENGINEERING-LAB.md">Inspect the applied cloud learning lab</a>.
+          </p>
+        </div>
+      </section>
+
       <AboutFieldGallery />
       <ProfessionalDirection id="about-direction-title" />
 
@@ -67,48 +109,6 @@ export default function AboutV2() {
               </div>
             ))}
           </dl>
-        </div>
-      </section>
-
-      <section className="v2-band v2-section" aria-labelledby="about-band-title">
-        <div className="v2-wrap v2-band-grid">
-          <div>
-            <h2 id="about-band-title">{about.bandH2}</h2>
-            <p className="v2-lede">{about.bandLede}</p>
-          </div>
-          <div>
-            {about.bandText.map((paragraph) => (
-              <p className="v2-prose" key={paragraph} style={{ marginBottom: '18px' }}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="v2-section" id="credentials" aria-labelledby="credentials-title">
-        <div className="v2-wrap">
-          <p className="v2-kicker">Learning put into practice</p>
-          <h2 id="credentials-title">Credentials you can verify.</h2>
-          <p className="v2-lede" style={{ marginTop: '20px' }}>
-            Completed training in applied AI and data analytics, backed by issuer-linked certificates and badges.
-          </p>
-          <dl className="v2-defs" style={{ marginTop: '28px' }}>
-            {credentials.map((credential) => (
-              <div key={credential.href}>
-                <dt>{credential.name}</dt>
-                <dd>
-                  <p className="v2-prose">{credential.issuer} · {credential.date}</p>
-                  <a className="v2-link" href={credential.href} target="_blank" rel="noreferrer">
-                    Verify on {credential.platform} ↗
-                  </a>
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="v2-note" style={{ marginTop: '28px' }}>
-            In progress: Cloud Support &amp; DevOps through Generation Singapore in partnership with Temasek Polytechnic, covering Linux, Python, Microsoft Azure and automation.
-          </p>
         </div>
       </section>
 
