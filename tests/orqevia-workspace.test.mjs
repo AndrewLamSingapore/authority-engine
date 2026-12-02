@@ -22,3 +22,15 @@ test('public availability does not establish a live worker count or private runt
   assert.match(source, /not observed/);
   assert.doesNotMatch(source, /Private ABEX workspace available|21-role|21 registered roles/);
 });
+
+test('public decision pathway makes missing evidence explicit without granting authority', () => {
+  assert.match(source, /Simulate an unavailable source/);
+  assert.match(source, /Evidence incomplete/);
+  assert.match(source, /Request the original evidence/);
+  assert.match(source, /Keep the decision open until it can be reviewed/);
+  assert.match(source, /no action authorized/);
+  assert.match(source, /setEvidenceMissing\(false\)/);
+  assert.match(source, /No task is dispatched, no private record is read or written, and no permission is granted/);
+  assert.match(source, /role="status"/);
+  assert.equal((source.match(/fetch\s*\(/g) || []).length, 1);
+});
