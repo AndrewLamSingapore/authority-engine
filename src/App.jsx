@@ -47,7 +47,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route element={<V2Shell />}>
-          <Route path="cinematic" element={<><SEO title="Cinematic Experiences — Authority Engine" description="Explore the five flagship projects through original artwork, visual storytelling and evidence-aware design." /><CinematicShowcase /></>} />
+          <Route path="cinematic" element={<><SEO title="From experience to possibility — Authority Engine" description="Follow Andrew Lam from operational evidence through applied AI, intelligent products, Project Genesis and cloud engineering. Find a role, pilot or collaboration pathway." /><CinematicShowcase /></>} />
           <Route path="frameworks" element={<><SEO title="Decision frameworks that turn signals into action" description="Explore practical frameworks, mental models and unconventional strategies for finding bottlenecks, testing assumptions and making better operational decisions." /><FrameworksV2 /></>} />
           <Route
             index
