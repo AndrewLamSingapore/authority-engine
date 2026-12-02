@@ -1,0 +1,41 @@
+name: Visual contrast audit
+on:
+  pull_request:
+    paths:
+      - 'src/pages/cinematic-showcase.css'
+      - 'src/pages/CinematicShowcase.jsx'
+      - 'src/v2/**'
+      - 'scripts/visual-contrast-audit.mjs'
+      - '.github/workflows/visual-contrast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: npm run build
+      - name: Install isolated browser audit dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Audit computed colours on local build
+        run: |
+          mkdir -p visual-audit
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/authority-preview.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do if curl -fsS http://127.0.0.1:4173/ > /dev/null; then break; fi; sleep 1; done
+          node scripts/visual-contrast-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-contrast-audit
+          path: visual-audit/
+          retention-days: 7

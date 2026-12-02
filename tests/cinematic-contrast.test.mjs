@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const css=read('src/pages/cinematic-showcase.css');
+const shell=read('src/v2/v2.css');
+const luminance=rgb=>rgb.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+const rgb=hex=>hex.match(/.{2}/g).map(x=>parseInt(x,16));
+const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+test('cinematic headings explicitly override the shared theme heading selector',()=>{assert.match(shell,/\.v2-root h1,[\s\S]*?color: var\(--ink\)/);assert.match(css,/\.v2-root \.cine-showcase h1,\.v2-root \.cine-showcase h2,\.v2-root \.cine-showcase h3,\.v2-root \.cine-showcase h4\s*\{\s*color:var\(--cine-heading\)/);assert.match(css,/--cine-heading:#f7f2e8/);});
+test('cinematic palette meets AA text contrast on fixed surfaces and worst-case hero scrim',()=>{const scrim=rgb('090d12').map(v=>Math.ceil(v*.76+255*.24));assert.match(css,/rgba\(9,13,18,\.86\),rgba\(9,13,18,\.76\)/);for(const bg of [rgb('090d12'),rgb('141a21'),rgb('17242c'),scrim])for(const fg of ['f7f2e8','e2e4e5','e2bd81','b5c8c9'])assert.ok(contrast(rgb(fg),bg)>=4.5,fg+' on '+bg);assert.ok(contrast(rgb('17140f'),rgb('e5c38c'))>=4.5);});
