@@ -15,7 +15,7 @@ export default function RepositoryDirectory() {
         <p className="v2-kicker">Public source · {repositoryProfiles.length} repositories</p>
         <h2 id="repository-directory-title">Explore the work. Inspect the source.</h2>
         <p className="v2-lede" style={{ marginTop: '20px' }}>
-          Five flagship projects lead the journey, followed by five supporting repositories. Each has a distinct role in the work.
+          Start with practical operations and cloud learning, then explore product engineering, governed intelligence, research and the portfolio itself. This is an explanatory order, not a project creation timeline.
         </p>
         <div className="v2-repository-list">
           {repositoryProfiles.map(({ slug, name, kind, description, displayDescription, repository, site, details }) => (
@@ -30,6 +30,7 @@ export default function RepositoryDirectory() {
                 <div className="v2-repository-links">
                   {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
                   <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
+                  <a className="v2-link" href={`${repository}/actions`} target="_blank" rel="noreferrer">Inspect test history</a>
                   <Link className="v2-link" to={details}>Project context</Link>
                 </div>
               </div>
@@ -37,7 +38,7 @@ export default function RepositoryDirectory() {
           ))}
         </div>
         <p className="v2-note" style={{ marginTop: '24px' }}>
-          Repository directory refreshed 2 December 2026. Product features, research goals and evidence limits are described in each owning repository.
+          Repository directory refreshed 2 December 2026. Inspect each owning repository's README, source and public CI history. A source candidate, deployed runtime, independently verified outcome and research hypothesis are distinct evidence.
         </p>
       </div>
     </section>
