@@ -44,8 +44,8 @@
     "description": "Explore the live Living Worlds narrative guest preview, three original story openings, a read-only tabletop board, and a separate playable browser-only practice adventure. Saved server-authoritative tabletop sessions are not yet released."
   },
   "/sky-tablet": {
-    "title": "The Sky Tablet — An Ancient City, An Open Sky",
-    "description": "Journey through an ancient Mesopotamian city and the open sky with pre-rendered cinematic scenes and clearly labelled cultural interpretation."
+    "title": "Sky Tablet — Project Genesis",
+    "description": "Explore independent research, cinematic education, educational collections in qualification and practical cloud learning. Scientific and commercial validation remain separate."
   },
   "/orqevia": {
     "title": "ORQEVIA — Work You Can Inspect",
@@ -56,8 +56,8 @@
     "description": "Explore ORQEVIA’s recorded capability inventory, relationships and execution evidence. Source records remain separate from current runtime status."
   },
   "/locked-demo": {
-    "title": "Private Demonstration",
-    "description": "This demonstration requires authorised access.",
+    "title": "Technical demonstration enquiries",
+    "description": "Request a conversation about public evidence or a separately authorised technical demonstration. No private content is hosted on this page.",
     "noindex": true
   },
   "/cinematic": {
