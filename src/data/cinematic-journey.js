@@ -198,7 +198,7 @@ export const chapters = [
     "title": "From ancient cities to the foundations of reality.",
     "copy": "The cinematic Mesopotamian journey grows into seven research programmes, a source-linked graph, Observatory, research API, cloud engineering exercises and a free educational edition.",
     "status": "Consolidated Genesis V1–V7 source candidate",
-    "boundary": "The consolidated public candidate is not yet verified live. Research is exploratory, artwork is interpretive and physical collections are unqualified.",
+    "boundary": "The consolidated public candidate is not yet verified live. Research is exploratory, not verified science or a trading store. Artwork is interpretive and physical collections are unqualified.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
     "links": [
