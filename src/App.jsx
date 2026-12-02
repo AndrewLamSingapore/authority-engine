@@ -108,7 +108,7 @@ export default function App() {
             path="sky-tablet"
             element={
               <>
-                <SEO title="The Sky Tablet - Public Build" description="Explore Andrew Lam's interactive Mesopotamian astronomy and cuneiform working prototype, with explicit scholarly evidence boundaries." />
+                <SEO title="Sky Tablet — Project Genesis" description="Explore research, cinematic Mesopotamia, educational collections in qualification and practical cloud learning. Scientific and commercial validation remain separate." />
                 <SkyTablet />
               </>
             }
