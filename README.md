@@ -81,7 +81,7 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **ORQEVIA** | AI orchestration workspace | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
 | **VELYQUA · Application** | Aquarium software | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
 | **Living Worlds** | Persistent role-playing prototype | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
-| **The Sky Tablet** | Interactive cultural storytelling | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
+| **Sky Tablet — Project Genesis** | Research, cinematic education and collection concepts | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
 
 ### Supporting repositories
 
@@ -146,3 +146,6 @@ Copyright © 2026 Andrew Lam. All rights reserved.
 ## Status and evidence
 
 > Current ORQEVIA source: [ORQEVIA-CURRENT-STATE.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md), reached through the portfolio pointer [STATUS.md](https://github.com/AndrewLamSingapore/orqevia/blob/main/STATUS.md). Each product owns its source, configuration, contracts and domain records. The [operational manifest](https://github.com/AndrewLamSingapore/orqevia/blob/main/governance/operational-manifest.json) is a dated historical reference. Source, CI, deployment and runtime acceptance are separate evidence.
+
+## Whole-site assessment
+[Route-by-route evaluation](docs/WHOLE-SITE-EVALUATION-20261202.md) and [growth framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Source, build, public runtime and actual visitor outcomes remain separate.
