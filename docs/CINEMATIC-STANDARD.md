@@ -12,7 +12,7 @@ A shared public design contract, not a shared runtime or a claim of production a
 7. **Boundaries:** no unapproved AI calls, billing, database migrations, auth changes or private runtime access. Preserve historical releases.
 
 ## Reusable reference implementation
-Authority Engine `/cinematic` is the image-led showcase: five flagships in canonical order, a three-world selector, opt-in motion and reduced-motion CSS. Local asset copies retain the original Git blob content; no generative requests are made.
+Authority Engine `/cinematic` is the image-led showcase: seven narrative chapters connecting the five flagships with operating evidence and cloud learning, a three-world selector, opt-in motion and reduced-motion CSS. See [journey evaluation](CINEMATIC-JOURNEY.md). Local asset copies retain the original Git blob content; no generative requests are made.
 
 | Asset | Source | Provenance |
 |---|---|---|
