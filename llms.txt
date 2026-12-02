@@ -13,7 +13,7 @@ Public profile review: 26 November 2026.
 - /orqevia — Curated public decision walkthrough; operational work uses the authenticated ORQEVIA workspace.
 - /velyqua — VELYQUA product website, working aquarium app, architecture decisions and research goals.
 - /living-worlds — Living Worlds: live narrative guest preview with browser-bound continuity; its original tabletop board is a read-only interface preview, not yet saved or playable.
-- /sky-tablet — Interactive 3D interpretation of ancient Mesopotamia, cuneiform and astronomy.
+- /sky-tablet — Sky Tablet: curated commerce in development, Workspace, Everyday Carry and Discovery research categories, and preserved cinematic heritage.
 - /contact — Career opportunities, practical operating problems and project collaboration.
 
 ## Evidence boundaries
@@ -23,7 +23,7 @@ Public profile review: 26 November 2026.
 - THE PORTAL: a working research prototype. Persistence, model generations and internal benchmarks do not prove scientific discovery, superiority or independently validated collaboration. Current run and budget states are available at the owning live site.
 - ORQEVIA: public illustrations do not execute private tasks or establish private runtime health. ORQEVIA-CURRENT-STATE.md is the source-state pointer reached through STATUS.md; the operational manifest is historical context.
 - Living Worlds: the narrative guest preview and tabletop inspection route are deployed. Saved tabletop play, complete multi-user acceptance and commercial outcomes remain separate release and validation questions.
-- The Sky Tablet: historical interpretation and illustrative astronomy, not a surveyed reconstruction or date-accurate sky chart.
+- Sky Tablet: non-transactional commerce preview, not a qualified catalogue or live store. Historical cinematic heritage remains illustrative.
 
 Each product owns its source, configuration, contracts and domain data. Source, CI, deployment and runtime acceptance are separate evidence.
 
