@@ -6,6 +6,18 @@
 
 > Repository slug: `authority-engine`
 
+## How it works — public engine and evidence
+
+**Operations intelligence and applied AI portfolio — operating evidence, explainable frameworks, cinematic journey and source directory.**
+
+**Decision/data flow:** Operating records or synthetic examples → evidence classification → calculations and presentation → visitor decision → independently measured outcome.
+
+**Inspect the implementation:** [Content and credentials](src/v2/data/content.js), [project directory](src/data/repository-profiles.json), [journey](src/data/cinematic-journey.js), [frameworks](src/v2/data/frameworks.js), [public insights reads](src/lib/insights.js).
+
+**Reproduce and understand the limits:** Run `npm run lint`, `npm run check:server`, `npm run test:authority`, and `npm run build`. The 391 anonymised jobs and S$75,720 recorded revenue are dataset coverage, not profit or savings. Synthetic data remains labelled.
+
+[Public CI history](https://github.com/AndrewLamSingapore/authority-engine/actions). Source, automated checks, live deployment and independent real-world outcomes are separate. Public source is inspectable; secrets, private records and authenticated runtime contents remain protected. AI-assisted development is not a claim of unaided authorship.
+
 ## Cinematic experiences
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
