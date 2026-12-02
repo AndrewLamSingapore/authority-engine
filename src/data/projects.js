@@ -25,9 +25,9 @@ export const projects = [
     path: '/living-worlds', href: 'https://living-worlds-andrew-lam-singapore.vercel.app/', external: true, linkLabel: 'Explore Living Worlds',
   },
   {
-    id: 'sky-tablet', name: 'The Sky Tablet', category: 'A different view of history',
-    description: 'Explore a cinematic ancient city and sky through an interactive educational experience.',
-    status: 'Working prototype', boundary: 'Historical and astronomical scenes are illustrative interpretations.',
-    path: '/sky-tablet', href: 'https://sky-tablet.vercel.app/', external: true, linkLabel: 'Explore The Sky Tablet',
+    id: 'sky-tablet', name: 'Sky Tablet', category: 'Curated commerce',
+    description: 'Discover a considered approach to useful design, everyday essentials and objects that inspire curiosity.',
+    status: 'Commerce preview · in development', boundary: 'Research collections only; no qualified products, verified suppliers or live checkout.',
+    path: '/sky-tablet', href: 'https://sky-tablet.vercel.app/', external: true, linkLabel: 'Explore Sky Tablet',
   },
 ];
