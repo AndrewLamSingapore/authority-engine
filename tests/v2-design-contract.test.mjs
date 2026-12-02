@@ -243,3 +243,19 @@ test('SVG container link names begin with their visible title and detail for spe
     );
   }
 });
+
+test('Sky Tablet portfolio reflects curated commerce and preserves heritage', () => {
+  const sky = buildItems.find(item => item.id === 'sky-tablet');
+  assert.equal(sky.category, 'Curated commerce');
+  assert.match(sky.boundary, /no qualified products, verified suppliers or live checkout/);
+  const page = read('src/pages/SkyTablet.jsx');
+  assert.match(page, /Workspace/);
+  assert.match(page, /Everyday Carry/);
+  assert.match(page, /Discovery/);
+  assert.match(page, /heritage\.html/);
+  assert.match(page, /no products available for purchase/);
+  const profiles = JSON.parse(read('src/data/repository-profiles.json'));
+  const publicPages = JSON.parse(read('src/data/public-pages.json'));
+  assert.match(JSON.stringify(profiles), /Curated commerce in development/);
+  assert.match(publicPages['/sky-tablet'].description, /no live checkout/);
+});
