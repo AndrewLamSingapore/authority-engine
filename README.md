@@ -73,7 +73,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Public projects and source
 
-Five flagship projects follow a discovery-to-exploration journey. Each product retains its own source, deployment, data and runtime authority.
+Five flagship projects follow the work-and-study journey, beginning with applied product development and progressing through intelligence, discovery and imagination. Each product retains its own source, deployment, data and runtime authority.
 
 | Repository | Purpose | Public destination | Source |
 | --- | --- | --- | --- |
@@ -93,9 +93,9 @@ Five flagship projects follow a discovery-to-exploration journey. Each product r
 | **Maxwell Operations Toolkit** | Container workload estimation learning prototype | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
 | **Lam's Flask Portfolio** | Flask and SQLite learning demonstration | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
 
-The Sky Tablet is an interactive exploration of Mesopotamian astronomy and cuneiform, evolving into Project Genesis (research, immersive education, qualification-stage collections and cloud learning) in [candidate PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40). Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
+Sky Tablet — Project Genesis integrates research, immersive education, qualification-stage collections and cloud learning in [merged source PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40). Its software is publicly inspectable at E2; its simplified historical mappings remain educational rather than upgraded to scholarly evidence merely because the interface works.
 
-Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
+Living Worlds' narrative guest preview is publicly deployed. Its original six-region tabletop board is available as a read-only interface preview; a separate browser-only practice adventure is available, while hosted, saved tabletop play is still gated. The owning repository records the [29 November production observations and release criteria](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md). Authority Engine links to that product and evidence without owning its runtime or player data.
 
 ## Technical implementation
 
@@ -114,7 +114,7 @@ Living Worlds' narrative guest preview is publicly deployed. Its original six-re
 - `src/lib/insights.js` owns public Sanity reads, bounded request cancellation, article normalisation and controlled evidence wording. Browser routes use native fetch; write credentials and publication authority remain server-side.
 - Article outages show a retry state. Missing articles return a real HTTP 404; upstream failures return HTTP 503. Direct article responses include escaped title, description and canonical metadata.
 - Unused legacy homepage components and starter assets are removed; the active homepage, about and evidence routes use `src/v2`.
-- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries retain their behavior.
+- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries remain separate. The former client-side access simulation is retired in this candidate; the route now directs visitors to public evidence or a legitimate enquiry.
 
 Repository inventory refreshed: 1 December 2026. `src/data/repository-profiles.json` lists all ten public repositories and their canonical destinations; the homepage and About page render that same directory. Owning sources reviewed: ORQEVIA `ced0853b9bd903ea6b2b82bde8a7aca7de73abcb`, VELYQUA `017393cd79f98ab9b9b5194643991b033389acf2`, its website `446b07420ba53ef9a65b6e132f1c4ea14e0005f7`, and THE PORTAL `b463131ba587a55e78b54923f9c4904224893af3`. These are source references, not private runtime acceptance claims.
 
