@@ -66,7 +66,7 @@ export const chapters = [
       ],
       [
         "/demo",
-        "Cold-chain demonstration"
+        "Multi-signal risk simulator"
       ]
     ],
     "bridge": "Reliable tools need reliable engineering."
