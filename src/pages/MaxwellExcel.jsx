@@ -55,6 +55,7 @@ export default function MaxwellExcel() {
           <li><a href="#maxwell-services" className="hover:text-emerald-200">Our services</a></li>
           <li><a href="#maxwell-clients-partners" className="hover:text-emerald-200">Our clients &amp; partners</a></li>
           <li><a href="#maxwell-approach" className="hover:text-emerald-200">Our approach</a></li>
+          <li><a href="/maxwell-capability.html" className="hover:text-emerald-200">Company profile</a></li>
           <li><Link to="/contact?source=maxwell-excel" className="text-emerald-200 underline underline-offset-4">Request a quote</Link></li>
         </ul>
       </nav>
@@ -80,6 +81,7 @@ export default function MaxwellExcel() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link to="/contact?source=maxwell-excel" className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Request a quote <ArrowRight className="w-4 h-4" /></Link>
               <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Meet our operating leadership</Link>
+              <a href="/maxwell-capability.html" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">View / print company profile</a>
               <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">Maxwell on LinkedIn <ArrowRight className="w-4 h-4" /></a>
             </div>
             <address className="mt-7 not-italic text-sm leading-relaxed text-slate-300">
