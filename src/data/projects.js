@@ -26,8 +26,8 @@ export const projects = [
   },
   {
     id: 'sky-tablet', name: 'The Sky Tablet', category: 'A different view of history',
-    description: 'Explore a cinematic ancient city and sky through an interactive educational experience.',
-    status: 'Working prototype', boundary: 'Historical and astronomical scenes are illustrative interpretations.',
+    description: 'Explore cinematic Mesopotamia and the development of Project Genesis: research, immersive learning and mission-aligned collections.',
+    status: 'Working prototype', boundary: 'Historical scenes are artistic interpretations; Genesis is a development candidate, not a trading store or verified scientific discovery.',
     path: '/sky-tablet', href: 'https://sky-tablet.vercel.app/', external: true, linkLabel: 'Explore The Sky Tablet',
   },
 ];
