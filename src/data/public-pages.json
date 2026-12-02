@@ -28,8 +28,8 @@
     "description": "Maxwell Excel Service Pte. Ltd. offers job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore. Analytics and AI remain exploratory."
   },
   "/demo": {
-    "title": "Cold-Chain Risk Intelligence — Analytics Demo",
-    "description": "Explore an illustrative cold-chain risk analysis using synthetic records. Inspect temperature trends, processing delays and the questions they raise."
+    "title": "Multi-Signal Risk Simulator — Synthetic Demonstration",
+    "description": "Explore a transparent weighted-rule simulator with adjustable inventory, supplier, backlog and trajectory inputs. Illustrative only, not a validated predictive model."
   },
   "/portal": {
     "title": "THE PORTAL — Open Collective Evolutionary Intelligence",
