@@ -49,3 +49,13 @@ test('career and VELYQUA pilot handoffs retain distinct purposes and legacy draf
   assert.equal(legacy.inquiryType, 'Operations Excellence Opportunity');
   assert.equal(legacy.message, 'Existing draft');
 });
+
+test('Sky Tablet commerce enquiries and historical research handoffs remain distinct',()=>{
+ const commerce=contactContext('?source=sky-tablet&intent=collaboration');
+ assert.equal(commerce.source,'Sky Tablet');
+ assert.equal(commerce.inquiryType,'Sky Tablet / Commerce Collaboration');
+ assert.match(commerce.message,/curated commerce/);
+ const research=contactContext('?source=sky-tablet&intent=research');
+ assert.equal(research.inquiryType,'Sky Tablet / Research Conversation');
+ assert.match(research.message,/preserved historical experience/);
+});
