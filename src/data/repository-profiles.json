@@ -7,7 +7,15 @@
     "details": "/maxwell-excel",
     "description": "A Python learning prototype for transparent Singapore 20ft/40ft container stuffing and unstuffing workload estimates. Illustrative rates only; not a customer quotation system.",
     "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit",
-    "displayDescription": "Python container-workload learning toolkit with explicit assumptions, input validation and illustrative estimates; not commercial quotations."
+    "displayDescription": "Python container-workload learning toolkit with explicit assumptions, input validation and illustrative estimates; not commercial quotations.",
+    "engine": {
+      "input": "Inputs: operation, size, cartons, SKUs, crew.",
+      "logic": "Validate input → apply illustrative policy → calculate worker-hours, cost breakdown and markup.",
+      "boundary": "CLI/JSON estimates; no actual quotations or stored customer records.",
+      "source": "config/demo_policy.json",
+      "guide": "docs/ASSUMPTIONS.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "lam-flask-portfolio",
@@ -17,7 +25,15 @@
     "details": "/",
     "description": "Live Flask learning portfolio with an SQLite-backed public guestbook. Coursework demonstration; do not post private information.",
     "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
-    "displayDescription": "Flask and SQLite coursework with a validated guestbook, templates, security controls and deployment exercises."
+    "displayDescription": "Flask and SQLite coursework with a validated guestbook, templates, security controls and deployment exercises.",
+    "engine": {
+      "input": "Inputs: public guestbook submission.",
+      "logic": "Flask route → CSRF and validation → SQLite → escaped template.",
+      "boundary": "Coursework guestbook; external runtime needs separate verification.",
+      "source": "flask_app.py",
+      "guide": "tests/test_app.py",
+      "ref": "main"
+    }
   },
   {
     "slug": "velyqua",
@@ -27,7 +43,15 @@
     "details": "/velyqua",
     "description": "VELYQUA | Intelligence for living water. Manual aquarium water tests, observations and care history with local-first records and private cloud sync. Animal–environment intelligence is a research direction.",
     "repository": "https://github.com/AndrewLamSingapore/velyqua",
-    "displayDescription": "Manual-first aquarium intelligence with local records, explainable care rules, estimates and account-scoped sync; sensing research remains unvalidated."
+    "displayDescription": "Manual-first aquarium intelligence with local records, explainable care rules, estimates and account-scoped sync; sensing research remains unvalidated.",
+    "engine": {
+      "input": "Inputs: manual measurements and keeper observations.",
+      "logic": "Freshness and care rules → local record/outbox → optional authenticated sync.",
+      "boundary": "Explainable estimates; no diagnosis or validated physical sensing.",
+      "source": "src/domain",
+      "guide": "docs/ARCHITECTURE_DECISIONS.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "velyqua-website",
@@ -37,7 +61,15 @@
     "details": "/velyqua",
     "description": "VELYQUA's cinematic product website. Explore the aquarium-care workflow, clearly labelled research direction and direct route into the working app. Next.js, TypeScript, Tailwind CSS, GSAP and Three.js.",
     "repository": "https://github.com/AndrewLamSingapore/velyqua-website",
-    "displayDescription": "Accessible cinematic product introduction, labelled illustrative examples and direct navigation to the aquarium application."
+    "displayDescription": "Accessible cinematic product introduction, labelled illustrative examples and direct navigation to the aquarium application.",
+    "engine": {
+      "input": "Inputs: public page request.",
+      "logic": "Render explanatory components and labelled illustrations → app link.",
+      "boundary": "Public product explanation, not telemetry or tank data processing.",
+      "source": "app/page.tsx",
+      "guide": "docs/DESIGN-SYSTEM.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "orqevia",
@@ -47,7 +79,15 @@
     "details": "/orqevia",
     "description": "ORQEVIA | Local intelligence, useful tools and recoverable missions. An AI orchestration workspace with direct task dispatch, durable memory and a shared authenticated PWA. Explore the public walkthrough and Python source.",
     "repository": "https://github.com/AndrewLamSingapore/orqevia",
-    "displayDescription": "Governed AI orchestration with bounded execution, durable memory, evidence receipts and authenticated workspace; public walkthrough is illustrative."
+    "displayDescription": "Governed AI orchestration with bounded execution, durable memory, evidence receipts and authenticated workspace; public walkthrough is illustrative.",
+    "engine": {
+      "input": "Inputs: authorized task envelope.",
+      "logic": "Scope and policy checks → bounded capability → verification and receipt.",
+      "boundary": "Public walkthrough is illustrative; private execution remains authenticated.",
+      "source": "docs/TOTAL-INTEGRATION-ARCHITECTURE.md",
+      "guide": "ORQEVIA-CURRENT-STATE.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "the-portal",
@@ -57,7 +97,15 @@
     "details": "/portal",
     "description": "THE PORTAL — Open Collective Evolutionary Intelligence. Individual discovery, public discussion rooms and a governed autonomous engine share persistent memory, hybrid semantic retrieval, evidence handling and hard budget controls, with a fully public Observatory.",
     "repository": "https://github.com/AndrewLamSingapore/the-portal",
-    "displayDescription": "Discovery research prototype with guided exploration, retrieval, competing hypotheses, consent-based discussion and inspectable Observatory."
+    "displayDescription": "Discovery research prototype with guided exploration, retrieval, competing hypotheses, consent-based discussion and inspectable Observatory.",
+    "engine": {
+      "input": "Inputs: encounter, observation or question.",
+      "logic": "Structured artifact → retrieval → hypothesis → proposed experiment → lineage.",
+      "boundary": "Generated hypotheses need independent evidence; optional model calls bounded.",
+      "source": "ARCHITECTURE.md",
+      "guide": "RELEASE.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "living-worlds",
@@ -67,7 +115,15 @@
     "details": "/living-worlds",
     "description": "Living Worlds: a world that remembers your choices. Explore an AI-assisted RPG prototype with persistent campaigns, living characters, deterministic rules and server-authoritative game state.",
     "repository": "https://github.com/AndrewLamSingapore/living-worlds",
-    "displayDescription": "Narrative RPG and tabletop practice prototype with campaign memory design, deterministic rules and bounded creative assistance."
+    "displayDescription": "Narrative RPG and tabletop practice prototype with campaign memory design, deterministic rules and bounded creative assistance.",
+    "engine": {
+      "input": "Inputs: player choice.",
+      "logic": "Action envelope → policy → deterministic rule or bounded creative reasoning → state and narrative.",
+      "boundary": "Browser practice distinct from hosted saved tabletop play.",
+      "source": "README.md",
+      "guide": "docs/FRESH_INSTALL.md",
+      "ref": "main"
+    }
   },
   {
     "slug": "sky-tablet",
@@ -77,7 +133,15 @@
     "details": "/sky-tablet",
     "description": "Sky Tablet — The art of choosing well. Independent curated product discovery for Workspace, Everyday Carry and Discovery. Non-transactional preview; supplier and product qualification remain open. Original cinematic heritage is preserved.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet",
-    "displayDescription": "Project Genesis: evidence registry, scientific knowledge graph, Observatory, research API, cloud engineering and free learning; consolidated release pending."
+    "displayDescription": "Project Genesis: evidence registry, scientific knowledge graph, Observatory, research API, cloud engineering and free learning; consolidated release pending.",
+    "engine": {
+      "input": "Inputs: public evidence records and numerical parameters.",
+      "logic": "SQLite provenance → graph and astronomical model → generated HTML/JSON.",
+      "boundary": "V1–V7 candidate; exploratory science, no qualified physical products.",
+      "source": "labs/evidence/registry.py",
+      "guide": "labs/public/publish.py",
+      "ref": "genesis/publications-education-v7"
+    }
   },
   {
     "slug": "authority-engine",
@@ -87,7 +151,15 @@
     "details": "/",
     "description": "Authority Engine | Andrew Lam's operations intelligence and applied AI portfolio. Inspect operating evidence, analytical case studies and public profiles for all ten GitHub repositories.",
     "repository": "https://github.com/AndrewLamSingapore/authority-engine",
-    "displayDescription": "Operations intelligence and applied AI portfolio: operating evidence, analytical frameworks, professional journey and transparent public repository directory."
+    "displayDescription": "Operations intelligence and applied AI portfolio: operating evidence, analytical frameworks, professional journey and transparent public repository directory.",
+    "engine": {
+      "input": "Inputs: anonymised operating records and separately labelled synthetic examples.",
+      "logic": "Evidence grading → analytical presentation → visitor exploration.",
+      "boundary": "Dataset coverage is not measured profit or savings.",
+      "source": "src/v2/data/content.js",
+      "guide": "src/data/cinematic-journey.js",
+      "ref": "growth/opportunity-intelligence"
+    }
   },
   {
     "slug": "AndrewLamSingapore",
@@ -97,6 +169,14 @@
     "details": "/about",
     "description": "Andrew Lam | Operations intelligence, analytics and applied AI. Project directory, live experiences and source shaped by 20+ years in supply chain and operations in Singapore.",
     "repository": "https://github.com/AndrewLamSingapore/AndrewLamSingapore",
-    "displayDescription": "Professional work and study journey, public repository directory, credentials and evidence boundaries."
+    "displayDescription": "Professional work and study journey, public repository directory, credentials and evidence boundaries.",
+    "engine": {
+      "input": "Inputs: owning project references, credentials and source status.",
+      "logic": "Editorial directory → links to owning source and verification.",
+      "boundary": "Profile is not a shared runtime or execution engine.",
+      "source": "README.md",
+      "guide": "README.md",
+      "ref": "main"
+    }
   }
 ]
