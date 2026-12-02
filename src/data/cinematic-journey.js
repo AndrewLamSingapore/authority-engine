@@ -75,9 +75,9 @@ export const chapters = [
     "id": "cloud",
     "name": "Cloud engineering",
     "title": "Learn it. Build it. Test it.",
-    "copy": "Ongoing Cloud Support & DevOps study through Generation Singapore in partnership with Temasek Polytechnic connects Linux, Python, Azure and automation to practical projects.",
+    "copy": "Ongoing Cloud Support & DevOps study through Generation Singapore in partnership with Temasek Polytechnic connects Linux, Python, Azure and automation to practical projects: Flask and SQLite coursework, Genesis HTTP services, container tests, database recovery and infrastructure design.",
     "status": "Training ongoing · Cloud Support & DevOps",
-    "boundary": "Learning exercises are not cloud certification, production migration or operational acceptance.",
+    "boundary": "Docker and Bicep compilation passed Genesis candidate CI; learning exercises are not cloud certification, Azure deployment or independent operational acceptance.",
     "art": null,
     "alt": null,
     "links": [
@@ -86,7 +86,7 @@ export const chapters = [
         "About and credentials"
       ],
       [
-        "https://github.com/AndrewLamSingapore/sky-tablet/blob/main/docs/CLOUD-ENGINEERING-LAB.md",
+        "https://github.com/AndrewLamSingapore/sky-tablet/blob/genesis/publications-education-v7/docs/GENESIS-CLOUD-V5.md",
         "Genesis cloud lab source"
       ],
       [
@@ -196,9 +196,9 @@ export const chapters = [
     "id": "genesis",
     "name": "Sky Tablet · Project Genesis",
     "title": "From ancient cities to the foundations of reality.",
-    "copy": "The cinematic Mesopotamian journey and interactive education form the foundation for Genesis research, immersive experiences and mission-aligned collections.",
-    "status": "Genesis source merged; research and collections in development",
-    "boundary": "Research tools and collections are in development, not verified science or a trading store. Artwork is interpretive.",
+    "copy": "The cinematic Mesopotamian journey grows into seven research programmes, a source-linked graph, Observatory, research API, cloud engineering exercises and a free educational edition.",
+    "status": "Consolidated Genesis V1–V7 source candidate",
+    "boundary": "The consolidated public candidate is not yet verified live. Research is exploratory, artwork is interpretive and physical collections are unqualified.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
     "links": [
@@ -211,8 +211,8 @@ export const chapters = [
         "Visit Sky Tablet"
       ],
       [
-        "https://github.com/AndrewLamSingapore/sky-tablet/pull/40",
-        "Genesis source and release history"
+        "https://github.com/AndrewLamSingapore/sky-tablet/pull/45",
+        "Genesis V1–V7 release candidate"
       ]
     ],
     "bridge": "Research, education and engineering meet in a journey that is still evolving."
