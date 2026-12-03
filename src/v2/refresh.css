@@ -319,3 +319,7 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-compact-more{margin-block:24px;border:1px solid var(--line);border-radius:12px;padding:12px 20px;background:var(--surface)}
 .v2-compact-more>summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center;color:var(--ink)}
 .v2-compact-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Explicit link foreground for WebKit and both public themes. */
+.v2-root .v2-value-paths>article .v2-link,.v2-root .v2-value-trust .v2-link{color:var(--ink);text-decoration-color:currentColor}
+.v2-root .v2-value-paths>article .v2-link:visited,.v2-root .v2-value-trust .v2-link:visited{color:var(--ink)}
