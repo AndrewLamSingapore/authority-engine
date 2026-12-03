@@ -319,3 +319,16 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-compact-more{margin-block:24px;border:1px solid var(--line);border-radius:12px;padding:12px 20px;background:var(--surface)}
 .v2-compact-more>summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center;color:var(--ink)}
 .v2-compact-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+/* Explicit link foreground for WebKit and both public themes. */
+.v2-root .v2-value-paths>article .v2-link,.v2-root .v2-value-trust .v2-link{color:var(--ink);text-decoration-color:currentColor}
+.v2-root .v2-value-paths>article .v2-link:visited,.v2-root .v2-value-trust .v2-link:visited{color:var(--ink)}
+
+/* Explicit opaque reading surfaces prevent transparent ancestry and browser link defaults. */
+.v2-root #v2-main > .v2-section:not(.v2-band):not(.v2-impact-hero):not(.v2-talk){background-color:var(--bg);color:var(--ink)}
+.v2-root #v2-main > .v2-talk{background-color:var(--band);color:var(--on-band)}
+.v2-root #v2-main > .v2-section:not(.v2-band) .v2-project-card{background-color:var(--surface);color:var(--ink)}
+.v2-root .v2-project-card .v2-link,.v2-root .v2-repository-entry .v2-link,.v2-root .v2-framework-preview .v2-link,.v2-root .v2-framework-teaser>span:last-child{color:var(--ink);text-decoration-color:currentColor}
+.v2-root .v2-repository-entry{background-color:var(--bg);color:var(--ink)}
+.v2-root .v2-repository-entry .v2-prose,.v2-root .v2-repository-entry summary{color:var(--ink2)}
+.v2-root .v2-repository-entry details{background-color:var(--bg)}

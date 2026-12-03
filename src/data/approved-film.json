@@ -4,6 +4,13 @@
   "durationSeconds": 132,
   "assets": [
     {
+      "name": "beyond-boundaries-live-evidence-mobile.mp4",
+      "type": "video/mp4",
+      "bytes": 6114965,
+      "sha256": "4aeb4f1d64f3b214b56cf4830ce28bb3d2f640f527e23f04c2e5893ffb12b99f",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MxVcrHFQU90D1AYZEyeGa686nk/0726ff8e-aec8-4368-87e8-02ab8b5b2b82.mp4"
+    },
+    {
       "name": "beyond-boundaries-live-evidence.mp4",
       "type": "video/mp4",
       "bytes": 14447756,
@@ -18,5 +25,6 @@
       "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MxVcrHFQU90D1AYZEyeGa686nk/c449a017-2cf9-4887-a39a-9f0e22c3efa5.mp4"
     }
   ],
-  "captions": "beyond-boundaries-live-evidence.vtt"
+  "captions": "beyond-boundaries-live-evidence.vtt",
+  "defaultPlayback": "beyond-boundaries-live-evidence-mobile.mp4"
 }

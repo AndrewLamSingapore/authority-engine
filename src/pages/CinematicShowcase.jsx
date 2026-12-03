@@ -6,6 +6,7 @@ import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
 const approvedFilm=root+'beyond-boundaries-live-evidence';
+const mobileFilm=approvedFilm+'-mobile.mp4';
 function Premiere(){
  const videoRef=useRef(null);
  const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
@@ -23,18 +24,19 @@ function Premiere(){
    <h1 id="cine-premiere-title">Beyond Boundaries.</h1>
    <p>Live Evidence Edition · 2 minutes 12 seconds · Experience. Intelligence. Exploration.</p>
    <p>AI-generated concept opening, recorded public application interfaces, synthetic narration and original soundtrack. Demonstrations are not independent performance validation.</p>
-   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:12</small></button><a href={approvedFilm+'.mp4'}>Open MP4 directly</a></div>
+   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:12</small></button><a href={mobileFilm}>Open fast MP4 (6.1 MB)</a><a href={approvedFilm+'.mp4'}>Full HD MP4 (14.4 MB)</a></div>
+   <p>Fast playback is the default (540p, louder dual-channel audio). Full HD is optional for faster connections.</p>
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
    <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="Beyond Boundaries — Live Evidence Edition" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}>
-    <source src={approvedFilm+'.mp4'} type="video/mp4"/>
+    <source src={mobileFilm} type="video/mp4"/>
     <source src={approvedFilm+'.webm'} type="video/webm"/>
     <track kind="captions" src={approvedFilm+'.vtt'} srcLang="en" label="English"/>
-    <a href={approvedFilm+'.mp4'}>Open MP4 directly</a>
+    <a href={mobileFilm}>Open fast MP4 directly</a>
    </video>
   </div>
   <div className="cine-premiere-under">
-   {error&&<p role="status">Playback could not start. Try the <a href={approvedFilm+'.webm'}>compatible WebM</a> or <a href={approvedFilm+'.mp4'}>direct MP4</a>.</p>}
+   {error&&<p role="status">Playback could not start. Try the <a href={mobileFilm}>fast direct MP4</a> or <a href={approvedFilm+'.webm'}>compatible WebM</a>.</p>}
    <details><summary>Read the film transcript</summary><p>Every movement begins with a decision. Two decades in logistics provide the foundation for data, artificial intelligence and exploration. Real operating records and completed applied AI training meet ongoing cloud study and synthetic risk demonstrations. VELYQUA explores aquatic care; ORQEVIA explores accountable intelligence; THE PORTAL explores hypotheses; Living Worlds explores choices; Sky Tablet Project Genesis connects history, research and education. Different frontiers. One curiosity. Observe, connect, anticipate, decide, act and learn. Authority Engine: explore the work, inspect the evidence, start a conversation.</p></details>
    <a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link>
   </div>

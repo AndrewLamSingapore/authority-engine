@@ -23,6 +23,9 @@ test('only the owner-approved film is presented with native controls and caption
  const css=readFileSync(new URL('../src/pages/cinematic-showcase.css',import.meta.url),'utf8');
  const manifest=JSON.parse(readFileSync(new URL('../src/data/approved-film.json',import.meta.url),'utf8'));
  assert.equal(manifest.durationSeconds,132);
+ assert.equal(manifest.defaultPlayback,'beyond-boundaries-live-evidence-mobile.mp4');
+ assert.equal(manifest.assets[0].bytes,6114965);
+ assert.ok(page.includes('source src={mobileFilm}')&&page.includes('Full HD MP4'));
  assert.match(page,/controls playsInline preload="metadata"/);
  assert.doesNotMatch(page,/autoPlay|authority-film-v2|hls\/master|CinematicPlayer|39 seconds|34 seconds/);
  assert.ok(page.includes('beyond-boundaries-live-evidence')&&page.includes('2:12'));
