@@ -57,7 +57,8 @@ function Premiere(){
  return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={opened}>
   <div className="cine-premiere-stage">
    <video ref={videoRef} className="cine-premiere-video" poster={root+'portal.webp'} controls={opened} playsInline preload="none" aria-label="From experience to possibility — portfolio film" onError={()=>setError(true)}>
-    <source src={root+'authority-film-v2.mp4'} type="video/mp4"/>
+    <source src={root+'authority-film-v2.mp4'} type={'video/mp4; codecs="avc1.64001f, mp4a.40.2"'} />
+    <source src={root+'authority-film-v2.webm'} type={'video/webm; codecs="vp9, opus"'} />
     <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>
    </video>
    {!opened&&<div className="cine-premiere-cover">
