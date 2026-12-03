@@ -47,3 +47,11 @@ test('premiere presents a locally served native film, captions and explicit visi
  const vtt=readFileSync(new URL('../public/cinematic-assets/authority-film-v2.vtt',import.meta.url),'utf8');
  assert.match(vtt,/^WEBVTT/);assert.ok(vtt.includes('00:00:34.000'));
 });
+
+test('premiere attempts MP4 recovery once and removes media listeners on cleanup',()=>{
+ const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
+ assert.match(page,/if\(disposed\|\|usingMp4\)return/);
+ assert.match(page,/if\(d\?\.fatal\)fallbackToMp4\(\)/);
+ assert.ok(page.includes("video.addEventListener('error',handleMediaError)")&&page.includes("video.removeEventListener('error',handleMediaError)"));
+ assert.ok(page.includes('video.src=mp4Url')&&page.includes('video.load()'));
+});
