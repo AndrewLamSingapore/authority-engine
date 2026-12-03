@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { chapters, invitations } from '../src/data/cinematic-journey.js';
 import { contactContext, inquiryTypes } from '../src/lib/contact-context.js';
@@ -15,4 +16,15 @@ test('conversion paths preserve distinct existing contact intents',()=>{
  for(const c of contexts){assert.ok(inquiryTypes.includes(c.inquiryType));assert.ok(c.message)}
  assert.equal(contexts[3].source,'Maxwell Excel');
  assert.equal(contexts[4].source,'The Sky Tablet');
+});
+
+test('cinematic player is opt-in, navigable, captioned and protected from shared heading colours',()=>{
+ const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
+ const css=readFileSync(new URL('../src/pages/cinematic-showcase.css',import.meta.url),'utf8');
+ assert.match(page,/\[playing,setPlaying\]=useState\(false\)/);
+ for(const label of ['Play cinematic','Pause cinematic','Replay cinematic','Previous scene','Next scene','Read the scene transcript'])assert.ok(page.includes(label),label);
+ assert.match(page,/clearTimeout\(timer\)/);
+ assert.ok(page.includes('<CinematicPlayer />'));
+ assert.ok(css.includes('.v2-root .cine-showcase :is(h1,h2,h3,h4){color:#f7f2e8}'));
+ assert.match(css,/prefers-reduced-motion:reduce/);
 });
