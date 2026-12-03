@@ -1,16 +1,57 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
 import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
+const filmScenes=[
+ {art:'portal.webp',title:'From experience to possibility',caption:'Operations, curiosity and a commitment to learning.'},
+ {art:'velyqua.svg',brand:true,title:'VELYQUA',caption:'Observe living water. Explore better aquarium care.'},
+ {art:'orqevia.png',brand:true,title:'ORQEVIA',caption:'Explore accountable, governed intelligence.'},
+ {art:'portal.webp',title:'THE PORTAL',caption:'Connect ideas, questions and evidence.'},
+ {art:'ashen.webp',title:'Living Worlds',caption:'Explore illustrated worlds shaped by choices.'},
+ {art:'sky.webp',title:'Project Genesis',caption:'Explore research, education and our understanding of reality.'}
+];
+const sceneDuration=6500;
+function CinematicPlayer(){
+ const [index,setIndex]=useState(0),[playing,setPlaying]=useState(false);
+ const scene=filmScenes[index];
+ useEffect(()=>{
+  if(!playing)return;
+  const timer=window.setTimeout(()=>{
+   if(index===filmScenes.length-1){setPlaying(false);return;}
+   setIndex(index+1);
+  },sceneDuration);
+  return ()=>window.clearTimeout(timer);
+ },[index,playing]);
+ function select(next){setPlaying(false);setIndex(next);}
+ function start(){if(index===filmScenes.length-1)setIndex(0);setPlaying(true);}
+ return <section className="cine-section cine-player" id="cine-film" aria-labelledby="cine-film-title">
+  <p className="cine-kicker">Six scenes · 39 seconds · illustrated motion story</p>
+  <h2 id="cine-film-title">Watch the cinematic journey.</h2>
+  <p>A short, silent visual introduction using existing project artwork and official brand symbols. These are illustrations and concepts, not footage of working products.</p>
+  <div className="cine-film-frame" data-playing={playing}>
+   <img key={scene.art+'-'+index} className={scene.brand?'cine-film-brand':'cine-film-art'} src={root+scene.art} alt="" decoding="async"/>
+   <div className="cine-film-caption" aria-live={playing?'off':'polite'}><span>Scene {index+1} of {filmScenes.length}</span><h3>{scene.title}</h3><p>{scene.caption}</p></div>
+  </div>
+  <div className="cine-film-progress" aria-hidden="true">{filmScenes.map((s,i)=><span key={s.title} data-current={i===index} data-complete={i<index}/>)}</div>
+  <div className="cine-world-controls" role="group" aria-label="Cinematic playback">
+   <button type="button" onClick={()=>select(Math.max(0,index-1))} disabled={index===0}>Previous scene</button>
+   <button type="button" onClick={()=>playing?setPlaying(false):start()}>{playing?'Pause cinematic':index===filmScenes.length-1?'Replay cinematic':'Play cinematic'}</button>
+   <button type="button" onClick={()=>select(Math.min(filmScenes.length-1,index+1))} disabled={index===filmScenes.length-1}>Next scene</button>
+  </div>
+  <div className="cine-world-controls" role="group" aria-label="Choose a cinematic scene">{filmScenes.map((s,i)=><button key={s.title} type="button" aria-pressed={index===i} onClick={()=>select(i)}>{i+1}. {s.title}</button>)}</div>
+  <details className="cine-film-transcript"><summary>Read the scene transcript</summary><ol>{filmScenes.map(s=><li key={s.title}><strong>{s.title}:</strong> {s.caption}</li>)}</ol></details>
+ </section>;
+}
 function JourneyLink({href,label}){return href.startsWith('/')?<Link to={href}>{label}</Link>:<a href={href}>{label}</a>}
 export default function CinematicShowcase(){
  const [selected,setSelected]=useState(0),[motion,setMotion]=useState(false);
  const world=worlds[selected];
  return <div className="cine-showcase" data-motion={motion?'on':'off'}>
- <section className="cine-hero" aria-labelledby="cine-title"><img className="cine-hero-art" src={root+'portal.webp'} alt="" width="1600" height="900" fetchPriority="high"/><div className="cine-hero-copy"><p className="cine-kicker">Andrew Lam · Singapore & China · Ideas into action</p><h1 id="cine-title">From experience to possibility.</h1><p>An ordinary guy living between Singapore and China, curious about life and how things work. More than 20 years in operations, now learning and applying analytics, AI and cloud engineering. Explore the evidence and the people, ideas and projects behind the journey.</p><div className="cine-actions"><a href="#cine-projects">Begin the journey</a><a href="#cine-invitations">Find your next step</a><Link to="/about">Meet Andrew</Link><Link to="/about#repositories">Inspect every engine</Link><Link to="/about#trust">Public Trust Centre</Link></div></div></section>
+ <section className="cine-hero" aria-labelledby="cine-title"><img className="cine-hero-art" src={root+'portal.webp'} alt="" width="1600" height="900" fetchPriority="high"/><div className="cine-hero-copy"><p className="cine-kicker">Andrew Lam · Singapore & China · Ideas into action</p><h1 id="cine-title">From experience to possibility.</h1><p>An ordinary guy living between Singapore and China, curious about life and how things work. More than 20 years in operations, now learning and applying analytics, AI and cloud engineering. Explore the evidence and the people, ideas and projects behind the journey.</p><div className="cine-actions"><a href="#cine-film">Watch the cinematic</a><a href="#cine-projects">Begin the journey</a><a href="#cine-invitations">Find your next step</a><Link to="/about">Meet Andrew</Link><Link to="/about#repositories">Inspect every engine</Link><Link to="/about#trust">Public Trust Centre</Link></div></div></section>
+ <CinematicPlayer />
  <section className="cine-section cine-fast-start" aria-labelledby="cine-start-title"><p className="cine-kicker">Start with your purpose</p><h2 id="cine-start-title">Find the right connection.</h2><div className="cine-intent-grid">{invitations.map(([title,copy,to,label])=><article key={title}><h3>{title}</h3><p>{copy}</p><Link to={to}>{label} →</Link></article>)}</div><div className="cine-figures" aria-label="Anonymised operating evidence"><div><strong>391</strong><span>container jobs</span></div><div><strong>7</strong><span>reporting periods</span></div><div><strong>S$75,720</strong><span>recorded revenue</span></div></div><p className="cine-data-note">Real operating records; these figures do not establish profit or savings. <Link to="/evidence?grade=real">Inspect the evidence</Link>.</p><a className="cine-next" href="#cine-projects">Follow the full story ↓</a></section>
  <section className="cine-section cine-intro"><p className="cine-kicker">One story · Nine chapters</p><h2>Observe. Connect. Build. Learn.</h2><p>Follow the work-and-study narrative or go straight to what interests you. The order explains learning and application, not project creation dates or runtime dependencies. Each project retains its own evidence, source and release stage.</p><nav className="cine-chapter-nav" aria-label="Chapters">{chapters.map((c,i)=><a key={c.id} href={'#chapter-'+c.id}>{String(i+1).padStart(2,'0')} · {c.name}</a>)}</nav><button type="button" aria-pressed={motion} onClick={()=>setMotion(v=>!v)}>{motion?'Pause visual motion':'Enable visual motion'}</button></section>
  <section className="cine-section cine-journey" id="cine-projects" aria-label="Nine chapters">{chapters.map((c,i)=><article id={'chapter-'+c.id} key={c.id} className={'cine-card cine-chapter'+(['orqevia','velyqua'].includes(c.id)?' cine-brand':'')+(!c.art?' cine-text-chapter':'')}>
