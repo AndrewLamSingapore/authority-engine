@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   visual:
-    if: github.head_ref == 'feat/cinematic-public-impact-20261203'
+    if: startsWith(github.head_ref, 'feat/public-value-') || github.head_ref == 'feat/cinematic-public-impact-20261203'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -44,24 +44,31 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet']:
+                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(400)
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks']:
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
                     if path=='/':
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==5
+                      assert await page.locator('.v2-value-paths article').count()==4
+                      await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
+                      await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
                       for art in await page.locator('.v2-impact-project-art img').all():
                         await art.scroll_into_view_if_needed()
                         await expect(art).to_be_visible()
                         await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await art.element_handle())
                       assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                    if path=='/professional-brief.html':
+                      await expect(page.locator('h1')).to_have_text('Andrew Lam')
+                      await expect(page.get_by_role('link',name='Read the case study (PDF)')).to_have_attribute('href','/live-container-operations-case-study.pdf')
+                      assert (await page.request.get(ORIGIN+'/live-container-operations-case-study.pdf')).headers.get('content-type','').startswith('application/pdf')
                     if path=='/cinematic':
                       await page.get_by_role('button',name='Watch the film',exact=False).click()
                       video=page.locator('.cine-premiere-video')
