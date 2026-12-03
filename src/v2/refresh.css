@@ -245,3 +245,63 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 
 /* Use the band foreground rather than the light-page accent. */
 .v2-about-proof .v2-kicker { color:inherit; }
+
+/* Public impact V3: editorial presentation layered above the existing evidence system. */
+.v2-root .v2-impact-hero{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(490px,76svh,900px);overflow:hidden;background:#090d12;color:#f7f2e8}
+.v2-impact-hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.v2-impact-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090d12f5 0%,#090d12c7 35%,#090d1230 100%),linear-gradient(0deg,#090d12 0%,transparent 65%)}
+.v2-impact-hero-copy{padding-block:clamp(54px,8vw,112px)}
+.v2-root .v2-impact-hero h1{color:#f7f2e8;font-size:clamp(3.5rem,8.7vw,8.5rem);line-height:.94;letter-spacing:-.068em;max-width:none;margin:.22em 0 .24em;text-shadow:0 2px 16px #090d12;text-wrap:initial}
+.v2-impact-hero .v2-kicker{color:#e5c38c}
+.v2-root .v2-impact-subtitle{color:#f7f2e8;font-size:clamp(1.1rem,2vw,1.55rem);max-width:43ch;line-height:1.5}
+.v2-impact-hero .v2-hero-actions{gap:16px;margin-top:32px}
+.v2-root .v2-impact-primary,.v2-root .v2-impact-secondary{border-radius:999px;min-height:56px;padding:14px 24px;font-size:1.04rem}
+.v2-root .v2-impact-primary{background:#e5c38c;color:#17140f;border:1px solid #e5c38c}
+.v2-root .v2-impact-secondary{background:#090d12b8;color:#f7f2e8;border:1px solid #b7c1c6}
+.v2-root .v2-impact-caption{font-size:.82rem;color:#e0e3e3;margin-top:22px}
+.v2-root .v2-impact-proof{background:#111b23;color:#f7f2e8;border-block:1px solid #43545d;padding:24px 0}
+.v2-impact-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.v2-impact-metrics>div{display:grid;gap:4px;border-left:1px solid #596b73;padding:10px 14px;min-width:0}
+.v2-impact-metrics strong{font-size:clamp(1.8rem,4vw,3.6rem);line-height:1.1;letter-spacing:-.05em;color:#e5c38c;overflow-wrap:anywhere}
+.v2-impact-metrics span{font-size:.88rem;color:#f7f2e8}
+.v2-impact-proof-note{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:.84rem;color:#e0e3e3}
+.v2-impact-proof-note a{color:#f0d29b;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.v2-impact-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.v2-impact-paths>a{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,38px);text-decoration:none;background:var(--surface);min-width:0}
+.v2-impact-paths h3{font-size:clamp(1.4rem,2.5vw,2.1rem)}
+.v2-impact-paths p{color:var(--ink2)}
+.v2-impact-paths .v2-link{margin-top:auto}
+.v2-impact-projects .v2-project-card{padding:0 0 28px;overflow:hidden;border-radius:16px}
+.v2-impact-projects .v2-project-card>:not(.v2-impact-project-art){margin-inline:clamp(20px,3vw,34px);width:auto;max-width:calc(100% - 40px)}
+.v2-impact-projects .v2-project-heading{margin-top:24px;margin-bottom:12px}
+.v2-impact-project-art{width:100%;aspect-ratio:16/8.5;background:#10252e;overflow:hidden;display:grid;place-items:center}
+.v2-impact-project-art img{width:100%;height:100%;object-fit:cover;display:block}
+.v2-impact-project-art[data-project="velyqua"] img,.v2-impact-project-art[data-project="orqevia"] img{width:42%;height:70%;object-fit:contain}
+.v2-impact-projects .v2-project-sky-tablet .v2-impact-project-art{aspect-ratio:21/8}
+.v2-impact-projects .v2-project-card h3{font-size:clamp(1.8rem,3.4vw,2.7rem)}
+.v2-impact-profile-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:36px;align-items:center}
+.v2-impact-profile-grid .v2-lede,.v2-impact-profile-grid .v2-note{margin-top:18px}
+.v2-impact-profile-grid .v2-hero-conversation{color:var(--ink)}
+.v2-header,.v2-footer{background:#090d12}
+.v2-header .v2-brand-name{font-weight:750;font-size:1.4rem;color:#f7f2e8}
+.v2-header .v2-nav-cinematic{color:#f0d29b;font-weight:750}
+.v2-header .v2-btn-accent,.v2-footer .v2-btn-accent{background:#e5c38c;color:#17140f;border-color:#e5c38c;border-radius:999px}
+.v2-header .v2-project-menu-panel{background:#111b23}
+.v2-root .v2-impact-editorial{background:var(--surface);border-bottom:1px solid var(--line)}
+.v2-root .v2-impact-editorial h1{font-size:clamp(2.6rem,6.5vw,5.8rem);line-height:.98;letter-spacing:-.055em}
+.v2-root .v2-impact-editorial .v2-kicker{margin-bottom:18px;color:var(--ink2)}
+.v2-footer-invitation h2{font-size:clamp(2rem,5vw,4.3rem)}
+@media(max-width:800px){.v2-impact-paths,.v2-impact-profile-grid{grid-template-columns:1fr}.v2-impact-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){
+ .v2-root .v2-impact-hero{min-height:clamp(490px,73svh,720px)}
+ .v2-impact-hero-art{object-position:58% 25%}
+ .v2-impact-hero::after{background:linear-gradient(0deg,#090d12 0%,#090d12ef 26%,#090d12ae 55%,#090d1240 100%)}
+ .v2-impact-hero-copy{padding-block:45px 34px}
+ .v2-root .v2-impact-hero h1{font-size:clamp(2.7rem,10.7vw,5rem)}
+ .v2-root .v2-impact-primary,.v2-root .v2-impact-secondary{padding:12px 17px;font-size:.95rem;min-height:52px}
+ .v2-impact-hero .v2-hero-actions{gap:10px}
+ .v2-impact-metrics{gap:6px}
+ .v2-impact-metrics>div{padding:10px}
+ .v2-impact-projects .v2-project-sky-tablet .v2-impact-project-art{aspect-ratio:16/9}
+}
+@media(prefers-reduced-motion:reduce){.v2-root .v2-impact-primary,.v2-root .v2-impact-secondary{transition:none}}
