@@ -6,6 +6,14 @@
 
 > Repository slug: `authority-engine`
 
+## Verifiable agentic intelligence — AI × Web3
+
+**AI that reasons. Agents that act. Evidence that can be independently verified.**
+
+Authority Engine is the public evidence surface for the proposed ORQEVIA Trust Fabric. [Inspect the design, evidence register and release gates](https://github.com/AndrewLamSingapore/orqevia/pull/503) · [ORQEVIA source](https://github.com/AndrewLamSingapore/orqevia) · [THE PORTAL read-only Ethereum verification source](https://github.com/AndrewLamSingapore/the-portal/blob/main/lib/ethereum-evidence.js).
+
+Existing components are source-inspectable. A unified independent verifier, cross-product receipt integration and blockchain anchoring are proposed, not demonstrated deployments. Public claim status must distinguish source, reproducible tests, observed deployment and independent outcomes. No financial execution, private data or new signing authority is implied.
+
 ## How it works — public engine and evidence
 
 **Operations intelligence and applied AI portfolio — operating evidence, explainable frameworks, cinematic journey and source directory.**

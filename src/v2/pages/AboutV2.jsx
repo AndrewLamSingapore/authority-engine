@@ -5,6 +5,7 @@ import AboutFieldGallery from '../components/AboutFieldGallery';
 import ProfessionalDirection from '../components/ProfessionalDirection';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 import PublicTrustCentre from '../components/PublicTrustCentre';
+import VerifiableIntelligence from '../components/VerifiableIntelligence';
 import { about, credentials } from '../data/content';
 
 export default function AboutV2() {
@@ -19,7 +20,7 @@ export default function AboutV2() {
               {about.lede}
             </p>
             <p className="v2-about-credential">BCG RISE · Capstone Top 2 · Applied AI and Data Analytics</p>
-            <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Follow my work and study journey ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link></div>
+            <div className="v2-about-actions"><Link className="v2-btn v2-btn-accent" to="/evidence?grade=real">Inspect my work</Link><Link className="v2-btn v2-btn-ghost" to="/cinematic">Follow my work and study journey ↗</Link><Link className="v2-link" to="/contact">Discuss an opportunity</Link><a className="v2-link" href="#verifiable-intelligence">My engineering direction</a></div>
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
@@ -41,6 +42,7 @@ export default function AboutV2() {
           <Link className="v2-link" to="/evidence?grade=real">Inspect the operating evidence ↗</Link>
         </div>
       </section>
+      <VerifiableIntelligence personal />
       <section className="v2-band v2-section" aria-labelledby="about-band-title">
         <div className="v2-wrap v2-band-grid">
           <div>
