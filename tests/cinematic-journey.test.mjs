@@ -18,48 +18,19 @@ test('conversion paths preserve distinct existing contact intents',()=>{
  assert.equal(contexts[4].source,'The Sky Tablet');
 });
 
-test('cinematic player is opt-in, navigable, captioned and protected from shared heading colours',()=>{
+test('only the owner-approved film is presented with native controls and captions',()=>{
  const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
  const css=readFileSync(new URL('../src/pages/cinematic-showcase.css',import.meta.url),'utf8');
- assert.match(page,/\[playing,setPlaying\]=useState\(false\)/);
- for(const label of ['Play cinematic','Pause cinematic','Replay cinematic','Previous scene','Next scene','Read the scene transcript'])assert.ok(page.includes(label),label);
- assert.match(page,/clearTimeout\(timer\)/);
- assert.ok(page.includes('<CinematicPlayer />'));
- assert.ok(css.includes('.v2-root .cine-showcase :is(h1,h2,h3,h4){color:#f7f2e8}'));
- assert.match(css,/prefers-reduced-motion:reduce/);
-});
-
-test('premiere presents a locally served native film, captions and explicit visitor-controlled playback',()=>{
- const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
- assert.ok(page.indexOf('<Premiere />')<page.indexOf('<CinematicPlayer />'));
+ const manifest=JSON.parse(readFileSync(new URL('../src/data/approved-film.json',import.meta.url),'utf8'));
+ assert.equal(manifest.durationSeconds,132);
  assert.match(page,/controls playsInline preload="metadata"/);
- assert.doesNotMatch(page,/<div className="cine-premiere-cover">/);
- assert.doesNotMatch(page,/autoPlay/);
- assert.ok(page.includes("Open MP4 directly")&&page.includes("onPlaying=")&&page.includes("onError="));
- assert.match(page,/playsInline/);
- assert.ok(page.includes('authority-film-v2.mp4')&&page.includes('authority-film-v2.vtt'));
- assert.ok(page.includes('hls/master.m3u8')&&page.includes('application/vnd.apple.mpegurl'));
+ assert.doesNotMatch(page,/autoPlay|authority-film-v2|hls\/master|CinematicPlayer|39 seconds|34 seconds/);
+ assert.ok(page.includes('beyond-boundaries-live-evidence')&&page.includes('2:12'));
+ assert.ok(page.includes("type=\"video/mp4\"")&&page.includes("type=\"video/webm\"")&&page.includes('kind="captions"'));
  assert.ok(page.includes('video.play()')&&page.includes('videoRef.current?.pause()'));
  assert.ok(page.includes('Watch the film')&&page.includes('Pause film'));
- const media=readFileSync(new URL('../public/cinematic-assets/authority-film-v2.mp4',import.meta.url));
- assert.equal(media.toString('ascii',4,8),'ftyp');
- assert.ok(media.length>100000&&media.length<12*1024*1024);
- const vtt=readFileSync(new URL('../public/cinematic-assets/authority-film-v2.vtt',import.meta.url),'utf8');
- assert.match(vtt,/^WEBVTT/);assert.ok(vtt.includes('00:00:34.000'));
-});
-
-test('premiere attempts MP4 recovery once and removes media listeners on cleanup',()=>{
- const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
- assert.match(page,/if\(disposed\|\|usingMp4\)return/);
- assert.match(page,/if\(d\?\.fatal\)fallbackToMp4\(\)/);
- assert.ok(page.includes("video.addEventListener('error',handleMediaError)")&&page.includes("video.removeEventListener('error',handleMediaError)"));
- assert.ok(page.includes('video.src=mp4Url')&&page.includes('video.load()'));
-});
-
-test('HLS loads only on the non-native playback path and handles import failure',()=>{
- const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
- assert.ok(page.includes("import('hls.js')"));
- assert.doesNotMatch(page,/import Hls from/);
- assert.ok(page.includes("if(disposed||usingMp4)return;"));
- assert.ok(page.includes(".catch(()=>fallbackToMp4())"));
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ for(const asset of manifest.assets){assert.match(asset.sha256,/^[a-f0-9]{64}$/);assert.ok(asset.bytes>0)}
+ const vtt=readFileSync(new URL('../public/cinematic-assets/beyond-boundaries-live-evidence.vtt',import.meta.url),'utf8');
+ assert.match(vtt,/^WEBVTT/);assert.ok(vtt.includes('00:02:10.202'));
 });
