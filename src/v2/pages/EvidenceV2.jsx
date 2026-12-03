@@ -31,9 +31,9 @@ export default function EvidenceV2() {
 
   return (
     <>
-      <section className="v2-section" aria-labelledby="evidence-title">
+      <section className="v2-section v2-impact-editorial" aria-labelledby="evidence-title">
         <div className="v2-wrap">
-          <h1 id="evidence-title">{evidencePage.h1}</h1>
+          <p className="v2-kicker">Proof before promises</p><h1 id="evidence-title">{evidencePage.h1}</h1>
           <p className="v2-lede" style={{ marginTop: '24px', maxWidth: '62ch' }}>
             {evidencePage.lede}
           </p>
