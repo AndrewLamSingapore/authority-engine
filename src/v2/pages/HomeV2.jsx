@@ -5,6 +5,7 @@ import TalkSection from '../components/TalkSection';
 import ProfessionalDirection from '../components/ProfessionalDirection';
 import VelyquaFeature from '../components/VelyquaFeature';
 import RepositoryDirectory from '../components/RepositoryDirectory';
+import VerifiableIntelligence from '../components/VerifiableIntelligence';
 import { buildItems, home, homeEvidence } from '../data/content';
 import { scrollToTalk } from '../scroll-to-talk';
 import { frameworks } from '../data/frameworks';
@@ -56,7 +57,7 @@ export default function HomeV2() {
             <Link className="v2-btn v2-impact-secondary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · Original concept artwork · Inspectable evidence</p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · Original concept artwork · Inspectable evidence</p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -68,6 +69,7 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
+      <VerifiableIntelligence />
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
