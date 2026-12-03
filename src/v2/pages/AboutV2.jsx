@@ -10,7 +10,7 @@ import { about, credentials } from '../data/content';
 export default function AboutV2() {
   return (
     <>
-      <section className="v2-section" aria-labelledby="about-title">
+      <section className="v2-section v2-impact-editorial" aria-labelledby="about-title">
         <div className="v2-wrap v2-about-intro v2-about-refresh">
           <div>
             <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
