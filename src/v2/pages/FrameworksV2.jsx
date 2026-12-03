@@ -34,7 +34,7 @@ export default function FrameworksV2() {
 
   return (
     <>
-      <section className="v2-section v2-framework-intro">
+      <section className="v2-section v2-framework-intro v2-impact-editorial">
         <div className="v2-wrap">
           <p className="v2-kicker">A practical thinking toolkit</p>
           <h1>Better questions.<br />Better next moves.</h1>
