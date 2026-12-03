@@ -7,3 +7,31 @@
 
 /* The cinematic canvas is always dark, independent of the outer theme. */
 .cine-showcase h1,.cine-showcase h2,.cine-showcase h3,.cine-showcase h4 { color:#f7f2e8; }
+
+/* Isolate the permanently dark cinematic canvas from shared shell theme tokens. */
+.v2-root .cine-showcase{--ink:#f7f2e8;--ink2:#e2e4e5;color:#f7f2e8;color-scheme:dark}
+.v2-root .cine-showcase :is(h1,h2,h3,h4){color:#f7f2e8}
+.v2-root .cine-showcase .cine-hero::after{background:linear-gradient(0deg,#090d12 0%,rgba(9,13,18,.94) 35%,rgba(9,13,18,.63) 100%)}
+.cine-hero-copy h1{text-shadow:0 2px 12px #090d12}
+.cine-player{scroll-margin-top:6rem}
+.cine-film-frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;min-height:260px;border:1px solid #596b73;border-radius:18px;background:#0d151b;display:grid;place-items:center;margin-top:1.5rem}
+.cine-film-frame::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090d12 0%,#090d12d9 25%,#090d1220 75%)}
+.cine-film-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cine-film-brand{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:min(30%,180px);height:50%;object-fit:contain;z-index:-2}
+.cine-film-frame[data-playing=true] .cine-film-art{animation:cine-film-pan 6.5s linear both}
+@keyframes cine-film-pan{from{transform:scale(1)}to{transform:scale(1.08)}}
+.cine-film-caption{align-self:end;justify-self:start;width:100%;padding:clamp(16px,4vw,44px);background:linear-gradient(0deg,#090d12,#090d12c9 72%,transparent)}
+.cine-film-caption span{color:#f0d29b;font-weight:700;font-size:.85rem}
+.cine-film-caption h3{margin:.25em 0}
+.cine-film-caption p{margin:0}
+.cine-film-progress{display:flex;gap:6px;margin-top:12px}
+.cine-film-progress span{height:5px;flex:1;border-radius:5px;background:#596b73}
+.cine-film-progress span[data-current=true],.cine-film-progress span[data-complete=true]{background:#e5c38c}
+.cine-player button:disabled{opacity:.55;cursor:not-allowed}
+.cine-film-transcript{margin-top:1.5rem;color:#f7f2e8}
+.cine-film-transcript summary{cursor:pointer;min-height:44px;display:list-item;padding:.6rem 0}
+.cine-film-transcript summary:focus-visible{outline:3px solid #82e7f0;outline-offset:3px}
+.cine-film-transcript ol{padding-left:1.5rem;list-style:decimal}
+.cine-film-transcript li{margin:.5rem 0}
+@media(max-width:480px){.cine-film-frame{aspect-ratio:4/5;min-height:290px}.cine-player .cine-world-controls button{flex:1 1 120px}.cine-film-caption{padding:18px}}
+@media(prefers-reduced-motion:reduce){.cine-film-frame[data-playing=true] .cine-film-art{animation:none}}
