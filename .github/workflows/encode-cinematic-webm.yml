@@ -17,7 +17,7 @@ jobs:
         run: |
           command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
           cd public/cinematic-assets
-          ffmpeg -hide_banner -loglevel error -y -i authority-film-v2.mp4 -c:v libvpx-vp9 -b:v 0 -crf 30 -deadline good -cpu-used 4 -row-mt 1 -threads 4 -c:a libopus -b:a 96k authority-film-v2.webm
+          ffmpeg -hide_banner -loglevel error -y -i authority-film-v2.mp4 -c:v libvpx-vp9 -b:v 0 -crf 36 -deadline good -cpu-used 4 -row-mt 1 -threads 4 -c:a libopus -b:a 96k authority-film-v2.webm
           ffprobe -v error -show_entries stream=codec_name,width,height:format=duration,size -of json authority-film-v2.webm
           python3 -c 'import json,subprocess,pathlib; p=pathlib.Path("authority-film-v2.webm"); j=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-show_format","-of","json",str(p)])); assert abs(float(j["format"]["duration"])-34)<.2; assert {s["codec_name"] for s in j["streams"]}=={"vp9","opus"}; assert p.stat().st_size<12000000'
       - name: Commit verified browser fallback

@@ -65,6 +65,7 @@ function Premiere(){
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
    <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}}>
+    <source src={root+'hls/master.m3u8'} type="application/vnd.apple.mpegurl" />
     <source src={root+'authority-film-v2.mp4'} type="video/mp4" />
     <source src={root+'authority-film-v2.webm'} type="video/webm" />
     <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>

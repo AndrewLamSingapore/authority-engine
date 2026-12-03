@@ -38,6 +38,7 @@ test('premiere presents a locally served native film, captions and explicit visi
  assert.ok(page.includes("Open MP4 directly")&&page.includes("onPlaying=")&&page.includes("onError="));
  assert.match(page,/playsInline/);
  assert.ok(page.includes('authority-film-v2.mp4')&&page.includes('authority-film-v2.vtt'));
+ assert.ok(page.includes('hls/master.m3u8')&&page.includes('application/vnd.apple.mpegurl'));
  assert.ok(page.includes('video.play()')&&page.includes('videoRef.current?.pause()'));
  assert.ok(page.includes('Watch the film')&&page.includes('Pause film'));
  const media=readFileSync(new URL('../public/cinematic-assets/authority-film-v2.mp4',import.meta.url));
