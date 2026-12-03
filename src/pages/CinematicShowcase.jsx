@@ -56,6 +56,7 @@ function Premiere(){
   const mp4Url=root+'authority-film-v2.mp4';
   let hls=null;
   let usingMp4=false;
+  let usingWebm=false;
   let disposed=false;
   function fallbackToMp4(){
    if(disposed||usingMp4)return;
@@ -69,7 +70,11 @@ function Premiere(){
   }
   function handleMediaError(){
    if(!usingMp4)fallbackToMp4();
-   else setError(true);
+   else if(!usingWebm){
+    usingWebm=true;
+    video.src=root+'authority-film-v2.webm';
+    video.load();
+   } else setError(true);
   }
   video.addEventListener('error',handleMediaError);
   if(video.canPlayType('application/vnd.apple.mpegurl')){

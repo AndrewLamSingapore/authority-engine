@@ -6,7 +6,6 @@ permissions:
   contents: read
 jobs:
   visual:
-    if: startsWith(github.head_ref, 'feat/public-value-') || github.head_ref == 'feat/cinematic-public-impact-20261203'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -78,7 +77,7 @@ jobs:
                       except Exception:
                         print("MEDIA_DIAGNOSTIC",await video.evaluate("v=>({src:v.currentSrc,ready:v.readyState,network:v.networkState,error:v.error?.message,paused:v.paused,mp4:v.canPlayType(\'video/mp4\'),webm:v.canPlayType(\'video/webm\')})"),flush=True)
                         raise
-                      await page.get_by_role('button',name='Close film').click()
+                      await page.get_by_role('button',name='Pause film').click()
                       assert await video.evaluate('(v)=>v.paused')
                     print('PASS',path,width,theme,flush=True)
                   await context.close()
