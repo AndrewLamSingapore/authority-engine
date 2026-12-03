@@ -78,13 +78,15 @@ jobs:
                       video=page.locator('.cine-premiere-video')
                       await expect(video).to_be_visible()
                       assert await video.locator('source').count()==2
-                      assert 'beyond-boundaries-live-evidence' in (await video.locator('source').first.get_attribute('src'))
+                      assert (await video.locator('source').first.get_attribute('src')).endswith('beyond-boundaries-live-evidence-mobile.mp4')
+                      await expect(page.get_by_role('link',name='Full HD MP4 (14.4 MB)')).to_be_visible()
                       assert await page.locator('video').count()==1
                       try:
                         await page.wait_for_function("() => {const v=document.querySelector('.cine-premiere-video');return v && v.currentTime>6 && !v.paused && v.videoWidth>0 && Math.abs(v.duration-132)<0.2}",timeout=25000)
                       except Exception:
                         print("MEDIA_DIAGNOSTIC",await video.evaluate("v=>({src:v.currentSrc,ready:v.readyState,network:v.networkState,error:v.error?.message,paused:v.paused,mp4:v.canPlayType(\'video/mp4\'),webm:v.canPlayType(\'video/webm\')})"),flush=True)
                         raise
+                      assert await video.evaluate("v=>!v.muted && (v.currentSrc.endsWith('-mobile.mp4') || (v.currentSrc.endsWith('.webm') && !v.canPlayType('video/mp4; codecs=\"avc1.42E01F, mp4a.40.2\"')))")
                       await page.get_by_role('button',name='Pause film').click()
                       assert await video.evaluate('(v)=>v.paused')
                     print('PASS',engine,path,width,theme,flush=True)
