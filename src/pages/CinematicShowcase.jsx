@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
-import Hls from 'hls.js';
 import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
@@ -79,13 +78,15 @@ function Premiere(){
   video.addEventListener('error',handleMediaError);
   if(video.canPlayType('application/vnd.apple.mpegurl')){
    video.src=hlsUrl;
-  } else if(Hls.isSupported()){
-   hls=new Hls({capLevelToPlayerSize:true});
-   hls.on(Hls.Events.ERROR,(_e,d)=>{if(d?.fatal)fallbackToMp4();});
-   hls.loadSource(hlsUrl);
-   hls.attachMedia(video);
   } else {
-   fallbackToMp4();
+   import('hls.js').then(({default:Hls})=>{
+    if(disposed||usingMp4)return;
+    if(!Hls.isSupported()){fallbackToMp4();return;}
+    hls=new Hls({capLevelToPlayerSize:true});
+    hls.on(Hls.Events.ERROR,(_e,d)=>{if(d?.fatal)fallbackToMp4();});
+    hls.loadSource(hlsUrl);
+    hls.attachMedia(video);
+   }).catch(()=>fallbackToMp4());
   }
   return ()=>{
    disposed=true;
