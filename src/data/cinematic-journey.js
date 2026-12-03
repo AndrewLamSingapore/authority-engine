@@ -75,9 +75,9 @@ export const chapters = [
     "id": "cloud",
     "name": "Cloud engineering",
     "title": "Learn it. Build it. Test it.",
-    "copy": "Ongoing Cloud Support & DevOps study through Generation Singapore in partnership with Temasek Polytechnic connects Linux, Python, Azure and automation to practical projects: Flask and SQLite coursework, Genesis HTTP services, container tests, database recovery and infrastructure design.",
-    "status": "Training ongoing · Cloud Support & DevOps",
-    "boundary": "Docker and Bicep compilation passed Genesis candidate CI; learning exercises are not cloud certification, Azure deployment or independent operational acceptance.",
+    "copy": "Ongoing Cloud Support & DevOps study through Generation Singapore in partnership with Temasek Polytechnic connects Linux, Python, Azure and automation to practical projects: Flask and SQLite coursework, Genesis HTTP services, container tests, database recovery and infrastructure design. Mini Project B was submitted on 3 December 2026 after a PythonAnywhere upgrade with hashed user accounts, authenticated comment posting and preserved Part A records.",
+    "status": "Training ongoing · Mini Project B submitted 3 December 2026",
+    "boundary": "Docker and Bicep compilation passed Genesis candidate CI; learning exercises are not cloud certification, Azure deployment or independent operational acceptance. Coursework grading and lecturer acceptance of SQLite remain pending.",
     "art": null,
     "alt": null,
     "links": [
@@ -91,8 +91,10 @@ export const chapters = [
       ],
       [
         "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
-        "Flask coursework"
-      ]
+        "Flask coursework source"
+      ],
+      ["https://lamportfolio.pythonanywhere.com/", "Visit deployed coursework"],
+      ["https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions/runs/47010960505", "Inspect regression and Docker CI"]
     ],
     "bridge": "These skills support a portfolio of practical and exploratory products."
   },
