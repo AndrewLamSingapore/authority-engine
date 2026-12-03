@@ -12,7 +12,7 @@ ctx.fillStyle = '#0B1A25';
 ctx.fillRect(0, 0, width, height);
 
 // Accent Border Top
-ctx.fillStyle = '#C2432B';
+ctx.fillStyle = '#D6B57A';
 ctx.fillRect(0, 0, width, 8);
 
 ctx.strokeStyle = '#243947';
@@ -47,11 +47,11 @@ for (const [x, y, containerWidth, color, label] of containers) {
 }
 ctx.fillStyle = '#EEF1EF';
 ctx.font = 'bold 24px sans-serif';
-ctx.fillText('Career evidence + VELYQUA', 72, 536);
+ctx.fillText('Inspect the work. Discuss an opportunity.', 72, 536);
 ctx.fillStyle = '#AFC0C8';
 ctx.font = '19px sans-serif';
 ctx.fillText('authority-engine-app.vercel.app', 72, 575);
-ctx.fillStyle = '#C2432B';
+ctx.fillStyle = '#D6B57A';
 ctx.fillRect(1048, 515, 80, 64);
 ctx.strokeStyle = '#FFFFFF';
 ctx.lineWidth = 4;
