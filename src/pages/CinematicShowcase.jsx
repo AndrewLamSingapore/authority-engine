@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
+import Hls from 'hls.js';
 import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
@@ -48,6 +49,23 @@ function CinematicPlayer(){
 function Premiere(){
  const videoRef=useRef(null);
  const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
+ useEffect(()=>{
+  const video=videoRef.current;
+  if(!video)return;
+  const hlsUrl=root+'hls/master.m3u8';
+  const mp4Url=root+'authority-film-v2.mp4';
+  if(video.canPlayType('application/vnd.apple.mpegurl')){
+   video.src=hlsUrl;
+  } else if(Hls.isSupported()){
+   const hls=new Hls({capLevelToPlayerSize:true});
+   hls.loadSource(hlsUrl);
+   hls.attachMedia(video);
+   hls.on(Hls.Events.ERROR,(_e,d)=>{ if(d&&d.fatal){ setError(true); } });
+   return ()=>{ hls.destroy(); };
+  } else {
+   video.src=mp4Url;
+  }
+ },[]);
  function watch(){
   const video=videoRef.current;
   if(!video)return;
@@ -65,8 +83,6 @@ function Premiere(){
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
    <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}}>
-    <source src={root+'authority-film-v2.mp4'} type="video/mp4" />
-    <source src={root+'authority-film-v2.webm'} type="video/webm" />
     <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>
    </video>
   </div>
