@@ -242,3 +242,6 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-about-metrics dd { margin:8px 0 0; font-size:.87rem; }
 @media(max-width:900px) { .v2-about-refresh { gap:24px; } .v2-about-refresh .v2-about-portrait { grid-row:1; max-width:144px; justify-self:start; } .v2-about-refresh .v2-about-portrait figcaption { font-size:.7rem; margin-top:8px; } }
 @media(max-width:600px) { .v2-root .v2-about-refresh h1 { font-size:clamp(2.05rem,8vw,2.7rem); } .v2-about-refresh .v2-about-portrait { max-width:112px; } .v2-about-refresh .v2-about-portrait figcaption { display:none; } .v2-about-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; } .v2-about-metrics > div:last-child { grid-column:1/-1; } }
+
+/* Use the band foreground rather than the light-page accent. */
+.v2-about-proof .v2-kicker { color:inherit; }
