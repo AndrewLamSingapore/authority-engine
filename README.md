@@ -20,6 +20,8 @@
 
 ## Cinematic experiences
 
+The owner-approved **Beyond Boundaries — Live Evidence Edition** is 132 seconds. The previous 34-second film and timed illustrated player are superseded. The build verifies exact approved media checksums; publication and playback require release verification. The film includes concept footage, recorded public interfaces and synthetic narration.
+
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
 ## Start here
@@ -32,7 +34,7 @@
 
 [Report a bug](https://github.com/AndrewLamSingapore/authority-engine/issues) · [Ask a question](https://github.com/AndrewLamSingapore/authority-engine/discussions) · [Wiki](https://github.com/AndrewLamSingapore/authority-engine/wiki)
 
-[Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-work) · [About Andrew](https://authority-engine-app.vercel.app/about)
+[Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-projects) · [About Andrew](https://authority-engine-app.vercel.app/about)
 
 ## Connected work
 
