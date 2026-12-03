@@ -28,3 +28,17 @@ test('public trust centre exposes dated revision-specific evidence rather than l
   assert.match(read('src/v2/pages/AboutV2.jsx'),/<PublicTrustCentre \/>/);
   for(const path of ['src/v2/pages/HomeV2.jsx','src/pages/CinematicShowcase.jsx'])assert.match(read(path),/\/about#trust/);
 });
+
+test('public browser acceptance is a bounded dated receipt with eight destinations', async()=>{
+  const {publicAcceptance:a}=await import('../src/v2/data/public-acceptance.js');
+  assert.equal(a.passed,137); assert.equal(a.total,137);
+  assert.equal(a.rows.length,8);
+  assert.equal(a.rows.reduce((sum,r)=>sum+r[4],0),a.total);
+  assert.equal(a.rows.filter(r=>r[3]===null).length,1);
+  assert.ok(a.rows.every(r=>r[2].startsWith('https://')&&(r[3]===null||/^[a-f0-9]{40}$/.test(r[3]))));
+  assert.match(a.auditRun,/47033894032\/attempts\/2$/);
+  assert.match(a.boundary,/not an exhaustive test/);
+  assert.match(a.boundary,/predates publication/);
+  assert.match(a.scope,/intercepted/);
+  assert.match(read('src/v2/components/PublicTrustCentre.jsx'),/id="public-acceptance"/);
+});
