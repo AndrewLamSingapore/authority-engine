@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { receipts, reviewedOn, principles } from '../data/public-trust.js';
+import { publicAcceptance } from '../data/public-acceptance.js';
 
 export default function PublicTrustCentre() {
   return <section className="v2-section" id="trust" aria-labelledby="public-trust-title">
@@ -11,6 +12,18 @@ export default function PublicTrustCentre() {
       <dl className="v2-defs">
         {principles.map(([title,copy,to,label])=><div key={title}><dt>{title}</dt><dd><p className="v2-prose">{copy}</p><Link className="v2-link" to={to}>{label}</Link></dd></div>)}
       </dl>
+      <section id="public-acceptance" aria-labelledby="acceptance-title">
+        <h3 id="acceptance-title">Independent public browser acceptance</h3>
+        <p className="v2-lede">{publicAcceptance.passed}/{publicAcceptance.total} checks passed · {publicAcceptance.observedOn}</p>
+        <p className="v2-prose">{publicAcceptance.browser}</p>
+        <p className="v2-note">{publicAcceptance.scope}</p>
+        <dl className="v2-defs">
+          {publicAcceptance.rows.map(([name,slug,url,revision,count])=><div key={slug}><dt>{name} — {count}/{count}</dt><dd><a className="v2-link" href={url}>Public destination</a>{revision&&<> · <a className="v2-link" href={'https://github.com/AndrewLamSingapore/'+slug+'/commit/'+revision}>Observed revision <code>{revision.slice(0,7)}</code></a></>}{!revision&&<p className="v2-note">Hosting revision not independently established.</p>}</dd></div>)}
+        </dl>
+        <p className="v2-prose">{publicAcceptance.correction}</p>
+        <p className="v2-note">{publicAcceptance.revisionNote} {publicAcceptance.boundary}</p>
+        <p><a className="v2-link" href={publicAcceptance.auditRun}>Inspect successful audit</a> · <a className="v2-link" href={publicAcceptance.auditSource}>Reproduce the audit</a> · <a className="v2-link" href={publicAcceptance.job}>Inspect job log</a></p>
+      </section>
       <h3>Reviewed engineering evidence</h3>
       <p className="v2-note">Dated snapshot: {reviewedOn}. These are specific historical CI receipts, not a live status dashboard. Check each owning repository for subsequent changes.</p>
       <div className="v2-repository-list">
