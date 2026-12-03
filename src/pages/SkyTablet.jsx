@@ -9,6 +9,7 @@ export default function SkyTablet(){
  return <div className="min-h-screen bg-[#050807] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8">
   <div className="max-w-6xl mx-auto">
    <Link to="/" className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/>Back to Authority Engine</Link>
+   <figure className="mt-8 overflow-hidden rounded-3xl border border-white/15"><img src="/cinematic-assets/sky.webp" alt="Artistic interpretation of an ancient sky and Mesopotamian architecture" className="w-full aspect-[21/9] object-cover" decoding="async"/><figcaption className="px-5 py-3 text-sm text-slate-300">Genesis · Interpretive artwork, not a historical reconstruction.</figcaption></figure>
    <div className="mt-10 grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-start">
     <div>
      <div className="eyebrow">PROJECT GENESIS · RESEARCH & EDUCATION</div>

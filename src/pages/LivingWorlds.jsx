@@ -26,6 +26,7 @@ export default function LivingWorlds() {
         guest access stays with your browser. Living Worlds is independently deployed and owns its game authority.
       </p>
 
+      <figure className="mt-10 overflow-hidden rounded-3xl border border-white/15"><img src="/cinematic-assets/ashen.webp" alt="Illustrated fantasy adventurers in the world of the Ashen Gate" className="w-full aspect-video object-cover" decoding="async"/><figcaption className="px-5 py-3 text-sm text-slate-300">The Ashen Gate · Concept illustration, not gameplay footage.</figcaption></figure>
       <div className="mt-10 grid md:grid-cols-3 gap-5">
         {boundaries.map(([heading, description]) => <article key={heading} className="p-6 rounded-2xl border border-white/10 bg-white/[.03]">
           <h2 className="font-bold text-white">{heading}</h2>

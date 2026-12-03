@@ -8,11 +8,9 @@ import EcosystemLinks from '../../components/EcosystemLinks';
 
 const navItems = [
   { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Cinematic', to: '/cinematic' },
+  { label: 'Film', to: '/cinematic' },
   { label: 'Evidence', to: '/evidence' },
-  { label: 'Frameworks', to: '/frameworks' },
-  { label: 'Insights', to: '/insights' },
+  { label: 'About', to: '/about' },
 ];
 
 function ContainerEndMark() {
@@ -58,7 +56,7 @@ function V2Header({ theme, onToggle, legacy }) {
       <div className="v2-wrap v2-header-inner">
         <Link className="v2-brand" to="/" onClick={closeMenu}>
           <ContainerEndMark />
-          <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">Operations intelligence + Applied AI</span></span>
+          <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">Experience · Intelligence · Exploration</span></span>
         </Link>
         <nav id="site-navigation" className="v2-nav" aria-label="Primary" data-open={menuOpen} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
           <ul>
@@ -100,7 +98,7 @@ function V2Footer() {
     <footer className="v2-footer">
       <div className="v2-wrap">
         {pathname !== '/contact' && <div className="v2-footer-invitation">
-          <div><p className="v2-kicker">Start a useful conversation</p><h2>Discuss a role or a practical problem.</h2></div>
+          <div><p className="v2-kicker">Start a useful conversation</p><h2>What would you like to make possible?</h2></div>
           <Link className="v2-btn v2-btn-accent" to="/contact">Connect with Andrew </Link>
         </div>}
         <div className="v2-footer-grid">
@@ -122,7 +120,7 @@ function V2Footer() {
                   GitHub
                 </a>
               </li>
-              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/contact">Contact</Link></li><li><Link to="/frameworks">Decision frameworks</Link></li><li><Link to="/insights">Insights</Link></li>
               <li><Link to="/#repositories">All repository profiles</Link></li>
             </ul>
           </div>
