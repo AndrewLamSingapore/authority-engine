@@ -1,0 +1,34 @@
+name: Render public cinematic film V2
+on:
+  push:
+    branches: ['feat/cinematic-public-impact-20261203']
+    paths: ['.github/workflows/render-cinematic-v2.yml','scripts/render-authority-film.py']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: feat/cinematic-public-impact-20261203
+      - name: Fetch pinned existing portfolio media
+        run: |
+          mkdir -p /tmp/authority-media
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/AndrewLamSingapore/velyqua-website/2ad6a5b5a029f4e3d728af86b286b34efb4d7672/assets/cinematic/aquascape.webp -o /tmp/authority-media/aquascape.webp
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/AndrewLamSingapore/sky-tablet/2e74090ba6d6942dc3223d8c11526192ad3dea83/assets/films/ishtar-gate.mp4 -o /tmp/authority-media/ishtar-gate.mp4
+          cd /tmp/authority-media
+          echo '6e660ab15c39609aa9f9ade3ce14d2774bea1eb90b450bcc0da433b5307e4377  aquascape.webp' | sha256sum -c -
+          echo '613890b5c10f9081c83eee2a8d9c4ac5da6afcb62df7c0988e5afd62cf5ad7f9  ishtar-gate.mp4' | sha256sum -c -
+      - name: Render and inspect local trailer
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core)
+          python3 scripts/render-authority-film.py /tmp/authority-media
+      - name: Commit verified film to feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cinematic-assets/authority-film-v2.mp4 public/cinematic-assets/authority-film-v2.vtt
+          git commit -m 'Render verified portfolio film and timed captions' || git diff --cached --quiet
+          git push origin HEAD:feat/cinematic-public-impact-20261203
