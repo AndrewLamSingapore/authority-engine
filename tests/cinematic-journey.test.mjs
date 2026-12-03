@@ -55,3 +55,11 @@ test('premiere attempts MP4 recovery once and removes media listeners on cleanup
  assert.ok(page.includes("video.addEventListener('error',handleMediaError)")&&page.includes("video.removeEventListener('error',handleMediaError)"));
  assert.ok(page.includes('video.src=mp4Url')&&page.includes('video.load()'));
 });
+
+test('HLS loads only on the non-native playback path and handles import failure',()=>{
+ const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
+ assert.ok(page.includes("import('hls.js')"));
+ assert.doesNotMatch(page,/import Hls from/);
+ assert.ok(page.includes("if(disposed||usingMp4)return;"));
+ assert.ok(page.includes(".catch(()=>fallbackToMp4())"));
+});
