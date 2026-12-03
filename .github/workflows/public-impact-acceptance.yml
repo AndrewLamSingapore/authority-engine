@@ -1,0 +1,74 @@
+name: Public impact browser acceptance
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  visual:
+    if: github.head_ref == 'feat/cinematic-public-impact-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: npm run build
+      - name: Install browser and accessibility tools
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          npm install --prefix /tmp/qa-axe --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+      - name: Validate public routes and film locally
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
+          python - <<'PY'
+          import asyncio, json
+          from pathlib import Path
+          from playwright.async_api import async_playwright, expect
+          ORIGIN='http://127.0.0.1:4173'
+          AXE=Path('/tmp/qa-axe/node_modules/axe-core/axe.min.js').read_text()
+          async def main():
+            async with async_playwright() as p:
+              browser=await p.chromium.launch()
+              for width in [390,1440]:
+                for theme in ['light','dark']:
+                  context=await browser.new_context(viewport={'width':width,'height':900},color_scheme=theme,reduced_motion='reduce',service_workers='block')
+                  async def safe(route):
+                    req=route.request
+                    if not req.url.startswith(ORIGIN+'/') or req.method not in ('GET','HEAD','OPTIONS') or '/api/' in req.url: await route.abort()
+                    else: await route.continue_()
+                  await context.route('**/*',safe)
+                  page=await context.new_page()
+                  await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
+                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet']:
+                    await page.goto(ORIGIN+path,wait_until='domcontentloaded')
+                    await page.locator('main h1').first.wait_for()
+                    await page.wait_for_timeout(400)
+                    dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
+                    assert max(dims)<=width+1, (path,width,theme,dims)
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks']:
+                      await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
+                      violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
+                      assert not violations, (path,width,theme,violations)
+                    if path=='/':
+                      await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
+                      assert await page.locator('.v2-impact-project-art img').count()==5
+                      await page.locator('#builds').scroll_into_view_if_needed()
+                      await page.wait_for_timeout(800)
+                      assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                    if path=='/cinematic':
+                      await page.get_by_role('button',name='Watch the film',exact=False).click()
+                      video=page.locator('.cine-premiere-video')
+                      await expect(video).to_be_visible()
+                      await page.wait_for_function("() => {const v=document.querySelector('.cine-premiere-video');return v && v.currentTime>0.5 && !v.paused && v.videoWidth>0}",timeout=15000)
+                      await page.get_by_role('button',name='Close film').click()
+                      assert await video.evaluate('(v)=>v.paused')
+                    print('PASS',path,width,theme,flush=True)
+                  await context.close()
+              await browser.close()
+          asyncio.run(main())
+          PY
