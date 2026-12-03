@@ -323,3 +323,11 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 /* Explicit link foreground for WebKit and both public themes. */
 .v2-root .v2-value-paths>article .v2-link,.v2-root .v2-value-trust .v2-link{color:var(--ink);text-decoration-color:currentColor}
 .v2-root .v2-value-paths>article .v2-link:visited,.v2-root .v2-value-trust .v2-link:visited{color:var(--ink)}
+
+/* Explicit opaque reading surfaces prevent transparent ancestry and browser link defaults. */
+.v2-root #v2-main > .v2-section:not(.v2-band):not(.v2-impact-hero){background-color:var(--bg);color:var(--ink)}
+.v2-root #v2-main > .v2-section:not(.v2-band) .v2-project-card{background-color:var(--surface);color:var(--ink)}
+.v2-root .v2-project-card .v2-link,.v2-root .v2-repository-entry .v2-link,.v2-root .v2-framework-preview .v2-link,.v2-root .v2-framework-teaser>span:last-child{color:var(--ink);text-decoration-color:currentColor}
+.v2-root .v2-repository-entry{background-color:var(--bg);color:var(--ink)}
+.v2-root .v2-repository-entry .v2-prose,.v2-root .v2-repository-entry summary{color:var(--ink2)}
+.v2-root .v2-repository-entry details{background-color:var(--bg)}

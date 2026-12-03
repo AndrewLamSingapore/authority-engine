@@ -51,12 +51,13 @@ jobs:
                   for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
-                    await page.wait_for_timeout(400)
+                    await page.wait_for_timeout(700)
+                    await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
                     if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
-                      violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
+                      violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))""")
                       assert not violations, (path,width,theme,violations)
                     if path=='/':
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
