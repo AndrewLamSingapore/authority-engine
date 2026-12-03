@@ -78,7 +78,7 @@ export default function HomeV2() {
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">

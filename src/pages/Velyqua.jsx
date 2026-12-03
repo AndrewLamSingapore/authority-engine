@@ -113,6 +113,7 @@ export default function Velyqua() {
         <section className="mt-16" aria-labelledby="velyqua-validation-title">
           <div className="eyebrow">From prototype to a measurable pilot</div>
           <h2 id="velyqua-validation-title" className="mt-4 text-3xl sm:text-4xl font-bold">Build the evidence for the next step.</h2>
+          <p className="mt-4 text-slate-300">A proposed 28-day manual-record pilot separates usability, data quality and keeper feedback from unvalidated sensor or predictive-AI claims. <a href="/velyqua-pilot-protocol.html" className="font-semibold text-emerald-300 underline">Read the pilot protocol and acceptance metrics</a>.</p>
           <p className="mt-5 max-w-3xl text-slate-300">The goal is to discover whether AI-assisted monitoring improves a useful operational outcome. Customer interviews and a bounded pilot should guide investment and product scope.</p>
           <ol className="mt-8 grid md:grid-cols-2 gap-4">
             {[

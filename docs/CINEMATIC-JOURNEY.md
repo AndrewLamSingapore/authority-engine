@@ -27,3 +27,5 @@ Owner reported slow/unplayable full-HD MP4 on iPhone, then confirmed streaming o
 
 ## Professional positioning and adaptive delivery
 The homepage leads with operations intelligence and applied AI, while describing Industrial AI as the developing focus rather than an established credential. The professional brief is a primary action. Retain the exact owner-confirmed MP4 as default. Optional native HLS provides 360p, 540p and 720p versions of the same approved edit, normalized dual-channel audio and synchronized four-second segments. Non-HLS browsers retain MP4; no JavaScript HLS dependency or autoplay. A hash-pinned archive is validated before extracting only expected regular files. Physical iPhone adaptive playback and subjective production quality still require acceptance.
+
+See [public impact remediation and remaining acceptance](PUBLIC-IMPACT-REMEDIATION-20261203.md).

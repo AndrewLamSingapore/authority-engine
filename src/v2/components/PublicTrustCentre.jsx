@@ -24,7 +24,7 @@ export default function PublicTrustCentre() {
         <p className="v2-note">{publicAcceptance.revisionNote} {publicAcceptance.boundary}</p>
         <p><a className="v2-link" href={publicAcceptance.auditRun}>Inspect successful audit</a> · <a className="v2-link" href={publicAcceptance.auditSource}>Reproduce the audit</a> · <a className="v2-link" href={publicAcceptance.job}>Inspect job log</a></p>
       </section>
-      <h3>Reviewed engineering evidence</h3>
+      <h3>Outcome and reference verification</h3><p className="v2-prose">Customer references and measured improvements require their own authorized records. <a className="v2-link" href="/reference-and-outcome-policy.html">Read the publication and verification policy</a>.</p><h3>Reviewed engineering evidence</h3>
       <p className="v2-note">Dated snapshot: {reviewedOn}. These are specific historical CI receipts, not a live status dashboard. Check each owning repository for subsequent changes.</p>
       <div className="v2-repository-list">
         {receipts.map(r=>{
