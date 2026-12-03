@@ -47,33 +47,33 @@ function CinematicPlayer(){
 }
 function Premiere(){
  const videoRef=useRef(null);
- const [opened,setOpened]=useState(false),[error,setError]=useState(false);
+ const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
  function watch(){
-  setOpened(true);setError(false);
   const video=videoRef.current;
-  if(video){video.muted=false;video.play().catch(()=>setError(true));}
+  if(!video)return;
+  setError(false);
+  video.muted=false;
+  video.play().catch(()=>setError(true));
  }
- function close(){videoRef.current?.pause();setOpened(false);}
- return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={opened}>
-  <div className="cine-premiere-stage">
-   <video ref={videoRef} className="cine-premiere-video" poster={root+'portal.webp'} controls={opened} playsInline preload="none" aria-label="From experience to possibility — portfolio film" onError={()=>setError(true)}>
-    <source src={root+'authority-film-v2.mp4'} type={'video/mp4; codecs="avc1.64001f, mp4a.40.2"'} />
-    <source src={root+'authority-film-v2.webm'} type={'video/webm; codecs="vp9, opus"'} />
+ function close(){videoRef.current?.pause();}
+ return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={true}>
+  <div className="cine-premiere-under">
+   <p className="cine-kicker">Andrew Lam · Singapore & China</p>
+   <h1 id="cine-premiere-title">From experience to possibility.</h1>
+   <p>Portfolio film · 34 seconds · Conceptual imagery and interpretive footage</p>
+   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>0:34</small></button><a href={root+'authority-film-v2.mp4'}>Open MP4 directly</a></div>
+  </div>
+  <div className="cine-premiere-stage" style={{paddingTop:0}}>
+   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}}>
+    <source src={root+'authority-film-v2.mp4'} type="video/mp4" />
+    <source src={root+'authority-film-v2.webm'} type="video/webm" />
     <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>
    </video>
-   {!opened&&<div className="cine-premiere-cover">
-    <img src={root+'portal.webp'} alt="" width="1600" height="900" fetchPriority="high"/>
-    <div className="cine-premiere-content">
-     <p className="cine-kicker">Andrew Lam · Singapore & China</p>
-     <h1 id="cine-premiere-title">From experience<br/>to possibility.</h1>
-     <p>20+ years in operations. A new chapter in applied AI, analytics and cloud engineering.</p>
-     <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={watch}><span aria-hidden="true">▶</span> Watch the film <small>0:34</small></button><a href="#cine-projects">Explore the work ↓</a></div>
-     <p className="cine-premiere-note">Original portfolio artwork · Conceptual scenes · Sound on selection</p>
-    </div>
-   </div>}
-   {opened&&<div className="cine-premiere-dismiss"><button type="button" onClick={close}>Close film</button></div>}
   </div>
-  {opened&&<div className="cine-premiere-under"><h1 id="cine-premiere-title">From experience to possibility.</h1><p>Portfolio film · 34 seconds · Conceptual imagery and interpretive footage</p>{error&&<p role="status">Playback could not start. Use the video controls to retry or <a href="#cine-film">explore the illustrated scenes</a>.</p>}<a href="#cine-projects">Explore the work ↓</a></div>}
+  <div className="cine-premiere-under">
+   {error&&<p role="status">Playback could not start. Try the direct MP4 link or <a href="#cine-film">explore the illustrated scenes</a>.</p>}
+   <a href="#cine-film">Explore the illustrated scenes</a>{' · '}<a href="#cine-projects">Explore the work ↓</a>
+  </div>
   <div className="cine-premiere-strip"><span>Operations & experience</span><span>Applied AI & analytics</span><span>Cloud engineering</span><span>Research & curiosity</span></div>
  </section>;
 }
