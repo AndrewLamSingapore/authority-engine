@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
@@ -30,7 +30,7 @@ function CinematicPlayer(){
  return <section className="cine-section cine-player" id="cine-film" aria-labelledby="cine-film-title">
   <p className="cine-kicker">Six scenes · 39 seconds · illustrated motion story</p>
   <h2 id="cine-film-title">Explore the scenes.</h2>
-  <p>A silent, interactive alternative to the film. Choose a chapter at your own pace. Illustrations and official symbols, not product footage.</p>
+  <p>A separate silent, interactive illustrated story. Choose a chapter at your own pace. Illustrations and official symbols, not product footage.</p>
   <div className="cine-film-frame" data-playing={playing}>
    <img key={scene.art+'-'+index} className={scene.brand?'cine-film-brand':'cine-film-art'} src={root+scene.art} alt="" decoding="async"/>
    <div className="cine-film-caption" aria-live={playing?'off':'polite'}><span>Scene {index+1} of {filmScenes.length}</span><h3>{scene.title}</h3><p>{scene.caption}</p></div>
@@ -38,7 +38,7 @@ function CinematicPlayer(){
   <div className="cine-film-progress" aria-hidden="true">{filmScenes.map((s,i)=><span key={s.title} data-current={i===index} data-complete={i<index}/>)}</div>
   <div className="cine-world-controls" role="group" aria-label="Cinematic playback">
    <button type="button" onClick={()=>select(Math.max(0,index-1))} disabled={index===0}>Previous scene</button>
-   <button type="button" onClick={()=>playing?setPlaying(false):start()}>{playing?'Pause cinematic':index===filmScenes.length-1?'Replay cinematic':'Play cinematic'}</button>
+   <button type="button" onClick={()=>playing?setPlaying(false):start()}>{playing?'Pause illustrated story':index===filmScenes.length-1?'Replay illustrated story':'Play illustrated story'}</button>
    <button type="button" onClick={()=>select(Math.min(filmScenes.length-1,index+1))} disabled={index===filmScenes.length-1}>Next scene</button>
   </div>
   <div className="cine-world-controls" role="group" aria-label="Choose a cinematic scene">{filmScenes.map((s,i)=><button key={s.title} type="button" aria-pressed={index===i} onClick={()=>select(i)}>{i+1}. {s.title}</button>)}</div>
@@ -46,79 +46,13 @@ function CinematicPlayer(){
  </section>;
 }
 function Premiere(){
- const videoRef=useRef(null);
- const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
- useEffect(()=>{
-  const video=videoRef.current;
-  if(!video)return;
-  const hlsUrl=root+'hls/master.m3u8';
-  const mp4Url=root+'authority-film-v2.mp4';
-  let hls=null;
-  let usingMp4=false;
-  let usingWebm=false;
-  let disposed=false;
-  function fallbackToMp4(){
-   if(disposed||usingMp4)return;
-   usingMp4=true;
-   const resume=!video.paused;
-   if(hls){hls.destroy();hls=null;}
-   setError(false);
-   video.src=mp4Url;
-   video.load();
-   if(resume)video.play().catch(()=>setError(true));
-  }
-  function handleMediaError(){
-   if(!usingMp4)fallbackToMp4();
-   else if(!usingWebm){
-    usingWebm=true;
-    video.src=root+'authority-film-v2.webm';
-    video.load();
-   } else setError(true);
-  }
-  video.addEventListener('error',handleMediaError);
-  if(video.canPlayType('application/vnd.apple.mpegurl')){
-   video.src=hlsUrl;
-  } else {
-   import('hls.js').then(({default:Hls})=>{
-    if(disposed||usingMp4)return;
-    if(!Hls.isSupported()){fallbackToMp4();return;}
-    hls=new Hls({capLevelToPlayerSize:true});
-    hls.on(Hls.Events.ERROR,(_e,d)=>{if(d?.fatal)fallbackToMp4();});
-    hls.loadSource(hlsUrl);
-    hls.attachMedia(video);
-   }).catch(()=>fallbackToMp4());
-  }
-  return ()=>{
-   disposed=true;
-   video.removeEventListener('error',handleMediaError);
-   if(hls)hls.destroy();
-  };
- },[]);
- function watch(){
-  const video=videoRef.current;
-  if(!video)return;
-  setError(false);
-  video.muted=false;
-  video.play().catch(()=>setError(true));
- }
- function close(){videoRef.current?.pause();}
  return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={true}>
   <div className="cine-premiere-under">
    <p className="cine-kicker">Andrew Lam · Singapore & China</p>
-   <h1 id="cine-premiere-title">From experience to possibility.</h1>
-   <p>Portfolio film · 34 seconds · Conceptual imagery and interpretive footage</p>
-   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>0:34</small></button><a href={root+'authority-film-v2.mp4'}>Open MP4 directly</a></div>
+   <h1 id="cine-premiere-title">Beyond Boundaries.</h1>
+   <p role="status">The previous 34-second film has been retired. The approved Live Evidence Edition is not yet available on this website.</p>
+   <div className="cine-premiere-actions"><a href="#cine-projects">Explore the work ↓</a><Link to="/evidence">Inspect the evidence</Link></div>
   </div>
-  <div className="cine-premiere-stage" style={{paddingTop:0}}>
-   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);}}>
-    <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>
-   </video>
-  </div>
-  <div className="cine-premiere-under">
-   {error&&<p role="status">Playback could not start. Try the direct MP4 link or <a href="#cine-film">explore the illustrated scenes</a>.</p>}
-   <a href="#cine-film">Explore the illustrated scenes</a>{' · '}<a href="#cine-projects">Explore the work ↓</a>
-  </div>
-  <div className="cine-premiere-strip"><span>Operations & experience</span><span>Applied AI & analytics</span><span>Cloud engineering</span><span>Research & curiosity</span></div>
  </section>;
 }
 function JourneyLink({href,label}){return href.startsWith('/')?<Link to={href}>{label}</Link>:<a href={href}>{label}</a>}
