@@ -54,17 +54,39 @@ function Premiere(){
   if(!video)return;
   const hlsUrl=root+'hls/master.m3u8';
   const mp4Url=root+'authority-film-v2.mp4';
+  let hls=null;
+  let usingMp4=false;
+  let disposed=false;
+  function fallbackToMp4(){
+   if(disposed||usingMp4)return;
+   usingMp4=true;
+   const resume=!video.paused;
+   if(hls){hls.destroy();hls=null;}
+   setError(false);
+   video.src=mp4Url;
+   video.load();
+   if(resume)video.play().catch(()=>setError(true));
+  }
+  function handleMediaError(){
+   if(!usingMp4)fallbackToMp4();
+   else setError(true);
+  }
+  video.addEventListener('error',handleMediaError);
   if(video.canPlayType('application/vnd.apple.mpegurl')){
    video.src=hlsUrl;
   } else if(Hls.isSupported()){
-   const hls=new Hls({capLevelToPlayerSize:true});
+   hls=new Hls({capLevelToPlayerSize:true});
+   hls.on(Hls.Events.ERROR,(_e,d)=>{if(d?.fatal)fallbackToMp4();});
    hls.loadSource(hlsUrl);
    hls.attachMedia(video);
-   hls.on(Hls.Events.ERROR,(_e,d)=>{ if(d&&d.fatal){ setError(true); } });
-   return ()=>{ hls.destroy(); };
   } else {
-   video.src=mp4Url;
+   fallbackToMp4();
   }
+  return ()=>{
+   disposed=true;
+   video.removeEventListener('error',handleMediaError);
+   if(hls)hls.destroy();
+  };
  },[]);
  function watch(){
   const video=videoRef.current;
@@ -82,7 +104,7 @@ function Premiere(){
    <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>0:34</small></button><a href={root+'authority-film-v2.mp4'}>Open MP4 directly</a></div>
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
-   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setError(true);setPlaying(false);}}>
+   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="From experience to possibility — portfolio film" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);}}>
     <track kind="captions" src={root+'authority-film-v2.vtt'} srcLang="en" label="English"/>
    </video>
   </div>
