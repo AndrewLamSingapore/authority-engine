@@ -71,3 +71,10 @@
  .cine-premiere-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  .cine-premiere-strip span{font-size:.78rem;padding:12px 8px;border-bottom:1px solid #43545d}
 }
+
+/* Native video recovery remains accessible in mobile in-app browsers. */
+.cine-premiere-under .cine-retry{min-height:48px;background:#e5c38c;color:#17140f;border-color:#e5c38c}
+.cine-illustrated-alternative{padding:16px 0;border-block:1px solid #43545d;scroll-margin-top:6rem}
+.cine-illustrated-alternative>summary{cursor:pointer;padding:12px 4px;min-height:44px;color:#f0d29b;font-weight:650}
+.cine-illustrated-alternative>summary:focus-visible{outline:3px solid #82e7f0;outline-offset:3px}
+.cine-illustrated-alternative>.cine-player{width:100%;padding:20px 0}

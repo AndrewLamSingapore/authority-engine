@@ -32,7 +32,9 @@ test('cinematic player is opt-in, navigable, captioned and protected from shared
 test('premiere presents a locally served native film, captions and explicit visitor-controlled playback',()=>{
  const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
  assert.ok(page.indexOf('<Premiere />')<page.indexOf('<CinematicPlayer />'));
- assert.match(page,/preload="none"/);
+ assert.ok(page.includes("preload={opened?'metadata':'none'}"));
+ assert.match(page,/flushSync\(\(\)=>/);
+ assert.ok(page.includes('Open video directly')&&page.includes('Play video')&&page.includes('onPlaying='));
  assert.match(page,/playsInline/);
  assert.ok(page.includes('authority-film-v2.mp4')&&page.includes('authority-film-v2.vtt'));
  assert.ok(page.includes('video.play()')&&page.includes('videoRef.current?.pause()'));
