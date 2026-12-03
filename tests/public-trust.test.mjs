@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs';
 import { receipts, reviewedOn, principles } from '../src/v2/data/public-trust.js';
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8');
 test('public trust centre exposes dated revision-specific evidence rather than live claims',()=>{
-  assert.equal(reviewedOn,'2 December 2026');
-  assert.equal(receipts.length,4);
-  assert.deepEqual(receipts.map(r=>r.slug),['authority-engine','sky-tablet','orqevia','AndrewLamSingapore']);
+  assert.equal(reviewedOn,'3 December 2026');
+  assert.equal(receipts.length,5);
+  assert.deepEqual(receipts.map(r=>r.slug),['authority-engine','sky-tablet','orqevia','AndrewLamSingapore','lam-flask-portfolio']);
   const ids=new Set();
   for(const r of receipts){
     assert.match(r.revision,/^[a-f0-9]{40}$/);
@@ -15,7 +15,7 @@ test('public trust centre exposes dated revision-specific evidence rather than l
     assert.ok(r.boundary.length>40);
     for(const [name,id] of r.runs){assert.ok(name);assert.match(id,/^\d+$/);assert.ok(!ids.has(id));ids.add(id)}
   }
-  assert.equal(ids.size,12);
+  assert.equal(ids.size,13);
   assert.equal(principles.length,4);
   for(const [title,copy,to,label] of principles){assert.ok(title&&copy&&label);assert.match(to,/^\/(about|evidence|contact)/)}
   const component=read('src/v2/components/PublicTrustCentre.jsx');

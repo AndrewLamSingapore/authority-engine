@@ -25,14 +25,14 @@
     "details": "/",
     "description": "Flask & SQLite Portfolio | Practical cloud engineering and DevOps coursework covering Python web development, database persistence, input validation, automated testing, Docker and deployment fundamentals.",
     "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
-    "displayDescription": "Flask and SQLite coursework with a validated guestbook, templates, security controls and deployment exercises.",
+    "displayDescription": "Mini Project B: Flask and SQLite authenticated scratchpad, password hashing, database migration, automated tests and PythonAnywhere deployment; submitted 3 December 2026.",
     "engine": {
-      "input": "Inputs: public guestbook submission.",
-      "logic": "Flask route → CSRF and validation → SQLite → escaped template.",
-      "boundary": "Coursework guestbook; external runtime needs separate verification.",
+      "input": "Inputs: coursework account credentials and authenticated comment.",
+      "logic": "Verify password hash → session user lookup → server-side authorisation → CSRF and validation → SQLite → escaped template.",
+      "boundary": "Learner demonstrated live login, posting and preserved legacy comment. Submitted 3 December 2026; grading pending. Public messages are not private.",
       "source": "flask_app.py",
-      "guide": "tests/test_app.py",
-      "ref": "main"
+      "guide": "MINI_PROJECT_B.md",
+      "ref": "c74733c6781c51be4e9ce47b6cd5c5cb5c06a87e"
     }
   },
   {
