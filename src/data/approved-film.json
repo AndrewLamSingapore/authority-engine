@@ -1,0 +1,22 @@
+{
+  "title": "Beyond Boundaries — Live Evidence Edition",
+  "approvedOn": "2026-12-03",
+  "durationSeconds": 132,
+  "assets": [
+    {
+      "name": "beyond-boundaries-live-evidence.mp4",
+      "type": "video/mp4",
+      "bytes": 14447756,
+      "sha256": "54bdf541d1efa4e91749650c14a3e4cceff5e8276d1d4871ccf56e502267d41e",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MxVcrHFQU90D1AYZEyeGa686nk/6f4307bf-bb89-4521-a044-14c3d9a6d114.mp4"
+    },
+    {
+      "name": "beyond-boundaries-live-evidence.webm",
+      "type": "video/webm",
+      "bytes": 10109263,
+      "sha256": "cec02fc42f5152c4d72dcd175c0d4ac0f7f07e586c89518c52ebe6c37cb25d5c",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MxVcrHFQU90D1AYZEyeGa686nk/c449a017-2cf9-4887-a39a-9f0e22c3efa5.mp4"
+    }
+  ],
+  "captions": "beyond-boundaries-live-evidence.vtt"
+}
