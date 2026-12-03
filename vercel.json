@@ -80,6 +80,24 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/cinematic-assets/adaptive-v1/:file.m3u8",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.apple.mpegurl"
+        }
+      ]
+    },
+    {
+      "source": "/cinematic-assets/adaptive-v1/:file.ts",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "video/mp2t"
+        }
+      ]
     }
   ],
   "rewrites": [

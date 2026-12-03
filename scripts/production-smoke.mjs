@@ -47,3 +47,28 @@ for(const path of ['authority-film-v2.mp4','authority-film-v2.webm','hls/master.
  const retired=await fetch(base+'/cinematic-assets/'+path,{method:'HEAD',signal:AbortSignal.timeout(15000)});
  assert.ok(retired.status===404||retired.status===410||!(retired.headers.get('content-type')||'').match(/video\/|mpegurl/i),'Retired asset still served: '+path);
 }
+
+const stream=manifest.adaptive;
+const streamBase=base+'/cinematic-assets/'+stream.directory+'/';
+const masterResponse=await fetch(streamBase+'master.m3u8',{signal:AbortSignal.timeout(15000)});
+assert.equal(masterResponse.status,200);
+assert.match(masterResponse.headers.get('content-type')||'',/mpegurl/i);
+const master=await masterResponse.text();
+assert.match(master,/^#EXTM3U/);
+for(const h of stream.heights){
+ assert.ok(master.includes(h+'p.m3u8'));
+ const playlist=await fetch(streamBase+h+'p.m3u8',{signal:AbortSignal.timeout(15000)});
+ assert.equal(playlist.status,200);
+ const content=await playlist.text();
+ const names=content.split(/\r?\n/).filter(x=>x.endsWith('.ts'));
+ assert.equal(names.length,stream.segmentsPerLevel);
+ assert.ok(content.includes('#EXT-X-ENDLIST'));
+ for(const name of [names[0],names.at(-1)]){
+  assert.match(name,/^[0-9]+p_[0-9]{3}\.ts$/);
+  const segment=await fetch(streamBase+name,{signal:AbortSignal.timeout(15000)});
+  assert.equal(segment.status,200);
+  const bytes=Buffer.from(await segment.arrayBuffer());
+  assert.equal(bytes[0],0x47);assert.equal(bytes.length%188,0);
+ }
+}
+console.log('Approved adaptive playlists and sample transport segments passed');

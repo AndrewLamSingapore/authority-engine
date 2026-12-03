@@ -332,3 +332,7 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-root .v2-repository-entry{background-color:var(--bg);color:var(--ink)}
 .v2-root .v2-repository-entry .v2-prose,.v2-root .v2-repository-entry summary{color:var(--ink2)}
 .v2-root .v2-repository-entry details{background-color:var(--bg)}
+
+/* Keep the professional proposition readable on mobile and desktop. */
+.v2-root .v2-impact-hero h1{font-size:clamp(2.8rem,6.4vw,6.5rem);letter-spacing:-.055em;overflow-wrap:normal}
+@media(max-width:690px){.v2-root .v2-impact-hero h1{font-size:clamp(2.2rem,8.5vw,3.8rem)}.v2-impact-hero .v2-hero-actions{gap:10px}}

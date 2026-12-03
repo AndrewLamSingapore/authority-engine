@@ -8,7 +8,7 @@
 
 ## How it works — public engine and evidence
 
-**Operations intelligence and applied AI portfolio — operating evidence, explainable frameworks, cinematic journey and source directory.**
+**Operations intelligence and applied AI portfolio — building toward Industrial AI from practical operating evidence, explainable frameworks and inspectable projects.**
 
 **Decision/data flow:** Operating records or synthetic examples → evidence classification → calculations and presentation → visitor decision → independently measured outcome.
 
@@ -20,7 +20,7 @@
 
 ## Cinematic experiences
 
-The owner-approved **Beyond Boundaries — Live Evidence Edition** is 132 seconds. The previous 34-second film and timed illustrated player are superseded. The build verifies exact approved media checksums; publication and playback require release verification. The film includes concept footage, recorded public interfaces and synthetic narration. The owner-confirmed streaming 540p MP4 is the default; the original 1080p MP4 remains an optional quality choice.
+The owner-approved **Beyond Boundaries — Live Evidence Edition** is 132 seconds. The previous 34-second film and timed illustrated player are superseded. The build verifies exact approved media checksums; publication and playback require release verification. The film includes concept footage, recorded public interfaces and synthetic narration. The owner-confirmed streaming 540p MP4 is the default; the original 1080p MP4 remains an optional quality choice. Native HLS-capable browsers also offer an opt-in 360p–720p adaptive stream; the verified fast MP4 remains the default.
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
