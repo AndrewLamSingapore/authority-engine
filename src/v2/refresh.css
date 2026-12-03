@@ -315,3 +315,7 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-value-trust{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
 .v2-root .v2-value-brief-link{color:#f0d29b;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:690px){.v2-impact-paths.v2-value-paths{grid-template-columns:1fr}}
+
+.v2-compact-more{margin-block:24px;border:1px solid var(--line);border-radius:12px;padding:12px 20px;background:var(--surface)}
+.v2-compact-more>summary{cursor:pointer;font-weight:700;min-height:44px;align-content:center;color:var(--ink)}
+.v2-compact-more>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}

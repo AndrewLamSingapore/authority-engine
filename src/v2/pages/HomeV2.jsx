@@ -17,6 +17,29 @@ const projectArt = {
   'sky-tablet': '/cinematic-assets/sky.webp',
 };
 
+const shortProjects = {
+  "portal": [
+    "Guided discovery, shared discussions and an open research Observatory.",
+    "Generated hypotheses are not verified discoveries."
+  ],
+  "orqevia": [
+    "Traceable AI decisions, permissions and evidence.",
+    "Public walkthrough only; private execution requires access."
+  ],
+  "velyqua": [
+    "Aquarium water tests, observations and care history.",
+    "Physical sensing and commercial outcomes remain unvalidated."
+  ],
+  "living-worlds": [
+    "Persistent story campaigns and browser-only tabletop practice.",
+    "Guest continuity is browser-bound; saved tabletop is not released."
+  ],
+  "sky-tablet": [
+    "Ancient knowledge, cinematic education and research.",
+    "Interpretive art; no verified scientific discovery or commercial catalogue."
+  ]
+};
+
 export default function HomeV2() {
   const navigate = useNavigate();
 
@@ -27,7 +50,7 @@ export default function HomeV2() {
         <div className="v2-wrap v2-impact-hero-copy">
           <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
           <h1 id="home-title">From experience<br/>to possibility.</h1>
-          <p className="v2-impact-subtitle">20+ years in supply chain and operations. Applied analytics, AI and cloud engineering.</p>
+          <p className="v2-impact-subtitle">20+ years in operations. Analytics, applied AI and ongoing cloud training.</p>
           <div className="v2-hero-actions">
             <Link className="v2-btn v2-impact-primary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
@@ -47,7 +70,7 @@ export default function HomeV2() {
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
-          <h2 id="audience-title">What brings you here?</h2>
+          <h2 id="audience-title">Work with me.</h2>
           <div className="v2-impact-paths v2-value-paths">
             <article><p className="v2-kicker">01 / Careers</p><h3>Hire experience.</h3><p>Operations intelligence, analytics, applied AI and cloud support.</p><a className="v2-link" href="/professional-brief.html">View professional brief →</a><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=role">Discuss a role →</Link></article>
             <article><p className="v2-kicker">02 / Operations</p><h3>Find the bottleneck.</h3><p>Start with real operating evidence and a practical decision.</p><Link className="v2-link" to="/evidence?grade=real">Inspect operating evidence →</Link><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=collaboration">Discuss a challenge →</Link></article>
@@ -59,21 +82,21 @@ export default function HomeV2() {
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <h2 id="home-building-title">Five worlds. One curiosity.</h2>
+          <h2 id="home-building-title">Selected projects.</h2>
           <p className="v2-lede" style={{ marginTop: '16px' }}>
-            Explore working prototypes, research and creative experiences. Each has its own purpose, source and evidence boundary.
+            Working prototypes, research and creative experiences.
           </p>
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>
                 <div className="v2-impact-project-art" data-project={item.id}><img src={projectArt[item.id]} alt="" loading="lazy" decoding="async" /></div><div className="v2-project-heading"><p className="v2-kicker">{item.category}</p></div>
                 <h3><Link to={item.path}>{item.name} </Link></h3>
-                <p className="v2-prose">{item.description}</p>
+                <p className="v2-prose">{shortProjects[item.id]?.[0] || item.description}</p>
                 <div className="v2-project-meta">
                   <p className="v2-row-status">
                     {item.status}
                   </p>
-                  <p className="v2-note v2-build-boundary">{item.boundary}</p>
+                  <p className="v2-note v2-build-boundary">{shortProjects[item.id]?.[1] || item.boundary}</p>
                 </div>
                 <div className="v2-project-links">
                   <p>
@@ -99,7 +122,7 @@ export default function HomeV2() {
         <div className="v2-wrap v2-band-grid">
           <div>
             <h2 id="home-evidence-title">{homeEvidence.h2}</h2>
-            <p className="v2-lede">{homeEvidence.lede}</p>
+            <p className="v2-lede">Real records, synthetic demonstrations and concepts — clearly separated.</p>
           </div>
           <div>
             <ul className="v2-figures">
@@ -119,16 +142,14 @@ export default function HomeV2() {
         </div>
       </section>
 
-      <section className="v2-section v2-impact-profile" aria-labelledby="home-profile-title"><div className="v2-wrap v2-impact-profile-grid"><div><p className="v2-kicker">The person behind the work</p><h2 id="home-profile-title">{home.h1}</h2><p className="v2-lede">{home.lede}</p><p className="v2-note">{home.meta}</p><p className="v2-note">{home.credential} · <Link className="v2-link" to="/about#credentials">View credentials</Link></p><button className="v2-hero-conversation" type="button" onClick={() => scrollToTalk(navigate)}>Discuss an opportunity</button></div><div className="v2-evidence-display"><div className="v2-display-heading"><span>Operations · Analytics · Applied AI</span></div><ContainerYard /></div></div></section>
-      <VelyquaFeature />
-
-      <ProfessionalDirection id="home-direction-title" />
+      <section className="v2-section v2-impact-profile" aria-labelledby="home-profile-title"><div className="v2-wrap v2-impact-profile-grid"><div><p className="v2-kicker">The person behind the work</p><h2 id="home-profile-title">{home.h1}</h2><p className="v2-lede">Supply chain experience meets Python, SQL, Power BI and Excel.</p><p className="v2-note">Singapore-based career focus: operations intelligence, analytics and cloud support.</p><p className="v2-note">{home.credential} · <Link className="v2-link" to="/about#credentials">View credentials</Link></p><button className="v2-hero-conversation" type="button" onClick={() => scrollToTalk(navigate)}>Discuss an opportunity</button></div><div className="v2-evidence-display"><div className="v2-display-heading"><span>Operations · Analytics · Applied AI</span></div><ContainerYard /></div></div></section>
+      <details className="v2-wrap v2-compact-more"><summary>Product and career development</summary><VelyquaFeature /><ProfessionalDirection id="home-direction-title" /></details>
 
       <section className="v2-section v2-tint" aria-labelledby="home-framework-title">
         <div className="v2-wrap">
           <p className="v2-kicker">How I approach a problem</p>
-          <h2 id="home-framework-title">The insight starts with a better question.</h2>
-          <p className="v2-lede" style={{ marginTop: '20px' }}>Find the constraint. Challenge the assumption. Test the smallest useful change.</p>
+          <h2 id="home-framework-title">Practical decision frameworks.</h2>
+          <p className="v2-lede" style={{ marginTop: '20px' }}>Find the constraint. Test the assumption.</p>
           <div className="v2-framework-preview">
             {frameworks.slice(0, 3).map((item) => (
               <Link className="v2-framework-teaser" to={`/frameworks?model=${item.id}`} key={item.id}>
