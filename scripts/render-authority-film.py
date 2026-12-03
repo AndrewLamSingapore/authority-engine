@@ -60,15 +60,16 @@ with tempfile.TemporaryDirectory() as directory:
         frames = seconds * FPS
         if source.suffix == '.mp4':
             args = ['-stream_loop', '-1', '-i', source]
-            visual = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}'
+            visual = f'scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x090d12,fps={FPS}'
         else:
-            # Raster stills: clearly visible smooth zoom plus gentle pan.
+            # Raster stills: fit in proportion (no crop/stretch) with a gentle,
+            # clearly visible centered zoom for motion.
             args = ['-loop', '1', '-framerate', str(FPS), '-i', source]
             visual = (
-                f'scale={W*2}:{H*2}:force_original_aspect_ratio=increase,'
-                f'crop={W*2}:{H*2},'
-                f'zoompan=z=\'min(1.0+0.0016*on,1.28)\':'
-                f'x=\'(iw-iw/zoom)*on/{frames}\':y=\'ih/2-(ih/zoom)/2\':'
+                f'scale={W}:{H}:force_original_aspect_ratio=decrease,'
+                f'pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:color=0x090d12,'
+                f'zoompan=z=\'min(1.0+0.0012*on,1.16)\':'
+                f'x=\'iw/2-(iw/zoom)/2\':y=\'ih/2-(ih/zoom)/2\':'
                 f'd={frames}:s={W}x{H}:fps={FPS}'
             )
         filters = [
