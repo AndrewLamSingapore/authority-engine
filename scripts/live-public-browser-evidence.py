@@ -46,7 +46,7 @@ async def main():
         routes = list(ROUTES)
         request = await p.request.new_context()
         try:
-            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html"):
+            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html"):
                 response = await request.get(ORIGIN + path, timeout=15000)
                 if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
                     routes.append(path)
@@ -117,14 +117,18 @@ async def main():
                             item["playback_screenshot"] = filename
                             item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                             item["playback_observed"] = True
-                        if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html"):
+                        if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html"):
                             await page.get_by_role("button", name="Verify receipt").click()
                             await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
                             for label in ("Tamper with artifact", "Change scope to production", "Tamper with signature"):
                                 await page.get_by_role("button", name=label).click()
                                 await page.get_by_role("button", name="Verify receipt").click()
                                 await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
-                            item[{"/maxwell-receipt.html": "maxwell_receipt_verified", "/velyqua-receipt.html": "velyqua_receipt_verified", "/portal-receipt.html": "portal_receipt_verified"}[path]] = True
+                            item[{"/maxwell-receipt.html": "maxwell_receipt_verified", "/velyqua-receipt.html": "velyqua_receipt_verified", "/portal-receipt.html": "portal_receipt_verified", "/genesis-receipt.html": "genesis_receipt_verified"}[path]] = True
+                            if path == "/genesis-receipt.html":
+                                await page.get_by_role("button", name="Assert unsupported historical proof").click()
+                                await page.get_by_role("button", name="Verify receipt").click()
+                                await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
                             if path == "/portal-receipt.html":
                                 await page.get_by_role("button", name="Promote hypothesis to verified").click()
                                 await page.get_by_role("button", name="Verify receipt").click()
