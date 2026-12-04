@@ -36,8 +36,8 @@ const shortProjects = {
     "Guest continuity is browser-bound; saved tabletop is not released."
   ],
   "sky-tablet": [
-    "Ancient knowledge, cinematic education and research.",
-    "Interpretive art; no verified scientific discovery or commercial catalogue."
+    "Ancient knowledge, cinematic education and reproducible mathematical experiments.",
+    "Cosmic Address Laboratory is merged in source; website release pending. No verified ancient code or scientific discovery."
   ]
 };
 
@@ -70,7 +70,7 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
-      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 4 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>76/76</h3><p>Recorded public browser checks passed on revision 36dc833.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10/10</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
+      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 4 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>76/76</h3><p>19 public routes passed in Chromium and WebKit at mobile and desktop sizes; observed revision fce8cba.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10/10</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
