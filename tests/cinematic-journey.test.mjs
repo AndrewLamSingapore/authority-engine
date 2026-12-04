@@ -1,6 +1,7 @@
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { chapters, invitations } from '../src/data/cinematic-journey.js';
 import { contactContext, inquiryTypes } from '../src/lib/contact-context.js';
 test('journey connects work, completed study, applied evidence, ongoing learning and five flagships',()=>{
@@ -43,4 +44,26 @@ test('adaptive streaming is optional and retains the confirmed MP4',()=>{
  const m=JSON.parse(readFileSync(new URL('../src/data/approved-film.json',import.meta.url),'utf8'));
  assert.deepEqual(m.adaptive.heights,[360,540,720]);assert.equal(m.adaptive.segmentsPerLevel,33);assert.match(m.adaptive.sha256,/^[a-f0-9]{64}$/);
  assert.ok(page.includes('canPlayType')&&page.includes('chooseFast')&&page.includes('source src={mobileFilm}'));
+});
+
+test('Frontier public media bytes and native iPhone page match the verification receipt',()=>{
+ const read=p=>readFileSync(new URL('../'+p,import.meta.url));
+ const root='public/cinematic-assets/';
+ const receipt=JSON.parse(read(root+'frontier-media-receipt.json'));
+ assert.equal(receipt.source_run,47337281148);
+ assert.equal(receipt.files['frontier-full.mp4'].sha256,receipt.source_sha256);
+ for(const [name,spec] of Object.entries(receipt.files)){
+   const bytes=read(root+name);
+   assert.equal(bytes.length,spec.bytes);
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),spec.sha256);
+   assert.ok(Math.abs(spec.duration_seconds-156)<.25 && spec.decoded);
+   assert.ok(bytes.indexOf('moov')>0 && bytes.indexOf('moov')<bytes.indexOf('mdat'));
+ }
+ assert.ok(receipt.files['frontier-iphone-light.mp4'].bytes<4000000);
+ const page=read('public/cinematic-mobile.html').toString();
+ assert.match(page,/<video controls playsinline preload="none"/);
+ assert.doesNotMatch(page,/<script|autoplay=/i);
+ for(const name of ['frontier-iphone-light.mp4','frontier-full.mp4','frontier-captions.vtt','frontier-poster.png'])assert.ok(page.includes('/cinematic-assets/'+name));
+ assert.match(read(root+'frontier-captions.vtt').toString(),/00:02:34\.202/);
+ assert.ok(read('src/pages/CinematicShowcase.jsx').toString().includes('/cinematic-mobile.html'));
 });
