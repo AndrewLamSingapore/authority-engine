@@ -6,6 +6,18 @@
 
 > Repository slug: `authority-engine`
 
+## Start here
+
+| You want to… | Go to |
+| --- | --- |
+| Explore the work | [Public portfolio](https://authority-engine-app.vercel.app/) and [evidence](https://authority-engine-app.vercel.app/evidence) |
+| Understand the implementation | [Technical implementation](#technical-implementation) and [public claims](#standard-for-public-claims) |
+| Contribute | [Contribution guide](CONTRIBUTING.md) and [security boundaries](SECURITY.md) |
+
+[Report a bug](https://github.com/AndrewLamSingapore/authority-engine/issues) · [Ask a question](https://github.com/AndrewLamSingapore/authority-engine/discussions) · [Wiki](https://github.com/AndrewLamSingapore/authority-engine/wiki)
+
+[Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-projects) · [About Andrew](https://authority-engine-app.vercel.app/about)
+
 ## Verifiable agentic intelligence — AI × Web3
 
 [Public verification lab](https://authority-engine-app.vercel.app/trust-fabric.html) · [Ten-part engineering briefing](https://authority-engine-app.vercel.app/ai-web3-briefing.html) · [Synthetic protocol and limitations](docs/PUBLIC-TRUST-LAB.md). Source includes a local Ed25519/SHA-256 synthetic test vector; no production signer or blockchain authority is implied.
@@ -33,18 +45,6 @@ Five bounded synthetic cross-product receipts are independently tested (70/70 ac
 **Beyond Boundaries — The Intelligence Frontier** is a 156-second documentary-style film. One continuous edit, two MP4 playback qualities, a browser-compatible WebM fallback of the same edit, revised narration, original composed score and captions. The lightweight version is default; historical film editions are retained in Git history, not the active build. Synthetic narration and conceptual imagery are disclosed. See the [media verification receipt](public/cinematic-assets/frontier-media-receipt.json). Owner authorisation to proceed is recorded; subjective listening and physical-device acceptance are separate. Production publication requires live revision verification.
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
-
-## Start here
-
-| You want to… | Go to |
-| --- | --- |
-| Explore the work | [Public portfolio](https://authority-engine-app.vercel.app/) and [evidence](https://authority-engine-app.vercel.app/evidence) |
-| Understand the implementation | [Technical implementation](#technical-implementation) and [public claims](#standard-for-public-claims) |
-| Contribute | [Contribution guide](CONTRIBUTING.md) and [security boundaries](SECURITY.md) |
-
-[Report a bug](https://github.com/AndrewLamSingapore/authority-engine/issues) · [Ask a question](https://github.com/AndrewLamSingapore/authority-engine/discussions) · [Wiki](https://github.com/AndrewLamSingapore/authority-engine/wiki)
-
-[Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-projects) · [About Andrew](https://authority-engine-app.vercel.app/about)
 
 ## Connected work
 
