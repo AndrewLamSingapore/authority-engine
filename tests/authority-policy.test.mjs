@@ -135,3 +135,50 @@ test('private identifiers in payload text and camel-case fields are redacted at 
   const draft = draftFromCandidate({ _id: candidateId(unsafe.event_id), status: 'approved_for_draft', event: unsafe });
   assert.equal(draft.content.includes('fixture-private-marker'), false);
 });
+
+
+function storedCandidate(overrides = {}) {
+  const evidence = event();
+  return {
+    _id: candidateId(evidence.event_id), _type: 'portfolioEvidenceCandidate',
+    eventId: evidence.event_id, eventType: evidence.event_type, source: evidence.source,
+    evidenceLevel: evidence.evidence_level, reviewable: true, status: 'approved_for_draft',
+    eventJson: JSON.stringify(evidence), ...overrides,
+  };
+}
+
+test('approval and draft reconcile persisted reviewable evidence with candidate identity', () => {
+  const candidate = storedCandidate();
+  assert.equal(decideCandidate(candidate, 'approve').status, 'approved_for_draft');
+  assert.equal(draftFromCandidate(candidate)._type, 'post');
+  for (const patch of [
+    { _id: candidateId('other-event') },
+    { eventId: 'other-event' },
+    { evidenceLevel: 'E5' },
+    { source: 'orqevia' },
+    { eventType: 'game.other.event' },
+  ]) {
+    const mismatched = storedCandidate(patch);
+    assert.throws(() => decideCandidate(mismatched, 'approve'), /mismatch/);
+    assert.throws(() => draftFromCandidate(mismatched), /mismatch/);
+    assert.equal(decideCandidate(mismatched, 'reject').status, 'rejected');
+  }
+});
+
+test('stale approval flag cannot promote low maturity or credential-bearing evidence', () => {
+  for (const evidence of [event('E1'), { ...event(), payload: { api_key: 'fixture_credential_marker' } }]) {
+    const candidate = storedCandidate({ eventJson: JSON.stringify(evidence) });
+    assert.throws(() => decideCandidate(candidate, 'approve'), /privacy review/);
+    assert.throws(() => draftFromCandidate(candidate), /privacy review/);
+  }
+});
+
+test('divergent representations fail closed and malformed JSON is not echoed', () => {
+  const different = storedCandidate({ event: { ...event(), payload: { summary: 'different' } } });
+  assert.throws(() => decideCandidate(different, 'approve'), /representations disagree/);
+  assert.throws(() => draftFromCandidate(different), /representations disagree/);
+  const malformed = storedCandidate({ eventJson: 'fixture_credential_marker' });
+  assert.throws(() => decideCandidate(malformed, 'approve'), error =>
+    /privacy review/.test(error.message) && !error.message.includes('fixture_credential_marker'));
+  assert.throws(() => draftFromCandidate(malformed), /privacy review/);
+});
