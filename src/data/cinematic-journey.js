@@ -198,9 +198,9 @@ export const chapters = [
     "id": "genesis",
     "name": "Sky Tablet · Project Genesis",
     "title": "From ancient cities to the foundations of reality.",
-    "copy": "The cinematic Mesopotamian journey grows into seven research programmes, a source-linked graph, Observatory, research API, cloud engineering exercises and a free educational edition.",
-    "status": "Published Genesis V1–V7 · public research and education",
-    "boundary": "The 3 December 2026 public browser/API audit passed 29/29 selected checks. Research is exploratory, not verified science or a trading store. Artwork is interpretive and physical collections are unqualified.",
+    "copy": "The Mesopotamian journey grows into seven research programmes and an open Observatory. The Cosmic Address Laboratory explores synthetic signal timing, celestial-cycle matching and Bayesian comparison of competing keys.",
+    "status": "Published Genesis V1–V7 · Cosmic Address Laboratory merged in source",
+    "boundary": "The earlier Genesis release passed 29/29 selected public checks. The new synthetic laboratory is merged in source; website release pending. No ancient code, real navigation solution or independent scientific discovery is established. Research is not verified science or a trading store. Artwork is interpretive.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
     "links": [
@@ -215,7 +215,8 @@ export const chapters = [
       [
         "https://github.com/AndrewLamSingapore/sky-tablet/pull/45",
         "Genesis V1–V7 merge history"
-      ]
+      ],
+      ["https://github.com/AndrewLamSingapore/sky-tablet/pull/49", "Inspect the Cosmic Address Laboratory"]
     ],
     "bridge": "Research, education and engineering meet in a journey that is still evolving."
   }
