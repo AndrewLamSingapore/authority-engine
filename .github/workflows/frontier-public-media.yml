@@ -1,0 +1,35 @@
+name: Prepare reviewed cinematic publication assets
+on:
+  push:
+    branches: [cinematic/iphone-light-publication-20261204]
+    paths:
+      - '.github/workflows/frontier-public-media.yml'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: frontier-public-media-20261204
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'AndrewLamSingapore/authority-engine'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+      - name: Retrieve exact verified review artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 47337281148 --repo AndrewLamSingapore/authority-engine --name intelligence-frontier-review --dir frontier-input
+      - name: Encode and verify public media
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python scripts/prepare-frontier-public-media.py frontier-input
+      - name: Commit only reviewed public media on the isolated release branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cinematic-assets/frontier-full.mp4 public/cinematic-assets/frontier-iphone-light.mp4 public/cinematic-assets/frontier-captions.vtt public/cinematic-assets/frontier-poster.png public/cinematic-assets/frontier-media-receipt.json
+          git commit -m 'Publish verified cinematic media bytes on release branch'
+          git push origin HEAD:cinematic/iphone-light-publication-20261204
