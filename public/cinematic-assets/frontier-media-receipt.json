@@ -1,0 +1,20 @@
+{
+  "source_run": 47337281148,
+  "source_sha256": "b667cbb2503e7e493e7a090b8346e0aa53f2e416fd84a5140666a745628fa7ac",
+  "files": {
+    "frontier-full.mp4": {
+      "bytes": 9970671,
+      "sha256": "b667cbb2503e7e493e7a090b8346e0aa53f2e416fd84a5140666a745628fa7ac",
+      "duration_seconds": 156.0,
+      "decoded": true
+    },
+    "frontier-iphone-light.mp4": {
+      "bytes": 3457668,
+      "sha256": "5c8ca87e27ecb3f50266fe942312f886d241a2b21388d677ba6cbea361ea8aba",
+      "duration_seconds": 156.01,
+      "decoded": true
+    }
+  },
+  "physical_device_acceptance": "NOT_TESTED",
+  "new_media_provider_calls": 0
+}
