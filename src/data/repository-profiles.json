@@ -133,14 +133,14 @@
     "details": "/sky-tablet",
     "description": "Sky Tablet — Project Genesis | Scientific research, ancient civilisations, mathematical experiments, knowledge graphs, astronomy, cloud engineering and immersive education. Exploratory research and transparent evidence.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet",
-    "displayDescription": "Project Genesis: evidence registry, scientific knowledge graph, Observatory, research API, cloud engineering and free learning; consolidated release pending. Separate Cosmic Address Laboratory candidate: synthetic Bayesian phase matching and synchronization ambiguity; not deployed or validated as ancient science.",
+    "displayDescription": "Project Genesis: published research and education programme; Cosmic Address Laboratory merged and tested in source, with website publication pending.",
     "engine": {
       "input": "Inputs: public evidence records and numerical parameters.",
       "logic": "SQLite provenance → graph and astronomical model → generated HTML/JSON.",
-      "boundary": "V1–V7 candidate; exploratory science, no qualified physical products. Cosmic Address Laboratory PR #49 is a separate research candidate, not an established discovery or live integration.",
+      "boundary": "Exploratory research; synthetic Bayesian phase matching is not a recovered ancient code, validated navigation or independent scientific discovery.",
       "source": "labs/evidence/registry.py",
       "guide": "labs/public/publish.py",
-      "ref": "genesis/publications-education-v7"
+      "ref": "571e1ec3db477b512439da18f5460dc0a17e8c46"
     }
   },
   {
