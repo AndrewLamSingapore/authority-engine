@@ -46,7 +46,7 @@ async def main():
         routes = list(ROUTES)
         request = await p.request.new_context()
         try:
-            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html"):
+            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html"):
                 response = await request.get(ORIGIN + path, timeout=15000)
                 if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
                     routes.append(path)
@@ -117,6 +117,14 @@ async def main():
                             item["playback_screenshot"] = filename
                             item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                             item["playback_observed"] = True
+                        if path == "/maxwell-receipt.html":
+                            await page.get_by_role("button", name="Verify receipt").click()
+                            await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
+                            for label in ("Tamper with artifact", "Change scope to production", "Tamper with signature"):
+                                await page.get_by_role("button", name=label).click()
+                                await page.get_by_role("button", name="Verify receipt").click()
+                                await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
+                            item["maxwell_receipt_verified"] = True
                         if path == "/ecosystem-architecture.html":
                             diagrams = page.locator("figure img")
                             if await diagrams.count() != 3 or not await diagrams.evaluate_all("(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)"):
