@@ -42,3 +42,25 @@ test('public browser acceptance is a bounded dated receipt with eight destinatio
   assert.match(a.scope,/intercepted/);
   assert.match(read('src/v2/components/PublicTrustCentre.jsx'),/id="public-acceptance"/);
 });
+
+test('one dated production receipt is consistent across visitor-facing evidence',()=>{
+  const {production_browser:r}=JSON.parse(read('public/verification-evidence.json'));
+  assert.match(r.revision,/^[a-f0-9]{40}$/);
+  assert.equal(r.passed,r.total);
+  assert.match(r.run,/^https:\/\/github\.com\/AndrewLamSingapore\/authority-engine\/actions\/runs\/\d+$/);
+  const centre=read('public/verification-centre.html').split('<section id="evidence-status">')[1].split('</section>')[0];
+  const browser=read('public/public-browser-evidence.html').split('Latest recorded production observation')[1].split('</section>')[0];
+  const trust=read('src/v2/components/PublicTrustCentre.jsx');
+  for(const text of [centre,browser]){
+    assert.ok(text.includes(r.revision));
+    assert.ok(text.includes(r.run));
+    assert.ok(text.includes(`${r.passed}/${r.total}`));
+  }
+  assert.ok(trust.includes(r.run));
+  assert.ok(read('src/v2/pages/HomeV2.jsx').includes(r.revision.slice(0,7)));
+  const genesis=JSON.parse(read('src/data/repository-profiles.json')).find(x=>x.slug==='sky-tablet');
+  assert.match(genesis.engine.ref,/^[a-f0-9]{40}$/);
+  assert.match(genesis.displayDescription,/merged and tested in source/);
+  assert.match(genesis.displayDescription,/website publication pending/);
+  assert.match(genesis.engine.boundary,/not a recovered ancient code/);
+});
