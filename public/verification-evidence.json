@@ -3,10 +3,10 @@
   "observed_date": "2026-12-04",
   "classification": "PUBLIC_DATED_EVIDENCE",
   "production_browser": {
-    "revision": "36dc833668f96dd149754c03ad7b69f8e14acac8",
+    "revision": "fce8cba979aab423199ac53aba2bddf78de35405",
     "passed": 76,
     "total": 76,
-    "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47305009074"
+    "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47309559176"
   },
   "synthetic_receipts": {
     "passed": 70,
