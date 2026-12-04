@@ -17,6 +17,8 @@ export default function VerifiableIntelligence({ id = 'verifiable-intelligence',
         <p className="v2-prose">{personal
           ? 'My direction is to combine operational experience, applied AI and cloud engineering with accountable automation. I build in public, distinguish evidence from ambition, and use cryptography where it makes verification stronger.'
           : 'ORQEVIA coordinates governed AI work; Authority Engine presents public evidence; the proposed Trust Fabric connects independently owned projects through portable receipts and cryptographic verification.'}</p>
+        <p><a className="v2-link" href="/trust-fabric.html">Try the synthetic verification lab</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Download the original 10-slide PowerPoint</a> · <a className="v2-link" href="/ai-web3-briefing.html">Read the briefing</a></p>
+        <details className="v2-compact-more"><summary>Inspect architecture, source evidence and limitations</summary>
         <dl className="v2-defs">
           {sources.map(source => <div key={source.title}>
             <dt>{source.title}</dt>
@@ -24,6 +26,7 @@ export default function VerifiableIntelligence({ id = 'verifiable-intelligence',
           </div>)}
           <div><dt>Trust Fabric · verification lab</dt><dd><p className="v2-kicker">Synthetic demonstration</p><p className="v2-prose">Verify a signed synthetic action receipt, change the artifact and inspect failure results. Production signing, cross-repository integration and blockchain anchoring remain proposed.</p><p><a className="v2-link" href="/trust-fabric.html">Try the public verification lab</a> · <a className="v2-link" href="/ai-web3-briefing.html">Read the 10-part briefing</a></p><a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/pull/503">Inspect proposal and release gates</a></dd></div>
         </dl>
+        </details>
         <p className="v2-note">JARVIS PRIME is retired. ORQEVIA is the successor. Source, test results, observed deployment and independent outcomes remain distinct. No new wallet authority, token issuance, private records or credentials are exposed.</p>
         <div className="v2-value-trust"><Link className="v2-link" to="/orqevia">Explore ORQEVIA</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore">GitHub portfolio</a></div>
       </div>

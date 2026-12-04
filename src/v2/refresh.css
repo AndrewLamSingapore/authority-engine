@@ -336,3 +336,9 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 /* Keep the professional proposition readable on mobile and desktop. */
 .v2-root .v2-impact-hero h1{font-size:clamp(2.8rem,6.4vw,6.5rem);letter-spacing:-.055em;overflow-wrap:normal}
 @media(max-width:690px){.v2-root .v2-impact-hero h1{font-size:clamp(2.2rem,8.5vw,3.8rem)}.v2-impact-hero .v2-hero-actions{gap:10px}}
+
+/* Visitor-first hierarchy: retain cinematic art without delaying the professional evidence. */
+.v2-root .v2-impact-hero{min-height:clamp(420px,62svh,730px)}
+.v2-impact-hero-copy{padding-block:clamp(38px,6vw,76px)}
+.v2-about-refresh .v2-about-portrait{max-width:170px}
+@media(max-width:690px){.v2-root .v2-impact-hero{min-height:0}.v2-impact-hero-copy{padding-block:40px 28px}.v2-impact-hero .v2-hero-actions{margin-top:20px;gap:10px}.v2-root .v2-impact-caption{margin-top:16px}.v2-about-refresh .v2-about-portrait{grid-row:auto;max-width:80px;justify-self:start}}

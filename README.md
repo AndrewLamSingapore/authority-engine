@@ -194,3 +194,7 @@ Mini Project B was submitted as reported by the learner. The About page, cinemat
 - [Reference and outcome verification policy](https://authority-engine-app.vercel.app/reference-and-outcome-policy.html)
 
 These pages describe methods and acceptance criteria; no pilot, commercial result or customer endorsement is claimed by their publication.
+
+## Visitor-first professional positioning
+
+Experience. Intelligence. Evidence. [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html) · [Public browser evidence](https://authority-engine-app.vercel.app/public-browser-evidence.html) · [Original PowerPoint](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx) · [Permanent dated audit archive](https://github.com/AndrewLamSingapore/AndrewLamSingapore/tree/main/evidence/2026-12-04). The dated 40/40 production and 32/32 ecosystem observations are distinct from candidate browser validation. No authentic portrait replacement is included; the existing brand mark is explicitly labelled and de-emphasized.

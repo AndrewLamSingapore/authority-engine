@@ -50,6 +50,8 @@ async def main():
                 response = await request.get(ORIGIN + path, timeout=15000)
                 if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
                     routes.append(path)
+                elif expected and Path('public' + path).is_file():
+                    raise RuntimeError('Expected public route not deployed: ' + path)
         finally:
             await request.dispose()
         for name in ("chromium", "webkit"):

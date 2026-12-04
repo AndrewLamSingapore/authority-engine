@@ -49,15 +49,15 @@ export default function HomeV2() {
       <section className="v2-impact-hero" aria-labelledby="home-title">
         <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
         <div className="v2-wrap v2-impact-hero-copy">
-          <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
+          <p className="v2-kicker">Andrew Lam · Experience. Intelligence. Evidence.</p>
           <h1 id="home-title">Operations intelligence.<br/>Applied AI.</h1>
-          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operating evidence into clearer decisions, with Industrial AI as my developing focus.</p>
+          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
-            <Link className="v2-btn v2-impact-secondary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
-            <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
+            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
+            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · <a className="v2-value-brief-link" href="/trust-fabric.html">Try the verification lab</a> · Original concept artwork · Inspectable evidence</p>
+          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -79,10 +79,9 @@ export default function HomeV2() {
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
-      <VerifiableIntelligence />
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <h2 id="home-building-title">Selected projects.</h2>
@@ -166,6 +165,7 @@ export default function HomeV2() {
         </div>
       </section>
 
+      <VerifiableIntelligence />
       <RepositoryDirectory />
       <TalkSection />
     </>

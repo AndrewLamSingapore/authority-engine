@@ -8,10 +8,11 @@ export default function PublicTrustCentre() {
     <div className="v2-wrap">
       <p className="v2-kicker">Public Trust Centre</p>
       <h2 id="public-trust-title">Inspect the work. Challenge the claims.</h2>
-      <p className="v2-lede">An ordinary person learning and building in public. Trust is earned through evidence, openness to correction and respect for privacy, not promised by a badge.</p>
+      <p className="v2-lede">An operations professional learning and building in public. Trust is earned through evidence, openness to correction and respect for privacy, not promised by a badge.</p>
       <dl className="v2-defs">
         {principles.map(([title,copy,to,label])=><div key={title}><dt>{title}</dt><dd><p className="v2-prose">{copy}</p><Link className="v2-link" to={to}>{label}</Link></dd></div>)}
       </dl>
+      <p><a className="v2-link" href="/public-browser-evidence.html">Permanent public browser audit centre</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/tree/main/evidence/2026-12-04">Durable historical evidence archive</a></p><p className="v2-prose">On 4 December 2026, the dated Authority Engine production audit passed 40/40 checks and the <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47247933791">eight-site homepage audit</a> passed 32/32. These are separate observations, not continuous uptime guarantees.</p>
       <section id="public-acceptance" aria-labelledby="acceptance-title">
         <h3 id="acceptance-title">Independent public browser acceptance</h3>
         <p className="v2-lede">{publicAcceptance.passed}/{publicAcceptance.total} checks passed · {publicAcceptance.observedOn}</p>
