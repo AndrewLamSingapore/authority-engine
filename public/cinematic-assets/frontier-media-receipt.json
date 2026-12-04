@@ -1,5 +1,5 @@
 {
-  "status": "OWNER_AUTHORIZED_RELEASE_CANDIDATE",
+  "status": "OWNER_AUTHORIZED_EDITORIAL_RELEASE_CANDIDATE",
   "source_sha256": "b667cbb2503e7e493e7a090b8346e0aa53f2e416fd84a5140666a745628fa7ac",
   "voice": "generic Kokoro synthetic audition; not the owner's voice",
   "score": "original hand-authored procedural music, not an AI-generated music service",
@@ -68,8 +68,8 @@
   "physical_iphone_acceptance": "PENDING",
   "files": {
     "frontier-full.mp4": {
-      "bytes": 10595100,
-      "sha256": "694cd4258b99c8c72c6ecf9c3360ab257ae0babb9442391bfac72d2124fa41ad",
+      "bytes": 11204899,
+      "sha256": "76f1968522a0c45bffb91e5cd3626b228f2c3fcd7fdb8cf7946af2423a9c1654",
       "duration_seconds": 156.0,
       "decode_passed": true,
       "measured_audio": {
@@ -86,8 +86,8 @@
       }
     },
     "frontier-iphone-light.mp4": {
-      "bytes": 3460335,
-      "sha256": "91ede4ba6da9b1c5658e752cca16a3f5e444437f975f061dc49f57b561063da0",
+      "bytes": 4086007,
+      "sha256": "5d7b993ebf8398e5a5c1b63ea5ea232c1efe1e73fa16e78fe0ce39e1e06bf40a",
       "duration_seconds": 156.01,
       "decode_passed": true,
       "measured_audio": {
@@ -104,13 +104,31 @@
       }
     },
     "frontier-compatible.webm": {
-      "bytes": 5816179,
-      "sha256": "8eb74db79dba8e7b0bc00ac6a3d840e4b22df3cfafe9c133fcbbad295b833d2c",
+      "bytes": 5822194,
+      "sha256": "91a7f162ae2a9cc71bd57433d20e6057a1073d5eae6c9ace953cf93ee0351828",
       "duration_seconds": 156.022,
-      "decode_passed": true
+      "decode_passed": true,
+      "measured_audio": {
+        "input_i": "-16.10",
+        "input_tp": "-1.87",
+        "input_lra": "4.70",
+        "input_thresh": "-27.21",
+        "output_i": "-15.99",
+        "output_tp": "-1.78",
+        "output_lra": "4.50",
+        "output_thresh": "-27.03",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.01"
+      }
     }
   },
   "source_run": 47341766999,
-  "owner_authorization": "Owner explicitly approved proceeding on 4 December 2026; physical viewing and listening not independently established.",
-  "production_publication": "PENDING"
+  "owner_authorization": "Owner explicitly approved final acceptance, merge and publication; no independent physical-device or human-listening result inferred.",
+  "production_publication": "PENDING",
+  "editorial_source_sha256": "694cd4258b99c8c72c6ecf9c3360ab257ae0babb9442391bfac72d2124fa41ad",
+  "editorial_shot_count": 35,
+  "editorial_audio_packet_hash": "SHA256=80e41809272fac3e7b2d50361d1657817f65c7a56e22c31a3bf9db81cfc06c93",
+  "editorial_source_audio_preserved": true,
+  "new_ai_visuals": 0,
+  "fresh_real_world_footage": 0
 }

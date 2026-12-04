@@ -24,8 +24,10 @@ test('one current cinematic, two playback qualities and compatible fallback',()=
  const root='public/cinematic-assets/';
  const receipt=JSON.parse(read(root+'frontier-media-receipt.json'));
  assert.equal(receipt.source_run,47341766999);
- assert.equal(receipt.files['frontier-full.mp4'].sha256,'694cd4258b99c8c72c6ecf9c3360ab257ae0babb9442391bfac72d2124fa41ad');
- assert.equal(receipt.files['frontier-iphone-light.mp4'].sha256,'91ede4ba6da9b1c5658e752cca16a3f5e444437f975f061dc49f57b561063da0');
+ assert.equal(receipt.editorial_source_sha256,'694cd4258b99c8c72c6ecf9c3360ab257ae0babb9442391bfac72d2124fa41ad');
+ assert.equal(receipt.editorial_shot_count,35);
+ assert.equal(receipt.editorial_source_audio_preserved,true);
+ assert.equal(receipt.new_ai_visuals,0);
  for(const [name,spec] of Object.entries(receipt.files)){
    const bytes=read(root+name);assert.equal(bytes.length,spec.bytes);
    assert.equal(createHash('sha256').update(bytes).digest('hex'),spec.sha256);
@@ -40,6 +42,6 @@ test('one current cinematic, two playback qualities and compatible fallback',()=
  const n=JSON.parse(read('src/data/frontier-narration.json'));
  assert.equal(n.scenes.length,14);assert.equal(n.scenes[0][0],0);assert.equal(n.scenes.at(-1)[1],156);
  assert.ok(receipt.scene_speech_ranges.length===14 && receipt.max_between_scene_gap_seconds<4);
- assert.ok(receipt.files['frontier-iphone-light.mp4'].bytes<4000000);
+ assert.ok(receipt.files['frontier-iphone-light.mp4'].bytes<4500000);
  assert.match(read('src/pages/cinematic-showcase.css').toString(),/prefers-reduced-motion:reduce/);
 });

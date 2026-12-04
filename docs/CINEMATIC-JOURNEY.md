@@ -1,31 +1,18 @@
-# Cinematic journey — portfolio refresh, 2 December 2026
-Baseline Authority main 4a814a3b65aed16136ddfce04a4fac58d8ea173b. ORQEVIA governance reviewed at c2ea460cb94f00e733836439b86ca3b9c30ed2db. Genesis candidate 62795ec5bf5a451def7adf8721f3756ecbf3abc5. Source-based evaluation, not user analytics or runtime acceptance.
+# Beyond Boundaries — The Intelligence Frontier
 
-## Evaluation and design
-The earlier channel presents five independent visual cards; visitors must infer the connection, and cloud learning and operating evidence are absent. Keep original key art, official symbols, three-world selector, opt-in motion, reduced motion, mobile navigation, evidence boundaries and direct product paths. Lead with operational credibility rather than a technology catalogue. One continuous narrative: operations -> ORQEVIA -> THE PORTAL -> VELYQUA -> Living Worlds -> Sky Tablet Genesis -> cloud engineering -> visitor's next step. This is a narrative order, not a shared runtime dependency. ORQEVIA is active; JARVIS PRIME is retired. Keep existing historical routes.
+One 156-second documentary-style film. Lightweight iPhone MP4 by default; higher quality MP4 and a browser compatibility WebM encode of the same edit. The 35-shot editorial refinement reframes existing footage and preserves the master narration and score audio packets. No new generated visuals, new operational footage, voice cloning, or paid media calls.
 
-## Conversion
-Career -> role inquiry; operational analytics -> collaboration; VELYQUA -> potential pilot; Maxwell -> scoped service quotation; Genesis -> research/education conversation. Actual services, pilot discussions, prototypes and non-transactional concepts remain distinct. No invented revenue, customers, testimonials, prices, urgency, credentials or AI capabilities. AI assistance is acknowledged; do not imply a partnership or endorsement from any AI provider. No tracking changes or paid resources. Preserve private data, authentication and independent domain ownership.
+## Current source and release
+- Film and captions: public/cinematic-assets/frontier-*
+- Narration: src/data/frontier-narration.json
+- Verification: scripts/verify-frontier-media.mjs, tests/cinematic-journey.test.mjs, scripts/production-smoke.mjs
+- Provenance and per-encode hashes: public/cinematic-assets/frontier-media-receipt.json
+- Public route: /cinematic; alternate simple mobile player: /cinematic-mobile.html
+- Owner authorisation: 4 December 2026. Technical and physical-device or subjective listening acceptance remain separate.
+- The historical 132-second film and earlier candidate workflows remain recoverable in Git history, including main revision 1a6eddb5b852f4c5a5ae4eae809703297b142d10 and the approved natural audio revision 71986bf41c46b3de8e1b428afae16db5a3e380f8. The one-shot editorial preparation workflow passed at run 47347319398; its execution and source are historical records, not standing CI.
 
-## Acceptance
-Validate chapter order and links, contact-context routing, navigation, keyboard/reduced motion, contrast, mobile layout, slow image/failure behavior, and existing regression/build checks. Verify exact production revision separately. Measure engagement and qualified inquiries only with appropriate consent and an approved analytics configuration; no conversion improvement claimed without observed data. Existing release clearance must not be bypassed.
+## Editorial and evidence boundaries
+Preserve actual captured public interfaces, local original artwork, reduced motion and explicit user playback. The generic synthetic voice and composed procedural music remain disclosed. No claim of human performance, independent business or scientific validation, recovered ancient code, private runtime evidence or real-world pilot outcomes. Real footage and a consenting human recording are future source-material improvements, not completion claims.
 
-## 3 December mobile corrective candidate
-Owner screenshots show low-contrast headings and no obvious playable cinematic. The original experience was an image-led scroll narrative. Add a six-scene, 39-second opt-in illustrated motion story using existing local artwork and brand symbols; silent by design, not a filmed or generated video. Preserve the original chapters, provenance, evidence boundaries and routes. Scope heading colours to the permanently dark canvas, independently of the outer theme, and strengthen the hero scrim. Playback supports pause, replay, previous/next, direct scene selection, transcript and reduced-motion CSS. Source regression checks do not establish runtime acceptance. Require successful CI, preview light/dark checks, keyboard and reduced-motion checks, fresh accessibility scan and physical mobile acceptance before declaring closure.
-
-## Public impact V2 — 3 December 2026
-Owner feedback: the earlier timed slideshow lacked public impact. Lead with a concise, high-contrast premiere, explicit watch action and actual 34-second H.264/AAC film. The illustrated sequence remains as an alternate experience and the nine chapters, evidence links and inquiry routes are preserved. Film sources: existing Authority assets and site theme; VELYQUA concept aquascape pinned at 2ad6a5b5a029f4e3d728af86b286b34efb4d7672; interpretive Higgsfield Ishtar Gate clip previously published in Sky Tablet, pinned at 2e74090ba6d6942dc3223d8c11526192ad3dea83. No new generative media, third-party API, claims of working product footage or paid calls. Captions and opt-in audio, no autoplay. Reproducible rendering script and branch-only CI; require actual film bytes, quality checks, browser playback, mobile layout and owner visual acceptance. Public engagement is unmeasured.
-
-## Browser compatibility receipt
-The 34-second MP4 is accompanied by a locally hosted VP9/Opus WebM alternative encoded from the same master. The encoding workflow passed; the final revision still requires independent browser playback, responsive and accessibility checks. No external player or new provider calls. The previous browser run lacked the WebM asset and cannot certify the completed release.
-
-## Owner-approved release — 3 December 2026
-The sole film is **Beyond Boundaries — Live Evidence Edition** (132 seconds). It contains an AI-generated concept opening, eight recorded public interfaces, synthetic narration and original soundtrack. Retire the previous 34-second MP4, WebM, HLS assets and timed 39-second illustrated player. Preserve project artwork and historical commits. Approved source and compatibility derivative are pinned by byte count and SHA-256 in `src/data/approved-film.json`; the build retrieves and verifies them before publishing locally served files. No runtime media-provider dependency. Build requires source availability unless verified assets are cached. English captions have approximate timing. CI must check the exact 132-second film; release and physical-device acceptance require separate evidence. No claims of independent business, scientific or private runtime validation.
-
-## Mobile playback correction — 3 December 2026
-Owner reported slow/unplayable full-HD MP4 on iPhone, then confirmed streaming of the 6,114,965-byte derivative. Same 132-second edit; 960×540 constrained-baseline H.264, fast-start container, dual-mono AAC-LC stereo output, measured −16.8 LUFS. The lightweight version becomes default; original 1080p and WebM remain available. This is progressive byte-range playback with manual quality choice, not adaptive bitrate HLS. Physical-device audio and complete visual acceptance still require confirmation. The source files are hash-pinned and independently checked in the build and production smoke.
-
-## Professional positioning and adaptive delivery
-The homepage leads with operations intelligence and applied AI, while describing Industrial AI as the developing focus rather than an established credential. The professional brief is a primary action. Retain the exact owner-confirmed MP4 as default. Optional native HLS provides 360p, 540p and 720p versions of the same approved edit, normalized dual-channel audio and synchronized four-second segments. Non-HLS browsers retain MP4; no JavaScript HLS dependency or autoplay. A hash-pinned archive is validated before extracting only expected regular files. Physical iPhone adaptive playback and subjective production quality still require acceptance.
-
-See [public impact remediation and remaining acceptance](PUBLIC-IMPACT-REMEDIATION-20261203.md).
+## Release acceptance
+Verify exact media hashes, full decoding, caption availability, native playback, byte ranges, responsive layout and the exact live revision. Retired media URLs redirect to the canonical film. Keep project navigation, enquiry paths, provenance and public evidence distinct. Do not erase Git history or weaken protection rules.
