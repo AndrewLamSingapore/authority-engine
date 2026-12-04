@@ -60,6 +60,12 @@ export default function Insights() {
           ))}
         </div>
 
+        <section className="mt-16" aria-labelledby="methods-title"><div className="eyebrow">Technical field notes · Methods, not outcome claims</div><h2 id="methods-title" className="mt-3 text-3xl font-black">From evidence to a measurable next step</h2><div className="mt-6 grid md:grid-cols-2 gap-4">{[
+          ["/operations-evidence-method.html","From operating records to decisions","Reconcile the data, choose a measure and design a bounded experiment."],
+          ["/industrial-ai-validation.html","When is an Industrial AI claim justified?","Test against a baseline, measure error and introduce supervised deployment."],
+          ["/velyqua-pilot-protocol.html","VELYQUA: a measurable pilot","Proposed manual-record pilot with acceptance metrics and safety boundaries."],
+          ["/reference-and-outcome-policy.html","References and outcome verification","Publication consent, measured outcomes and correction gates."]
+        ].map(([href,title,copy])=><article key={href} className="system-card rounded-3xl p-6"><h3 className="text-xl font-bold"><a className="text-emerald-300 underline" href={href}>{title}</a></h3><p className="mt-3 text-slate-300">{copy}</p></article>)}</div></section>
         <div className="mt-24 flex flex-col md:flex-row md:items-end justify-between gap-6 border-t border-white/[0.08] pt-14">
           <div><div className="eyebrow">Published thinking</div><h2 className="mt-3 text-3xl font-black">Field notes & case studies</h2></div>
           <div className="relative">

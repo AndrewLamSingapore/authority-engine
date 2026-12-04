@@ -60,6 +60,8 @@ jobs:
                       assert not violations, (path,width,theme,violations)
                     if path=='/':
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
+                      await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
+                      await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==5
                       assert await page.locator('.v2-value-paths article').count()==4
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
@@ -89,6 +91,13 @@ jobs:
                       assert await video.evaluate("v=>!v.muted && (v.currentSrc.endsWith('-mobile.mp4') || (v.currentSrc.endsWith('.webm') && !v.canPlayType('video/mp4; codecs=\"avc1.42E01F, mp4a.40.2\"')))")
                       await page.get_by_role('button',name='Pause film').click()
                       assert await video.evaluate('(v)=>v.paused')
+                      adaptive=page.get_by_role('button',name='Adaptive stream (360p–720p)')
+                      if await adaptive.count():
+                        await adaptive.click()
+                        await page.wait_for_function("() => {const v=document.querySelector('video');return v && v.currentSrc.endsWith('master.m3u8') && v.currentTime>2 && !v.paused}",timeout=30000)
+                        await page.get_by_role('button',name='Fast MP4',exact=True).click()
+                        await page.wait_for_function("() => {const v=document.querySelector('video');return v && v.currentSrc.endsWith('-mobile.mp4') && v.currentTime>1 && !v.paused}",timeout=20000)
+                        await page.get_by_role('button',name='Pause film').click()
                     print('PASS',engine,path,width,theme,flush=True)
                   await context.close()
           asyncio.run(main())

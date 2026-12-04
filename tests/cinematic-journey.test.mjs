@@ -37,3 +37,10 @@ test('only the owner-approved film is presented with native controls and caption
  const vtt=readFileSync(new URL('../public/cinematic-assets/beyond-boundaries-live-evidence.vtt',import.meta.url),'utf8');
  assert.match(vtt,/^WEBVTT/);assert.ok(vtt.includes('00:02:10.202'));
 });
+
+test('adaptive streaming is optional and retains the confirmed MP4',()=>{
+ const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
+ const m=JSON.parse(readFileSync(new URL('../src/data/approved-film.json',import.meta.url),'utf8'));
+ assert.deepEqual(m.adaptive.heights,[360,540,720]);assert.equal(m.adaptive.segmentsPerLevel,33);assert.match(m.adaptive.sha256,/^[a-f0-9]{64}$/);
+ assert.ok(page.includes('canPlayType')&&page.includes('chooseFast')&&page.includes('source src={mobileFilm}'));
+});

@@ -50,10 +50,11 @@ export default function HomeV2() {
         <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
         <div className="v2-wrap v2-impact-hero-copy">
           <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
-          <h1 id="home-title">From experience<br/>to possibility.</h1>
-          <p className="v2-impact-subtitle">20+ years in operations. Analytics, applied AI and ongoing cloud training.</p>
+          <h1 id="home-title">Operations intelligence.<br/>Applied AI.</h1>
+          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operating evidence into clearer decisions, with Industrial AI as my developing focus.</p>
           <div className="v2-hero-actions">
-            <Link className="v2-btn v2-impact-primary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
+            <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
+            <Link className="v2-btn v2-impact-secondary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
           </div>
           <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · Original concept artwork · Inspectable evidence</p>
@@ -74,12 +75,12 @@ export default function HomeV2() {
           <p className="v2-kicker">Make experience useful</p>
           <h2 id="audience-title">Work with me.</h2>
           <div className="v2-impact-paths v2-value-paths">
-            <article><p className="v2-kicker">01 / Careers</p><h3>Hire experience.</h3><p>Operations intelligence, analytics, applied AI and cloud support.</p><a className="v2-link" href="/professional-brief.html">View professional brief →</a><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=role">Discuss a role →</Link></article>
+            <article><p className="v2-kicker">01 / Careers</p><h3>Hire experience.</h3><p>Operations intelligence, analytics, applied AI and cloud support.</p><a className="v2-link" href="/professional-brief.html">Read the career brief →</a><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=role">Discuss a role →</Link></article>
             <article><p className="v2-kicker">02 / Operations</p><h3>Find the bottleneck.</h3><p>Start with real operating evidence and a practical decision.</p><Link className="v2-link" to="/evidence?grade=real">Inspect operating evidence →</Link><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=collaboration">Discuss a challenge →</Link></article>
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">

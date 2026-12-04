@@ -16,7 +16,7 @@ Existing components are source-inspectable. A unified independent verifier, cros
 
 ## How it works — public engine and evidence
 
-**Operations intelligence and applied AI portfolio — operating evidence, explainable frameworks, cinematic journey and source directory.**
+**Operations intelligence and applied AI portfolio — building toward Industrial AI from practical operating evidence, explainable frameworks and inspectable projects.**
 
 **Decision/data flow:** Operating records or synthetic examples → evidence classification → calculations and presentation → visitor decision → independently measured outcome.
 
@@ -28,7 +28,7 @@ Existing components are source-inspectable. A unified independent verifier, cros
 
 ## Cinematic experiences
 
-The owner-approved **Beyond Boundaries — Live Evidence Edition** is 132 seconds. The previous 34-second film and timed illustrated player are superseded. The build verifies exact approved media checksums; publication and playback require release verification. The film includes concept footage, recorded public interfaces and synthetic narration. The owner-confirmed streaming 540p MP4 is the default; the original 1080p MP4 remains an optional quality choice.
+The owner-approved **Beyond Boundaries — Live Evidence Edition** is 132 seconds. The previous 34-second film and timed illustrated player are superseded. The build verifies exact approved media checksums; publication and playback require release verification. The film includes concept footage, recorded public interfaces and synthetic narration. The owner-confirmed streaming 540p MP4 is the default; the original 1080p MP4 remains an optional quality choice. Native HLS-capable browsers also offer an opt-in 360p–720p adaptive stream; the verified fast MP4 remains the default.
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
@@ -183,3 +183,12 @@ Mini Project B was submitted as reported by the learner. The About page, cinemat
 ## Independent public browser acceptance — 3 December 2026
 
 [137/137 checks passed](https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47033894032/attempts/2) on eight public destinations, including desktop and emulated mobile rendering and selected safe interactions. [Exact audit source](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/8a18ef3a8f2b678d32d43b3c7b6b5820c491bb93/.github/workflows/public-acceptance-20261203.yml). VELYQUA mobile layout and tab semantics were corrected in [PR #143](https://github.com/AndrewLamSingapore/velyqua/pull/143). The [dated acceptance snapshot](src/v2/data/public-acceptance.js) records scope, observed revisions and remaining limitations. This is not exhaustive acceptance, physical-device testing or security certification, and the Authority Engine tested revision precedes the report publication.
+
+## Evidence-to-outcome field notes
+
+- [Operating evidence method](https://authority-engine-app.vercel.app/operations-evidence-method.html)
+- [Industrial AI validation method](https://authority-engine-app.vercel.app/industrial-ai-validation.html)
+- [Proposed VELYQUA pilot protocol](https://authority-engine-app.vercel.app/velyqua-pilot-protocol.html)
+- [Reference and outcome verification policy](https://authority-engine-app.vercel.app/reference-and-outcome-policy.html)
+
+These pages describe methods and acceptance criteria; no pilot, commercial result or customer endorsement is claimed by their publication.

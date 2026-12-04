@@ -7,9 +7,20 @@ const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
 const approvedFilm=root+'beyond-boundaries-live-evidence';
 const mobileFilm=approvedFilm+'-mobile.mp4';
+const adaptiveFilm=root+'adaptive-v1/master.m3u8';
 function Premiere(){
  const videoRef=useRef(null);
- const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
+ const [error,setError]=useState(false),[playing,setPlaying]=useState(false),[adaptive,setAdaptive]=useState(false);
+ const [canAdapt,setCanAdapt]=useState(()=>typeof document!=='undefined'&&Boolean(document.createElement('video').canPlayType('application/vnd.apple.mpegurl')));
+ function chooseAdaptive(){
+  const video=videoRef.current;
+  if(!video||!video.canPlayType('application/vnd.apple.mpegurl')){setCanAdapt(false);return;}
+  video.pause();setError(false);setAdaptive(true);video.src=adaptiveFilm;video.muted=false;video.load();video.play().catch(()=>setError(true));
+ }
+ function chooseFast(){
+  const video=videoRef.current;if(!video)return;
+  video.pause();setError(false);setAdaptive(false);video.removeAttribute('src');video.load();video.muted=false;video.play().catch(()=>setError(true));
+ }
  function watch(){
   const video=videoRef.current;
   if(!video)return;
@@ -26,6 +37,8 @@ function Premiere(){
    <p>AI-generated concept opening, recorded public application interfaces, synthetic narration and original soundtrack. Demonstrations are not independent performance validation.</p>
    <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:12</small></button><a href={mobileFilm}>Open fast MP4 (6.1 MB)</a><a href={approvedFilm+'.mp4'}>Full HD MP4 (14.4 MB)</a></div>
    <p>Fast playback is the default (540p, louder dual-channel audio). Full HD is optional for faster connections.</p>
+   {canAdapt&&<div className="cine-premiere-actions"><button type="button" aria-pressed={adaptive} onClick={chooseAdaptive}>Adaptive stream (360p–720p)</button><button type="button" aria-pressed={!adaptive} onClick={chooseFast}>Fast MP4</button></div>}
+   <p role="status">{adaptive?'Adaptive streaming: quality adjusts to connection speed.':'Fast MP4 mode.'}</p>
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
    <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="Beyond Boundaries — Live Evidence Edition" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}>
@@ -36,7 +49,7 @@ function Premiere(){
    </video>
   </div>
   <div className="cine-premiere-under">
-   {error&&<p role="status">Playback could not start. Try the <a href={mobileFilm}>fast direct MP4</a> or <a href={approvedFilm+'.webm'}>compatible WebM</a>.</p>}
+   {error&&<p role="status">Playback could not start. {adaptive&&<button type="button" onClick={chooseFast}>Return to fast MP4</button>} Try the <a href={mobileFilm}>fast direct MP4</a> or <a href={approvedFilm+'.webm'}>compatible WebM</a>.</p>}
    <details><summary>Read the film transcript</summary><p>Every movement begins with a decision. Two decades in logistics provide the foundation for data, artificial intelligence and exploration. Real operating records and completed applied AI training meet ongoing cloud study and synthetic risk demonstrations. VELYQUA explores aquatic care; ORQEVIA explores accountable intelligence; THE PORTAL explores hypotheses; Living Worlds explores choices; Sky Tablet Project Genesis connects history, research and education. Different frontiers. One curiosity. Observe, connect, anticipate, decide, act and learn. Authority Engine: explore the work, inspect the evidence, start a conversation.</p></details>
    <a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link>
   </div>

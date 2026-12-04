@@ -26,7 +26,7 @@ export default function PublicTrustCentre() {
       </section>
       <h3>AI × Web3 evidence direction</h3>
       <p className="v2-prose">The proposed ORQEVIA Trust Fabric separates source-inspectable cryptographic components from independently reproduced tests and observed deployments. <Link className="v2-link" to="/about#verifiable-intelligence">Inspect the evidence and limits</Link> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/pull/503">Read the proposed protocol</a>.</p>
-      <h3>Reviewed engineering evidence</h3>
+      <h3>Outcome and reference verification</h3><p className="v2-prose">Customer references and measured improvements require their own authorized records. <a className="v2-link" href="/reference-and-outcome-policy.html">Read the publication and verification policy</a>.</p><h3>Reviewed engineering evidence</h3>
       <p className="v2-note">Dated snapshot: {reviewedOn}. These are specific historical CI receipts, not a live status dashboard. Check each owning repository for subsequent changes.</p>
       <div className="v2-repository-list">
         {receipts.map(r=>{
