@@ -31,6 +31,46 @@
       "source": "/jarvis/:path*",
       "destination": "/orqevia/:path*",
       "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/beyond-boundaries-live-evidence.mp4",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/beyond-boundaries-live-evidence-mobile.mp4",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/beyond-boundaries-live-evidence.webm",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/beyond-boundaries-live-evidence.vtt",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/authority-film-v2.mp4",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/authority-film-v2.webm",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/adaptive-v1/:path*",
+      "destination": "/cinematic",
+      "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/hls/:path*",
+      "destination": "/cinematic",
+      "permanent": true
     }
   ],
   "headers": [
@@ -78,24 +118,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
-      "source": "/cinematic-assets/adaptive-v1/:file.m3u8",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/vnd.apple.mpegurl"
-        }
-      ]
-    },
-    {
-      "source": "/cinematic-assets/adaptive-v1/:file.ts",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "video/mp2t"
         }
       ]
     }
