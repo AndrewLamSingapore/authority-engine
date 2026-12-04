@@ -342,3 +342,9 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-impact-hero-copy{padding-block:clamp(38px,6vw,76px)}
 .v2-about-refresh .v2-about-portrait{max-width:170px}
 @media(max-width:690px){.v2-root .v2-impact-hero{min-height:0}.v2-impact-hero-copy{padding-block:40px 28px}.v2-impact-hero .v2-hero-actions{margin-top:20px;gap:10px}.v2-root .v2-impact-caption{margin-top:16px}.v2-about-refresh .v2-about-portrait{grid-row:auto;max-width:80px;justify-self:start}}
+
+/* Three flagships: compact, evidence-led, independently owned. */
+.v2-flagship-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:24px 36px}
+.v2-flagship-grid>article{display:flex;flex-direction:column;gap:10px;min-width:0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-top:3px solid #168779;border-radius:12px;background:var(--surface)}
+.v2-flagship-grid h3,.v2-flagship-grid p{margin:0}.v2-flagship-grid .v2-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}.v2-portfolio-subheading{margin-bottom:18px}
+@media(max-width:800px){.v2-flagship-grid{grid-template-columns:1fr;gap:12px}}

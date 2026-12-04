@@ -84,10 +84,16 @@ export default function HomeV2() {
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <h2 id="home-building-title">Selected projects.</h2>
+          <h2 id="home-building-title">Intelligence. Innovation. Operations.</h2>
           <p className="v2-lede" style={{ marginTop: '16px' }}>
-            Working prototypes, research and creative experiences.
+            Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio.
           </p>
+          <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
+            <article><p className="v2-kicker">01 / Intelligence</p><h3>ORQEVIA</h3><p>Governed AI and traceable evidence.</p><p className="v2-note">Public walkthrough and synthetic verification; no private execution access.</p><Link className="v2-link" to="/orqevia">Explore ORQEVIA</Link></article>
+            <article><p className="v2-kicker">02 / Innovation</p><h3>VELYQUA</h3><p>Explainable care for living water.</p><p className="v2-note">Aquarium records; physical sensing and commercial outcomes remain unvalidated.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA</Link></article>
+            <article><p className="v2-kicker">03 / Operations</p><h3>Maxwell</h3><p>Real container operations evidence.</p><p className="v2-note">Recorded revenue and separate learning toolkit; no verified savings or profit.</p><Link className="v2-link" to="/maxwell-excel">Inspect Maxwell operating case</Link></article>
+          </div>
+          <h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>

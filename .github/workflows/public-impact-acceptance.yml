@@ -62,6 +62,9 @@ jobs:
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
+                      assert await page.locator('.v2-flagship-grid article').count()==3
+                      for destination in ['/orqevia','/velyqua','/maxwell-excel']:
+                        await expect(page.locator('.v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==5
                       assert await page.locator('.v2-value-paths article').count()==4
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
