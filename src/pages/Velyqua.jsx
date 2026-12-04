@@ -94,7 +94,7 @@ export default function Velyqua() {
             src={velyquaUrl}
             title="Interactive VELYQUA aquarium prototype"
             className="block w-full h-[760px] bg-[#f4f8f8]"
-            loading="eager"
+            loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
             allow="clipboard-write"
           />
