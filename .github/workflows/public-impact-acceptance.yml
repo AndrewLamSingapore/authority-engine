@@ -47,14 +47,14 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html']:
+                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html']:
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -74,6 +74,13 @@ jobs:
                         await expect(art).to_be_visible()
                         await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await art.element_handle())
                       assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                    if path=='/maxwell-receipt.html':
+                      await page.get_by_role('button',name='Verify receipt').click()
+                      await expect(page.locator('#verdict')).to_have_text('VALID')
+                      for label in ['Tamper with artifact','Change scope to production','Tamper with signature']:
+                        await page.get_by_role('button',name=label).click()
+                        await page.get_by_role('button',name='Verify receipt').click()
+                        await expect(page.locator('#verdict')).to_have_text('INVALID')
                     if path=='/ecosystem-architecture.html':
                       await expect(page.locator('main h1')).to_have_text('Human-directed. AI-powered. Evidence-driven.')
                       assert await page.locator('figure img').count()==3
