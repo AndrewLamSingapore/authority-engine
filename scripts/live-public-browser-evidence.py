@@ -65,7 +65,17 @@ async def main():
                         item["passed"] = item["http_status"] == 200 and item["overflow_px"] <= 1 and not errors
                         if path == "/cinematic":
                             await page.get_by_role("button", name="Watch the film", exact=False).click(timeout=10000)
-                            await page.wait_for_function("() => {const v=document.querySelector('video');return v && v.currentTime>2 && !v.paused && v.videoWidth>0}", timeout=25000)
+                            # Avoid Playwright string-predicate eval under production CSP.
+                            # Poll an actual element using direct evaluate; never bypass CSP.
+                            video = page.locator("video").first
+                            await video.wait_for(state="visible", timeout=10000)
+                            for _ in range(50):
+                                playing = await video.evaluate("(v) => v.currentTime > 2 && !v.paused && v.videoWidth > 0")
+                                if playing:
+                                    break
+                                await asyncio.sleep(0.5)
+                            else:
+                                raise RuntimeError("Playback did not advance within 25 seconds")
                             filename = f"{name}-{width}-{slug}-playing.png"
                             await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
                             item["playback_screenshot"] = filename
