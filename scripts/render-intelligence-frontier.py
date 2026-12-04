@@ -42,7 +42,7 @@ sr=48000;t=np.arange(sr*24)/sr;audio=np.zeros((len(t),2))
 for j,ch in enumerate([(55,82.41,110,164.81),(55,87.31,130.81,174.61),(65.41,98,130.81,196)]):
  local=t-j*8;gate=np.clip(local/1.5,0,1)*np.clip((8-local)/1.5,0,1)
  for i,f in enumerate(ch):
-  s=.035*gate*np.sin(2*np.pi*f*t+.2*np.sin(2*np.pi*.12*t+i));audio[:,0]+=s*(1-i*.08);audio[:,1]+=s*(.73+i*.08)
+  s=.0986*gate*np.sin(2*np.pi*f*t+.2*np.sin(2*np.pi*.12*t+i));audio[:,0]+=s*(1-i*.08);audio[:,1]+=s*(.73+i*.08)
 with wave.open(str(out/'sound.wav'),'wb') as w:w.setnchannels(2);w.setsampwidth(2);w.setframerate(sr);w.writeframes((audio*32767).astype('<i2').tobytes())
 p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','960x540','-r','24','-i','-','-i',str(out/'sound.wav'),'-c:v','libx264','-preset','ultrafast','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-movflags','+faststart','-shortest',str(out/'genesis-interlude.mp4')],stdin=subprocess.PIPE)
 for i in range(576):p.stdin.write(frame(i/24).tobytes())
