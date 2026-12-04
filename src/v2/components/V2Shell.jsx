@@ -75,6 +75,7 @@ function V2Header({ theme, onToggle, legacy }) {
                 </div>
               </details>
             </li>
+            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>Public audit</a></li>
             <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>Contact Andrew</Link></li>
           </ul>
         </nav>
@@ -121,7 +122,7 @@ function V2Footer() {
                 </a>
               </li>
               <li><Link to="/contact">Contact</Link></li><li><Link to="/frameworks">Decision frameworks</Link></li><li><Link to="/insights">Insights</Link></li>
-              <li><Link to="/#repositories">All repository profiles</Link></li>
+              <li><Link to="/#repositories">All repository profiles</Link></li><li><a href="/public-browser-evidence.html">Public browser audit</a></li>
             </ul>
           </div>
           <div>
