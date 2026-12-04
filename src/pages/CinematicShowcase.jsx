@@ -2,55 +2,38 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
+import narration from '../data/frontier-narration.json';
 import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
-const approvedFilm=root+'beyond-boundaries-live-evidence';
-const mobileFilm=approvedFilm+'-mobile.mp4';
-const adaptiveFilm=root+'adaptive-v1/master.m3u8';
+const mobileFilm=root+'frontier-iphone-light.mp4';
+const fullFilm=root+'frontier-full.mp4';
 function Premiere(){
  const videoRef=useRef(null);
- const [error,setError]=useState(false),[playing,setPlaying]=useState(false),[adaptive,setAdaptive]=useState(false);
- const [canAdapt,setCanAdapt]=useState(()=>typeof document!=='undefined'&&Boolean(document.createElement('video').canPlayType('application/vnd.apple.mpegurl')));
- function chooseAdaptive(){
-  const video=videoRef.current;
-  if(!video||!video.canPlayType('application/vnd.apple.mpegurl')){setCanAdapt(false);return;}
-  video.pause();setError(false);setAdaptive(true);video.src=adaptiveFilm;video.muted=false;video.load();video.play().catch(()=>setError(true));
- }
- function chooseFast(){
-  const video=videoRef.current;if(!video)return;
-  video.pause();setError(false);setAdaptive(false);video.removeAttribute('src');video.load();video.muted=false;video.play().catch(()=>setError(true));
- }
- function watch(){
-  const video=videoRef.current;
-  if(!video)return;
-  setError(false);
-  video.muted=false;
-  video.play().catch(()=>setError(true));
- }
+ const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
+ function watch(){const video=videoRef.current;if(!video)return;setError(false);video.muted=false;video.play().catch(()=>setError(true));}
  function close(){videoRef.current?.pause();}
  return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={true}>
   <div className="cine-premiere-under">
    <p className="cine-kicker">Andrew Lam · Singapore & China</p>
    <h1 id="cine-premiere-title">Beyond Boundaries.</h1>
-   <p>Live Evidence Edition · 2 minutes 12 seconds · Experience. Intelligence. Exploration.</p>
-   <p>AI-generated concept opening, recorded public application interfaces, synthetic narration and original soundtrack. Demonstrations are not independent performance validation.</p>
-   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:12</small></button><a href={mobileFilm}>Open fast MP4 (6.1 MB)</a><a href={approvedFilm+'.mp4'}>Full HD MP4 (14.4 MB)</a></div>
-   <p>Fast playback is the default (540p, louder dual-channel audio). Full HD is optional for faster connections.</p>
-   {canAdapt&&<div className="cine-premiere-actions"><button type="button" aria-pressed={adaptive} onClick={chooseAdaptive}>Adaptive stream (360p–720p)</button><button type="button" aria-pressed={!adaptive} onClick={chooseFast}>Fast MP4</button></div>}
-   <p role="status">{adaptive?'Adaptive streaming: quality adjusts to connection speed.':'Fast MP4 mode.'}</p>
+   <p>The Intelligence Frontier · 2 minutes 36 seconds</p>
+   <p>From practical operations to the wider world of research. Recorded public interfaces, disclosed conceptual imagery, synthetic documentary narration and an original composed score.</p>
+   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:36</small></button><a href={mobileFilm}>iPhone Light MP4</a><a href={fullFilm}>Higher quality MP4</a></div>
+   <p>One film, two playback qualities. The lightweight edition is the default.</p>
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
-   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="metadata" aria-label="Beyond Boundaries — Live Evidence Edition" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}>
+   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="none" poster={root+'frontier-poster.png'} aria-label="Beyond Boundaries — The Intelligence Frontier" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}>
     <source src={mobileFilm} type="video/mp4"/>
-    <source src={approvedFilm+'.webm'} type="video/webm"/>
-    <track kind="captions" src={approvedFilm+'.vtt'} srcLang="en" label="English"/>
-    <a href={mobileFilm}>Open fast MP4 directly</a>
+    <source src={root+'frontier-compatible.webm'} type="video/webm"/>
+    <track kind="captions" src={root+'frontier-captions.vtt'} srcLang="en" label="English"/>
+    <a href={mobileFilm}>Open light MP4 directly</a>
    </video>
   </div>
   <div className="cine-premiere-under">
-   {error&&<p role="status">Playback could not start. {adaptive&&<button type="button" onClick={chooseFast}>Return to fast MP4</button>} Try the <a href={mobileFilm}>fast direct MP4</a> or <a href={approvedFilm+'.webm'}>compatible WebM</a>.</p>}
-   <details><summary>Read the film transcript</summary><p>Every movement begins with a decision. Two decades in logistics provide the foundation for data, artificial intelligence and exploration. Real operating records and completed applied AI training meet ongoing cloud study and synthetic risk demonstrations. VELYQUA explores aquatic care; ORQEVIA explores accountable intelligence; THE PORTAL explores hypotheses; Living Worlds explores choices; Sky Tablet Project Genesis connects history, research and education. Different frontiers. One curiosity. Observe, connect, anticipate, decide, act and learn. Authority Engine: explore the work, inspect the evidence, start a conversation.</p></details>
+   {error&&<p role="status">Playback could not start. Open the <a href={mobileFilm}>light MP4 directly</a> or use the <a href="/cinematic-mobile.html">simple mobile player</a>.</p>}
+   <details><summary>Read the film transcript</summary>{narration.scenes.map(([start,,line])=><p key={start}>{line}</p>)}</details>
+   <p>Research illustrations and simulations do not establish an ancient code or independent performance validation.</p>
    <a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link>
   </div>
   <div className="cine-premiere-strip"><span>Operations & experience</span><span>Applied AI & analytics</span><span>Cloud engineering</span><span>Research & curiosity</span></div>

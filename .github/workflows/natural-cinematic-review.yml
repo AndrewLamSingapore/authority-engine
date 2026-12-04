@@ -1,0 +1,39 @@
+name: Natural cinematic audio review
+on:
+  push:
+    branches: [cinematic/iphone-light-publication-20261204]
+    paths:
+      - 'scripts/render-natural-frontier.py'
+      - 'src/data/frontier-narration.json'
+      - '.github/workflows/natural-cinematic-review.yml'
+permissions:
+  contents: read
+concurrency:
+  group: natural-cinematic-audition
+  cancel-in-progress: true
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - name: Prepare open-weight voice audition and local audio tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kokoro==0.9.4 numpy==2.2.6 soundfile==0.13.1
+      - name: Render review-only natural narration and score
+        run: python scripts/render-natural-frontier.py
+      - name: Preserve listening audition and two video encodes
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: natural-cinematic-audition
+          path: natural-film-review/
+          if-no-files-found: error
+          retention-days: 14
