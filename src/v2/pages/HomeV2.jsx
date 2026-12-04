@@ -57,7 +57,7 @@ export default function HomeV2() {
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
-          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a></p>
+          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -93,7 +93,7 @@ export default function HomeV2() {
             <article><p className="v2-kicker">02 / Innovation</p><h3>VELYQUA</h3><p>Explainable care for living water.</p><p className="v2-note">Aquarium records; physical sensing and commercial outcomes remain unvalidated.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA</Link></article>
             <article><p className="v2-kicker">03 / Operations</p><h3>Maxwell</h3><p>Real container operations evidence.</p><p className="v2-note">Recorded revenue and separate learning toolkit; no verified savings or profit.</p><Link className="v2-link" to="/maxwell-excel">Inspect Maxwell operating case</Link></article>
           </div>
-          <h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
+          <figure style={{maxWidth:'900px',margin:'28px auto 36px'}}><img src="/ecosystem/public-positioning.svg" alt="Andrew Lam leads the public professional identity. Authority Engine presents ORQEVIA, VELYQUA and Maxwell as flagships, with independent supporting work." width="900" height="420" loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:'12px'}}/><figcaption className="v2-note" style={{marginTop:'12px'}}>Human-directed. AI-powered. Evidence-driven. Public positioning, not runtime control. <a className="v2-link" href="/ecosystem-architecture.html">Explore all three architecture views</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive PowerPoint</a></figcaption></figure><h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>

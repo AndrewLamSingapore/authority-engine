@@ -20,7 +20,7 @@ export default function AboutV2() {
               {about.lede}
             </p>
             <p className="v2-about-credential">BCG RISE · Capstone Top 2 · Applied AI and Data Analytics</p>
-            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">View professional brief</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">Discuss a role</Link><Link className="v2-link" to="/evidence?grade=real">Inspect my work</Link><a className="v2-link" href="#credentials">Verify credentials</a><Link className="v2-link" to="/cinematic">Watch the film</Link></div>
+            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">View professional brief</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">Discuss a role</Link><Link className="v2-link" to="/evidence?grade=real">Inspect my work</Link><a className="v2-link" href="#credentials">Verify credentials</a><a className="v2-link" href="/ecosystem-architecture.html">My ecosystem architecture</a><Link className="v2-link" to="/cinematic">Watch the film</Link></div>
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />

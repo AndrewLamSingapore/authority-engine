@@ -46,7 +46,7 @@ async def main():
         routes = list(ROUTES)
         request = await p.request.new_context()
         try:
-            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html"):
+            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html"):
                 response = await request.get(ORIGIN + path, timeout=15000)
                 if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
                     routes.append(path)
@@ -117,6 +117,11 @@ async def main():
                             item["playback_screenshot"] = filename
                             item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                             item["playback_observed"] = True
+                        if path == "/ecosystem-architecture.html":
+                            diagrams = page.locator("figure img")
+                            if await diagrams.count() != 3 or not await diagrams.evaluate_all("(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)"):
+                                raise RuntimeError("Architecture diagrams missing or failed to load")
+                            item["architecture_diagrams_observed"] = 3
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
                             await page.get_by_role('heading', name='VALID', exact=True).wait_for(timeout=10000)
