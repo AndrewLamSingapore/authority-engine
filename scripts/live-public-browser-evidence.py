@@ -117,10 +117,10 @@ async def main():
                             item["playback_observed"] = True
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
-                            await page.locator('#verdict').filter(has_text='VALID').wait_for(timeout=10000)
+                            await page.get_by_role('heading', name='VALID', exact=True).wait_for(timeout=10000)
                             await page.get_by_role('button', name='Tamper with artifact').click()
                             await page.get_by_role('button', name='Verify receipt').click()
-                            await page.locator('#verdict').filter(has_text='INVALID').wait_for(timeout=10000)
+                            await page.get_by_role('heading', name='INVALID', exact=True).wait_for(timeout=10000)
                             item['synthetic_tamper_check'] = True
                         if path in ("/", "/about"):
                             filename = f"{name}-{width}-{slug}-full.png"

@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - name: Install browser tools
         run: |
-          python -m pip install playwright==1.51.0
+          python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium webkit
       - name: Observe live public website
         env:
