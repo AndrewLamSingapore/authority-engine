@@ -1,0 +1,7 @@
+# Verification content lifecycle — 4 December 2026
+
+Canonical public entry: [Ecosystem Intelligence & Verification Centre](https://authority-engine-app.vercel.app/verification-centre.html). Five original domain receipt laboratories are supporting evidence, not competing landing pages. The original fixed-vector Trust Fabric lab and AI/Web3 ten-part briefing are retained as dated reference material. Prior presentations and browser evidence are historical observations, not active deployment or runtime claims. Technical architecture diagrams describe the target shared runtime, not an established production control plane.
+
+Superseded announcement sections on the architecture and original lab are consolidated into one link. Active guidance points to the centre. Public URLs, evidence hashes, CI logs, existing browser checks and historical sources are retained. Do not remove active routes, audit history, signing domains or safety boundaries solely because they are older. No runtime service is retired by this documentation change.
+
+Retire stale claims only after checking the exact revision and recorded evidence. When replacing a reference, retain the original source and link to the successor. Current operational status remains governed by ORQEVIA STATUS.md.

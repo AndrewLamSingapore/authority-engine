@@ -12,9 +12,9 @@
 
 **AI that reasons. Agents that act. Evidence that can be independently verified.**
 
-Authority Engine is the public evidence surface for the proposed ORQEVIA Trust Fabric. [Inspect the design, evidence register and release gates](https://github.com/AndrewLamSingapore/orqevia/pull/503) · [ORQEVIA source](https://github.com/AndrewLamSingapore/orqevia) · [THE PORTAL read-only Ethereum verification source](https://github.com/AndrewLamSingapore/the-portal/blob/main/lib/ethereum-evidence.js).
+Authority Engine is the public evidence surface for the five-domain synthetic Trust Fabric demonstrations and proposed operational protocol. [Current verification centre](https://authority-engine-app.vercel.app/verification-centre.html). [Inspect the design, evidence register and release gates](https://github.com/AndrewLamSingapore/orqevia/pull/503) · [ORQEVIA source](https://github.com/AndrewLamSingapore/orqevia) · [THE PORTAL read-only Ethereum verification source](https://github.com/AndrewLamSingapore/the-portal/blob/main/lib/ethereum-evidence.js).
 
-Existing components are source-inspectable. A unified independent verifier, cross-product receipt integration and blockchain anchoring are proposed, not demonstrated deployments. Public claim status must distinguish source, reproducible tests, observed deployment and independent outcomes. No financial execution, private data or new signing authority is implied.
+Five bounded synthetic cross-product receipts are independently tested (70/70 across five dated runs); their consolidated public centre is the primary entry point. A common operational protocol, live execution, production key trust and blockchain anchoring remain separate milestones. Public claim status must distinguish source, reproducible tests, observed deployment and independent outcomes. No financial execution, private data or new signing authority is implied.
 
 ## How it works — public engine and evidence
 
@@ -138,7 +138,7 @@ Living Worlds' narrative guest preview is publicly deployed. Its original six-re
 - `src/lib/insights.js` owns public Sanity reads, bounded request cancellation, article normalisation and controlled evidence wording. Browser routes use native fetch; write credentials and publication authority remain server-side.
 - Article outages show a retry state. Missing articles return a real HTTP 404; upstream failures return HTTP 503. Direct article responses include escaped title, description and canonical metadata.
 - Unused legacy homepage components and starter assets are removed; the active homepage, about and evidence routes use `src/v2`.
-- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries remain separate. The former client-side access simulation is retired in this candidate; the route now directs visitors to public evidence or a legitimate enquiry.
+- `src/v2/refresh.css` provides the shared responsive presentation; existing dashboards, public walkthroughs, sound controls, article handling and private access boundaries remain separate. The former client-side access simulation is retired; the route now directs visitors to public evidence or a legitimate enquiry.
 
 Repository inventory refreshed: 1 December 2026. `src/data/repository-profiles.json` lists all ten public repositories and their canonical destinations; the homepage and About page render that same directory. Owning sources reviewed: ORQEVIA `ced0853b9bd903ea6b2b82bde8a7aca7de73abcb`, VELYQUA `017393cd79f98ab9b9b5194643991b033389acf2`, its website `446b07420ba53ef9a65b6e132f1c4ea14e0005f7`, and THE PORTAL `b463131ba587a55e78b54923f9c4904224893af3`. These are source references, not private runtime acceptance claims.
 
