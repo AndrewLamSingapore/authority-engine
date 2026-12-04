@@ -6,6 +6,8 @@ on:
       - '.github/workflows/live-public-browser-evidence.yml'
       - 'scripts/live-public-browser-evidence.py'
   workflow_dispatch:
+  schedule:
+    - cron: '17 02 * * *'
   push:
     branches: [main]
 permissions:
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   capture:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,6 +28,8 @@ jobs:
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium webkit
       - name: Observe live public website
+        env:
+          EXPECTED_PRODUCTION_REVISION: ${{ github.event_name == 'push' && github.sha || '' }}
         run: python scripts/live-public-browser-evidence.py
       - name: Preserve screenshots and report
         if: always()

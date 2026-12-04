@@ -2,11 +2,28 @@
 import asyncio
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.async_api import async_playwright
+
+
+async def read_revision(p):
+    request = await p.request.new_context()
+    try:
+        response = await request.get(ORIGIN + '/api/health', timeout=15000)
+        if response.status != 200:
+            raise RuntimeError('Public health endpoint unavailable')
+        body = await response.json()
+        revision = body.get('revision')
+        if body.get('service') != 'authority-engine' or not isinstance(revision, str) or len(revision) != 40 or any(c not in '0123456789abcdef' for c in revision):
+            raise RuntimeError('Public deployment revision not established')
+        return revision
+    finally:
+        await request.dispose()
+
 
 ORIGIN = "https://authority-engine-app.vercel.app"
 ROUTES = ["/", "/about", "/evidence", "/frameworks", "/cinematic", "/orqevia", "/velyqua", "/contact", "/professional-brief.html"]
@@ -18,6 +35,23 @@ async def main():
     results = []
     observed_at = datetime.now(timezone.utc).isoformat()
     async with async_playwright() as p:
+        expected = os.environ.get("EXPECTED_PRODUCTION_REVISION", "")
+        for attempt in range(30):
+            revision_before = await read_revision(p)
+            if not expected or revision_before == expected:
+                break
+            if attempt == 29:
+                raise RuntimeError("Expected production revision did not become available")
+            await asyncio.sleep(10)
+        routes = list(ROUTES)
+        request = await p.request.new_context()
+        try:
+            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html"):
+                response = await request.get(ORIGIN + path, timeout=15000)
+                if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
+                    routes.append(path)
+        finally:
+            await request.dispose()
         for name in ("chromium", "webkit"):
             browser = await getattr(p, name).launch()
             for width, height in ((390, 844), (1440, 900)):
@@ -39,7 +73,7 @@ async def main():
                         await route.continue_()
 
                 await context.route("**/*", read_only)
-                for path in ROUTES:
+                for path in routes:
                     page = await context.new_page()
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)[:240]))
@@ -81,6 +115,13 @@ async def main():
                             item["playback_screenshot"] = filename
                             item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                             item["playback_observed"] = True
+                        if path == '/trust-fabric.html':
+                            await page.get_by_role('button', name='Verify receipt').click()
+                            await page.locator('#verdict').filter(has_text='VALID').wait_for(timeout=10000)
+                            await page.get_by_role('button', name='Tamper with artifact').click()
+                            await page.get_by_role('button', name='Verify receipt').click()
+                            await page.locator('#verdict').filter(has_text='INVALID').wait_for(timeout=10000)
+                            item['synthetic_tamper_check'] = True
                         if path in ("/", "/about"):
                             filename = f"{name}-{width}-{slug}-full.png"
                             await page.screenshot(path=OUT / filename, full_page=True, animations="disabled", timeout=15000)
@@ -95,7 +136,11 @@ async def main():
                     print("PUBLIC_BROWSER", json.dumps(item, ensure_ascii=True), flush=True)
                 await context.close()
             await browser.close()
+        revision_after = await read_revision(p)
     report = {
+        "revision_before": revision_before,
+        "revision_after": revision_after,
+        "revision_stable": revision_before == revision_after,
         "origin": ORIGIN,
         "observed_at_utc": observed_at,
         "scope": "Unauthenticated public production, first viewport captures, full home/about, selected film playback. External origins and non-read requests blocked. No physical device, authenticated workflow, audio judgment, or exhaustive audit.",
@@ -105,7 +150,7 @@ async def main():
     }
     (OUT / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("PUBLIC_BROWSER_SUMMARY", report["passed"], "/", report["total"], flush=True)
-    if report["passed"] != report["total"]:
+    if report["passed"] != report["total"] or not report["revision_stable"]:
         raise SystemExit(1)
 
 
