@@ -4,7 +4,7 @@ export const SAMPLE = Object.freeze({"fields":Object.freeze(["orqevia.demo.recei
 const enc = new TextEncoder();
 const hex = bytes => Array.from(new Uint8Array(bytes), x => x.toString(16).padStart(2,'0')).join('');
 const unhex = value => Uint8Array.from(value.match(/../g), x => parseInt(x,16));
-const valid = (f,s,a) => Array.isArray(f) && f.length===6 && f[0]==='orqevia.demo.receipt.v1' && typeof f[1]==='string' && /^[a-z0-9-]{1,64}$/.test(f[1]) && f[2]==='demo-issuer-v1' && f[3]==='SYNTHETIC_ONLY' && f[4]==='2026-12-04T00:00:00Z' && typeof f[5]==='string' && /^[a-f0-9]{64}$/.test(f[5]) && typeof s==='string' && /^[a-f0-9]{128}$/.test(s) && typeof a==='string' && enc.encode(a).length<=4096;
+const valid = (f,s,a) => Array.isArray(f) && f.length===6 && f[0]==='orqevia.demo.receipt.v1' && typeof f[1]==='string' && f[1].length>=1 && f[1].length<=64 && !/[^a-z0-9-]/.test(f[1]) && f[2]==='demo-issuer-v1' && f[3]==='SYNTHETIC_ONLY' && f[4]==='2026-12-04T00:00:00Z' && typeof f[5]==='string' && f[5].length===64 && !/[^a-f0-9]/.test(f[5]) && typeof s==='string' && s.length===128 && !/[^a-f0-9]/.test(s) && typeof a==='string' && enc.encode(a).length<=4096 && Array.from(a).every(c=>c.length!==1 || c.charCodeAt(0)<0xd800 || c.charCodeAt(0)>0xdfff);
 export async function verifyReceipt(fields,signature,artifact,subtle=globalThis.crypto?.subtle) {
   if(!valid(fields,signature,artifact)) return {verdict:'INVALID',schema:false,digest:null,signature:null,reason:'Malformed or unsupported synthetic receipt.'};
   if(!subtle) return {verdict:'UNKNOWN',schema:true,digest:null,signature:null,reason:'Secure Web Crypto is unavailable.'};
