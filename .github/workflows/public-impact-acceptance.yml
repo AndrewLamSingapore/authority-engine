@@ -7,7 +7,7 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -18,7 +18,7 @@ jobs:
       - run: npm run build
       - name: Install browser and accessibility tools
         run: |
-          python -m pip install playwright==1.51.0
+          python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium webkit
           npm install --prefix /tmp/qa-axe --ignore-scripts --no-audit --no-fund axe-core@4.10.3
       - name: Validate public routes and film locally
@@ -47,14 +47,14 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html']:
+                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html']:
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -62,6 +62,9 @@ jobs:
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
+                      assert await page.locator('.v2-flagship-grid article').count()==3
+                      for destination in ['/orqevia','/velyqua','/maxwell-excel']:
+                        await expect(page.locator('.v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==5
                       assert await page.locator('.v2-value-paths article').count()==4
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
@@ -71,10 +74,24 @@ jobs:
                         await expect(art).to_be_visible()
                         await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await art.element_handle())
                       assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                    if path=='/ecosystem-architecture.html':
+                      await expect(page.locator('main h1')).to_have_text('Human-directed. AI-powered. Evidence-driven.')
+                      assert await page.locator('figure img').count()==3
+                      for diagram in await page.locator('figure img').all():
+                        await diagram.scroll_into_view_if_needed()
+                        await expect(diagram).to_be_visible()
+                        assert await diagram.evaluate('(img)=>img.complete && img.naturalWidth>0')
                     if path=='/professional-brief.html':
                       await expect(page.locator('h1')).to_have_text('Andrew Lam')
                       await expect(page.get_by_role('link',name='Read the case study (PDF)')).to_have_attribute('href','/live-container-operations-case-study.pdf')
                       assert (await page.request.get(ORIGIN+'/live-container-operations-case-study.pdf')).headers.get('content-type','').startswith('application/pdf')
+                    if path=='/trust-fabric.html':
+                      await page.get_by_role('button',name='Verify receipt').click()
+                      await expect(page.locator('#verdict')).to_have_text('VALID',timeout=10000)
+                      await page.get_by_role('button',name='Tamper with artifact').click()
+                      await page.get_by_role('button',name='Verify receipt').click()
+                      await expect(page.locator('#verdict')).to_have_text('INVALID',timeout=10000)
+                      await expect(page.locator('#digest')).to_have_text('FAIL')
                     if path=='/cinematic':
                       await page.get_by_role('button',name='Watch the film',exact=False).click()
                       video=page.locator('.cine-premiere-video')

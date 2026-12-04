@@ -11,7 +11,7 @@ assert.equal(body.service, 'authority-engine');
 console.log(`Authority Engine production smoke passed at ${base}`);
 
 // Read-only checks: no enquiry, model invocation or publication writes.
-for (const route of ['/', '/about', '/evidence', '/cinematic', '/maxwell-excel', '/contact']) {
+for (const route of ['/', '/about', '/evidence', '/cinematic', '/maxwell-excel', '/contact', '/trust-fabric.html', '/ai-web3-briefing.html']) {
   const page = await fetch(base + route, { signal: AbortSignal.timeout(15000) });
   assert.equal(page.status, 200, route);
   assert.match(page.headers.get('content-type') || '', /text\/html/i, route);

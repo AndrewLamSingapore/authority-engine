@@ -49,15 +49,15 @@ export default function HomeV2() {
       <section className="v2-impact-hero" aria-labelledby="home-title">
         <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
         <div className="v2-wrap v2-impact-hero-copy">
-          <p className="v2-kicker">Andrew Lam · Singapore &amp; China</p>
+          <p className="v2-kicker">Andrew Lam · Experience. Intelligence. Evidence.</p>
           <h1 id="home-title">Operations intelligence.<br/>Applied AI.</h1>
-          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operating evidence into clearer decisions, with Industrial AI as my developing focus.</p>
+          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
-            <Link className="v2-btn v2-impact-secondary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
-            <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
+            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
+            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · Original concept artwork · Inspectable evidence</p>
+          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -69,7 +69,6 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
-      <VerifiableIntelligence />
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
@@ -80,15 +79,21 @@ export default function HomeV2() {
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><a className="v2-link" href="/trust-fabric.html">Try the verification lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <h2 id="home-building-title">Selected projects.</h2>
+          <h2 id="home-building-title">Intelligence. Innovation. Operations.</h2>
           <p className="v2-lede" style={{ marginTop: '16px' }}>
-            Working prototypes, research and creative experiences.
+            Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio.
           </p>
+          <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
+            <article><p className="v2-kicker">01 / Intelligence</p><h3>ORQEVIA</h3><p>Governed AI and traceable evidence.</p><p className="v2-note">Public walkthrough and synthetic verification; no private execution access.</p><Link className="v2-link" to="/orqevia">Explore ORQEVIA</Link></article>
+            <article><p className="v2-kicker">02 / Innovation</p><h3>VELYQUA</h3><p>Explainable care for living water.</p><p className="v2-note">Aquarium records; physical sensing and commercial outcomes remain unvalidated.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA</Link></article>
+            <article><p className="v2-kicker">03 / Operations</p><h3>Maxwell</h3><p>Real container operations evidence.</p><p className="v2-note">Recorded revenue and separate learning toolkit; no verified savings or profit.</p><Link className="v2-link" to="/maxwell-excel">Inspect Maxwell operating case</Link></article>
+          </div>
+          <figure style={{maxWidth:'900px',margin:'28px auto 36px'}}><img src="/ecosystem/public-positioning.svg" alt="Andrew Lam leads the public professional identity. Authority Engine presents ORQEVIA, VELYQUA and Maxwell as flagships, with independent supporting work." width="900" height="420" loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:'12px'}}/><figcaption className="v2-note" style={{marginTop:'12px'}}>Human-directed. AI-powered. Evidence-driven. Public positioning, not runtime control. <a className="v2-link" href="/ecosystem-architecture.html">Explore all three architecture views</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive PowerPoint</a></figcaption></figure><h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>
@@ -166,6 +171,7 @@ export default function HomeV2() {
         </div>
       </section>
 
+      <VerifiableIntelligence />
       <RepositoryDirectory />
       <TalkSection />
     </>

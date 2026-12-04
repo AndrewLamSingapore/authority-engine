@@ -8,6 +8,8 @@
 
 ## Verifiable agentic intelligence — AI × Web3
 
+[Public verification lab](https://authority-engine-app.vercel.app/trust-fabric.html) · [Ten-part engineering briefing](https://authority-engine-app.vercel.app/ai-web3-briefing.html) · [Synthetic protocol and limitations](docs/PUBLIC-TRUST-LAB.md). Source includes a local Ed25519/SHA-256 synthetic test vector; no production signer or blockchain authority is implied.
+
 **AI that reasons. Agents that act. Evidence that can be independently verified.**
 
 Authority Engine is the public evidence surface for the proposed ORQEVIA Trust Fabric. [Inspect the design, evidence register and release gates](https://github.com/AndrewLamSingapore/orqevia/pull/503) · [ORQEVIA source](https://github.com/AndrewLamSingapore/orqevia) · [THE PORTAL read-only Ethereum verification source](https://github.com/AndrewLamSingapore/the-portal/blob/main/lib/ethereum-evidence.js).
@@ -192,3 +194,7 @@ Mini Project B was submitted as reported by the learner. The About page, cinemat
 - [Reference and outcome verification policy](https://authority-engine-app.vercel.app/reference-and-outcome-policy.html)
 
 These pages describe methods and acceptance criteria; no pilot, commercial result or customer endorsement is claimed by their publication.
+
+## Visitor-first professional positioning
+
+Experience. Intelligence. Evidence. [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html) · [Public browser evidence](https://authority-engine-app.vercel.app/public-browser-evidence.html) · [Original PowerPoint](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx) · [Permanent dated audit archive](https://github.com/AndrewLamSingapore/AndrewLamSingapore/tree/main/evidence/2026-12-04). The dated 40/40 production and 32/32 ecosystem observations are distinct from candidate browser validation. No authentic portrait replacement is included; the existing brand mark is explicitly labelled and de-emphasized.
