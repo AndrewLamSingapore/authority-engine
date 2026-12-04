@@ -1,0 +1,198 @@
+{
+  "schema": "authority-engine.public-evidence.v1",
+  "observed_date": "2026-12-04",
+  "classification": "PUBLIC_DATED_EVIDENCE",
+  "production_browser": {
+    "revision": "36dc833668f96dd149754c03ad7b69f8e14acac8",
+    "passed": 76,
+    "total": 76,
+    "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47305009074"
+  },
+  "synthetic_receipts": {
+    "passed": 70,
+    "total": 70,
+    "domains": 5,
+    "classification": "SYNTHETIC_ONLY"
+  },
+  "repository_baselines": [
+    {
+      "label": "Authority Engine",
+      "repository": "https://github.com/AndrewLamSingapore/authority-engine",
+      "revision": "36dc833668f96dd149754c03ad7b69f8e14acac8",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47305009239",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47305009154",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/47305009074",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "GitHub profile",
+      "repository": "https://github.com/AndrewLamSingapore/AndrewLamSingapore",
+      "revision": "c9cf951630867a27f23f0b9bb5d495ffbeae85d1",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47305034489",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/47305034304",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "ORQEVIA",
+      "repository": "https://github.com/AndrewLamSingapore/orqevia",
+      "revision": "ea66e8c856eadbfd56c41b89fccb5ef1550d2227",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/orqevia/actions/runs/47304575983",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/orqevia/actions/runs/47304575750",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/orqevia/actions/runs/47304575837",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "VELYQUA",
+      "repository": "https://github.com/AndrewLamSingapore/velyqua",
+      "revision": "b676a77e46fb28f6af559175d2edd741ef6d9a08",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/velyqua/actions/runs/47246767539",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/velyqua/actions/runs/47246767551",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "VELYQUA website",
+      "repository": "https://github.com/AndrewLamSingapore/velyqua-website",
+      "revision": "7eb8e7c857f4d5440526fe46ebd78ff1fc902c5b",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/velyqua-website/actions/runs/47246775745",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/velyqua-website/actions/runs/47246775739",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/velyqua-website/actions/runs/47246775659",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "THE PORTAL",
+      "repository": "https://github.com/AndrewLamSingapore/the-portal",
+      "revision": "192be83268dc72d6f686e3570e3d400fc2df0ec8",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/the-portal/actions/runs/47246784957",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/the-portal/actions/runs/47246784909",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "Living Worlds",
+      "repository": "https://github.com/AndrewLamSingapore/living-worlds",
+      "revision": "aaf25c87c81ae0b135aa0afdf089f037e53bef7b",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/living-worlds/actions/runs/47246844949",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/living-worlds/actions/runs/47246845065",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "Project Genesis",
+      "repository": "https://github.com/AndrewLamSingapore/sky-tablet",
+      "revision": "0282dd1166621aef59b505a3a533113fdebd0758",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/sky-tablet/actions/runs/47246857070",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/sky-tablet/actions/runs/47246857022",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/sky-tablet/actions/runs/47246856983",
+          "observed_result": "success"
+        },
+        {
+          "run": "https://github.com/AndrewLamSingapore/sky-tablet/actions/runs/47246857041",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "Maxwell",
+      "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit",
+      "revision": "50a07f7d538092b3af882f88ac42c870de801756",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/actions/runs/47256214281",
+          "observed_result": "success"
+        }
+      ]
+    },
+    {
+      "label": "Flask portfolio",
+      "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
+      "revision": "7b6c4abb82cb4a287ca6caea04215125106c631b",
+      "workflows": [
+        {
+          "run": "https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions/runs/47246834644",
+          "observed_result": "success"
+        }
+      ]
+    }
+  ],
+  "common_protocol": {
+    "state": "MERGED_SYNTHETIC_REFERENCE",
+    "source": "https://github.com/AndrewLamSingapore/orqevia/pull/511"
+  },
+  "parked": [
+    "ORQEVIA production signing",
+    "live trust-root provisioning"
+  ],
+  "not_established": [
+    "live runtime authorization",
+    "production identity",
+    "durable replay admission",
+    "physical sensor calibration",
+    "commercial outcomes",
+    "independent third-party certification"
+  ],
+  "scope": "Dated observations, not continuous availability or complete vulnerability assessment."
+}

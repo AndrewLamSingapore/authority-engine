@@ -54,6 +54,7 @@ export default function HomeV2() {
           <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
+            <a className="v2-btn v2-impact-secondary" href="/verification-centre.html">Inspect public verification</a>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
@@ -69,6 +70,7 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
+      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 4 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>76/76</h3><p>Recorded public browser checks passed on revision 36dc833.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10/10</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
@@ -79,7 +81,7 @@ export default function HomeV2() {
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><a className="v2-link" href="/trust-fabric.html">Try the verification lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><a className="v2-link" href="/verification-centre.html">Verification Centre</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
