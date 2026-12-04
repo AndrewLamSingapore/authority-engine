@@ -46,7 +46,7 @@ async def main():
         routes = list(ROUTES)
         request = await p.request.new_context()
         try:
-            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html"):
+            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html", "/verification-centre.html"):
                 response = await request.get(ORIGIN + path, timeout=15000)
                 if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
                     routes.append(path)
@@ -117,14 +117,18 @@ async def main():
                             item["playback_screenshot"] = filename
                             item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                             item["playback_observed"] = True
-                        if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html"):
+                        if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html"):
                             await page.get_by_role("button", name="Verify receipt").click()
                             await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
                             for label in ("Tamper with artifact", "Change scope to production", "Tamper with signature"):
                                 await page.get_by_role("button", name=label).click()
                                 await page.get_by_role("button", name="Verify receipt").click()
                                 await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
-                            item[{"/maxwell-receipt.html": "maxwell_receipt_verified", "/velyqua-receipt.html": "velyqua_receipt_verified", "/portal-receipt.html": "portal_receipt_verified", "/genesis-receipt.html": "genesis_receipt_verified"}[path]] = True
+                            item[{"/maxwell-receipt.html": "maxwell_receipt_verified", "/velyqua-receipt.html": "velyqua_receipt_verified", "/portal-receipt.html": "portal_receipt_verified", "/genesis-receipt.html": "genesis_receipt_verified", "/living-worlds-receipt.html": "living_worlds_receipt_verified"}[path]] = True
+                            if path == "/living-worlds-receipt.html":
+                                await page.get_by_role("button", name="Assert unsupported real-world authority").click()
+                                await page.get_by_role("button", name="Verify receipt").click()
+                                await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
                             if path == "/genesis-receipt.html":
                                 await page.get_by_role("button", name="Assert unsupported historical proof").click()
                                 await page.get_by_role("button", name="Verify receipt").click()
@@ -133,6 +137,11 @@ async def main():
                                 await page.get_by_role("button", name="Promote hypothesis to verified").click()
                                 await page.get_by_role("button", name="Verify receipt").click()
                                 await page.get_by_role("heading", name="INVALID", exact=True).wait_for(timeout=10000)
+                        if path == "/verification-centre.html":
+                            await page.get_by_role("heading", name="Ecosystem Intelligence & Verification Centre", exact=True).wait_for(timeout=10000)
+                            for slug in ("maxwell", "velyqua", "portal", "genesis", "living-worlds"):
+                                await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
+                            item["verification_centre_links"] = 5
                         if path == "/ecosystem-architecture.html":
                             diagrams = page.locator("figure img")
                             if await diagrams.count() != 3 or not await diagrams.evaluate_all("(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)"):
