@@ -47,7 +47,7 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html']:
+                  for path in ['/','/cinematic','/cinematic-mobile.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
@@ -121,6 +121,18 @@ jobs:
                       await page.get_by_role('button',name='Verify receipt').click()
                       await expect(page.locator('#verdict')).to_have_text('INVALID',timeout=10000)
                       await expect(page.locator('#digest')).to_have_text('FAIL')
+                    if path=='/cinematic-mobile.html':
+                      video=page.locator('video')
+                      await expect(video).to_be_visible()
+                      assert await video.get_attribute('playsinline') is not None
+                      for name in ['frontier-iphone-light.mp4','frontier-full.mp4']:
+                        result=await page.request.get(ORIGIN+'/cinematic-assets/'+name,headers={'Range':'bytes=0-1023'})
+                        assert result.status==206 and len(await result.body())==1024, (name,result.status)
+                        assert result.headers.get('content-type','').startswith('video/mp4')
+                      if engine=='webkit' or await video.evaluate("v=>!!v.canPlayType('video/mp4; codecs=\"avc1.42E01E, mp4a.40.2\"')"):
+                        await video.evaluate('v=>v.play()')
+                        await page.wait_for_function("() => {const v=document.querySelector('video');return v && v.currentTime>2 && !v.paused && v.videoWidth===640 && Math.abs(v.duration-156)<.25}",timeout=25000)
+                        await video.evaluate('v=>v.pause()')
                     if path=='/cinematic':
                       await page.get_by_role('button',name='Watch the film',exact=False).click()
                       video=page.locator('.cine-premiere-video')
