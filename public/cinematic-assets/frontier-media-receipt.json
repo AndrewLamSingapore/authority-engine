@@ -1,20 +1,116 @@
 {
-  "source_run": 47337281148,
+  "status": "OWNER_AUTHORIZED_RELEASE_CANDIDATE",
   "source_sha256": "b667cbb2503e7e493e7a090b8346e0aa53f2e416fd84a5140666a745628fa7ac",
+  "voice": "generic Kokoro synthetic audition; not the owner's voice",
+  "score": "original hand-authored procedural music, not an AI-generated music service",
+  "new_visuals": 0,
+  "paid_media_calls": 0,
+  "scene_speech_ranges": [
+    [
+      0.18,
+      11.578708333333333
+    ],
+    [
+      14.18,
+      25.1456875
+    ],
+    [
+      28.18,
+      38.37770833333333
+    ],
+    [
+      40.18,
+      50.30945833333333
+    ],
+    [
+      52.18,
+      62.41972916666667
+    ],
+    [
+      64.18,
+      72.29983333333334
+    ],
+    [
+      74.18,
+      84.36825
+    ],
+    [
+      86.18,
+      95.11264583333335
+    ],
+    [
+      98.18,
+      109.278875
+    ],
+    [
+      111.18,
+      117.55414583333334
+    ],
+    [
+      119.18,
+      125.63831250000001
+    ],
+    [
+      127.18,
+      133.6006875
+    ],
+    [
+      135.18,
+      144.4083125
+    ],
+    [
+      146.18,
+      153.61775
+    ]
+  ],
+  "max_between_scene_gap_seconds": 3.067,
+  "human_listening_acceptance": "PENDING",
+  "physical_iphone_acceptance": "PENDING",
   "files": {
     "frontier-full.mp4": {
-      "bytes": 9970671,
-      "sha256": "b667cbb2503e7e493e7a090b8346e0aa53f2e416fd84a5140666a745628fa7ac",
+      "bytes": 10595100,
+      "sha256": "694cd4258b99c8c72c6ecf9c3360ab257ae0babb9442391bfac72d2124fa41ad",
       "duration_seconds": 156.0,
-      "decoded": true
+      "decode_passed": true,
+      "measured_audio": {
+        "input_i": "-16.10",
+        "input_tp": "-1.65",
+        "input_lra": "4.70",
+        "input_thresh": "-27.22",
+        "output_i": "-16.01",
+        "output_tp": "-1.57",
+        "output_lra": "4.50",
+        "output_thresh": "-27.04",
+        "normalization_type": "dynamic",
+        "target_offset": "0.01"
+      }
     },
     "frontier-iphone-light.mp4": {
-      "bytes": 3457668,
-      "sha256": "5c8ca87e27ecb3f50266fe942312f886d241a2b21388d677ba6cbea361ea8aba",
+      "bytes": 3460335,
+      "sha256": "91ede4ba6da9b1c5658e752cca16a3f5e444437f975f061dc49f57b561063da0",
       "duration_seconds": 156.01,
-      "decoded": true
+      "decode_passed": true,
+      "measured_audio": {
+        "input_i": "-16.11",
+        "input_tp": "-1.84",
+        "input_lra": "4.70",
+        "input_thresh": "-27.23",
+        "output_i": "-16.00",
+        "output_tp": "-1.74",
+        "output_lra": "4.50",
+        "output_thresh": "-27.04",
+        "normalization_type": "dynamic",
+        "target_offset": "-0.00"
+      }
+    },
+    "frontier-compatible.webm": {
+      "bytes": 5816179,
+      "sha256": "8eb74db79dba8e7b0bc00ac6a3d840e4b22df3cfafe9c133fcbbad295b833d2c",
+      "duration_seconds": 156.022,
+      "decode_passed": true
     }
   },
-  "physical_device_acceptance": "NOT_TESTED",
-  "new_media_provider_calls": 0
+  "source_run": 47341766999,
+  "owner_authorization": "Owner explicitly approved proceeding on 4 December 2026; physical viewing and listening not independently established.",
+  "production_publication": "PENDING"
 }
