@@ -58,7 +58,7 @@ export default function HomeV2() {
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
-          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
+          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/verification-centre.html">Inspect public verification</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
