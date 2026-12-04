@@ -57,7 +57,7 @@ export default function HomeV2() {
             <Link className="v2-btn v2-impact-secondary" to="/cinematic"><span aria-hidden="true">▶</span> Watch the film</Link>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore the work <span aria-hidden="true">↓</span></a>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · Original concept artwork · Inspectable evidence</p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/professional-brief.html">Professional brief</a> · <a className="v2-value-brief-link" href="#verifiable-intelligence">AI × Web3 engineering direction</a> · <a className="v2-value-brief-link" href="/trust-fabric.html">Try the verification lab</a> · Original concept artwork · Inspectable evidence</p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -69,7 +69,6 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
-      <VerifiableIntelligence />
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
@@ -83,6 +82,7 @@ export default function HomeV2() {
           <div className="v2-value-trust"><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
+      <VerifiableIntelligence />
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <h2 id="home-building-title">Selected projects.</h2>

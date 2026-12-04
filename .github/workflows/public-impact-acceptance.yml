@@ -47,14 +47,14 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html']:
+                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html']:
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -75,6 +75,13 @@ jobs:
                       await expect(page.locator('h1')).to_have_text('Andrew Lam')
                       await expect(page.get_by_role('link',name='Read the case study (PDF)')).to_have_attribute('href','/live-container-operations-case-study.pdf')
                       assert (await page.request.get(ORIGIN+'/live-container-operations-case-study.pdf')).headers.get('content-type','').startswith('application/pdf')
+                    if path=='/trust-fabric.html':
+                      await page.get_by_role('button',name='Verify receipt').click()
+                      await expect(page.locator('#verdict')).to_have_text('VALID',timeout=10000)
+                      await page.get_by_role('button',name='Tamper with artifact').click()
+                      await page.get_by_role('button',name='Verify receipt').click()
+                      await expect(page.locator('#verdict')).to_have_text('INVALID',timeout=10000)
+                      await expect(page.locator('#digest')).to_have_text('FAIL')
                     if path=='/cinematic':
                       await page.get_by_role('button',name='Watch the film',exact=False).click()
                       video=page.locator('.cine-premiere-video')

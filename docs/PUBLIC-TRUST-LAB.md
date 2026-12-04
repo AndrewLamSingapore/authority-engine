@@ -1,0 +1,5 @@
+# Public Trust Fabric lab — synthetic v1
+
+The pinned Ed25519 key is generated for a single synthetic test vector. The private key is not retained or deployed. Signed bytes are UTF-8 of the compact JSON array of six restricted ASCII fields in order: domain, action ID, key ID, synthetic scope, fixed UTC timestamp, lowercase SHA-256 digest. Artifact digest is computed over the supplied UTF-8 text. No general JSON canonicalization or production identity is claimed. Verify locally using Node's Web Crypto with `node --test tests/trust-fabric.test.mjs`. Browser support failures produce UNKNOWN, not success. No server, wallet, network submission or personal data required. This is not a production trust policy: no freshness, replay, key rotation, revocation, authorization or blockchain anchoring is claimed. The sample was signed using Python cryptography and verified by the independent JavaScript implementation when tests pass.
+
+Public release acceptance: valid sample, tampered artifact, tampered receipt, tampered signature, unsupported crypto, malformed input, mobile and desktop navigation. Preserve historical evidence separately.

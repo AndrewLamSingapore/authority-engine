@@ -8,6 +8,8 @@
 
 ## Verifiable agentic intelligence — AI × Web3
 
+[Public verification lab](https://authority-engine-app.vercel.app/trust-fabric.html) · [Ten-part engineering briefing](https://authority-engine-app.vercel.app/ai-web3-briefing.html) · [Synthetic protocol and limitations](docs/PUBLIC-TRUST-LAB.md). Source includes a local Ed25519/SHA-256 synthetic test vector; no production signer or blockchain authority is implied.
+
 **AI that reasons. Agents that act. Evidence that can be independently verified.**
 
 Authority Engine is the public evidence surface for the proposed ORQEVIA Trust Fabric. [Inspect the design, evidence register and release gates](https://github.com/AndrewLamSingapore/orqevia/pull/503) · [ORQEVIA source](https://github.com/AndrewLamSingapore/orqevia) · [THE PORTAL read-only Ethereum verification source](https://github.com/AndrewLamSingapore/the-portal/blob/main/lib/ethereum-evidence.js).

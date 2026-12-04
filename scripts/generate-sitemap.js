@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fetchPublishedContent, publishedPostFilter, validInsightSlug } from '../src/lib/insights.js';
 
 const baseUrl = 'https://authority-engine-app.vercel.app';
-const staticPages = ['', '/about', '/evidence', '/frameworks', '/cinematic', '/portal', '/orqevia', '/orqevia/agents', '/velyqua', '/living-worlds', '/sky-tablet', '/insights', '/maxwell-excel', '/demo', '/contact', '/professional-brief.html', '/maxwell-capability.html', '/operations-evidence-method.html', '/industrial-ai-validation.html', '/velyqua-pilot-protocol.html', '/reference-and-outcome-policy.html'];
+const staticPages = ['', '/about', '/evidence', '/frameworks', '/cinematic', '/portal', '/orqevia', '/orqevia/agents', '/velyqua', '/living-worlds', '/sky-tablet', '/insights', '/maxwell-excel', '/demo', '/contact', '/professional-brief.html', '/maxwell-capability.html', '/operations-evidence-method.html', '/industrial-ai-validation.html', '/velyqua-pilot-protocol.html', '/reference-and-outcome-policy.html', '/trust-fabric.html', '/ai-web3-briefing.html'];
 const escapeXml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[character]);
 
 let posts = [];
