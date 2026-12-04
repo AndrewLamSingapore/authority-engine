@@ -36,7 +36,7 @@ function Premiere(){
    <p>Live Evidence Edition · 2 minutes 12 seconds · Experience. Intelligence. Exploration.</p>
    <p>AI-generated concept opening, recorded public application interfaces, synthetic narration and original soundtrack. Demonstrations are not independent performance validation.</p>
    <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:12</small></button><a href={mobileFilm}>Open fast MP4 (6.1 MB)</a><a href={approvedFilm+'.mp4'}>Full HD MP4 (14.4 MB)</a></div>
-   <p>Fast playback is the default (540p, louder dual-channel audio). Full HD is optional for faster connections.</p>
+   <p>Fast playback is the default (540p, louder dual-channel audio). Full HD is optional for faster connections.</p><p><a href="/cinematic-mobile.html">Watch the new Intelligence Frontier film — iPhone Light Edition (2:36)</a></p>
    {canAdapt&&<div className="cine-premiere-actions"><button type="button" aria-pressed={adaptive} onClick={chooseAdaptive}>Adaptive stream (360p–720p)</button><button type="button" aria-pressed={!adaptive} onClick={chooseFast}>Fast MP4</button></div>}
    <p role="status">{adaptive?'Adaptive streaming: quality adjusts to connection speed.':'Fast MP4 mode.'}</p>
   </div>
