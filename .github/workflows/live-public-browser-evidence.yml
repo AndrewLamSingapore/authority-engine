@@ -1,0 +1,37 @@
+name: Live public browser evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-public-browser-evidence.yml'
+      - 'scripts/live-public-browser-evidence.py'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: live-public-browser-evidence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install browser tools
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Observe live public website
+        run: python scripts/live-public-browser-evidence.py
+      - name: Preserve screenshots and report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-browser-evidence
+          path: public-browser-evidence/
+          if-no-files-found: error
+          retention-days: 14
