@@ -18,6 +18,12 @@ export default function VerifiableIntelligence({ id = 'verifiable-intelligence',
           ? 'My direction is to combine operational experience, applied AI and cloud engineering with accountable automation. I build in public, distinguish evidence from ambition, and use cryptography where it makes verification stronger.'
           : 'ORQEVIA provides governed AI source components; Authority Engine presents public evidence. Five isolated cross-product tests demonstrate portable receipts; a shared operational Trust Fabric remains proposed.'}</p>
         <p><a className="v2-link" href="/verification-centre.html">Ecosystem Intelligence &amp; Verification Centre — five synthetic demonstrations</a> · <a className="v2-link" href="/ecosystem-architecture.html">Explore the unified ecosystem architecture</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Unified executive PowerPoint</a></p>
+        <div className="v2-prose">
+          <p className="v2-kicker">Dated engineering evidence · 4 December 2026</p>
+          <p>Source-level qualification now includes 52/52 cross-language receipt checks, 576/576 synthetic Maxwell arithmetic comparisons and 3,200/3,200 exact Portal retrieval comparisons. In the isolated Portal benchmark, computation latency fell by 15.3–19.3% across three retrieval methods.</p>
+          <p className="v2-note">These are dated source and synthetic CI results, not claims of live deployment, scientific validation, customer savings or end-to-end response speed. Qualified product candidates remain separate from deployed releases.</p>
+          <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/013442cd4bef66aeda625b23a5fd99855eb8f128/docs/ecosystem/QUALIFICATION-REFRESH-20261204.md">Inspect the dated qualification record and limitations</a>
+        </div>
         <details className="v2-compact-more"><summary>Inspect architecture, source evidence and limitations</summary>
         <dl className="v2-defs">
           {sources.map(source => <div key={source.title}>
