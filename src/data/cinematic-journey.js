@@ -200,7 +200,7 @@ export const chapters = [
     "title": "From ancient cities to the foundations of reality.",
     "copy": "The Mesopotamian journey grows into seven research programmes and an open Observatory. The Cosmic Address Laboratory explores synthetic signal timing, celestial-cycle matching and Bayesian comparison of competing keys.",
     "status": "Published Genesis V1–V7 · Cosmic Address Laboratory merged in source",
-    "boundary": "The earlier Genesis release passed 29/29 selected public checks. The new synthetic laboratory is merged in source; website release pending. No ancient code, real navigation solution or independent scientific discovery is established. Artwork is interpretive.",
+    "boundary": "The earlier Genesis release passed 29/29 selected public checks. The new synthetic laboratory is merged in source; website release pending. No ancient code, real navigation solution or independent scientific discovery is established. Research is not verified science or a trading store. Artwork is interpretive.",
     "art": "sky.webp",
     "alt": "Artistic ancient city under a star-filled sky",
     "links": [
