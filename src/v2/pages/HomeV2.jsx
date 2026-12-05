@@ -54,11 +54,11 @@ export default function HomeV2() {
           <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
-            <a className="v2-btn v2-impact-secondary" href="/verification-centre.html">Inspect public verification</a>
+            <a className="v2-btn v2-impact-secondary" href="#builds">Explore flagship work</a>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a> · <a className="v2-value-brief-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a> · <a className="v2-value-brief-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a> · <Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a> · <a className="v2-value-brief-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a> · <a className="v2-value-brief-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a> · <Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/verification-centre.html">Inspect public verification</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -70,7 +70,20 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
       </section>
-      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 5 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>108/108</h3><p>27 destinations rendered; 16/16 selected synthetic interactions passed. Automated product accessibility: 60/64; overall accessibility gate not passed.</p><p className="v2-note">Earlier production receipt: 76/76 at revision fce8cba, 4 December 2026.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10/10</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
+      <section className="v2-section" id="builds" aria-labelledby="home-building-title">
+        <div className="v2-wrap">
+          <h2 id="home-building-title">Intelligence. Innovation. Operations.</h2>
+          <p className="v2-lede" style={{ marginTop: '16px' }}>
+            Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio.
+          </p>
+          <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
+            <article><p className="v2-kicker">01 / Intelligence</p><h3>ORQEVIA</h3><p>Governed AI and traceable evidence.</p><p className="v2-note">Public walkthrough and synthetic verification; no private execution access.</p><Link className="v2-link" to="/orqevia">Explore ORQEVIA</Link></article>
+            <article><p className="v2-kicker">02 / Innovation</p><h3>VELYQUA</h3><p>Explainable care for living water.</p><p className="v2-note">Aquarium records; physical sensing and commercial outcomes remain unvalidated.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA</Link></article>
+            <article><p className="v2-kicker">03 / Operations</p><h3>Maxwell</h3><p>Real container operations evidence.</p><p className="v2-note">Recorded revenue and separate learning toolkit; no verified savings or profit.</p><Link className="v2-link" to="/maxwell-excel">Inspect Maxwell operating case</Link></article>
+          </div>
+        </div>
+      </section>
+      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 5 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>108/108</h3><p>27 destinations rendered; 16/16 selected synthetic interactions passed. Automated product accessibility: 60/64; overall accessibility gate not passed.</p><p className="v2-note">Earlier production receipt: 76/76 at revision fce8cba, 4 December 2026.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
@@ -84,17 +97,8 @@ export default function HomeV2() {
           <div className="v2-value-trust"><a className="v2-link" href="/verification-centre.html">Verification Centre</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
-      <section className="v2-section" id="builds" aria-labelledby="home-building-title">
+      <section className="v2-section" aria-label="Wider portfolio">
         <div className="v2-wrap">
-          <h2 id="home-building-title">Intelligence. Innovation. Operations.</h2>
-          <p className="v2-lede" style={{ marginTop: '16px' }}>
-            Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio.
-          </p>
-          <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
-            <article><p className="v2-kicker">01 / Intelligence</p><h3>ORQEVIA</h3><p>Governed AI and traceable evidence.</p><p className="v2-note">Public walkthrough and synthetic verification; no private execution access.</p><Link className="v2-link" to="/orqevia">Explore ORQEVIA</Link></article>
-            <article><p className="v2-kicker">02 / Innovation</p><h3>VELYQUA</h3><p>Explainable care for living water.</p><p className="v2-note">Aquarium records; physical sensing and commercial outcomes remain unvalidated.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA</Link></article>
-            <article><p className="v2-kicker">03 / Operations</p><h3>Maxwell</h3><p>Real container operations evidence.</p><p className="v2-note">Recorded revenue and separate learning toolkit; no verified savings or profit.</p><Link className="v2-link" to="/maxwell-excel">Inspect Maxwell operating case</Link></article>
-          </div>
           <figure style={{maxWidth:'900px',margin:'28px auto 36px'}}><img src="/ecosystem/public-positioning.svg" alt="Andrew Lam leads the public professional identity. Authority Engine presents ORQEVIA, VELYQUA and Maxwell as flagships, with independent supporting work." width="900" height="420" loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:'12px'}}/><figcaption className="v2-note" style={{marginTop:'12px'}}>Human-directed. AI-powered. Evidence-driven. Public positioning, not runtime control. <a className="v2-link" href="/ecosystem-architecture.html">Explore all three architecture views</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive PowerPoint</a></figcaption></figure><h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.map((item) => (
