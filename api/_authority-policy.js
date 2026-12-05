@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { validatePortfolioEvent } from './generated/portfolio-contracts.js';
 
 const MATURITY = Object.freeze({ E0: 0, E1: 1, E2: 2, E3: 3, E4: 4, E5: 5 });
@@ -87,10 +88,42 @@ export function candidateId(eventId) {
   return `portfolio-evidence-${createHash('sha256').update(String(eventId)).digest('hex').slice(0, 32)}`;
 }
 
+// A persisted review flag is not evidence. Reconcile the stored payload and
+// identity at each authority boundary, including legacy records without optional
+// summary metadata. No provenance authenticity or publication claim is implied.
+function assessStoredCandidate(candidate) {
+  let serialized;
+  try {
+    if (candidate.eventJson !== undefined) {
+      if (typeof candidate.eventJson !== 'string') throw new Error();
+      serialized = JSON.parse(candidate.eventJson);
+    }
+  } catch {
+    throw new Error('Candidate evidence failed publication privacy review.');
+  }
+  if (candidate.event !== undefined && serialized !== undefined &&
+      !isDeepStrictEqual(candidate.event, serialized)) {
+    throw new Error('Candidate evidence representations disagree.');
+  }
+  const assessment = assessPortfolioEvent(candidate.event ?? serialized);
+  if (!assessment.reviewable) throw new Error('Candidate evidence failed publication privacy review.');
+  const event = assessment.event;
+  if (candidate._id !== candidateId(event.event_id)) throw new Error('Candidate evidence identity mismatch.');
+  for (const [field, expected] of Object.entries({
+    eventId: event.event_id, eventType: event.event_type, source: event.source, evidenceLevel: event.evidence_level,
+  })) {
+    if (Object.hasOwn(candidate, field) && candidate[field] !== expected) {
+      throw new Error('Candidate evidence metadata mismatch.');
+    }
+  }
+  return assessment;
+}
+
 export function decideCandidate(candidate, decision, reviewerNotes = '') {
   if (!candidate || candidate._type !== 'portfolioEvidenceCandidate') throw new Error('Candidate not found.');
   if (!['approve', 'reject'].includes(decision)) throw new Error('Decision must be approve or reject.');
   if (decision === 'approve' && !candidate.reviewable) throw new Error('Evidence below E2 cannot be approved for a public draft.');
+  if (decision === 'approve') assessStoredCandidate(candidate);
   return {
     status: decision === 'approve' ? 'approved_for_draft' : 'rejected',
     reviewerNotes: String(reviewerNotes).slice(0, 4000),
@@ -101,8 +134,7 @@ export function decideCandidate(candidate, decision, reviewerNotes = '') {
 export function draftFromCandidate(candidate, input = {}) {
   if (candidate?.status !== 'approved_for_draft') throw new Error('Candidate requires an explicit approval before draft creation.');
   // Stored candidates may predate the ingestion scrubber; never trust them at the draft boundary.
-  const assessment = assessPortfolioEvent(candidate.event || JSON.parse(candidate.eventJson));
-  if (!assessment.reviewable) throw new Error('Candidate evidence failed publication privacy review.');
+  const assessment = assessStoredCandidate(candidate);
   const event = assessment.event;
   const title = String(input.title || `${event.event_type}: evidence review`).trim().slice(0, 160);
   const slug = String(input.slug || `${event.event_type}-${event.event_id}`).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 96);
