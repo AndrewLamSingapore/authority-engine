@@ -55,7 +55,7 @@ class ChinaPublicationTests(unittest.TestCase):
             self.assertTrue(reader.call_args_list[1].args[0].startswith("https://atomgit.com/approved-owner/"))
         with patch("scripts.china_publication.refs", side_effect=[source, mirror]*10):
             self.assertFalse(any(row["matched"] for row in verify_mirrors("approved-owner", "atomgit")))
-        with patch("scripts.china_publication.subprocess.run", return_value=SimpleNamespace(stdout="a"*40+"\\trefs/heads/main\\n")) as git:
+        with patch("scripts.china_publication.subprocess.run", return_value=SimpleNamespace(stdout="a"*40+"\trefs/heads/main\n")) as git:
             self.assertEqual(refs("https://atomgit.com/approved-owner/example.git"), {"refs/heads/main": "a"*40})
             self.assertEqual(git.call_args.kwargs["env"]["GIT_TERMINAL_PROMPT"], "0")
             self.assertIn("credential.helper=", git.call_args.args[0])
