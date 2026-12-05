@@ -2,7 +2,7 @@
   "schema": 1,
   "observed_on": "2026-12-05",
   "owner": "AndrewLamSingapore",
-  "scope": "Observed public source revisions only; no live deployment or full offline installation claim. Candidate workflows passed at listed heads; not merged or published.",
+  "scope": "Observed main revisions and immutable qualified candidate snapshots on 2026-12-05; not live deployment, current moving PR heads, or full offline installation. Authority Engine #202 intentionally pins its already qualified parent snapshot, not the unqualified inventory-update commit.",
   "repositories": [
     {
       "repository": "AndrewLamSingapore",
@@ -15,12 +15,12 @@
       "main": "549b134d76d11dea19e4fc8484537ce342ee062e",
       "candidates": [
         {
-          "pr": 199,
-          "commit": "824d6f6d152273a08c040751b867c96b8092fc3e",
+          "pr": 202,
+          "commit": "e30779a44db25089a5e9ca60c111713613375eed",
           "passed_workflows": [
-            47457438172,
-            47457438202,
-            47457438251
+            47461120974,
+            47461120975,
+            47461121027
           ]
         }
       ],
@@ -29,7 +29,17 @@
     {
       "repository": "orqevia",
       "main": "cbfc9fc1e69a27a819c45d68e6256d962fcaf031",
-      "candidates": [],
+      "candidates": [
+        {
+          "pr": 527,
+          "commit": "b4b66bd6cac32b5821b96a25f4136ea5d43536b5",
+          "passed_workflows": [
+            47465042423,
+            47465042536,
+            47465042672
+          ]
+        }
+      ],
       "scope": "Python public execution laboratory; private runtime, model weights and device data are separate."
     },
     {
@@ -38,10 +48,10 @@
       "candidates": [
         {
           "pr": 146,
-          "commit": "458282ad404bda83c643d063b03d685c7758002b",
+          "commit": "325be57034f7d27d5c312130374894539e0b7877",
           "passed_workflows": [
-            47457631353,
-            47457631281
+            47464927416,
+            47464927445
           ]
         }
       ],
@@ -68,11 +78,11 @@
       "candidates": [
         {
           "pr": 158,
-          "commit": "aa447639f2ccb60e1760ecc940672a913e2e8f54",
+          "commit": "9cbf67699ec9fc1cc216e7636167cf1fcf6b12ed",
           "passed_workflows": [
-            47457926798,
-            47457926774,
-            47457926642
+            47462492953,
+            47462492993,
+            47462493046
           ]
         }
       ],
@@ -84,10 +94,10 @@
       "candidates": [
         {
           "pr": 99,
-          "commit": "4b7c25e79ec0147d2329819643e773605c906a41",
+          "commit": "ab015c667b8627939c5acb2f05d561efb3445b8d",
           "passed_workflows": [
-            47458399521,
-            47458399520
+            47463186819,
+            47463186840
           ]
         }
       ],
@@ -99,12 +109,12 @@
       "candidates": [
         {
           "pr": 51,
-          "commit": "2c05f49c8a9fed4e30592602e6012eed4a172be1",
+          "commit": "bff6068b6850e2570ba66577ed19103b9c24b82a",
           "passed_workflows": [
-            47457131567,
-            47457131455,
-            47457131490,
-            47457131465
+            47462078065,
+            47462077951,
+            47462078077,
+            47462077906
           ]
         }
       ],
@@ -116,9 +126,9 @@
       "candidates": [
         {
           "pr": 16,
-          "commit": "3f294d3d086d08d7e3b716fed1d8c778bf34a3ed",
+          "commit": "a3b027f0eb949c4bed9eb491f8def8183566d632",
           "passed_workflows": [
-            47456601143
+            47461587699
           ]
         }
       ],
@@ -130,9 +140,9 @@
       "candidates": [
         {
           "pr": 12,
-          "commit": "0bf464a4215e639e3856046f91854ba1b3497c63",
+          "commit": "846012cd2dee7f75524099df78e3bd45d41333d1",
           "passed_workflows": [
-            47397221978
+            47465924704
           ]
         }
       ],

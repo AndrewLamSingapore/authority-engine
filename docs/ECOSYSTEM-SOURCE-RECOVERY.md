@@ -1,6 +1,6 @@
 # 十仓库源码恢复 / Ten-repository public source recovery
 
-The dated [source lock](ECOSYSTEM-SOURCE-LOCK.json) records the actual main revisions observed on 5 December 2026. It separately lists selected candidate revisions whose recorded GitHub workflows passed. It is not a deployment manifest. A candidate is never chosen implicitly. Pending candidates, including Authority Engine #200, are excluded until qualified. The inventory does not include private machine state.
+The dated [source lock](ECOSYSTEM-SOURCE-LOCK.json) records the actual main revisions observed on 5 December 2026. It separately lists selected candidate revisions whose recorded GitHub workflows passed. It is not a deployment manifest. A candidate is never chosen implicitly. The refresh records nine qualified candidate snapshots (including the consolidated Authority Engine #202 snapshot before this inventory update). The pin is an immutable reviewed commit, not a promise that the moving PR head is qualified. Superseded PRs #199–201 are no longer selected. The inventory does not include private machine state.
 
 ## Phase 1 — Source backup and recovery
 
@@ -37,6 +37,8 @@ Use each restored revision's own README and lockfiles. Keep dependencies cached 
 | Flask portfolio | Isolated virtual environment and test database; preserve existing coursework |
 
 Known documented commands at the observed canonical revisions include Maxwell `python -m unittest discover -s tests -v`, ORQEVIA `python -m unittest discover -s tests -p test_public_execution_lab.py -v`, VELYQUA and The Portal `npm run verify`, and Flask `python -m pytest -q` after its requirements-dev installation. These are reference entry points, not freshly executed acceptance receipts. Full offline dependency acquisition, physical device validation, product functionality and recovery time remain to be measured.
+
+See [the consolidated portable installation runbook](ECOSYSTEM-INDEPENDENT-INSTALL.md) for the six Python laboratories, static Chinese publication and separate Flask dependency acquisition. The runbook explicitly distinguishes host acceptance from CI evidence.
 
 ## 中国发行边界
 

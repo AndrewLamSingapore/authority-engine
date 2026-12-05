@@ -13,9 +13,12 @@ class EcosystemRecoveryTests(unittest.TestCase):
         data = inventory()
         self.assertEqual({x["repository"] for x in data["repositories"]}, REPOS)
         self.assertEqual(selection("authority-engine")["scope"], "main")
-        candidate = selection("authority-engine", 199)
+        candidate = selection("authority-engine", 202)
         self.assertEqual(candidate["scope"], "candidate")
         self.assertNotEqual(candidate["revision"], selection("authority-engine")["revision"])
+        self.assertEqual(sum(len(row["candidates"]) for row in data["repositories"]), 9)
+        with self.assertRaises(ValueError):
+            selection("authority-engine", 199)
         with self.assertRaises(ValueError):
             selection("authority-engine", 999999)
         with self.assertRaises(ValueError):
