@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'method_not_allowed' });
   } catch (error) {
     console.error(JSON.stringify({ level: 'error', message: 'portfolio_evidence_failed', error: String(error?.message || error) }));
-    const status = /not configured/i.test(error.message) ? 503 : /not found|decision|approved/i.test(error.message) ? 422 : 500;
+    const status = /not configured/i.test(error.message) ? 503 : /not found|decision|approved|^Candidate evidence /i.test(error.message) ? 422 : 500;
     return res.status(status).json({ error: status === 500 ? 'authority_evidence_failure' : error.message });
   }
 }
