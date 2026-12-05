@@ -15,6 +15,8 @@ for (const [route, page] of Object.entries(pages)) {
   const title = `${page.title} | Andrew Lam`;
   const url = `${origin}${route}`;
   let html = template.replace(/<title>[^<]*<\/title>/i, () => `<title>${escape(title)}</title>`);
+  // Language alternates are equivalent only for the portfolio entry, not other routes.
+  if (route !== '/') html = html.replace(/<link\b[^>]*\brel=["']alternate["'][^>]*\bhreflang=["'](?:en|zh-CN)["'][^>]*>\s*/gi, '');
   for (const [attribute, key, value] of [
     ['name', 'title', title], ['name', 'description', page.description],
     ['name', 'robots', page.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'],
