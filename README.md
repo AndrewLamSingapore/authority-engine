@@ -6,6 +6,20 @@
 
 > Repository slug: `authority-engine`
 
+## Start with a business problem
+
+Three professional flagships connect operational experience with applied AI and measurable research.
+
+| Need | Explore | Next step |
+| --- | --- | --- |
+| Logistics visibility, workload and resourcing | [Maxwell operational case](https://authority-engine-app.vercel.app/maxwell-excel) | Scope a KPI, dashboard or reproducible analysis |
+| Governed AI workflows and automation | [ORQEVIA](https://authority-engine-app.vercel.app/orqevia) · [Bounded DeepSeek evaluation](https://github.com/AndrewLamSingapore/orqevia/blob/321349224e6c1bdb2e548241d98a6ea0cd3cafa9/docs/evidence/deepseek-governed-evaluation-20261205.md) | Define a synthetic prototype, controls and acceptance criteria |
+| Aquatic records and decision support | [VELYQUA](https://authority-engine-app.vercel.app/velyqua) | Discuss customer discovery and a measurable pilot |
+
+[Discuss a role](https://authority-engine-app.vercel.app/contact?source=github&intent=role) · [Discuss collaboration](https://authority-engine-app.vercel.app/contact?source=github&intent=collaboration) · [VELYQUA pilot](https://authority-engine-app.vercel.app/contact?source=velyqua&intent=collaboration).
+
+These are employment and scoped collaboration opportunities, not guarantees of commercial outcomes or production AI services. The wider ecosystem is supporting engineering and research evidence.
+
 ## Verifiable agentic intelligence — AI × Web3
 
 [Public verification lab](https://authority-engine-app.vercel.app/trust-fabric.html) · [Ten-part engineering briefing](https://authority-engine-app.vercel.app/ai-web3-briefing.html) · [Synthetic protocol and limitations](docs/PUBLIC-TRUST-LAB.md). Source includes a local Ed25519/SHA-256 synthetic test vector; no production signer or blockchain authority is implied.
@@ -97,7 +111,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Public projects and source
 
-Five flagship projects follow the work-and-study journey, beginning with applied product development and progressing through intelligence, discovery and imagination. Each product retains its own source, deployment, data and runtime authority.
+The three professional flagships are ORQEVIA (intelligence), VELYQUA (innovation) and Maxwell (operations). The five projects in the following work-and-study journey are a separate technical project grouping, not five professional flagships. Each product retains its own source, deployment, data and runtime authority.
 
 | Repository | Purpose | Public destination | Source |
 | --- | --- | --- | --- |
