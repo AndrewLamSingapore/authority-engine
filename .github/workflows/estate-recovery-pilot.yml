@@ -1,0 +1,37 @@
+name: Independent estate recovery pilot
+on:
+  push:
+    branches: [recovery/independent-pilot-20261205]
+    paths: ['.github/workflows/estate-recovery-pilot.yml']
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4e2743cce9c67cd61ee2d2d4caaa4219a340c273
+          persist-credentials: false
+      - name: Fetch, verify and independently restore the actual public source
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+          from scripts.ecosystem_recovery import create_package, import_bundle
+          if shutil.disk_usage('.').free < 10 * 1024**3:
+              raise SystemExit('Insufficient free storage for recovery pilot')
+          pin = {'repository': 'maxwell-operations-toolkit', 'revision': '9191ca9522199be04b88bed533c4ff163b9bc314', 'scope': 'main', 'pr': None}
+          package = Path('recovery-pilot/maxwell')
+          print(create_package(pin, package))
+          print(import_bundle(package, pin, Path('recovery-pilot-restored.git')))
+          PY
+      - name: Retain the actual public source bundle and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: maxwell-pinned-source-recovery-pilot
+          path: recovery-pilot/maxwell/
+          if-no-files-found: error
+          retention-days: 7
