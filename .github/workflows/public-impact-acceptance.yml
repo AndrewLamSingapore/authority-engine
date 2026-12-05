@@ -47,20 +47,29 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/cinematic-mobile.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html']:
+                  for path in ['/','/cinematic','/cinematic-mobile.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html']:
+                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
                     if path in ['/','/about']:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
+                    if path=='/zh-CN.html':
+                      await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
+                      await expect(page.locator('#projects article')).to_have_count(10)
+                      await expect(page.get_by_role('link',name='English',exact=True)).to_have_attribute('href','/')
+                      await page.get_by_role('link',name='探索人工智能合作方向').click()
+                      assert page.url.endswith('#services')
+                      await page.keyboard.press('Tab')
+                      assert await page.evaluate('() => document.activeElement !== document.body')
                     if path=='/':
+                      await expect(page.locator('main a[href="/zh-CN.html"]')).to_be_visible()
                       await expect(page.get_by_role('link',name='Watch the film',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
