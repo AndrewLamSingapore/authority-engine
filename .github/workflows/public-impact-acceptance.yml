@@ -78,6 +78,10 @@ jobs:
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==3
+                      await expect(page.get_by_role('link',name='Explore flagship work',exact=True)).to_have_attribute('href','#builds')
+                      assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+                      await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
+                      await expect(page.locator('main a[href="https://atomgit.com/AndrewLamSingapore"]')).to_be_visible()
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
                       for destination in ['/orqevia','/velyqua','/maxwell-excel']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
