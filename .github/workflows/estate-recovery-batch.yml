@@ -1,0 +1,70 @@
+name: Independent estate source recovery batch
+on:
+  push:
+    branches: [recovery/independent-pilot-20261205]
+    paths: ['.github/workflows/estate-recovery-batch.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    name: Recover ${{ matrix.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - repository: AndrewLamSingapore
+            revision: 7798a6f73e976b6d45c4bceea8572b33138b7aa1
+          - repository: authority-engine
+            revision: 4e2743cce9c67cd61ee2d2d4caaa4219a340c273
+          - repository: orqevia
+            revision: d155565e9efee6f636e84439e30b392d23bccab4
+          - repository: velyqua
+            revision: b676a77e46fb28f6af559175d2edd741ef6d9a08
+          - repository: velyqua-website
+            revision: 5169247473291e22131b8e2c1c3b82b50470257f
+          - repository: the-portal
+            revision: a19f2ff8c2f76d809167772e90a1f9323c90720a
+          - repository: living-worlds
+            revision: 6c26f1ad85280fd01a831b8d67e57f602e175630
+          - repository: sky-tablet
+            revision: 858ad566ef71fd0f36756e883731329e3e346d61
+          - repository: lam-flask-portfolio
+            revision: 7b6c4abb82cb4a287ca6caea04215125106c631b
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4e2743cce9c67cd61ee2d2d4caaa4219a340c273
+          persist-credentials: false
+      - name: Fetch, verify and independently restore the exact public revision
+        shell: bash
+        env:
+          RECOVERY_REPO: ${{ matrix.repository }}
+          RECOVERY_REVISION: ${{ matrix.revision }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import shutil
+          from pathlib import Path
+          from scripts.ecosystem_recovery import create_package, import_bundle, REPOS
+          if shutil.disk_usage('.').free < 10 * 1024**3:
+              raise SystemExit('Insufficient disk space')
+          name = os.environ['RECOVERY_REPO']
+          if name not in REPOS:
+              raise SystemExit('Repository not approved')
+          pin = {'repository': name, 'revision': os.environ['RECOVERY_REVISION'], 'scope': 'main', 'pr': None}
+          package = Path('recovery-batch') / name
+          print(create_package(pin, package))
+          print(import_bundle(package, pin, Path('recovered.git')))
+          if (package / 'source.bundle').stat().st_size > 256 * 1024**2:
+              raise SystemExit('Artifact exceeds pilot storage limit; use owner disk')
+          PY
+      - name: Preserve bundle and receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recovery-${{ matrix.repository }}
+          path: recovery-batch/${{ matrix.repository }}/
+          if-no-files-found: error
+          retention-days: 7
