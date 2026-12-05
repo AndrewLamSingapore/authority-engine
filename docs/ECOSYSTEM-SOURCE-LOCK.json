@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "observed_on": "2026-12-05",
+  "owner": "AndrewLamSingapore",
+  "scope": "Observed main revisions and immutable qualified candidate snapshots on 2026-12-05; not live deployment, current moving PR heads, or full offline installation. Authority Engine #202 intentionally pins its already qualified parent snapshot, not the unqualified inventory-update commit.",
+  "repositories": [
+    {
+      "repository": "AndrewLamSingapore",
+      "main": "e50994cd33d112571e7eb7f3b9c4ab9018d71079",
+      "candidates": [],
+      "scope": "Profile and evidence directory; no application runtime."
+    },
+    {
+      "repository": "authority-engine",
+      "main": "549b134d76d11dea19e4fc8484537ce342ee062e",
+      "candidates": [
+        {
+          "pr": 202,
+          "commit": "e30779a44db25089a5e9ca60c111713613375eed",
+          "passed_workflows": [
+            47461120974,
+            47461120975,
+            47461121027
+          ]
+        }
+      ],
+      "scope": "Static web build; Chinese overview uses Python standard library."
+    },
+    {
+      "repository": "orqevia",
+      "main": "cbfc9fc1e69a27a819c45d68e6256d962fcaf031",
+      "candidates": [
+        {
+          "pr": 527,
+          "commit": "b4b66bd6cac32b5821b96a25f4136ea5d43536b5",
+          "passed_workflows": [
+            47465042423,
+            47465042536,
+            47465042672
+          ]
+        }
+      ],
+      "scope": "Python public execution laboratory; private runtime, model weights and device data are separate."
+    },
+    {
+      "repository": "velyqua",
+      "main": "b676a77e46fb28f6af559175d2edd741ef6d9a08",
+      "candidates": [
+        {
+          "pr": 146,
+          "commit": "325be57034f7d27d5c312130374894539e0b7877",
+          "passed_workflows": [
+            47464927416,
+            47464927445
+          ]
+        }
+      ],
+      "scope": "Expo application and local decision engine; private aquarium records and hosted sync are separate."
+    },
+    {
+      "repository": "velyqua-website",
+      "main": "b289ddb129c4b984d579446709b7f50c93cb394c",
+      "candidates": [
+        {
+          "pr": 34,
+          "commit": "6db37be78128eb8072f69695fce8e4caae5ff710",
+          "passed_workflows": [
+            47458922903,
+            47458922918
+          ]
+        }
+      ],
+      "scope": "Next.js marketing site; static export available."
+    },
+    {
+      "repository": "the-portal",
+      "main": "7088c6b931debc9c5eee0a5d5c9e4675d44762a3",
+      "candidates": [
+        {
+          "pr": 158,
+          "commit": "9cbf67699ec9fc1cc216e7636167cf1fcf6b12ed",
+          "passed_workflows": [
+            47462492953,
+            47462492993,
+            47462493046
+          ]
+        }
+      ],
+      "scope": "Local discovery candidate; model/archive services not part of source recovery."
+    },
+    {
+      "repository": "living-worlds",
+      "main": "7b08df154fc550aa559aeabed50dd33b155e4352",
+      "candidates": [
+        {
+          "pr": 99,
+          "commit": "ab015c667b8627939c5acb2f05d561efb3445b8d",
+          "passed_workflows": [
+            47463186819,
+            47463186840
+          ]
+        }
+      ],
+      "scope": "Local tabletop simulation candidate; hosted campaign and device save records excluded."
+    },
+    {
+      "repository": "sky-tablet",
+      "main": "571e1ec3db477b512439da18f5460dc0a17e8c46",
+      "candidates": [
+        {
+          "pr": 51,
+          "commit": "bff6068b6850e2570ba66577ed19103b9c24b82a",
+          "passed_workflows": [
+            47462078065,
+            47462077951,
+            47462078077,
+            47462077906
+          ]
+        }
+      ],
+      "scope": "Static experience and Python geometry candidate; source is not scientific validation."
+    },
+    {
+      "repository": "maxwell-operations-toolkit",
+      "main": "15f6162cadc81e858639aab265482cfc013a9b4b",
+      "candidates": [
+        {
+          "pr": 16,
+          "commit": "a3b027f0eb949c4bed9eb491f8def8183566d632",
+          "passed_workflows": [
+            47461587699
+          ]
+        }
+      ],
+      "scope": "Python teaching workload estimator; commercial records and rates excluded."
+    },
+    {
+      "repository": "lam-flask-portfolio",
+      "main": "7b6c4abb82cb4a287ca6caea04215125106c631b",
+      "candidates": [
+        {
+          "pr": 12,
+          "commit": "846012cd2dee7f75524099df78e3bd45d41333d1",
+          "passed_workflows": [
+            47465924704
+          ]
+        }
+      ],
+      "scope": "Flask portfolio; existing coursework preserved; deployed database excluded."
+    }
+  ]
+}
