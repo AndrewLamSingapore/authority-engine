@@ -36,11 +36,11 @@ async def main():
     observed_at = datetime.now(timezone.utc).isoformat()
     async with async_playwright() as p:
         expected = os.environ.get("EXPECTED_PRODUCTION_REVISION", "")
-        for attempt in range(30):
+        for attempt in range(60):
             revision_before = await read_revision(p)
             if not expected or revision_before == expected:
                 break
-            if attempt == 29:
+            if attempt == 59:
                 raise RuntimeError("Expected production revision did not become available")
             await asyncio.sleep(10)
         routes = list(ROUTES)
