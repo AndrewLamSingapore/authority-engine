@@ -2,6 +2,8 @@
 
 # Andrew Lam — Operations Intelligence & Applied AI
 
+> 简体中文：[README.zh-CN.md](README.zh-CN.md)
+
 [**Open Authority Engine ↗**](https://authority-engine-app.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 > Repository slug: `authority-engine`
