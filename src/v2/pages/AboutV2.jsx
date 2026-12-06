@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useOutletContext } from 'react-router-dom';
 import TalkSection from '../components/TalkSection';
 import AboutFieldGallery from '../components/AboutFieldGallery';
 import ProfessionalDirection from '../components/ProfessionalDirection';
@@ -8,19 +8,52 @@ import PublicTrustCentre from '../components/PublicTrustCentre';
 import VerifiableIntelligence from '../components/VerifiableIntelligence';
 import { about, credentials } from '../data/content';
 
+const aboutCopy = {
+  en: {
+    kicker: 'Andrew Lam · Experience. Intelligence. Evidence.',
+    credential: 'BCG RISE · Capstone Top 2 · Applied AI and Data Analytics',
+    viewBrief: 'View professional brief',
+    discussRole: 'Discuss a role',
+    inspectWork: 'Inspect my work',
+    proofKicker: 'Real operating evidence',
+    proofH2: 'Evidence, not just claims.',
+    mJobs: 'Anonymised container jobs',
+    mPeriods: 'Reporting periods',
+    mRevenue: 'Recorded revenue',
+    proofNote: 'Dataset coverage, not claimed savings, profit or production impact.',
+    proofLink: 'Inspect the operating evidence ↗',
+  },
+  zh: {
+    kicker: 'Andrew Lam · 经验。智能。证据。',
+    credential: 'BCG RISE · Capstone 前 2 · 应用 AI 与数据分析',
+    viewBrief: '查看专业简报',
+    discussRole: '讨论职位',
+    inspectWork: '查看我的工作',
+    proofKicker: '真实运营证据',
+    proofH2: '证据，而非只是声明。',
+    mJobs: '匿名集装箱作业',
+    mPeriods: '报告期',
+    mRevenue: '记录收入',
+    proofNote: '数据集覆盖，并非声称的节省、利润或生产影响。',
+    proofLink: '查看运营证据 ↗',
+  },
+};
 export default function AboutV2() {
+  const { lang } = useOutletContext();
+  const isZh = lang === 'zh';
+  const ac = isZh ? aboutCopy.zh : aboutCopy.en;
   return (
     <>
       <section className="v2-section v2-impact-editorial" aria-labelledby="about-title">
         <div className="v2-wrap v2-about-intro v2-about-refresh">
           <div>
-            <p className="v2-kicker">Andrew Lam · Experience. Intelligence. Evidence.</p>
+            <p className="v2-kicker">{ac.kicker}</p>
             <h1 id="about-title">{about.h1}</h1>
             <p className="v2-lede" style={{ marginTop: '24px', maxWidth: '62ch' }}>
               {about.lede}
             </p>
-            <p className="v2-about-credential">BCG RISE · Capstone Top 2 · Applied AI and Data Analytics</p>
-            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">View professional brief</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">Discuss a role</Link><Link className="v2-link" to="/evidence?grade=real">Inspect my work</Link><a className="v2-link" href="#credentials">Verify credentials</a><a className="v2-link" href="/ecosystem-architecture.html">My ecosystem architecture</a><a className="v2-link" href="/verification-centre.html">Inspect public verification</a><a className="v2-link" href="/public-browser-evidence.html">Browser audit evidence</a><Link className="v2-link" to="/cinematic">Watch the film</Link></div>
+            <p className="v2-about-credential">{ac.credential}</p>
+            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">{ac.viewBrief}</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">{ac.discussRole}</Link><Link className="v2-link" to="/evidence?grade=real">{ac.inspectWork}</Link><a className="v2-link" href="#credentials">Verify credentials</a><a className="v2-link" href="/ecosystem-architecture.html">My ecosystem architecture</a><a className="v2-link" href="/verification-centre.html">Inspect public verification</a><a className="v2-link" href="/public-browser-evidence.html">Browser audit evidence</a><Link className="v2-link" to="/cinematic">Watch the film</Link></div>
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
@@ -31,15 +64,15 @@ export default function AboutV2() {
 
       <section className="v2-band v2-about-proof" aria-labelledby="about-proof-title">
         <div className="v2-wrap">
-          <p className="v2-kicker">Real operating evidence</p>
-          <h2 id="about-proof-title">Evidence, not just claims.</h2>
+          <p className="v2-kicker">{ac.proofKicker}</p>
+          <h2 id="about-proof-title">{ac.proofH2}</h2>
           <dl className="v2-about-metrics">
-            <div><dt>391</dt><dd>Anonymised container jobs</dd></div>
-            <div><dt>7</dt><dd>Reporting periods</dd></div>
-            <div><dt>S$75,720</dt><dd>Recorded revenue</dd></div>
+            <div><dt>391</dt><dd>{ac.mJobs}</dd></div>
+            <div><dt>7</dt><dd>{ac.mPeriods}</dd></div>
+            <div><dt>S$75,720</dt><dd>{ac.mRevenue}</dd></div>
           </dl>
-          <p className="v2-note">Dataset coverage, not claimed savings, profit or production impact.</p>
-          <Link className="v2-link" to="/evidence?grade=real">Inspect the operating evidence ↗</Link>
+          <p className="v2-note">{ac.proofNote}</p>
+          <Link className="v2-link" to="/evidence?grade=real">{ac.proofLink}</Link>
         </div>
       </section>
       <section className="v2-band v2-section" aria-labelledby="about-band-title">
