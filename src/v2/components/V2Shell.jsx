@@ -283,7 +283,7 @@ export default function V2Shell({ legacy = false }) {
       <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} copy={copy} />
       <main id="v2-main" className={legacy ? 'portfolio-experience' : undefined} tabIndex={-1}>
         <Suspense fallback={<div className="v2-wrap v2-section" role="status">{copy.loading}</div>}>
-          <Outlet context={{ theme }} />
+          <Outlet context={{ theme, lang }} />
         </Suspense>
       </main>
       {legacy && <EcosystemLinks />}
