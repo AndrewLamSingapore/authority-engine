@@ -6,12 +6,75 @@ import AuthorityMotion from '../../components/AuthorityMotion';
 import SoundControl from '../../components/SoundControl';
 import EcosystemLinks from '../../components/EcosystemLinks';
 
+const LANG_KEY = 'ae-lang';
+
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Film', to: '/cinematic' },
-  { label: 'Evidence', to: '/evidence' },
-  { label: 'About', to: '/about' },
+  { en: 'Home', zh: '首页', to: '/' },
+  { en: 'Film', zh: '影片', to: '/cinematic' },
+  { en: 'Evidence', zh: '证据', to: '/evidence' },
+  { en: 'About', zh: '关于', to: '/about' },
 ];
+
+const shellCopy = {
+  en: {
+    projects: 'Projects',
+    publicAudit: 'Public audit',
+    contactAndrew: 'Contact Andrew',
+    letsTalk: "Let's talk",
+    skip: 'Skip to main content',
+    loading: 'Loading page…',
+    brandDetail: 'Experience · Intelligence · Exploration',
+    footerKicker: 'Start a useful conversation',
+    footerH2: 'What would you like to make possible?',
+    connect: 'Connect with Andrew',
+    linkedin: 'LinkedIn',
+    github: 'GitHub',
+    contact: 'Contact',
+    decisionFrameworks: 'Decision frameworks',
+    insights: 'Insights',
+    allRepoProfiles: 'All repository profiles',
+    publicBrowserAudit: 'Public browser audit',
+    productsExperiments: 'Products and experiments',
+    more: 'More',
+    insightsCaseStudies: 'Insights and case studies',
+    footerNote: 'Operating records, demonstrations and prototypes are labelled at their actual stage. Anonymised evidence stays anonymised.',
+    copyright: 'Operations Intelligence and Applied AI.',
+    menuOpen: 'Open navigation',
+    menuClose: 'Close navigation',
+  },
+  zh: {
+    projects: '项目',
+    publicAudit: '公开审计',
+    contactAndrew: '联系 Andrew',
+    letsTalk: '与我联系',
+    skip: '跳至主要内容',
+    loading: '正在加载页面…',
+    brandDetail: '经验 · 智能 · 探索',
+    footerKicker: '开启一次有用的对话',
+    footerH2: '你想让什么成为可能？',
+    connect: '与 Andrew 联系',
+    linkedin: '领英',
+    github: 'GitHub',
+    contact: '联系方式',
+    decisionFrameworks: '决策框架',
+    insights: '洞察',
+    allRepoProfiles: '全部仓库简介',
+    publicBrowserAudit: '公开浏览器审计',
+    productsExperiments: '产品与实验',
+    more: '更多',
+    insightsCaseStudies: '洞察与案例研究',
+    footerNote: '运营记录、演示与原型均标注其实际阶段。匿名证据保持匿名。',
+    copyright: '运营智能与应用 AI。',
+    menuOpen: '打开导航',
+    menuClose: '关闭导航',
+  },
+};
+
+function readLang() {
+  if (typeof localStorage === 'undefined') return 'en';
+  const saved = localStorage.getItem(LANG_KEY);
+  return saved === 'zh' ? 'zh' : 'en';
+}
 
 function ContainerEndMark() {
   return (
@@ -45,7 +108,24 @@ function ThemeToggle({ theme, onToggle }) {
   );
 }
 
-function V2Header({ theme, onToggle, legacy }) {
+function LangToggle({ lang, onToggle }) {
+  const target = lang === 'en' ? 'zh' : 'en';
+  return (
+    <button
+      type="button"
+      className="v2-lang-toggle"
+      style={{ border: '1px solid var(--bk-line)', background: 'transparent', color: 'var(--bk-ink)', font: 'inherit', minHeight: 44, paddingInline: 12, borderRadius: 999, cursor: 'pointer' }}
+      onClick={onToggle}
+      aria-pressed={lang === 'zh'}
+      aria-label={target === 'zh' ? 'Switch to Simplified Chinese' : 'Switch to English'}
+      lang={target === 'zh' ? 'zh-CN' : 'en'}
+    >
+      {target === 'zh' ? '中文' : 'EN'}
+    </button>
+  );
+}
+
+function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(`${to}/`));
@@ -56,36 +136,36 @@ function V2Header({ theme, onToggle, legacy }) {
       <div className="v2-wrap v2-header-inner">
         <Link className="v2-brand" to="/" onClick={closeMenu}>
           <ContainerEndMark />
-          <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">Experience · Intelligence · Exploration</span></span>
+          <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">{copy.brandDetail}</span></span>
         </Link>
-        <nav id="site-navigation" className="v2-nav" aria-label="Primary" data-open={menuOpen} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
+        <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'} data-open={menuOpen} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
           <ul>
-            {navItems.map(({ label, to }) => (
+            {navItems.map(({ en, zh, to }) => (
               <li key={to}>
                 <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} onClick={closeMenu} aria-current={isCurrent(to) ? 'page' : undefined}>
-                  {label}
+                  {lang === 'zh' ? zh : en}
                 </Link>
               </li>
             ))}
             <li>
               <details className="v2-project-menu" onKeyDown={(event) => { if (event.key === 'Escape') event.currentTarget.removeAttribute('open'); }}>
-                <summary>Projects <span aria-hidden="true">⌄</span></summary>
+                <summary>{copy.projects} <span aria-hidden="true">⌄</span></summary>
                 <div className="v2-project-menu-panel">
                   {products.map(({ name, to }) => <Link key={to} to={to} onClick={(event) => { event.currentTarget.closest('details').removeAttribute('open'); closeMenu(); }}>{name}</Link>)}
                 </div>
               </details>
             </li>
-            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>Public audit</a></li>
-            <li><a href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN" onClick={closeMenu}>简体中文</a></li>
-            <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>Contact Andrew</Link></li>
+            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>{copy.publicAudit}</a></li>
+            <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>{copy.contactAndrew}</Link></li>
           </ul>
         </nav>
         <div className="v2-header-actions">
           {legacy ? <SoundControl /> : <ThemeToggle theme={theme} onToggle={onToggle} />}
+          <LangToggle lang={lang} onToggle={toggleLang} />
           <Link to="/contact" className="v2-btn v2-btn-accent" onClick={closeMenu}>
-            {"Let's talk"}
+            {copy.letsTalk}
           </Link>
-          <button type="button" className="v2-menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} onClick={() => setMenuOpen((open) => !open)}>
+          <button type="button" className="v2-menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? copy.menuClose : copy.menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d={menuOpen ? 'M5 5l10 10M15 5 5 15' : 'M3 5h14M3 10h14M3 15h14'} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
           </button>
         </div>
@@ -94,41 +174,41 @@ function V2Header({ theme, onToggle, legacy }) {
   );
 }
 
-function V2Footer() {
+function V2Footer({ lang, copy }) {
   const { pathname } = useLocation();
   return (
     <footer className="v2-footer">
       <div className="v2-wrap">
         {pathname !== '/contact' && <div className="v2-footer-invitation">
-          <div><p className="v2-kicker">Start a useful conversation</p><h2>What would you like to make possible?</h2></div>
-          <Link className="v2-btn v2-btn-accent" to="/contact">Connect with Andrew </Link>
+          <div><p className="v2-kicker">{copy.footerKicker}</p><h2>{copy.footerH2}</h2></div>
+          <Link className="v2-btn v2-btn-accent" to="/contact">{copy.connect}</Link>
         </div>}
         <div className="v2-footer-grid">
           <div>
             <h4>Andrew Lam</h4>
             <ul>
-              {navItems.map(({ label, to }) => (
+              {navItems.map(({ en, zh, to }) => (
                 <li key={to}>
-                  <Link to={to}>{label}</Link>
+                  <Link to={to}>{lang === 'zh' ? zh : en}</Link>
                 </li>
               ))}
               <li>
                 <a href={profile.linkedin} target="_blank" rel="noreferrer">
-                  LinkedIn
+                  {copy.linkedin}
                 </a>
               </li>
               <li>
                 <a href={profile.github} target="_blank" rel="noreferrer">
-                  GitHub
+                  {copy.github}
                 </a>
               </li>
-              <li><Link to="/contact">Contact</Link></li><li><Link to="/frameworks">Decision frameworks</Link></li><li><Link to="/insights">Insights</Link></li>
+              <li><Link to="/contact">{copy.contact}</Link></li><li><Link to="/frameworks">{copy.decisionFrameworks}</Link></li><li><Link to="/insights">{copy.insights}</Link></li>
               <li><a href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文</a></li>
-              <li><Link to="/#repositories">All repository profiles</Link></li><li><a href="/public-browser-evidence.html">Public browser audit</a></li>
+              <li><Link to="/#repositories">{copy.allRepoProfiles}</Link></li><li><a href="/public-browser-evidence.html">{copy.publicBrowserAudit}</a></li>
             </ul>
           </div>
           <div>
-            <h4>Products and experiments</h4>
+            <h4>{copy.productsExperiments}</h4>
             <ul>
               {products.slice(0, 3).map(({ name, to }) => (
                 <li key={to}>
@@ -138,7 +218,7 @@ function V2Footer() {
             </ul>
           </div>
           <div>
-            <h4>More</h4>
+            <h4>{copy.more}</h4>
             <ul>
               {products.slice(3).map(({ name, to }) => (
                 <li key={to}>
@@ -146,15 +226,15 @@ function V2Footer() {
                 </li>
               ))}
               <li>
-                <Link to="/insights">Insights and case studies</Link>
+                <Link to="/insights">{copy.insightsCaseStudies}</Link>
               </li>
             </ul>
           </div>
         </div>
         <p className="v2-footer-note">
-          Operating records, demonstrations and prototypes are labelled at their actual stage. Anonymised evidence stays anonymised.
+          {copy.footerNote}
         </p>
-        <p className="v2-copyright">© {new Date().getFullYear()} Andrew Lam. Operations Intelligence and Applied AI.</p>
+        <p className="v2-copyright">© {new Date().getFullYear()} Andrew Lam. {copy.copyright}</p>
       </div>
     </footer>
   );
@@ -162,6 +242,8 @@ function V2Footer() {
 
 export default function V2Shell({ legacy = false }) {
   const [theme, setTheme] = useState(() => preferredTheme());
+  const [lang, setLang] = useState(readLang);
+  const copy = shellCopy[lang];
 
   useEffect(() => {
     const cleanup = applyShell('v2');
@@ -172,24 +254,40 @@ export default function V2Shell({ legacy = false }) {
     applyTheme(theme);
   }, [theme]);
 
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }, [lang]);
+
   const onToggle = useCallback(() => {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  const toggleLang = useCallback(() => {
+    setLang((current) => {
+      const next = current === 'zh' ? 'en' : 'zh';
+      try {
+        localStorage.setItem(LANG_KEY, next);
+      } catch (error) {
+        // Storage may be unavailable; the in-memory preference still applies.
+      }
+      return next;
+    });
   }, []);
 
   return (
     <div className={legacy ? 'portfolio-root' : 'v2-root'}>
       {legacy && <AuthorityMotion />}
       <a className="v2-skip" href="#v2-main">
-        Skip to main content
+        {copy.skip}
       </a>
-      <V2Header theme={theme} onToggle={onToggle} legacy={legacy} />
+      <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} copy={copy} />
       <main id="v2-main" className={legacy ? 'portfolio-experience' : undefined} tabIndex={-1}>
-        <Suspense fallback={<div className="v2-wrap v2-section" role="status">Loading page…</div>}>
+        <Suspense fallback={<div className="v2-wrap v2-section" role="status">{copy.loading}</div>}>
           <Outlet context={{ theme }} />
         </Suspense>
       </main>
       {legacy && <EcosystemLinks />}
-      <V2Footer />
+      <V2Footer lang={lang} copy={copy} />
     </div>
   );
 }
