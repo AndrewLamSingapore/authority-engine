@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import ContainerYard from '../components/ContainerYard';
 import TalkSection from '../components/TalkSection';
 import ProfessionalDirection from '../components/ProfessionalDirection';
@@ -41,17 +41,46 @@ const shortProjects = {
   ]
 };
 
+const heroCopy = {
+  en: {
+    kicker: 'Andrew Lam · Experience. Intelligence. Evidence.',
+    h1a: 'Operations intelligence.',
+    h1b: 'Applied AI.',
+    subtitle: '20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.',
+    mYears: 'Years in operations',
+    mJobs: 'Anonymised container jobs',
+    mRevenue: 'Recorded revenue',
+    mRepos: 'Public repositories',
+    proofNote: 'Operating dataset coverage, not claimed savings or profit.',
+    inspectEvidence: 'Inspect the evidence',
+  },
+  zh: {
+    kicker: 'Andrew Lam · 经验。智能。证据。',
+    h1a: '运营智能。',
+    h1b: '应用 AI。',
+    subtitle: '20 余年物流与供应链经验。把运营经验转化为智能、可验证的系统。',
+    mYears: '年运营经验',
+    mJobs: '匿名集装箱作业',
+    mRevenue: '记录收入',
+    mRepos: '公开仓库',
+    proofNote: '运营数据集覆盖，并非声称的节省或利润。',
+    inspectEvidence: '查看证据',
+  },
+};
 export default function HomeV2() {
   const navigate = useNavigate();
+  const { lang } = useOutletContext();
+  const isZh = lang === 'zh';
+  const hc = isZh ? heroCopy.zh : heroCopy.en;
 
   return (
     <>
       <section className="v2-impact-hero" aria-labelledby="home-title">
         <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
         <div className="v2-wrap v2-impact-hero-copy">
-          <p className="v2-kicker">Andrew Lam · Experience. Intelligence. Evidence.</p>
-          <h1 id="home-title">Operations intelligence.<br/>Applied AI.</h1>
-          <p className="v2-impact-subtitle">20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.</p>
+          <p className="v2-kicker">{hc.kicker}</p>
+          <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
+          <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore flagship work</a>
@@ -63,12 +92,12 @@ export default function HomeV2() {
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
         <div className="v2-wrap v2-impact-metrics">
-          <div><strong>20+</strong><span>Years in operations</span></div>
-          <div><strong>391</strong><span>Anonymised container jobs</span></div>
-          <div><strong>S$75,720</strong><span>Recorded revenue</span></div>
-          <div><strong>10</strong><span>Public repositories</span></div>
+          <div><strong>20+</strong><span>{hc.mYears}</span></div>
+          <div><strong>391</strong><span>{hc.mJobs}</span></div>
+          <div><strong>S$75,720</strong><span>{hc.mRevenue}</span></div>
+          <div><strong>10</strong><span>{hc.mRepos}</span></div>
         </div>
-        <div className="v2-wrap v2-impact-proof-note"><p>Operating dataset coverage, not claimed savings or profit.</p><Link to="/evidence?grade=real">Inspect the evidence →</Link></div>
+        <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
