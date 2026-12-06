@@ -7,10 +7,10 @@ import SoundControl from '../../components/SoundControl';
 import EcosystemLinks from '../../components/EcosystemLinks';
 
 const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Film', to: '/cinematic' },
-  { label: 'Evidence', to: '/evidence' },
-  { label: 'About', to: '/about' },
+  { label: 'Home', zh: '首页', to: '/' },
+  { label: 'Film', zh: '影片', to: '/cinematic' },
+  { label: 'Evidence', zh: '证据', to: '/evidence' },
+  { label: 'About', zh: '关于', to: '/about' },
 ];
 
 function ContainerEndMark() {
@@ -60,24 +60,24 @@ function V2Header({ theme, onToggle, legacy }) {
         </Link>
         <nav id="site-navigation" className="v2-nav" aria-label="Primary" data-open={menuOpen} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
           <ul>
-            {navItems.map(({ label, to }) => (
+            {navItems.map(({ label, zh, to }) => (
               <li key={to}>
                 <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} onClick={closeMenu} aria-current={isCurrent(to) ? 'page' : undefined}>
-                  {label}
+                  {label} <span lang="zh-CN">{zh}</span>
                 </Link>
               </li>
             ))}
             <li>
               <details className="v2-project-menu" onKeyDown={(event) => { if (event.key === 'Escape') event.currentTarget.removeAttribute('open'); }}>
-                <summary>Projects <span aria-hidden="true">⌄</span></summary>
+                <summary>Projects <span lang="zh-CN">项目</span> <span aria-hidden="true">⌄</span></summary>
                 <div className="v2-project-menu-panel">
                   {products.map(({ name, to }) => <Link key={to} to={to} onClick={(event) => { event.currentTarget.closest('details').removeAttribute('open'); closeMenu(); }}>{name}</Link>)}
                 </div>
               </details>
             </li>
-            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>Public audit</a></li>
+            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>Public audit <span lang="zh-CN">公开审计</span></a></li>
             <li><a href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN" onClick={closeMenu}>简体中文</a></li>
-            <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>Contact Andrew</Link></li>
+            <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>Contact Andrew <span lang="zh-CN">联系 Andrew</span></Link></li>
           </ul>
         </nav>
         <div className="v2-header-actions">
@@ -107,9 +107,9 @@ function V2Footer() {
           <div>
             <h4>Andrew Lam</h4>
             <ul>
-              {navItems.map(({ label, to }) => (
+              {navItems.map(({ label, zh, to }) => (
                 <li key={to}>
-                  <Link to={to}>{label}</Link>
+                  <Link to={to}>{label} <span lang="zh-CN">{zh}</span></Link>
                 </li>
               ))}
               <li>
@@ -180,11 +180,11 @@ export default function V2Shell({ legacy = false }) {
     <div className={legacy ? 'portfolio-root' : 'v2-root'}>
       {legacy && <AuthorityMotion />}
       <a className="v2-skip" href="#v2-main">
-        Skip to main content
+        Skip to main content <span lang="zh-CN">跳至主要内容</span>
       </a>
       <V2Header theme={theme} onToggle={onToggle} legacy={legacy} />
       <main id="v2-main" className={legacy ? 'portfolio-experience' : undefined} tabIndex={-1}>
-        <Suspense fallback={<div className="v2-wrap v2-section" role="status">Loading page…</div>}>
+        <Suspense fallback={<div className="v2-wrap v2-section" role="status">Loading page… <span lang="zh-CN">正在加载页面…</span></div>}>
           <Outlet context={{ theme }} />
         </Suspense>
       </main>
