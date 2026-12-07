@@ -244,6 +244,8 @@ export default function V2Shell({ legacy = false }) {
   const [theme, setTheme] = useState(() => preferredTheme());
   const [lang, setLang] = useState(readLang);
   const copy = shellCopy[lang];
+  const { pathname } = useLocation();
+  const isOrqevia = pathname === '/orqevia' || pathname === '/orqevia/';
 
   useEffect(() => {
     const cleanup = applyShell('v2');
@@ -275,8 +277,8 @@ export default function V2Shell({ legacy = false }) {
   }, []);
 
   return (
-    <div className={legacy ? 'portfolio-root' : 'v2-root'}>
-      {legacy && <AuthorityMotion />}
+    <div className={(legacy ? 'portfolio-root' : 'v2-root') + (isOrqevia ? ' oq-product-shell' : '')}>
+      {legacy && !isOrqevia && <AuthorityMotion />}
       <a className="v2-skip" href="#v2-main">
         {copy.skip}
       </a>
@@ -286,7 +288,7 @@ export default function V2Shell({ legacy = false }) {
           <Outlet context={{ theme, lang }} />
         </Suspense>
       </main>
-      {legacy && <EcosystemLinks />}
+      {legacy && !isOrqevia && <EcosystemLinks />}
       <V2Footer lang={lang} copy={copy} />
     </div>
   );
