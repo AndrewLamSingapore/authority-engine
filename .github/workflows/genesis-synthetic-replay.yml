@@ -1,0 +1,109 @@
+name: GENESIS independent synthetic replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/genesis-synthetic-replay.yml'
+      - 'evidence/GENESIS_SYNTHETIC_REVIEW.md'
+      - 'api/_authority-policy.js'
+      - 'api/generated/portfolio-contracts.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: AndrewLamSingapore/velyqua
+          ref: 6c8a83a929b014634c5e8e441a9cb8c0c85c93ac
+          path: replay_sources/thermal
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: AndrewLamSingapore/velyqua
+          ref: 05fdf8182a2ca4bae5ec7a3f3806a07af9084d01
+          path: replay_sources/ammonia
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+      - name: Replay frozen models and independently recompute acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          export REPLAY_TMP="$(mktemp -d)"
+          trap 'rm -rf "$REPLAY_TMP"' EXIT
+          test "$(git -C replay_sources/thermal rev-parse HEAD)" = "6c8a83a929b014634c5e8e441a9cb8c0c85c93ac"
+          test "$(git -C replay_sources/ammonia rev-parse HEAD)" = "05fdf8182a2ca4bae5ec7a3f3806a07af9084d01"
+          npm exec --yes --package=typescript@5.9.2 -- tsc --target ES2022 --module commonjs --strict --skipLibCheck --outDir "$REPLAY_TMP/thermal" replay_sources/thermal/src/domain/syntheticThermalBenchmark.ts
+          npm exec --yes --package=typescript@5.9.2 -- tsc --target ES2022 --module commonjs --strict --skipLibCheck --outDir "$REPLAY_TMP/ammonia" replay_sources/ammonia/src/domain/syntheticAmmoniaBenchmark.ts
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { createRequire } from 'node:module';
+          import { createHash } from 'node:crypto';
+          import { assessPortfolioEvent, decideCandidate } from './api/_authority-policy.js';
+          const require = createRequire(import.meta.url), tmp=process.env.REPLAY_TMP;
+          const { runSyntheticThermalBenchmark } = require(tmp+'/thermal/syntheticThermalBenchmark.js');
+          const { runSyntheticAmmoniaBenchmark } = require(tmp+'/ammonia/syntheticAmmoniaBenchmark.js');
+          globalThis.fetch = () => { throw Error('Network prohibited in replay'); };
+          const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-10);
+          const v1=runSyntheticThermalBenchmark(20261208,30,'v1');
+          const v2=runSyntheticThermalBenchmark(20261208,30,'v2_guarded');
+          assert.equal(v1.forecastReport.fusion.detected,12);
+          assert.equal(v2.forecastReport.fusion.detected,12);
+          assert.equal(v1.forecastReport.fusion.falseAlarms,5);
+          assert.equal(v2.forecastReport.fusion.falseAlarms,1);
+          assert.equal(v2.thresholdReport.fusion.falseAlarms,0);
+          near(v2.forecastReport.fusion.meanLeadHours,1/6);
+          const fusion=runSyntheticAmmoniaBenchmark(20261209);
+          assert.equal(fusion.paired,567);
+          near(fusion.arms.periodic.pairedMeanAbsoluteErrorMgNH3L,.0034621314310066672);
+          near(fusion.arms.both.pairedMeanAbsoluteErrorMgNH3L,.0018503442435483352);
+          assert.ok(fusion.byFamily.ammonia_rise.both.pairedMeanAbsoluteErrorMgNH3L>fusion.byFamily.ammonia_rise.periodic.pairedMeanAbsoluteErrorMgNH3L);
+          const rows=[];
+          for(const seed of [20261211,20261212,20261213,20261214]){
+            const fixed=runSyntheticAmmoniaBenchmark(seed,30,'fixed');
+            const bounded=runSyntheticAmmoniaBenchmark(seed,30,'bounded');
+            for(const result of [fixed,bounded]){
+              assert.equal(result.totalSamples,120);
+              assert.equal(result.pointErrors.length,720);
+              assert.equal(result.arms.both.available,result.pointErrors.filter(x=>x!==null).length);
+              for(const hours of result.sampleHours){
+                assert.equal(hours.length,4);
+                assert.equal(hours[0],0);
+                assert.ok(hours.every((h,i)=>i===0||h>hours[i-1]));
+                if(result.strategy==='bounded')assert.ok([...hours.slice(1),24].every((h,i)=>h-hours[i]<=7));
+              }
+            }
+            let count=0,sumFixed=0,sumBounded=0;
+            for(let i=0;i<720;i++){
+              const f=fixed.pointErrors[i],b=bounded.pointErrors[i];
+              if(f===null||b===null)continue;
+              assert.ok(Number.isFinite(f)&&Number.isFinite(b)&&f>=0&&b>=0);
+              count++;sumFixed+=f;sumBounded+=b;
+            }
+            assert.ok(count>0);
+            const fixedMae=sumFixed/count,boundedMae=sumBounded/count;
+            const eligible=bounded.arms.both.available>=fixed.arms.both.available-7&&boundedMae<=fixedMae;
+            rows.push({seed,count,fixedMae,boundedMae,fixedAvailable:fixed.arms.both.available,boundedAvailable:bounded.arms.both.available,eligible});
+          }
+          assert.deepEqual(rows.map(r=>r.count),[543,537,542,541]);
+          assert.deepEqual(rows.map(r=>r.eligible),[false,false,false,false]);
+          const expected=[.002269118978287633,.0019709494652764142,.0019910865075572887,.0017690056817664369];
+          rows.forEach((r,i)=>near(r.boundedMae,expected[i]));
+          const receipt={mode:'synthetic_fixture',scope:'pinned_source_replay',thermalRevision:'6c8a83a929b014634c5e8e441a9cb8c0c85c93ac',ammoniaRevision:'05fdf8182a2ca4bae5ec7a3f3806a07af9084d01',thermal:{detected:12,falseAlarms:1,thresholdFalseAlarms:0},fusion:{paired:567,periodicMae:fusion.arms.periodic.pairedMeanAbsoluteErrorMgNH3L,combinedMae:fusion.arms.both.pairedMeanAbsoluteErrorMgNH3L},rows,decision:'retain_fixed_schedule',limitations:'same-family simulation; not an independent physical reference, authenticated live integration, or approval for deployment'};
+          const digest=createHash('sha256').update(JSON.stringify(receipt)).digest('hex');
+          const event={schema_version:'1.0.0',event_id:'genesis-synthetic-replay-'+digest.slice(0,16),event_type:'velyqua.experiment.completed',source:'velyqua',occurred_at:'2026-12-07T00:00:00.000Z',correlation_id:'MVE003-SYNTHETIC',subject_id:null,evidence_level:'E1',provenance:['synthetic-fixture:replay-receipt:'+digest],payload:receipt};
+          const assessment=assessPortfolioEvent(event);
+          assert.equal(assessment.accepted,true);
+          assert.equal(assessment.status,'quarantined');
+          assert.equal(assessment.reviewable,false);
+          assert.throws(()=>decideCandidate({_type:'portfolioEvidenceCandidate',reviewable:false},'approve'),/below E2/);
+          console.log('GENESIS_REPLAY_RECEIPT',JSON.stringify({digest,receipt,authorityStatus:assessment.status}));
+          JS
