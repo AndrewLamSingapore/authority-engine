@@ -35,6 +35,18 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Checkout exact canonical Scaffolding Engine source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: AndrewLamSingapore/orqevia
+          ref: 6302a641455d18a26e918af9a185c4f940a2581e
+          path: canonical-scaffold
+          persist-credentials: false
+      - name: Package verified canonical module for offline Studio acceptance
+        run: |
+          test "$(git -C ../canonical-scaffold rev-parse HEAD)" = "6302a641455d18a26e918af9a185c4f940a2581e"
+          test "$(git -C ../canonical-scaffold hash-object app/scaffolding.py)" = "ab43fdd19a9fa5f875309e5040ae2ac63031a26f"
+          cp ../canonical-scaffold/app/scaffolding.py workspace/_canonical_scaffolding.py
       - name: Prepare non-superuser synthetic database role
         run: |
           PGPASSWORD=synthetic-ci-only-password psql -h 127.0.0.1 -U postgres -d orqevia -v ON_ERROR_STOP=1 -c "CREATE ROLE oq_ci LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD 'synthetic-ci-only-app-password';"
@@ -45,6 +57,8 @@ jobs:
           .venv/bin/python -m pip install -r requirements.txt
           .venv/bin/python -m pip check
       - name: Check migration consistency and run PostgreSQL acceptance
+        env:
+          ORQEVIA_REQUIRE_CANONICAL_SCAFFOLD: '1'
         run: |
           .venv/bin/python manage.py check
           .venv/bin/python manage.py makemigrations --check --dry-run
