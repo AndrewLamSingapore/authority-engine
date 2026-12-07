@@ -4,7 +4,7 @@ import {addCheckpoint,deleteCheckpoint,exportHistory,importHistory,restoreCheckp
 const button='min-h-11 rounded-xl border border-white/40 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50';
 const field='min-h-11 min-w-0 rounded-xl border border-white/20 bg-[#0b0b0b] px-3 py-2 text-white';
 
-export default function OrqeviaVersionHistory({instance,apply,disabled}) {
+export default function OrqeviaVersionHistory({instance,apply,disabled,onBusy}) {
   const [label,setLabel]=useState('');
   const [selected,setSelected]=useState('');
   const [confirm,setConfirm]=useState(false);
@@ -45,7 +45,7 @@ export default function OrqeviaVersionHistory({instance,apply,disabled}) {
   async function importArchive(event){
     const file=event.target.files?.[0];event.target.value='';
     if(!file||!confirm||busy||disabled)return;
-    setError('');setNotice('');setBusy(true);setConfirm(false);
+    setError('');setNotice('');setBusy(true);onBusy(true);setConfirm(false);
     try{
       if(file.size>MAX_HISTORY_BYTES)throw Error('Version archive exceeds the 5 MiB limit.');
       const recovered=importHistory(await file.text());
@@ -53,7 +53,7 @@ export default function OrqeviaVersionHistory({instance,apply,disabled}) {
       apply({...instance,history:{...recovered,applicationId:history.applicationId}});
       setSelected('');setNotice('Version archive imported. Current records unchanged.');
     }catch(err){setError(err.message);}
-    finally{setBusy(false);}
+    finally{setBusy(false);onBusy(false);}
   }
   return <fieldset disabled={disabled||busy} className="mt-5 min-w-0 rounded-2xl border border-white/20 bg-[#0b0b0b] p-4 sm:p-6">
     <legend className="px-2 text-lg font-semibold text-white">Version history</legend>
