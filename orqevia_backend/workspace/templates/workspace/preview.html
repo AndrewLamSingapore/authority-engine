@@ -13,10 +13,13 @@
 {% else %}
 <section class="panel auth"><div class="eyebrow">ORQEVIA Identity / local preview</div>
 {% if mode == "login" %}<h1>Welcome back.</h1><p class="muted">Sign in to your independent workspace.</p>
+{% elif mode == "recover" %}<h1>Recover your account.</h1><p class="muted">Enter your synthetic account email. Recovery messages remain in the local test outbox.</p>
+{% elif mode == "reset" %}<h1>Set a new password.</h1><p class="muted">Choose a strong password. Your previous sessions will no longer authenticate.</p>
 {% elif mode == "register" %}<h1>Create your account.</h1><p class="muted">Synthetic local testing only. Do not enter real personal information.</p>
 {% elif mode == "verify" %}<h1>Verify your account.</h1><form method="post">{% csrf_token %}<button class="primary" type="submit">Confirm activation</button></form>
 {% else %}<h1>Account status</h1><p role="status">{{ message }}</p><a href="{% url 'oq-preview-login' %}">Continue to sign in</a>{% endif %}
-{% if form %}<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}<button class="primary" type="submit">{% if mode == "register" %}Create account{% else %}Sign in{% endif %}</button></form>{% endif %}
+{% if form %}<form method="post">{% csrf_token %}{{ form.non_field_errors }}{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<div class="helptext">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}<button class="primary" type="submit">{% if mode == "register" %}Create account{% elif mode == "recover" %}Request recovery{% elif mode == "reset" %}Update password{% else %}Sign in{% endif %}</button></form>{% endif %}
+{% if mode == "login" %}<p style="margin-top:18px"><a href="{% url 'oq-preview-recover' %}">Forgot your password?</a></p>{% endif %}
 </section>
 {% endif %}
 </main><footer>ORQEVIA · Create. Validate. Execute. Publish. · Synthetic preview, not public service</footer></body></html>
