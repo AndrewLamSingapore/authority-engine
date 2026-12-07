@@ -13,5 +13,7 @@ urlpatterns += [
     path("preview/register/", preview.register, name="oq-preview-register"),
     path("preview/sign-in/", preview.sign_in, name="oq-preview-login"),
     path("preview/sign-out/", preview.sign_out, name="oq-preview-logout"),
+    path("preview/recover/", preview.request_recovery, name="oq-preview-recover"),
+    path("preview/reset/<str:uid>/<str:token>/", preview.reset_password, name="oq-preview-reset"),
     path("preview/verify/<str:uid>/<str:token>/", preview.verify, name="oq-preview-verify"),
 ]
