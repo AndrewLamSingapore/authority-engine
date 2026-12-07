@@ -151,3 +151,68 @@ def sign_out(request):
     enabled()
     logout(request)
     return redirect("oq-preview-login")
+
+
+class RecoveryToken(PasswordResetTokenGenerator):
+    key_salt = "orqevia.preview.synthetic.recovery.v1"
+    def _make_hash_value(self, user, timestamp):
+        return super()._make_hash_value(user, timestamp) + str(user.is_active)
+
+recovery = RecoveryToken()
+
+class RecoveryRequestForm(forms.Form):
+    email = forms.EmailField(max_length=150, widget=forms.EmailInput(attrs={"autocomplete":"email"}))
+
+class RecoveryPasswordForm(forms.Form):
+    password = forms.CharField(max_length=1024, strip=False, widget=forms.PasswordInput(attrs={"autocomplete":"new-password"}))
+    confirm_password = forms.CharField(max_length=1024, strip=False, widget=forms.PasswordInput(attrs={"autocomplete":"new-password"}))
+    def __init__(self, user, *args, **kwargs):
+        self.user = user
+        super().__init__(*args, **kwargs)
+    def clean(self):
+        data = super().clean()
+        if "password" in data and "confirm_password" in data:
+            if data["password"] != data["confirm_password"]:
+                self.add_error("confirm_password", "Passwords must match.")
+            else:
+                try:
+                    validate_password(data["password"], self.user)
+                except ValidationError as exc:
+                    self.add_error("password", exc)
+        return data
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def request_recovery(request):
+    enabled()
+    form = RecoveryRequestForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        email = form.cleaned_data["email"].strip().lower()
+        # Preview accounts use their normalized email as the unique username.
+        user = get_user_model().objects.filter(username=email, email__iexact=email, is_active=True).first()
+        if user is not None and user.has_usable_password():
+            path = reverse("oq-preview-reset", args=[urlsafe_base64_encode(force_bytes(user.pk)), recovery.make_token(user)])
+            send_mail("ORQEVIA synthetic recovery", path, "preview@example.invalid", [user.email], fail_silently=False)
+        return screen(request, "notice", message="If eligible, a recovery message has been prepared in the synthetic mail outbox.")
+    return screen(request, "recover", form=form)
+
+@never_cache
+@require_http_methods(["GET", "POST"])
+def reset_password(request, uid, token):
+    enabled()
+    try:
+        user_id = force_str(urlsafe_base64_decode(uid))
+        with transaction.atomic():
+            user = get_user_model().objects.select_for_update().get(pk=user_id, is_active=True)
+            if not user.has_usable_password() or not recovery.check_token(user, token):
+                raise ValueError
+            form = RecoveryPasswordForm(user, request.POST if request.method == "POST" else None)
+            if request.method == "POST" and form.is_valid():
+                user.set_password(form.cleaned_data["password"])
+                user.save(update_fields=["password"])
+                # Django session auth hashes reject previous sessions on their next use.
+                logout(request)
+                return screen(request, "notice", message="Password updated. Sign in with your new password.")
+    except (ValueError, TypeError, OverflowError, ValidationError, get_user_model().DoesNotExist):
+        return screen(request, "notice", message="This recovery link is invalid or expired.")
+    return screen(request, "reset", form=form)
