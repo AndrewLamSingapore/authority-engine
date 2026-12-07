@@ -1,0 +1,47 @@
+name: ORQEVIA isolated Supabase evaluation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'orqevia_supabase_evaluation/**'
+      - '.github/workflows/orqevia-supabase-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Start disposable isolated stack and run acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "${SUPABASE_ACCESS_TOKEN:-}"
+          docker info >/dev/null
+          command -v psql
+          work="$(mktemp -d "$RUNNER_TEMP/oqeval-XXXXXXXX")"
+          cd "$work"
+          cli() { npx --yes supabase@2.75.0 "$@"; }
+          cli --version
+          cli init --help >/dev/null
+          cli start --help >/dev/null
+          cli status --help >/dev/null
+          cli stop --help >/dev/null
+          cli init
+          test ! -e supabase/.temp/project-ref
+          # Synthetic identity only: confirmation intentionally disabled in this first probe.
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path("supabase/config.toml")
+          text = p.read_text()
+          text, count = re.subn(r"(?ms)(^\[auth\.email\]\s*\n.*?^enable_confirmations\s*=\s*)true", r"\g<1>false", text)
+          assert re.search(r"(?ms)^\[auth\.email\]\s*\n.*?^enable_confirmations\s*=\s*false", text)
+          p.write_text(text)
+          PY
+          trap 'cli stop --no-backup >/dev/null 2>&1 || true' EXIT
+          cli start >/dev/null
+          python3 "$GITHUB_WORKSPACE/orqevia_supabase_evaluation/acceptance.py"
