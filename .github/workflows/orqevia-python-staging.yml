@@ -1,0 +1,52 @@
+name: ORQEVIA independent Python acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'orqevia_backend/**'
+      - '.github/workflows/orqevia-python-staging.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  postgres-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: synthetic-ci-only-password
+          POSTGRES_DB: orqevia
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ORQEVIA_SECRET_KEY: synthetic-ci-only-not-a-production-secret-12345678901234567890
+      POSTGRES_DB: orqevia
+      POSTGRES_USER: oq_ci
+      POSTGRES_PASSWORD: synthetic-ci-only-app-password
+      POSTGRES_HOST: 127.0.0.1
+    defaults:
+      run:
+        working-directory: orqevia_backend
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Prepare non-superuser synthetic database role
+        run: |
+          PGPASSWORD=synthetic-ci-only-password psql -h 127.0.0.1 -U postgres -d orqevia -v ON_ERROR_STOP=1 -c "CREATE ROLE oq_ci LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD 'synthetic-ci-only-app-password';"
+          PGPASSWORD=synthetic-ci-only-password psql -h 127.0.0.1 -U postgres -d orqevia -v ON_ERROR_STOP=1 -c "ALTER DATABASE orqevia OWNER TO oq_ci;"
+      - name: Install pinned direct dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+      - name: Check migration consistency and run PostgreSQL acceptance
+        run: |
+          .venv/bin/python manage.py check
+          .venv/bin/python manage.py makemigrations --check --dry-run
+          .venv/bin/python manage.py migrate --noinput
+          .venv/bin/python manage.py test --noinput --verbosity 2
