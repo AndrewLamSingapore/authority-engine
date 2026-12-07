@@ -1,0 +1,90 @@
+name: GENESIS MAXWELL synthetic replay
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/genesis-maxwell-replay.yml'
+      - 'evidence/GENESIS_SYNTHETIC_REVIEW.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: AndrewLamSingapore/maxwell-operations-toolkit
+          ref: 0f9a8981fd8f774351214283a9f63de514aad794
+          path: maxwell
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Replay and independently recompute commercial screening
+        working-directory: maxwell
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0f9a8981fd8f774351214283a9f63de514aad794"
+          python -B - <<'PY'
+          import hashlib
+          import json
+          from decimal import Decimal
+          from pathlib import Path
+          from maxwell_toolkit.estimator import load_policy
+          from maxwell_toolkit.synthetic_commercial import run_synthetic_benchmark
+
+          policy = load_policy(Path("config/demo_policy.json"))
+          def summarize(rows, name):
+              assigned = [(r, r["outcomes"][name]) for r in rows if r["outcomes"][name] is not None]
+              timely = 0
+              hours = Decimal(0)
+              for r, o in assigned:
+                  assert 2 <= o["crew"] <= 8
+                  actual = Decimal(o["actual_hours"])
+                  paid = Decimal(o["simulated_paid_worker_hours"])
+                  assert actual.is_finite() and actual >= 0
+                  assert paid.is_finite() and paid >= 0
+                  timely += actual <= Decimal(r["deadline_hours"])
+                  hours += paid
+              return {"assigned":len(assigned),"unassigned":len(rows)-len(assigned),
+                      "on_time":timely,"late":len(assigned)-timely,"hours":str(hours)}
+
+          original = []
+          for seed in (20261215,20261216,20261217,20261218):
+              r = run_synthetic_benchmark(policy,seed)
+              assert r["mode"] == "synthetic_fixture" and len(r["rows"]) == 120
+              rows = r["rows"]
+              assert len({x["id"] for x in rows}) == 120
+              names = ("fixed_four","nominal","guarded")
+              common = [x for x in rows if all(x["outcomes"][n] is not None for n in names)]
+              original.append({"seed":seed,"overall":{n:summarize(rows,n) for n in names},
+                               "common":{n:summarize(common,n) for n in names}})
+          def total(records,section,arm,key):
+              return sum(Decimal(r[section][arm][key]) for r in records)
+          assert [total(original,"overall",n,"on_time") for n in names] == [395,325,410]
+          assert [total(original,"overall",n,"unassigned") for n in names] == [0,0,16]
+          assert [total(original,"common",n,"hours") for n in names] == [Decimal("7628"),Decimal("7275.5"),Decimal("7448.5")]
+          followup = []
+          for seed in (20261219,20261220,20261221,20261222):
+              r = run_synthetic_benchmark(policy,seed,include_fallback=True)
+              rows = r["rows"]
+              assert r["mode"] == "synthetic_fixture" and len(rows) == 120
+              for row in rows:
+                  o = row["outcomes"]
+                  assert o["guarded_fallback"] == (o["guarded"] if o["guarded"] is not None else o["fixed_four"])
+              fixed, candidate = (summarize(rows,n) for n in ("fixed_four","guarded_fallback"))
+              eligible = candidate["unassigned"] == 0 and candidate["on_time"] >= fixed["on_time"] and Decimal(candidate["hours"]) <= Decimal(fixed["hours"])
+              followup.append({"seed":seed,"fixed":fixed,"candidate":candidate,"eligible":eligible})
+          assert [r["eligible"] for r in followup] == [True,True,False,True]
+          assert sum(r["fixed"]["on_time"] for r in followup) == 378
+          assert sum(r["candidate"]["on_time"] for r in followup) == 403
+          assert sum(Decimal(r["fixed"]["hours"]) for r in followup) == 7978
+          assert sum(Decimal(r["candidate"]["hours"]) for r in followup) == 7919
+          assert all(r["candidate"]["unassigned"] == 0 for r in followup)
+          receipt = {"mode":"synthetic_fixture","scope":"separate_repository_replay","source_revision":"0f9a8981fd8f774351214283a9f63de514aad794","original":original,"followup":followup,"decision":"retain_fixed_baseline","publication":"not_submitted","limitations":"Invented workload and outcomes; no actual rates, commercial performance, independent empirical evidence, or dispatch approval"}
+          digest = hashlib.sha256(json.dumps(receipt,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+          print("MAXWELL_REPLAY_RECEIPT",json.dumps({"digest":digest,"receipt":receipt},sort_keys=True))
+          PY
