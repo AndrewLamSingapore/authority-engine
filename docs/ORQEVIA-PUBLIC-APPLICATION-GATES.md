@@ -1,7 +1,7 @@
 # ORQEVIA public application creation — staged release gates
 
 ## Current candidate
-The public studio creates a deterministic, portable project brief with proposed screens and acceptance criteria. The provider-neutral gateway composition module defaults to disabled and has no public inference route. Neither a generated brief nor a provider response grants execution authority. The private ABEX workspace is not a public execution environment.
+The public studio creates a deterministic project brief and the keyless Creation Engine assembles approved inventory, task and contact applications with temporary browser records, CRUD, calculated metrics and JSON export. These are development-branch capabilities pending release verification, not hosted customer applications. The provider-neutral gateway composition module defaults to disabled and has no public inference route. Neither a generated brief nor a provider response grants execution authority. The private ABEX workspace is not a public execution environment.
 
 ## Milestones (not release claims)
 1. Qualify keyless studio: build, browser acceptance, keyboard and mobile flows, JSON export, no unexpected network calls.
@@ -19,3 +19,12 @@ A new DeepSeek key is deferred by owner decision. Do not reuse private credentia
 
 ## Ownership
 Singaporean-origin development is a positioning goal. Establish contributor IP assignments, third-party license register and the boundaries of proprietary versus open-source components before asserting exclusive ownership. The existing ORQEVIA repository advertises MIT licensing; do not claim already released code is exclusive or revoke existing rights.
+
+## Public evidence register — Creation Engine v1
+- [Public pull request #226](https://github.com/AndrewLamSingapore/authority-engine/pull/226) — changes, review and CI history.
+- [Creation engine](../src/lib/orqevia-creation-engine.mjs), [interactive UI](../src/components/OrqeviaCreationStudio.jsx), [engine tests](../tests/orqevia-creation-engine.test.mjs).
+- [Provider-neutral gateway](../server/orqevia/gateway.mjs), [gateway tests](../tests/orqevia-gateway.test.mjs).
+- The UI has an inspectable specification and explicit export. No arbitrary code is evaluated; no AI key, provider request, durable data store or deployment is needed for this prototype.
+- Duplicate hero actions have been removed; the evidence walkthrough, public source links, security boundaries and existing routes are retained.
+- Browser state is temporary. Export before replacing or refreshing the application. Use synthetic data only.
+- Pending gates: final branch CI and independent desktop/mobile browser acceptance of the new controls; tenant authentication and persistence; atomic quota implementation; dedicated DeepSeek activation; safe generated-code execution and deployment. Do not equate preview build success with release acceptance.
