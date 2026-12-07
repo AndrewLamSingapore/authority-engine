@@ -87,7 +87,10 @@ def application(request, application_id):
                 if matching.update(payload=payload,revision=F("revision")+1) != 1:
                     return error("WRITE_NOT_ACCEPTED",409)
                 return JsonResponse(serialize(rows.get()))
-            deleted,_ = matching.delete()
-            return JsonResponse({"ok":True,"deleted":True}) if deleted == 1 else error("WRITE_NOT_ACCEPTED",409)
+            row = matching.select_for_update().first()
+            if row is None:
+                return error("WRITE_NOT_ACCEPTED",409)
+            row.delete()
+            return JsonResponse({"ok":True,"deleted":True})
     except IntegrityError:
         return error("WRITE_NOT_ACCEPTED",409)
