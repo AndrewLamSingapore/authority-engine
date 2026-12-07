@@ -49,8 +49,10 @@ function GatewayStudio() {
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-200"><span aria-hidden="true">◆</span> Singaporean vision · Independent by design</div>
           <h1 id="gateway-title" className="mt-7 text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-7xl">What will you <span className="text-emerald-200">build?</span></h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">One gateway for creating applications, exploring intelligence and automating work. Built towards provider choice, accountable execution and global opportunity.</p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">Create a working app <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">Plan a project</a></div>
+          <p className="mt-4 text-sm text-slate-300">Three supported application types · No account or AI key required · Temporary browser prototype</p>
         </div>
-        <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-emerald-300/25 bg-[#0d1b18] p-4 shadow-[0_20px_80px_#0007] sm:p-7">
+        <div id="project-planning" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-3xl border border-emerald-300/25 bg-[#0d1b18] p-4 shadow-[0_20px_80px_#0007] sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm font-semibold text-white">ORQEVIA Studio</span>
             <span className="text-xs font-semibold text-emerald-200">Interactive planning preview</span>
@@ -84,7 +86,6 @@ function GatewayStudio() {
           </div>
         </div>
         <div className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-300">
-          <a href="#creation-engine" className="min-h-11 inline-flex items-center gap-2 font-bold text-emerald-200">Try the working app engine <ArrowRight className="h-4 w-4" /></a>
           <a href="#try-orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Explore the decision walkthrough <ArrowRight className="h-4 w-4" /></a>
           <a href="https://github.com/AndrewLamSingapore/orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Inspect the source <ArrowUpRight className="h-4 w-4" /></a>
         </div>
