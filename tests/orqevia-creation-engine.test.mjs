@@ -61,3 +61,26 @@ test('shared portable application fixture and legacy Django wrapper import',()=>
   assert.throws(()=>importApplication(JSON.stringify({...fixture,format:'orqevia-application-v1'})));
   assert.throws(()=>importApplication(JSON.stringify({format:'orqevia-application-v1',application:{spec,records:[...records,...records]}})));
 });
+
+
+test('portable scalar normalization matches the Python import contract',()=>{
+  const fixture=JSON.parse(readFileSync(new URL('./fixtures/orqevia-portable-inventory-v1.json',import.meta.url),'utf8'));
+  fixture.spec.title='\uFEFF库存\u00A0';
+  fixture.spec.version=1.0;
+  fixture.records[0].quantity=12.0;
+  const payload=importApplication(JSON.stringify(fixture));
+  assert.equal(payload.spec.title,'库存');
+  assert.equal(payload.records[0].quantity,12);
+  assert.deepEqual(importApplication(JSON.stringify({format:'orqevia-application-v1',application:payload})),payload);
+  for(const invalid of [true,1.5,-1,1000000001]){
+    fixture.records[0].quantity=invalid;
+    assert.throws(()=>importApplication(JSON.stringify(fixture)));
+  }
+  fixture.records[0].quantity=12;
+  for(const invalid of ['\u0000','\uD800']){
+    fixture.records[0].name='unsafe'+invalid;
+    assert.throws(()=>importApplication(JSON.stringify(fixture)));
+  }
+  fixture.records[0].name='示例 📦';
+  assert.equal(importApplication(JSON.stringify(fixture)).records[0].name,'示例 📦');
+});
