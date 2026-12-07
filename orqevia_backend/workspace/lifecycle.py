@@ -98,7 +98,7 @@ def export(request, application_id):
         return redirect("oq-preview-login")
     with transaction.atomic():
         row = owned(request,application_id)
-        response = JsonResponse({"format":"orqevia-application-v1","application":validate(row.payload)},json_dumps_params={"ensure_ascii":False})
+        response = JsonResponse({"schema":"orqevia.application.v1",**validate(row.payload)},json_dumps_params={"ensure_ascii":False})
         response["Content-Disposition"] = 'attachment; filename="orqevia-application.json"'
         response["X-Content-Type-Options"] = "nosniff"
         return response
