@@ -23,7 +23,9 @@ class LifecycleAcceptanceTests(TestCase):
                     action+"-revision":row.revision,action+"-title":title}
         self.assertEqual(b.post(url,data("rename","Other"),secure=True).status_code,404)
         response=a.get(export,secure=True)
-        self.assertEqual(response.json()["application"]["spec"]["title"],"Sample inventory")
+        self.assertEqual(response.json()["schema"],"orqevia.application.v1")
+        self.assertEqual(response.json()["spec"]["title"],"Sample inventory")
+        self.assertEqual(response.json()["records"],[])
         self.assertIn("attachment",response["Content-Disposition"])
         self.assertNotIn("owner_id",response.json())
         self.assertEqual(a.post(url,data("rename","Renamed"),secure=True).status_code,302)
