@@ -1,9 +1,17 @@
 from django.urls import path
-from workspace import views
+from workspace import views, preview
 
 urlpatterns = [
     path("api/session/",views.session),
     path("api/sign-in/",views.sign_in),
     path("api/sign-out/",views.sign_out),
     path("api/applications/<str:application_id>/",views.application),
+]
+
+urlpatterns += [
+    path("preview/", preview.home, name="oq-preview-home"),
+    path("preview/register/", preview.register, name="oq-preview-register"),
+    path("preview/sign-in/", preview.sign_in, name="oq-preview-login"),
+    path("preview/sign-out/", preview.sign_out, name="oq-preview-logout"),
+    path("preview/verify/<str:uid>/<str:token>/", preview.verify, name="oq-preview-verify"),
 ]
