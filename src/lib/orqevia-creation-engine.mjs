@@ -7,7 +7,7 @@ const templates = {
 export const APP_TEMPLATES = Object.freeze(Object.keys(templates));
 const fail = message => { throw new RangeError(message); };
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value);
-const text = (value,max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max;
+const text = (value,max) => typeof value === 'string' && value.trim().length > 0 && value.length <= max && !/[\u0000\uD800-\uDFFF]/u.test(value);
 export function createAppSpec(template, title) {
   if (!APP_TEMPLATES.includes(template)) fail('Unsupported application type.');
   const base = templates[template];
