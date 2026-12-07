@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BrainCircuit, FileSearch, Network, ShieldCheck } from 'lucide-react';
 import SEO from '../components/SEO';
+import { STUDIO_MODES as gatewayModes, createProjectBrief, serializeProjectBrief } from '../lib/orqevia-studio.mjs';
 
 const CANONICAL_URL = '/data/orqevia-public-state.json';
 const CONTACT_URL = '/contact?source=orqevia&intent=collaboration';
@@ -23,11 +24,16 @@ const projects = [
   ['Sky Tablet', 'Explore an ancient city beneath a living sky.', '/sky-tablet'],
 ];
 
-const gatewayModes = [
-  { name: 'Create an app', sample: 'Create an inventory dashboard for a small logistics team.', output: 'Application brief', steps: ['Define users, screens and required data.', 'Choose a minimal workflow and acceptance criteria.', 'Review the architecture and deployment requirements.'] },
-  { name: 'Automate work', sample: 'Automate the preparation of a daily operations handover.', output: 'Workflow brief', steps: ['Identify the trigger, inputs and expected output.', 'Map approvals, exceptions and recovery.', 'Measure the current process before a controlled pilot.'] },
-  { name: 'Explore intelligence', sample: 'Compare evidence for two competing business decisions.', output: 'Research brief', steps: ['Define the question and source requirements.', 'Separate findings, uncertainty and assumptions.', 'Specify a reviewable decision record.'] },
-];
+function downloadProjectBrief(brief) {
+  const url = URL.createObjectURL(new Blob([serializeProjectBrief(brief)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'orqevia-project.json';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 function GatewayStudio() {
   const [mode, setMode] = useState(0);
@@ -51,7 +57,7 @@ function GatewayStudio() {
           <div role="group" aria-label="Choose your objective" className="mt-5 flex flex-wrap gap-2">
             {gatewayModes.map((item, i) => <button key={item.name} type="button" aria-pressed={mode === i} onClick={() => {setMode(i); setBrief(null);}} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200 ${mode === i ? 'border-emerald-200 bg-emerald-200 text-[#07110f]' : 'border-white/20 text-slate-200 hover:border-emerald-200'}`}>{item.name}</button>)}
           </div>
-          <form className="mt-5" onSubmit={event => {event.preventDefault(); if (prompt.trim()) setBrief({ objective: prompt.trim(), ...active });}}>
+          <form className="mt-5" onSubmit={event => {event.preventDefault(); if (prompt.trim()) setBrief(createProjectBrief(active.id, prompt));}}>
             <label htmlFor="gateway-objective" className="text-sm font-semibold text-slate-200">Describe your idea</label>
             <textarea id="gateway-objective" value={prompt} onChange={event => {setPrompt(event.target.value); setBrief(null);}} rows={4} maxLength={1200} required placeholder={active.sample} className="mt-2 w-full resize-y rounded-2xl border border-white/20 bg-[#07110f] p-4 text-base text-white placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-emerald-200" />
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -65,6 +71,13 @@ function GatewayStudio() {
               <div className="text-xs font-bold uppercase tracking-widest text-emerald-200">Draft · {brief.output}</div>
               <p className="mt-3 whitespace-pre-wrap break-words text-lg font-semibold text-white">{brief.objective}</p>
               <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">{brief.steps.map(step => <li key={step}>{step}</li>)}</ol>
+              <div className="mt-6 border-t border-white/10 pt-5">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-emerald-200">Suggested workspace structure</h3>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">{brief.screens.map((screen, index) => <div key={screen} className="rounded-xl border border-white/10 bg-white/[.03] p-3"><span className="text-xs text-slate-400">0{index + 1}</span><p className="mt-2 font-semibold text-white">{screen}</p><span className="text-xs text-slate-400">Proposed screen</span></div>)}</div>
+                <h3 className="mt-5 text-sm font-bold uppercase tracking-wide text-emerald-200">Acceptance criteria</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-300">{brief.acceptance.map(check => <li key={check}>{check}</li>)}</ul>
+                <button type="button" onClick={() => downloadProjectBrief(brief)} className="mt-5 inline-flex min-h-11 items-center rounded-full border border-emerald-200/40 px-4 font-semibold text-emerald-200 focus-visible:outline-2 focus-visible:outline-emerald-200">Download project specification (JSON)</button>
+              </div>
               <Link to={CONTACT_URL} state={{ inquiryType: 'ORQEVIA / Governed AI Conversation', message: 'I would like to discuss an ORQEVIA project. Objective: ' + brief.objective }} className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-emerald-200">Discuss this project <ArrowUpRight className="h-4 w-4" /></Link>
             </div>}
           </div>
