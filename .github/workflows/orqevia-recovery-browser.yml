@@ -6,6 +6,8 @@ on:
       - 'src/components/OrqeviaCreationStudio.jsx'
       - 'src/lib/orqevia-creation-engine.mjs'
       - 'src/lib/orqevia-device-persistence.mjs'
+      - 'src/lib/orqevia-version-history.mjs'
+      - 'src/components/OrqeviaVersionHistory.jsx'
       - 'src/pages/OrqeviaControl.jsx'
       - 'src/pages/orqevia-monochrome.css'
       - 'src/v2/components/V2Shell.jsx'
@@ -106,11 +108,24 @@ jobs:
                           # Persistence is explicitly enabled after the temporary-mode round trip.
                           studio.get_by_role("button", name="Save on this device").click()
                           expect(studio.get_by_text("Saved on this device. Committed changes will be saved automatically.")).to_be_visible()
+                          studio.get_by_label("Checkpoint name").fill("Before deletion")
+                          studio.get_by_role("button", name="Create checkpoint").click()
+                          expect(studio.get_by_text("Checkpoint created.", exact=True)).to_be_visible()
                           studio.get_by_role("button", name="Delete " + sample).click()
                           expect(studio.get_by_role("button", name="Edit " + sample)).to_have_count(0)
                           page.reload(wait_until="domcontentloaded")
                           expect(studio.get_by_text("Saved application recovered from this browser.")).to_be_visible()
                           assert json.loads(page.evaluate("localStorage.getItem('orqevia.creation.application.v1')"))["records"] == exported["records"][1:]
+                          versions = studio.get_by_label("Select checkpoint")
+                          assert versions.locator("option").count() == 2
+                          versions.select_option(index=1)
+                          expect(studio.get_by_role("button", name="Restore checkpoint")).to_be_disabled()
+                          studio.get_by_label("Confirm checkpoint restore, deletion or archive replacement").check()
+                          studio.get_by_role("button", name="Restore checkpoint").click()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          assert studio.get_by_label("Select checkpoint").locator("option").count() == 2
                           studio.get_by_label("Confirm removal of saved copy").check()
                           studio.get_by_role("button", name="Remove saved copy").click()
                           expect(studio.get_by_text("Saved copy removed from this browser.", exact=False)).to_be_visible()

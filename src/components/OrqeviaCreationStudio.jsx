@@ -3,6 +3,14 @@ import { APP_TEMPLATES, createAppSpec, emptyRecord, upsertRecord, removeRecord, 
 
 import { DEVICE_APPLICATION_KEY, readDeviceApplication, saveDeviceApplication, clearDeviceApplication } from '../lib/orqevia-device-persistence.mjs';
 
+import OrqeviaVersionHistory from './OrqeviaVersionHistory';
+import {createHistory} from '../lib/orqevia-version-history.mjs';
+
+function newInstance(application) {
+  const id=application.history?.applicationId || crypto.randomUUID();
+  return {...application,id,renderId:crypto.randomUUID(),history:application.history||createHistory(id)};
+}
+
 function initialDevice() {
   if (typeof window === 'undefined') return {raw:null, application:null, error:''};
   let raw=null;
@@ -88,14 +96,16 @@ export default function OrqeviaCreationStudio() {
   const [confirmClear,setConfirmClear]=useState(false);
   const [template,setTemplate]=useState(device.application?.spec.template || 'inventory');
   const [title,setTitle]=useState(device.application?.spec.title || '');
-  const [instance,setInstance]=useState(()=>device.application?{...device.application,id:crypto.randomUUID()}:null);
+  const [instance,setInstance]=useState(()=>device.application?newInstance(device.application):null);
   const [error,setError]=useState('');
   const [replace,setReplace]=useState(false);
   const [restoring,setRestoring]=useState(false);
+  const [historyBusy,setHistoryBusy]=useState(false);
+  const locked=restoring||historyBusy;
   const [notice,setNotice]=useState('');
   function persist(next) {
     try {
-      expected.current=saveDeviceApplication(window.localStorage,expected.current,next.spec,next.records);
+      expected.current=saveDeviceApplication(window.localStorage,expected.current,next.spec,next.records,next.history);
       setStorageNotice('Saved on this device. Committed changes will be saved automatically.');
       setHasSavedCopy(true);setStorageError(false);setAutosave(true);
     } catch (err) {
@@ -127,19 +137,19 @@ export default function OrqeviaCreationStudio() {
   },[]);
   async function restore(event) {
     const file=event.target.files?.[0]; event.target.value='';
-    if(!file||restoring)return;
+    if(!file||locked)return;
     if(instance&&!replace){setError('Confirm replacement and export your current records before restoring.');return;}
     if(file.size>MAX_APPLICATION_FILE_BYTES){setError('Application file exceeds the 512 KiB limit.');return;}
     setRestoring(true);setReplace(false);setError('');setNotice('');
-    try {const recovered=importApplication(await file.text());apply({...recovered,id:crypto.randomUUID()});setTemplate(recovered.spec.template);setTitle(recovered.spec.title);setReplace(false);setNotice('Application and records restored from your local file.');}
+    try {const recovered=importApplication(await file.text());apply(newInstance(recovered));setTemplate(recovered.spec.template);setTitle(recovered.spec.title);setReplace(false);setNotice('Application and records restored from your local file.');}
     catch(err){setError(err.message);}
     finally{setRestoring(false);}
   }
   function create(event) {
     event.preventDefault();
-    if(restoring)return;
+    if(locked)return;
     if(instance&&!replace){setError('Confirm replacement to clear the current temporary application. Export any records first.');return;}
-    try {apply({spec:createAppSpec(template,title.trim()||undefined),records:[],id:crypto.randomUUID()});setReplace(false);setError('');setNotice('New application created.');}
+    try {apply(newInstance({spec:createAppSpec(template,title.trim()||undefined),records:[]}));setReplace(false);setError('');setNotice('New application created.');}
     catch(err){setError(err.message);}
   }
   return <section id="creation-engine" aria-labelledby="creation-engine-title" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-8 sm:py-24">
@@ -147,25 +157,26 @@ export default function OrqeviaCreationStudio() {
     <p className="mt-4 max-w-3xl text-lg leading-relaxed text-neutral-300">Choose an approved application type. ORQEVIA assembles a real browser-based form, record table and dashboard from a validated specification. No arbitrary code is executed.</p>
     <p className="mt-3 text-sm leading-relaxed text-neutral-300">This local prototype can save your application and committed record changes in this browser if you opt in. Otherwise records disappear on refresh. Device storage and JSON exports are unencrypted; use synthetic data only. Browser storage can be cleared and does not synchronize across devices. Export a backup. No customer account, AI call, backend database or hosted application is created.</p>
     <form className="mt-7 rounded-2xl border border-white/10 bg-[#0b0b0b] p-4 sm:p-6" onSubmit={create}>
-      <fieldset disabled={restoring} className="grid gap-3 sm:grid-cols-3"><legend className="mb-3 text-sm font-semibold text-neutral-300">01 · Choose an application type</legend>{APP_TEMPLATES.map(t=><label key={t} className={`relative flex min-h-36 cursor-pointer flex-col gap-2 rounded-2xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white ${template===t?'border-white bg-white/10':'border-white/15 bg-white/[.03] hover:border-white/60'}`}><span className="flex items-center justify-between text-xs font-bold tracking-widest text-white">{templateDetails[t].mark}<input type="radio" name="app-template" value={t} checked={template===t} onChange={()=>setTemplate(t)} className="h-5 w-5 accent-white"/></span><span className="text-lg font-bold text-white">{createAppSpec(t).title}</span><span className="text-sm leading-relaxed text-neutral-300">{templateDetails[t].description}</span></label>)}</fieldset>
+      <fieldset disabled={locked} className="grid gap-3 sm:grid-cols-3"><legend className="mb-3 text-sm font-semibold text-neutral-300">01 · Choose an application type</legend>{APP_TEMPLATES.map(t=><label key={t} className={`relative flex min-h-36 cursor-pointer flex-col gap-2 rounded-2xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white ${template===t?'border-white bg-white/10':'border-white/15 bg-white/[.03] hover:border-white/60'}`}><span className="flex items-center justify-between text-xs font-bold tracking-widest text-white">{templateDetails[t].mark}<input type="radio" name="app-template" value={t} checked={template===t} onChange={()=>setTemplate(t)} className="h-5 w-5 accent-white"/></span><span className="text-lg font-bold text-white">{createAppSpec(t).title}</span><span className="text-sm leading-relaxed text-neutral-300">{templateDetails[t].description}</span></label>)}</fieldset>
       <div className="mt-5 max-w-lg">
-        <label className="flex flex-col gap-2 text-sm font-medium text-neutral-300">02 · Application name (optional)<input disabled={restoring} className={control} maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder={createAppSpec(template).title}/></label>
+        <label className="flex flex-col gap-2 text-sm font-medium text-neutral-300">02 · Application name (optional)<input disabled={locked} className={control} maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder={createAppSpec(template).title}/></label>
       </div>
-      {instance&&<label className="mt-4 flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" disabled={restoring} checked={replace} onChange={e=>setReplace(e.target.checked)}/> Replace current application and discard temporary records</label>}
+      {instance&&<label className="mt-4 flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" disabled={locked} checked={replace} onChange={e=>setReplace(e.target.checked)}/> Replace current application and discard temporary records</label>}
       {error&&<p role="alert" className="mt-3 text-sm text-white">{error}</p>}
-      <div className="mt-5 flex flex-wrap items-center gap-3"><button type="submit" disabled={restoring} className={primary+' disabled:opacity-50'}>Generate working application</button><label className="flex flex-col gap-1 text-sm font-semibold text-neutral-300">Restore saved application<input type="file" accept=".json,application/json" disabled={restoring} onChange={restore} className="max-w-full text-sm text-neutral-300 file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:font-semibold file:text-white focus-visible:outline-2 focus-visible:outline-white"/></label></div><p role="status" className="mt-3 text-sm text-white">{restoring?'Validating saved application…':notice}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-3"><button type="submit" disabled={locked} className={primary+' disabled:opacity-50'}>Generate working application</button><label className="flex flex-col gap-1 text-sm font-semibold text-neutral-300">Restore saved application<input type="file" accept=".json,application/json" disabled={locked} onChange={restore} className="max-w-full text-sm text-neutral-300 file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:font-semibold file:text-white focus-visible:outline-2 focus-visible:outline-white"/></label></div><p role="status" className="mt-3 text-sm text-white">{restoring?'Validating saved application…':notice}</p>
     </form>
     <section aria-label="Device persistence" className="mt-5 rounded-2xl border border-white/20 bg-[#0b0b0b] p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><h3 className="font-semibold text-white">Device persistence</h3><p className="mt-2 text-sm text-neutral-300">One saved application in this browser. Use one editing tab. Only committed records are saved.</p></div>
-        <button type="button" className={button} disabled={!instance||restoring||autosave||(storageError&&hasSavedCopy)} onClick={()=>persist(instance)}>Save on this device</button>
+        <div><h3 className="font-semibold text-white">Device persistence</h3><p className="mt-2 text-sm text-neutral-300">One saved application in this browser. Use one editing tab. Only committed records and checkpoints are saved.</p></div>
+        <button type="button" className={button} disabled={!instance||locked||autosave||(storageError&&hasSavedCopy)} onClick={()=>persist(instance)}>Save on this device</button>
       </div>
       <p role={storageError?'alert':'status'} className="mt-3 break-words text-sm text-white">{storageNotice}</p>
       {(autosave||hasSavedCopy||storageError)&&<div className="mt-4 flex flex-wrap items-center gap-3">
-        <label className="flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" checked={confirmClear} disabled={restoring} onChange={e=>setConfirmClear(e.target.checked)}/> Confirm removal of saved copy</label>
-        <button type="button" className={button} disabled={!confirmClear||restoring} onClick={clearSaved}>Remove saved copy</button>
+        <label className="flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" checked={confirmClear} disabled={locked} onChange={e=>setConfirmClear(e.target.checked)}/> Confirm removal of saved copy</label>
+        <button type="button" className={button} disabled={!confirmClear||locked} onClick={clearSaved}>Remove saved copy</button>
       </div>}
     </section>
-    {instance&&<fieldset disabled={restoring} className="min-w-0 border-0 p-0" aria-label="Current application" aria-busy={restoring}><GeneratedApp key={instance.id} spec={instance.spec} rows={instance.records} setRows={records=>apply({...instance,records})}/></fieldset>}
+    {instance&&<OrqeviaVersionHistory key={instance.id} instance={instance} apply={apply} disabled={restoring} onBusy={setHistoryBusy}/>}
+    {instance&&<fieldset disabled={locked} className="min-w-0 border-0 p-0" aria-label="Current application" aria-busy={locked}><GeneratedApp key={instance.renderId} spec={instance.spec} rows={instance.records} setRows={records=>apply({...instance,records})}/></fieldset>}
   </section>;
 }
