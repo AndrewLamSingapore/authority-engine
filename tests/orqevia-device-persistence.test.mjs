@@ -42,3 +42,20 @@ test('storage failure and failed write verification are not reported as success'
   storage.setItem=()=>{};
   assert.throws(()=>saveDeviceApplication(storage,null,spec,[]),/could not be verified/);
 });
+
+test('checkpoint history and current records share a verified device write; older copies remain compatible',async()=>{
+  const {createHistory,addCheckpoint,restoreCheckpoint}=await import('../src/lib/orqevia-version-history.mjs');
+  const storage=fakeStorage(),spec=createAppSpec('inventory');
+  const rows=upsertRecord(spec,[],'one',{name:'Synthetic item',quantity:4,minimum:1});
+  const original=saveDeviceApplication(storage,null,spec,rows);
+  assert.deepEqual(readDeviceApplication(storage).application,{spec,records:rows});
+  const history=addCheckpoint(createHistory('app-one'),{id:'v1',label:'Initial',createdAt:'2026-12-07T00:00:00.000Z',spec,records:rows});
+  const raw=saveDeviceApplication(storage,original,spec,[],history);
+  const recovered=readDeviceApplication(storage).application;
+  assert.deepEqual(recovered,{spec,records:[],history});
+  assert.deepEqual(restoreCheckpoint(recovered.history,'v1').records,rows);
+  assert.throws(()=>saveDeviceApplication(storage,raw,createAppSpec('tasks'),[],history),/template mismatch/);
+  assert.equal(storage.getItem(DEVICE_APPLICATION_KEY),raw);
+  clearDeviceApplication(storage,raw);
+  assert.equal(readDeviceApplication(storage).application,null);
+});
