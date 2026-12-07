@@ -8,6 +8,7 @@ on:
       - 'src/lib/orqevia-device-persistence.mjs'
       - 'src/pages/OrqeviaControl.jsx'
       - 'src/pages/orqevia-monochrome.css'
+      - 'src/v2/components/V2Shell.jsx'
       - '.github/workflows/orqevia-recovery-browser.yml'
   workflow_dispatch:
 permissions:
@@ -118,6 +119,12 @@ jobs:
                           expect(studio.get_by_role("button", name="Export app + records (JSON)")).to_have_count(0)
                           # Scoped design tokens and manifesto must match the reference.
                           assert page.locator(".orqevia-public").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          header = page.locator(".oq-product-shell .v2-header")
+                          expect(header).to_be_visible()
+                          assert header.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          assert header.evaluate("(e) => getComputedStyle(e).position") == "relative"
+                          expect(page.locator('aside[aria-label="Discuss ORQEVIA with Andrew"]')).to_have_count(0)
+                          assert page.locator(".oq-product-shell .v2-footer").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
                           assert page.locator("#gateway-title").evaluate("(e) => getComputedStyle(e).color") == "rgb(255, 255, 255)"
                           assert studio.get_by_role("button", name="Generate working application").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)"
                           assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
