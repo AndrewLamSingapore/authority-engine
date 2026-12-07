@@ -23,6 +23,64 @@ const projects = [
   ['Sky Tablet', 'Explore an ancient city beneath a living sky.', '/sky-tablet'],
 ];
 
+const gatewayModes = [
+  { name: 'Create an app', sample: 'Create an inventory dashboard for a small logistics team.', output: 'Application brief', steps: ['Define users, screens and required data.', 'Choose a minimal workflow and acceptance criteria.', 'Review the architecture and deployment requirements.'] },
+  { name: 'Automate work', sample: 'Automate the preparation of a daily operations handover.', output: 'Workflow brief', steps: ['Identify the trigger, inputs and expected output.', 'Map approvals, exceptions and recovery.', 'Measure the current process before a controlled pilot.'] },
+  { name: 'Explore intelligence', sample: 'Compare evidence for two competing business decisions.', output: 'Research brief', steps: ['Define the question and source requirements.', 'Separate findings, uncertainty and assumptions.', 'Specify a reviewable decision record.'] },
+];
+
+function GatewayStudio() {
+  const [mode, setMode] = useState(0);
+  const [prompt, setPrompt] = useState('');
+  const [brief, setBrief] = useState(null);
+  const active = gatewayModes[mode];
+  return (
+    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-[#07110f] pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <div className="orqevia-grid absolute inset-0 pointer-events-none opacity-40" aria-hidden="true" />
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-200"><span aria-hidden="true">◆</span> Singaporean vision · Independent by design</div>
+          <h1 id="gateway-title" className="mt-7 text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-7xl">What will you <span className="text-emerald-200">build?</span></h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">One gateway for creating applications, exploring intelligence and automating work. Built towards provider choice, accountable execution and global opportunity.</p>
+        </div>
+        <div className="mx-auto mt-10 max-w-3xl rounded-3xl border border-emerald-300/25 bg-[#0d1b18] p-4 shadow-[0_20px_80px_#0007] sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-sm font-semibold text-white">ORQEVIA Studio</span>
+            <span className="text-xs font-semibold text-emerald-200">Interactive planning preview</span>
+          </div>
+          <div role="group" aria-label="Choose your objective" className="mt-5 flex flex-wrap gap-2">
+            {gatewayModes.map((item, i) => <button key={item.name} type="button" aria-pressed={mode === i} onClick={() => {setMode(i); setBrief(null);}} className={`min-h-11 rounded-full border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200 ${mode === i ? 'border-emerald-200 bg-emerald-200 text-[#07110f]' : 'border-white/20 text-slate-200 hover:border-emerald-200'}`}>{item.name}</button>)}
+          </div>
+          <form className="mt-5" onSubmit={event => {event.preventDefault(); if (prompt.trim()) setBrief({ objective: prompt.trim(), ...active });}}>
+            <label htmlFor="gateway-objective" className="text-sm font-semibold text-slate-200">Describe your idea</label>
+            <textarea id="gateway-objective" value={prompt} onChange={event => {setPrompt(event.target.value); setBrief(null);}} rows={4} maxLength={1200} required placeholder={active.sample} className="mt-2 w-full resize-y rounded-2xl border border-white/20 bg-[#07110f] p-4 text-base text-white placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-emerald-200" />
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={() => {setPrompt(active.sample); setBrief(null);}} className="min-h-11 text-sm font-semibold text-emerald-200 underline underline-offset-4">Use an example</button>
+              <button type="submit" disabled={!prompt.trim()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-200 px-6 font-bold text-[#07110f] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200">Preview project brief <ArrowRight className="h-4 w-4" /></button>
+            </div>
+          </form>
+          <p className="mt-4 text-xs leading-relaxed text-slate-300">This preview uses a local planning template, not a live AI model. It does not create or deploy software. Your text stays in this page until you explicitly choose to discuss it. Avoid entering confidential information.</p>
+          <div aria-live="polite" aria-atomic="true">
+            {brief && <div className="mt-6 rounded-2xl border border-emerald-300/25 bg-[#07110f] p-5">
+              <div className="text-xs font-bold uppercase tracking-widest text-emerald-200">Draft · {brief.output}</div>
+              <p className="mt-3 whitespace-pre-wrap break-words text-lg font-semibold text-white">{brief.objective}</p>
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-300">{brief.steps.map(step => <li key={step}>{step}</li>)}</ol>
+              <Link to={CONTACT_URL} state={{ inquiryType: 'ORQEVIA / Governed AI Conversation', message: 'I would like to discuss an ORQEVIA project. Objective: ' + brief.objective }} className="mt-5 inline-flex min-h-11 items-center gap-2 font-bold text-emerald-200">Discuss this project <ArrowUpRight className="h-4 w-4" /></Link>
+            </div>}
+          </div>
+        </div>
+        <div className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-300">
+          <a href="#try-orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Explore the decision walkthrough <ArrowRight className="h-4 w-4" /></a>
+          <a href="https://github.com/AndrewLamSingapore/orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Inspect the source <ArrowUpRight className="h-4 w-4" /></a>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-3">
+          {[[ 'Provider choice', 'Target: qualified local and regional models, without a compulsory hosted AI provider.' ], [ 'Evidence by design', 'Review the sources, boundaries and records behind decisions.' ], [ 'Global ambition', 'Singaporean roots, with China and ASEAN as strategic markets.' ]].map(([title, description]) => <article key={title} className="rounded-2xl border border-white/10 bg-white/[.03] p-5"><h2 className="font-bold text-white">{title}</h2><p className="mt-2 text-sm leading-relaxed text-slate-300">{description}</p></article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function OrqeviaControl() {
   const [selected, setSelected] = useState('operations');
   const [showReasoning, setShowReasoning] = useState(false);
@@ -41,15 +99,16 @@ export default function OrqeviaControl() {
     return () => controller.abort();
   }, []);
   return <>
-    <SEO title="ORQEVIA — See the reasoning. Find your next move." description="Explore Andrew Lam’s ORQEVIA: try an illustrative decision walkthrough, inspect the approach and discuss your own AI or operations use case." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
+    <SEO title="ORQEVIA — Independent intelligence gateway" description="Explore ORQEVIA’s Singaporean vision for application creation, intelligence and automation. Preview a project brief, inspect the source and discuss collaboration." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
     <div className="orqevia-public overflow-hidden pb-20 sm:pb-0">
+      <GatewayStudio />
       <section className="orqevia-hero relative pt-28 sm:pt-36 pb-20">
         <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="orqevia-orb orqevia-orb-one" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid xl:grid-cols-[.9fr_1.1fr] gap-12 xl:gap-16 items-center">
           <div>
             <div className="eyebrow">ORQEVIA · By Andrew Lam</div>
-            <h1 className="mt-6 text-5xl sm:text-6xl lg:text-7xl font-black tracking-[-.065em] leading-[.98] text-white">Turn a question into<br />work you can inspect.</h1>
+            <h2 className="mt-6 text-4xl sm:text-5xl font-black tracking-[-.055em] leading-tight text-white">Turn a question into<br />work you can inspect.</h2>
             <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-slate-300">ORQEVIA connects objectives, useful tools and durable memory. Explore how a question becomes evidence, a next step and a recoverable record of work.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#try-orqevia" className="premium-button inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold">Try the decision walkthrough</a>
@@ -94,7 +153,7 @@ export default function OrqeviaControl() {
 
       <section className="border-y border-white/10 bg-white/[.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
-          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">Different worlds.<br />A shared curiosity.</h2><p className="mt-5 text-lg leading-relaxed text-slate-400">Each project explores a different question. ORQEVIA is the intended coordination layer; each app keeps its own product purpose and data. Explore a project, then bring me the connection you see.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-emerald-300">What could we build together? <ArrowRight className="w-4 h-4" /></Link></div>
+          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">One gateway.<br />Many possibilities.</h2><p className="mt-5 text-lg leading-relaxed text-slate-400">Discover the connected portfolio through one entry point. ORQEVIA is the intended coordination layer; each app retains its own product purpose, data and release boundaries.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-emerald-300">What could we build together? <ArrowRight className="w-4 h-4" /></Link></div>
           <nav aria-label="Explore Andrew’s connected work" className="divide-y divide-white/10">{projects.map(([name, text, to]) => <Link key={name} to={to} className="group flex justify-between gap-5 py-5 first:pt-0"><div><h3 className="font-bold text-xl text-white group-hover:text-emerald-200">{name}</h3><p className="mt-1 text-sm text-slate-400">{text}</p></div><ArrowUpRight className="w-5 h-5 shrink-0 text-emerald-300" /></Link>)}</nav>
         </div>
       </section>
@@ -111,7 +170,7 @@ export default function OrqeviaControl() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="rounded-[2rem] border border-emerald-300/20 bg-gradient-to-br from-emerald-400/10 to-transparent p-7 sm:p-12 text-center">
-          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">What would you like to make clearer?</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-slate-300">An operating challenge, a role, a research question or something you want to build. Tell me where you are starting. We can explore the next step together.</p>
+          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">What would you like to make clearer?</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-slate-300">Bring a product idea, operating challenge or research question. We welcome customer pilots, technology partnerships and strategic conversations that can accelerate the platform’s development.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to={CONTACT_URL} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold">Talk with Andrew <ArrowRight className="w-4 h-4" /></Link><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center px-6 py-3.5 rounded-full font-bold">Connect on LinkedIn</a></div>
         </div>
       </section>
