@@ -81,6 +81,7 @@ function GeneratedApp({spec,rows,setRows}) {
 export default function OrqeviaCreationStudio() {
   const [device]=useState(initialDevice);
   const expected=useRef(device.raw);
+  const [hasSavedCopy,setHasSavedCopy]=useState(device.raw!==null);
   const [autosave,setAutosave]=useState(Boolean(device.application));
   const [storageNotice,setStorageNotice]=useState(device.error || (device.application?'Saved application recovered from this browser.':'Not saved on this device.'));
   const [storageError,setStorageError]=useState(Boolean(device.error));
@@ -96,7 +97,7 @@ export default function OrqeviaCreationStudio() {
     try {
       expected.current=saveDeviceApplication(window.localStorage,expected.current,next.spec,next.records);
       setStorageNotice('Saved on this device. Committed changes will be saved automatically.');
-      setStorageError(false);setAutosave(true);
+      setHasSavedCopy(true);setStorageError(false);setAutosave(true);
     } catch (err) {
       setStorageError(true);setAutosave(false);
       setStorageNotice('Not saved on this device. '+err.message+' Export your current work.');
@@ -110,7 +111,7 @@ export default function OrqeviaCreationStudio() {
     if(!confirmClear)return;
     try {
       clearDeviceApplication(window.localStorage,expected.current);
-      expected.current=null;setAutosave(false);setStorageError(false);setConfirmClear(false);
+      expected.current=null;setHasSavedCopy(false);setAutosave(false);setStorageError(false);setConfirmClear(false);
       setStorageNotice('Saved copy removed from this browser. Current work remains open but is not saved.');
     } catch(err) {setStorageError(true);setAutosave(false);setStorageNotice('Saved copy was not cleared. '+err.message);}
   }
@@ -157,10 +158,10 @@ export default function OrqeviaCreationStudio() {
     <section aria-label="Device persistence" className="mt-5 rounded-2xl border border-white/20 bg-[#0b0b0b] p-4 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div><h3 className="font-semibold text-white">Device persistence</h3><p className="mt-2 text-sm text-neutral-300">One saved application in this browser. Use one editing tab. Only committed records are saved.</p></div>
-        <button type="button" className={button} disabled={!instance||restoring||autosave||(storageError&&expected.current!==null)} onClick={()=>persist(instance)}>Save on this device</button>
+        <button type="button" className={button} disabled={!instance||restoring||autosave||(storageError&&hasSavedCopy)} onClick={()=>persist(instance)}>Save on this device</button>
       </div>
       <p role={storageError?'alert':'status'} className="mt-3 break-words text-sm text-white">{storageNotice}</p>
-      {(autosave||expected.current!==null||storageError)&&<div className="mt-4 flex flex-wrap items-center gap-3">
+      {(autosave||hasSavedCopy||storageError)&&<div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" checked={confirmClear} disabled={restoring} onChange={e=>setConfirmClear(e.target.checked)}/> Confirm removal of saved copy</label>
         <button type="button" className={button} disabled={!confirmClear||restoring} onClick={clearSaved}>Remove saved copy</button>
       </div>}
