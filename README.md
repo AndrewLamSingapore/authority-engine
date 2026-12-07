@@ -8,6 +8,12 @@
 
 > Repository slug: `authority-engine`
 
+## One public intelligence gateway
+
+[Open the English gateway](https://authority-engine-app.vercel.app/gateway.html) · [进入中文智能网关](https://authority-engine-app.vercel.app/gateway-zh.html)
+
+A portable bilingual discovery entrance for six existing application pathways, public evidence and scoped business enquiries. This does not activate commercial AI APIs, billing, universal identity or private ORQEVIA execution. Source, browser acceptance and live publication must be verified independently.
+
 ## Start with a business problem
 
 Three professional flagships connect operational experience with applied AI and measurable research.
