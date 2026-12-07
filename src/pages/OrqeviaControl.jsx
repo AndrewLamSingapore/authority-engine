@@ -42,13 +42,18 @@ function GatewayStudio() {
   const [brief, setBrief] = useState(null);
   const active = gatewayModes[mode];
   return (
-    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-[#07110f] pt-28 pb-16 sm:pt-36 sm:pb-24">
-      <div className="orqevia-grid absolute inset-0 pointer-events-none opacity-40" aria-hidden="true" />
+    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-black pt-24 pb-16 sm:pt-32 sm:pb-20">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 px-4 py-2 text-xs font-bold uppercase tracking-widest text-emerald-200"><span aria-hidden="true">◆</span> Singaporean vision · Independent by design</div>
-          <h1 id="gateway-title" className="mt-7 text-5xl font-black leading-[1.02] tracking-[-.055em] text-white sm:text-7xl">What will you <span className="text-emerald-200">build?</span></h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">One gateway for creating applications, exploring intelligence and automating work. Built towards provider choice, accountable execution and global opportunity.</p>
+        <div className="mx-auto max-w-4xl text-center">
+          <div className="rounded-[2rem] border border-[#303030] bg-black px-5 py-8 text-center sm:px-12 sm:py-12">
+            <h1 id="gateway-title" className="text-4xl font-medium tracking-[.19em] text-white sm:text-6xl lg:text-7xl">ORQEVIA</h1>
+            <p className="mt-5 text-base leading-relaxed text-[#b3b3b3] sm:text-2xl">Singaporean Innovation · Global Ambition</p>
+            <div className="my-7 border-t border-[#303030] sm:my-9" aria-hidden="true" />
+            <p className="text-2xl font-semibold leading-relaxed text-white sm:text-4xl">Nothing unnecessary.<br />Nothing misleading.</p>
+            <div className="my-7 border-t border-[#303030] sm:my-9" aria-hidden="true" />
+            <p className="text-lg font-semibold leading-relaxed text-white sm:text-2xl">Create. Validate. Execute. Publish.</p>
+          </div>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">Explore the working keyless creation prototype and plan your next application. Live AI generation and hosted publication are development milestones.</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">Create a working app <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">Plan a project</a></div>
           <p className="mt-4 text-sm text-slate-300">Three supported application types · No account or AI key required · Temporary browser prototype</p>
         </div>
