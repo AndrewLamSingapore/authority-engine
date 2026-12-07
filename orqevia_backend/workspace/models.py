@@ -13,3 +13,15 @@ class Application(models.Model):
             models.UniqueConstraint(fields=["owner", "application_id"], name="oq_owner_application_unique"),
             models.CheckConstraint(condition=models.Q(revision__gte=1, revision__lte=9007199254740991), name="oq_revision_bound"),
         ]
+
+class ApplicationVersion(models.Model):
+    application = models.ForeignKey(Application, on_delete=models.CASCADE, related_name="versions")
+    generation = models.UUIDField(editable=False)
+    revision = models.PositiveBigIntegerField()
+    payload = models.JSONField()
+    archived_at = models.DateTimeField()
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["application","generation","revision"], name="oq_version_unique"),
+            models.CheckConstraint(condition=models.Q(revision__gte=1, revision__lte=9007199254740991), name="oq_version_revision_bound"),
+        ]
