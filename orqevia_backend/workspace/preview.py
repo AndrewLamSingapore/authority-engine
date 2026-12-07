@@ -1,5 +1,7 @@
 """Independent, synthetic-only workspace browser candidate."""
 import uuid
+import json
+from pathlib import Path
 from django import forms
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout
@@ -62,6 +64,28 @@ def scope(user):
     with connection.cursor() as cursor:
         cursor.execute("SELECT set_config('orqevia.owner_id', %s, true)", [str(user.pk)])
 
+def intelligence_catalog():
+    """Only packaged source inventory; never query the owner or claim availability."""
+    path = Path(__file__).with_name("_canonical_source_catalog.json")
+    try:
+        with path.open("rb") as stream:
+            raw = stream.read(16385)
+        if len(raw) > 16384:
+            return None
+        value = json.loads(raw)
+        if not isinstance(value, dict) or value.get("schema") != "orqevia.studio.source-catalog.v1":
+            return None
+        if value.get("source_revision") != "6302a641455d18a26e918af9a185c4f940a2581e":
+            return None
+        if value.get("classification") != "SOURCE_INVENTORY_ONLY" or value.get("live_service_status") != "UNVERIFIED" or value.get("execution_authority") is not False:
+            return None
+        keys = ("agent_identities", "owned_responsibilities", "fabric_contracts", "academy_rooms")
+        if any(type(value.get(key)) is not int or not 1 <= value[key] <= 1000 for key in keys):
+            return None
+        return {key: value[key] for key in keys}
+    except (OSError, ValueError, UnicodeError, RecursionError):
+        return None
+
 def screen(request, mode, **context):
     response = render(request, "workspace/preview.html", {"mode":mode, **context})
     response["Referrer-Policy"] = "no-referrer"
@@ -104,7 +128,7 @@ def home(request):
         rows = list(Application.objects.filter(owner_id=request.user.pk).order_by("-id")[:101])
     cards = [{"title":row.payload["spec"]["title"], "template":LABELS[row.payload["spec"]["template"]],
               "revision":row.revision, "id":row.application_id} for row in rows[:100]]
-    response = screen(request,"workspace",form=form,cards=cards,truncated=len(rows)>100,import_error=import_error)
+    response = screen(request,"workspace",form=form,cards=cards,truncated=len(rows)>100,import_error=import_error,source_catalog=intelligence_catalog())
     if import_error:
         response.status_code = 400
     return response
