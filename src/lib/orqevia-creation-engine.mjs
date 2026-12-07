@@ -60,3 +60,15 @@ export function exportApplication(spec,rows) {
   const records=rows.map(r=>{if(!plain(r)||!text(r.id,80)||ids.has(r.id))fail('Invalid or duplicate record ID.');ids.add(r.id);return {id:r.id,...validateRecord(clean,r)};});
   return JSON.stringify({schema:'orqevia.application.v1',spec:clean,records},null,2)+'\n';
 }
+
+export const MAX_APPLICATION_FILE_BYTES = 512 * 1024;
+
+// Restore only a bounded declarative export, never executable content.
+export function importApplication(raw) {
+  if (typeof raw !== 'string' || new TextEncoder().encode(raw).length > MAX_APPLICATION_FILE_BYTES) fail('Application file exceeds the 512 KiB limit.');
+  let parsed;
+  try { parsed = JSON.parse(raw); } catch { fail('Application file is not valid JSON.'); }
+  if (!plain(parsed) || parsed.schema !== 'orqevia.application.v1') fail('Unsupported application file format.');
+  const clean = JSON.parse(exportApplication(parsed.spec, parsed.records));
+  return {spec:clean.spec,records:clean.records};
+}
