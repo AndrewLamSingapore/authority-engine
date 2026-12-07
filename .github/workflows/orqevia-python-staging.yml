@@ -46,7 +46,7 @@ jobs:
         run: |
           test "$(git -C ../canonical-scaffold rev-parse HEAD)" = "6302a641455d18a26e918af9a185c4f940a2581e"
           test "$(git -C ../canonical-scaffold hash-object app/scaffolding.py)" = "ab43fdd19a9fa5f875309e5040ae2ac63031a26f"
-          cp ../canonical-scaffold/app/scaffolding.py workspace/_canonical_scaffolding.py
+          python3 package_canonical.py ../canonical-scaffold
       - name: Prepare non-superuser synthetic database role
         run: |
           PGPASSWORD=synthetic-ci-only-password psql -h 127.0.0.1 -U postgres -d orqevia -v ON_ERROR_STOP=1 -c "CREATE ROLE oq_ci LOGIN CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD 'synthetic-ci-only-app-password';"
