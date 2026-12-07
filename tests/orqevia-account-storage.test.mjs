@@ -52,3 +52,20 @@ test('invalid payloads, foreign repository results and provider failure never ce
   const failed=createAccountStorage({enabled:true,authenticate,repository:{...repository,readOwned:async()=>{throw Error('private database detail');}}});
   assert.deepEqual(await failed.read(req('alice')),{ok:false,code:'STORAGE_UNAVAILABLE'});
 });
+
+test('terminal revision rejects increment before storage mutation, but remains readable and deletable',async()=>{
+  const {repository,authenticate}=fixture();
+  const max=Number.MAX_SAFE_INTEGER;
+  let writes=0;
+  const terminal={ownerId:'alice',applicationId:'app-one',revision:max,application};
+  const service=createAccountStorage({enabled:true,authenticate,repository:{...repository,
+    readOwned:async()=>terminal,
+    replaceOwned:async()=>{writes++;return terminal;},
+    deleteOwned:async()=>terminal}});
+  assert.equal((await service.read(req('alice'))).revision,max);
+  assert.equal((await service.replace(req('alice',{application,expectedRevision:max}))).code,'INVALID_REVISION');
+  assert.equal(writes,0);
+  assert.equal((await service.replace(req('alice',{application,expectedRevision:max-1}))).ok,true);
+  assert.equal(writes,1);
+  assert.equal((await service.remove(req('alice',{expectedRevision:max}))).ok,true);
+});
