@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { APP_TEMPLATES, createAppSpec, emptyRecord, upsertRecord, removeRecord, appMetrics, exportApplication } from '../lib/orqevia-creation-engine.mjs';
+import { APP_TEMPLATES, createAppSpec, emptyRecord, upsertRecord, removeRecord, appMetrics, exportApplication, importApplication, MAX_APPLICATION_FILE_BYTES } from '../lib/orqevia-creation-engine.mjs';
 
 const control = 'min-h-11 w-full rounded-xl border border-white/20 bg-[#07110f] px-3 py-2 text-base text-white focus-visible:outline-2 focus-visible:outline-emerald-200';
 const button = 'min-h-11 rounded-xl border border-emerald-200/40 px-4 py-2 text-sm font-semibold text-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-200';
@@ -16,8 +16,8 @@ function download(spec, rows) {
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-function GeneratedApp({spec}) {
-  const [rows,setRows]=useState([]);
+function GeneratedApp({spec,initialRows}) {
+  const [rows,setRows]=useState(()=>initialRows);
   const [draft,setDraft]=useState(()=>emptyRecord(spec));
   const [editing,setEditing]=useState(null);
   const [error,setError]=useState('');
@@ -76,16 +76,29 @@ export default function OrqeviaCreationStudio() {
   const [instance,setInstance]=useState(null);
   const [error,setError]=useState('');
   const [replace,setReplace]=useState(false);
+  const [restoring,setRestoring]=useState(false);
+  const [notice,setNotice]=useState('');
+  async function restore(event) {
+    const file=event.target.files?.[0]; event.target.value='';
+    if(!file||restoring)return;
+    if(instance&&!replace){setError('Confirm replacement and export your current records before restoring.');return;}
+    if(file.size>MAX_APPLICATION_FILE_BYTES){setError('Application file exceeds the 512 KiB limit.');return;}
+    setRestoring(true);setError('');setNotice('');
+    try {const recovered=importApplication(await file.text());setInstance({...recovered,id:crypto.randomUUID()});setTemplate(recovered.spec.template);setTitle(recovered.spec.title);setReplace(false);setNotice('Application and records restored from your local file.');}
+    catch(err){setError(err.message);}
+    finally{setRestoring(false);}
+  }
   function create(event) {
     event.preventDefault();
+    if(restoring)return;
     if(instance&&!replace){setError('Confirm replacement to clear the current temporary application. Export any records first.');return;}
-    try {setInstance({spec:createAppSpec(template,title.trim()||undefined),id:crypto.randomUUID()});setReplace(false);setError('');}
+    try {setInstance({spec:createAppSpec(template,title.trim()||undefined),records:[],id:crypto.randomUUID()});setReplace(false);setError('');setNotice('New application created.');}
     catch(err){setError(err.message);}
   }
   return <section id="creation-engine" aria-labelledby="creation-engine-title" className="mx-auto max-w-6xl scroll-mt-28 px-4 py-16 sm:px-8 sm:py-24">
     <p className="eyebrow">Creation Engine · Public prototype</p><h2 id="creation-engine-title" className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">Build a working app. No AI key required.</h2>
     <p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">Choose an approved application type. ORQEVIA assembles a real browser-based form, record table and dashboard from a validated specification. No arbitrary code is executed.</p>
-    <p className="mt-3 text-sm leading-relaxed text-slate-300">This is a local, temporary prototype. Records are held in this page only and disappear on refresh or replacement. Export before leaving. No customer account, AI call, backend database or public deployment is created. Use synthetic data only.</p>
+    <p className="mt-3 text-sm leading-relaxed text-slate-300">This is a local, temporary prototype. Records are held in this page only and disappear on refresh or replacement. Export before leaving, then restore the saved JSON file when you return. No customer account, AI call, backend database or public deployment is created. Use synthetic data only.</p>
     <form className="mt-7 rounded-2xl border border-white/10 bg-[#0d1b18] p-4 sm:p-6" onSubmit={create}>
       <fieldset className="grid gap-3 sm:grid-cols-3"><legend className="mb-3 text-sm font-semibold text-slate-200">01 · Choose an application type</legend>{APP_TEMPLATES.map(t=><label key={t} className={`relative flex min-h-36 cursor-pointer flex-col gap-2 rounded-2xl border p-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-emerald-200 ${template===t?'border-emerald-200 bg-emerald-200/10':'border-white/15 bg-white/[.03] hover:border-emerald-200/60'}`}><span className="flex items-center justify-between text-xs font-bold tracking-widest text-emerald-200">{templateDetails[t].mark}<input type="radio" name="app-template" value={t} checked={template===t} onChange={()=>setTemplate(t)} className="h-5 w-5 accent-emerald-200"/></span><span className="text-lg font-bold text-white">{createAppSpec(t).title}</span><span className="text-sm leading-relaxed text-slate-300">{templateDetails[t].description}</span></label>)}</fieldset>
       <div className="mt-5 max-w-lg">
@@ -93,8 +106,8 @@ export default function OrqeviaCreationStudio() {
       </div>
       {instance&&<label className="mt-4 flex items-center gap-2 text-sm text-slate-200"><input type="checkbox" checked={replace} onChange={e=>setReplace(e.target.checked)}/> Replace current application and discard temporary records</label>}
       {error&&<p role="alert" className="mt-3 text-sm text-rose-300">{error}</p>}
-      <button type="submit" className={primary+' mt-5'}>Generate working application</button>
+      <div className="mt-5 flex flex-wrap items-center gap-3"><button type="submit" disabled={restoring} className={primary+' disabled:opacity-50'}>Generate working application</button><label className="flex flex-col gap-1 text-sm font-semibold text-slate-200">Restore saved application<input type="file" accept=".json,application/json" disabled={restoring} onChange={restore} className="max-w-full text-sm text-slate-300 file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:font-semibold file:text-white focus-visible:outline-2 focus-visible:outline-emerald-200"/></label></div><p role="status" className="mt-3 text-sm text-emerald-200">{restoring?'Validating saved application…':notice}</p>
     </form>
-    {instance&&<GeneratedApp key={instance.id} spec={instance.spec}/>}
+    {instance&&<GeneratedApp key={instance.id} spec={instance.spec} initialRows={instance.records}/>}
   </section>;
 }
