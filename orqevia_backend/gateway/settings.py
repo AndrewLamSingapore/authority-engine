@@ -32,3 +32,8 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 # Public signup is intentionally not implemented; only operator-created test identities.
+
+# Browser preview routes remain disabled unless explicitly enabled by isolated tests.
+ORQEVIA_WORKSPACE_PREVIEW = False
+TEMPLATES = [{"BACKEND":"django.template.backends.django.DjangoTemplates","APP_DIRS":True,
+              "OPTIONS":{"context_processors":["django.template.context_processors.request"]}}]
