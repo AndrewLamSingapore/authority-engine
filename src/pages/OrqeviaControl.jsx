@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BrainCircuit, FileSearch, Network, ShieldCheck } from 'lucide-react';
 import SEO from '../components/SEO';
+import OrqeviaCreationStudio from '../components/OrqeviaCreationStudio';
 import { STUDIO_MODES as gatewayModes, createProjectBrief, serializeProjectBrief } from '../lib/orqevia-studio.mjs';
 
 const CANONICAL_URL = '/data/orqevia-public-state.json';
@@ -65,7 +66,7 @@ function GatewayStudio() {
               <button type="submit" disabled={!prompt.trim()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-emerald-200 px-6 font-bold text-[#07110f] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200">Preview project brief <ArrowRight className="h-4 w-4" /></button>
             </div>
           </form>
-          <p className="mt-4 text-xs leading-relaxed text-slate-300">This preview uses a local planning template, not a live AI model. It does not create or deploy software. Your text stays in this page until you explicitly choose to discuss it. Avoid entering confidential information.</p>
+          <p className="mt-4 text-xs leading-relaxed text-slate-300">This preview uses a local planning template, not a live AI model. The brief does not create or deploy software; the separate Creation Engine below assembles approved local applications. Your text stays in this page until you explicitly choose to discuss it. Avoid entering confidential information.</p>
           <div aria-live="polite" aria-atomic="true">
             {brief && <div className="mt-6 rounded-2xl border border-emerald-300/25 bg-[#07110f] p-5">
               <div className="text-xs font-bold uppercase tracking-widest text-emerald-200">Draft · {brief.output}</div>
@@ -83,6 +84,7 @@ function GatewayStudio() {
           </div>
         </div>
         <div className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-slate-300">
+          <a href="#creation-engine" className="min-h-11 inline-flex items-center gap-2 font-bold text-emerald-200">Try the working app engine <ArrowRight className="h-4 w-4" /></a>
           <a href="#try-orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Explore the decision walkthrough <ArrowRight className="h-4 w-4" /></a>
           <a href="https://github.com/AndrewLamSingapore/orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-emerald-200">Inspect the source <ArrowUpRight className="h-4 w-4" /></a>
         </div>
@@ -115,6 +117,7 @@ export default function OrqeviaControl() {
     <SEO title="ORQEVIA — Independent intelligence gateway" description="Explore ORQEVIA’s Singaporean vision for application creation, intelligence and automation. Preview a project brief, inspect the source and discuss collaboration." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
     <div className="orqevia-public overflow-hidden pb-20 sm:pb-0">
       <GatewayStudio />
+      <OrqeviaCreationStudio />
       <section className="orqevia-hero relative pt-28 sm:pt-36 pb-20">
         <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="orqevia-orb orqevia-orb-one" aria-hidden="true" />
