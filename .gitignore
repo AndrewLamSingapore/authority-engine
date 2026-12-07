@@ -19,3 +19,7 @@ dist/
 /public/cinematic-assets/beyond-boundaries-live-evidence-mobile.mp4
 
 /public/cinematic-assets/adaptive-v1/
+
+# Canonical Studio build inputs, regenerated from pinned source
+/orqevia_backend/workspace/_canonical_scaffolding.py
+/orqevia_backend/workspace/_canonical_source_catalog.json
