@@ -121,6 +121,19 @@ jobs:
                           assert page.locator(".orqevia-public").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
                           header = page.locator(".oq-product-shell .v2-header")
                           expect(header).to_be_visible()
+                          expect(header.get_by_role("link", name="ORQEVIA home")).to_be_visible()
+                          nav = header.get_by_role("navigation", name="ORQEVIA product navigation")
+                          expect(nav).to_be_visible()
+                          for label, target in (("Create", "#creation-engine"), ("Plan", "#project-planning"), ("Evidence", "#try-orqevia")):
+                              link = nav.get_by_role("link", name=label, exact=True)
+                              expect(link).to_have_attribute("href", target)
+                              expect(page.locator(target)).to_have_count(1)
+                              link.click()
+                              assert page.evaluate("location.hash") == target
+                          expect(nav.get_by_role("link", name="Contact")).to_have_attribute("href", "/contact?source=orqevia&intent=collaboration")
+                          expect(header.get_by_text("Andrew Lam", exact=True)).to_have_count(0)
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                          header.screenshot(path=output / (file_path.stem + "-navigation.png"), animations="disabled")
                           assert header.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
                           assert header.evaluate("(e) => getComputedStyle(e).position") == "relative"
                           expect(page.locator('aside[aria-label="Discuss ORQEVIA with Andrew"]')).to_have_count(0)
