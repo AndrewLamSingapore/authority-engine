@@ -1,0 +1,85 @@
+/* ORQEVIA's dedicated monochrome product identity. Scoped to the public product. */
+.portfolio-root .orqevia-public,
+.orqevia-public {
+  --oq-bg: #000;
+  --oq-panel: #0b0b0b;
+  --oq-border: #303030;
+  --oq-ink: #fff;
+  --oq-muted: #b3b3b3;
+  color-scheme: dark;
+  color: var(--oq-ink);
+  background: var(--oq-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.portfolio-root .orqevia-public .orqevia-hero,
+.orqevia-public .orqevia-hero { background: #000; }
+.orqevia-public .orqevia-grid,
+.orqevia-public .orqevia-orb { display: none; }
+.portfolio-root .orqevia-public .eyebrow,
+.orqevia-public .eyebrow { color: var(--oq-muted); letter-spacing: .14em; font-weight: 600; }
+.portfolio-root .orqevia-public .premium-button,
+.orqevia-public .premium-button {
+  color: #000; background: #fff; border: 1px solid #fff; border-radius: 12px;
+  box-shadow: none; text-shadow: none;
+}
+.portfolio-root .orqevia-public .premium-button:hover,
+.orqevia-public .premium-button:hover { background: #e2e2e2; color: #000; border-color: #e2e2e2; transform: none; box-shadow: none; }
+.orqevia-public .premium-button::before,
+.orqevia-public .premium-button::after { display: none; }
+.portfolio-root .orqevia-public .ghost-button,
+.orqevia-public .ghost-button { color: #fff; border: 1px solid #555; background: #0b0b0b; border-radius: 12px; box-shadow: none; }
+.portfolio-root .orqevia-public .ghost-button:hover,
+.orqevia-public .ghost-button:hover { color: #fff; border-color: #fff; background: #1a1a1a; transform: none; }
+.portfolio-root .orqevia-public .system-card,
+.orqevia-public .system-card,
+.portfolio-experience .orqevia-public #try-orqevia {
+  background: #0b0b0b; border: 1px solid #303030; border-radius: 20px; box-shadow: none;
+}
+.portfolio-root .orqevia-public .system-card:hover,
+.orqevia-public .system-card:hover { background: #101010; border-color: #777; transform: none; box-shadow: none; }
+.portfolio-root .orqevia-public #gateway-title,
+.orqevia-public #gateway-title {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.75rem, 7.2vw, 4.6rem);
+  font-weight: 500; letter-spacing: .2em; line-height: 1.15; max-width: none; margin-inline: auto;
+}
+.orqevia-public :is(h2,h3,h4) { font-family: inherit; }
+.orqevia-public :is(button,a,input,textarea,summary):focus-visible {
+  outline: 2px solid #fff; outline-offset: 3px;
+}
+.orqevia-public :is(button,input,textarea):disabled { cursor: not-allowed; }
+.orqevia-public input[type=checkbox],
+.orqevia-public input[type=radio] { accent-color: #fff; }
+.orqevia-public .oq-manifesto {
+  border: 1px solid #303030; border-radius: clamp(20px,4vw,44px);
+  padding: clamp(1.5rem,5.5vw,4.25rem) clamp(1rem,4.5vw,3.5rem);
+  background: #000; text-align: center;
+}
+.orqevia-public .oq-manifesto-rule { border-top: 1px solid #303030; margin-block: clamp(1.5rem,4vw,3rem); }
+.orqevia-public .oq-manifesto-statement { font-size: clamp(1.5rem,4.5vw,3.5rem); line-height: 1.32; font-weight: 600; letter-spacing: -.025em; }
+.orqevia-public .oq-manifesto-action { font-size: clamp(1.125rem,3vw,2.4rem); font-weight: 600; line-height: 1.4; }
+.orqevia-public .oq-manifesto-subtitle { color: #b3b3b3; font-size: clamp(.95rem,2.5vw,1.8rem); line-height: 1.5; margin-top: clamp(1rem,3vw,2rem); }
+
+/* Scope portfolio chrome to ORQEVIA only. Keep navigation functional, never overlay editing. */
+.portfolio-root.oq-product-shell,
+.v2-root.oq-product-shell {
+  --bk-bg: #000; --bk-ink: #fff; --bk-ink2: #b3b3b3; --bk-line: #303030;
+  --bk-real: #fff; --bk-concept: #b3b3b3; --on-accent: #000;
+  background: #000; color: #fff; color-scheme: dark;
+}
+.oq-product-shell .v2-header { position: relative; inset: auto; background: #000; border-color: #303030; box-shadow: none; backdrop-filter: none; }
+.oq-product-shell .v2-header-inner { min-height: 68px; }
+.oq-product-shell .v2-header .v2-brand-name,
+.oq-product-shell .v2-header .v2-nav-cinematic,
+.oq-product-shell .v2-header .v2-nav a,
+.oq-product-shell .v2-header .v2-project-menu summary { color: #fff; }
+.oq-product-shell .v2-header .v2-brand-detail { color: #b3b3b3; }
+.oq-product-shell .v2-header .v2-project-menu-panel { background: #0b0b0b; border-color: #303030; }
+.oq-product-shell .v2-header .v2-btn-accent,
+.oq-product-shell .v2-footer .v2-btn-accent { background: #fff; color: #000; border-color: #fff; }
+.oq-product-shell .v2-footer { background: #000; color: #b3b3b3; border-color: #303030; }
+.oq-product-shell .v2-footer a { color: #fff; }
+.oq-product-shell .v2-footer .v2-btn-accent { color: #000; }
+.oq-product-shell .v2-footer h4,
+.oq-product-shell .v2-footer-invitation h2 { color: #fff; }
+.oq-product-shell :focus-visible { outline-color: #fff; }
