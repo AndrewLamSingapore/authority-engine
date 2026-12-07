@@ -58,6 +58,9 @@ jobs:
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
+                    # Inspect the uninstrumented page before injecting the test-only axe script.
+                    if path in ['/gateway.html','/gateway-zh.html']:
+                      assert await page.locator('script,iframe,form').count()==0, (path,width,theme,'unexpected active content')
                     if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
@@ -72,7 +75,6 @@ jobs:
                       await expect(page.locator('#trust a[href="/verification-centre.html"]')).to_be_visible()
                       target = '/gateway.html' if zh else '/gateway-zh.html'
                       await expect(page.locator('header a[href="'+target+'"]')).to_be_visible()
-                      assert await page.locator('script,iframe,form').count()==0
                       await page.locator('.hero .primary').click()
                       assert page.url.endswith('#services')
                       await page.locator('header a[href="'+target+'"]').click()
