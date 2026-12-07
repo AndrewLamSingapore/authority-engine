@@ -1,10 +1,16 @@
 """Synthetic workspace lifecycle; all row access uses the authenticated owner."""
 import copy
+import hashlib
+import io
+import json
+import zipfile
+from pathlib import Path
+from django.conf import settings
 import re
 import uuid
 from django import forms
 from django.db import transaction
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import redirect
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
@@ -102,3 +108,73 @@ def export(request, application_id):
         response["Content-Disposition"] = 'attachment; filename="orqevia-application.json"'
         response["X-Content-Type-Options"] = "nosniff"
         return response
+
+
+# Exact canonical source qualified by ORQEVIA PR #547; packaged at build/test
+# time, never fetched from a request or from an owner-only runtime endpoint.
+SCAFFOLD_REVISION = "6302a641455d18a26e918af9a185c4f940a2581e"
+SCAFFOLD_BLOB = "ab43fdd19a9fa5f875309e5040ae2ac63031a26f"
+SCAFFOLD_FILES = {
+    "README.md", "config/app.json", "backend/app.py", "frontend/index.html",
+    "frontend/app.js", "tests/test_app.py", "deploy/Dockerfile",
+    "deploy/healthcheck.sh", ".env.example", "docs/ARCHITECTURE.md",
+}
+
+def scaffold_module():
+    if not getattr(settings, "ORQEVIA_SCAFFOLD_PREVIEW", False):
+        return None
+    path = Path(__file__).with_name("_canonical_scaffolding.py")
+    try:
+        source = path.read_bytes()
+    except OSError:
+        return None
+    blob = hashlib.sha1(b"blob " + str(len(source)).encode("ascii") + b"\0" + source,
+                        usedforsecurity=False).hexdigest()
+    if blob != SCAFFOLD_BLOB:
+        return None
+    from . import _canonical_scaffolding
+    return _canonical_scaffolding
+
+@never_cache
+@require_http_methods(["POST"])
+def scaffold_download(request, application_id):
+    enabled()
+    if not request.user.is_authenticated:
+        return redirect("oq-preview-login")
+    with transaction.atomic():
+        row = owned(request, application_id)
+        # Only the validated title is sent to the generator, never record data,
+        # credentials, customer identifiers or caller-supplied tool arguments.
+        title = validate(row.payload)["spec"]["title"]
+    generator = scaffold_module()
+    if generator is None:
+        return JsonResponse({"ok":False,"code":"SCAFFOLD_UNAVAILABLE"},status=503)
+    try:
+        result = generator.generate_project({
+            "name":title,
+            "description":"Generic reviewable ORQEVIA source skeleton. Not a conversion of the stored CRUD application.",
+            "include_db":False,
+        })
+    except (ValueError, UnicodeError):
+        return JsonResponse({"ok":False,"code":"SCAFFOLD_REJECTED"},status=400)
+    files = dict(result.files)
+    if set(files) != SCAFFOLD_FILES or sum(len(v.encode("utf-8")) for v in files.values()) > 256 * 1024:
+        return JsonResponse({"ok":False,"code":"SCAFFOLD_OUTPUT_REJECTED"},status=503)
+    manifest = {
+        "schema":"orqevia.source-candidate.v1",
+        "canonical_revision":SCAFFOLD_REVISION,
+        "canonical_blob":SCAFFOLD_BLOB,
+        "classification":"GENERIC_SOURCE_SKELETON_NOT_DEPLOYED_OR_EXECUTED",
+        "execution_performed":False,
+        "application_records_included":False,
+        "artifact":json.loads(result.to_json()),
+    }
+    output = io.BytesIO()
+    with zipfile.ZipFile(output,"w",compression=zipfile.ZIP_DEFLATED) as archive:
+        for name, content in sorted(files.items()):
+            archive.writestr(name,content.encode("utf-8"))
+        archive.writestr("ORQEVIA-SOURCE-CANDIDATE.json",json.dumps(manifest,ensure_ascii=False,indent=2))
+    response = HttpResponse(output.getvalue(),content_type="application/zip")
+    response["Content-Disposition"] = 'attachment; filename="orqevia-source-candidate.zip"'
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
