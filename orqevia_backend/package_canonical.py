@@ -8,9 +8,9 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-REVISION = "6302a641455d18a26e918af9a185c4f940a2581e"
+REVISION = "99868d6718ba6ba0f97f24c42e20c400bf7818c6"
 SOURCES = {
-    "app/scaffolding.py": "ab43fdd19a9fa5f875309e5040ae2ac63031a26f",
+    "app/scaffolding.py": "37d444093af85ab273d141145c625e04d0c784d4",
     "config/agent_registry.json": "9d7fe156343de6738153f903bd099b3a459714df",
     "app/fabric_registry.py": "f26ee121378191b87e412ee54a9f904fe6d7a797",
     "app/academy.py": "7f48a514526a9fb3c1c8f87c6b58eddf6f730628",

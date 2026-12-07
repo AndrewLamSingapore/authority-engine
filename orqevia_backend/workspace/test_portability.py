@@ -128,8 +128,10 @@ class PortableApplicationTests(TestCase):
             self.assertFalse(manifest["application_records_included"])
             for name, digest in manifest["artifact"]["files"].items():
                 self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest)
-            self.assertIn("库存", archive.read("frontend/index.html").decode())
-            self.assertNotIn("示例", archive.read("frontend/index.html").decode())
+            self.assertEqual(manifest["classification"], "OFFLINE_INVENTORY_CANDIDATE_NOT_DEPLOYED_OR_EXECUTED")
+            self.assertEqual(json.loads(archive.read("config/app.json")), validate(fixture)["spec"])
+            self.assertEqual(set(manifest["artifact"]["files"]), {"config/app.json", "inventory.py", "README.md"})
+            self.assertNotIn("示例", archive.read("config/app.json").decode())
         with transaction.atomic():
             scope(user)
             self.assertEqual(Application.objects.get(owner_id=user.pk, application_id="source-candidate").revision, 1)

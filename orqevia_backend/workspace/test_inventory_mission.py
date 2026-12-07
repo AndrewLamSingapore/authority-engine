@@ -1,12 +1,16 @@
 """One synthetic inventory mission across the existing Studio interfaces.
 
 This qualifies declarative application lifecycle and source delivery boundaries,
-not AI reasoning, arbitrary code execution, or a converted executable app.
+including a fixed offline inventory executable; not AI reasoning or arbitrary code execution.
 """
 import hashlib
 import io
 import json
 import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import zipfile
 
 from django.contrib.auth import get_user_model
@@ -110,7 +114,7 @@ class InventoryMissionAcceptanceTests(TestCase):
         self.assertNotEqual(str(imported_row.generation), data["generation"])
         self.assertEqual(imported_row.revision, 1)
 
-        # Canonical source packaging is a separate, explicitly generic artifact.
+        # Source delivery excludes records; execute only the pinned synthetic candidate in CI.
         bundle = post(a, source, {})
         if scaffold_module() is None and os.environ.get("ORQEVIA_REQUIRE_CANONICAL_SCAFFOLD") != "1":
             self.assertEqual(bundle.status_code, 503)
@@ -121,7 +125,7 @@ class InventoryMissionAcceptanceTests(TestCase):
                 manifest = json.loads(archive.read("ORQEVIA-SOURCE-CANDIDATE.json"))
                 self.assertEqual(manifest["canonical_revision"], SCAFFOLD_REVISION)
                 self.assertEqual(manifest["canonical_blob"], SCAFFOLD_BLOB)
-                self.assertEqual(manifest["classification"], "GENERIC_SOURCE_SKELETON_NOT_DEPLOYED_OR_EXECUTED")
+                self.assertEqual(manifest["classification"], "OFFLINE_INVENTORY_CANDIDATE_NOT_DEPLOYED_OR_EXECUTED")
                 self.assertFalse(manifest["execution_performed"])
                 self.assertFalse(manifest["application_records_included"])
                 files = manifest["artifact"]["files"]
@@ -130,6 +134,38 @@ class InventoryMissionAcceptanceTests(TestCase):
                     raw = archive.read(name)
                     self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
                     self.assertNotIn(record["name"].encode("utf-8"), raw)
-                self.assertIn(title, archive.read("frontend/index.html").decode("utf-8"))
+                self.assertEqual(set(files), {"inventory.py", "config/app.json", "README.md"})
+                self.assertEqual(json.loads(archive.read("config/app.json")), first["spec"])
+                with tempfile.TemporaryDirectory(prefix="orqevia-inventory-ci-") as directory:
+                    root = Path(directory)
+                    for name in files:
+                        target = root / name
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(archive.read(name))
+                    local_data = root / "inventory.json"
+                    # Separate, intentional transfer of synthetic data into the delivered app.
+                    local_data.write_bytes(delivered.content)
+                    def invoke(*args):
+                        run = subprocess.run(
+                            [sys.executable, "-I", "-B", str(root / "inventory.py"),
+                             "--data", str(local_data), *args],
+                            cwd=root, capture_output=True, text=True, encoding="utf-8", timeout=10,
+                        )
+                        self.assertEqual(run.returncode, 0, run.stderr)
+                        return json.loads(run.stdout)
+                    self.assertEqual(invoke("metrics"), {"items": 1, "units_on_hand": 4, "low_stock": 1})
+                    invoke("update", record["id"], record["name"], "12", "5")
+                    self.assertEqual(invoke("metrics"), {"items": 1, "units_on_hand": 12, "low_stock": 0})
+                    exported = invoke("export")
+                    self.assertEqual(exported["records"][0]["quantity"], 12)
+                    returned = post(a, home, {
+                        "operation": "import",
+                        "application_file": SimpleUploadedFile("updated.json", json.dumps(exported).encode("utf-8")),
+                    })
+                    self.assertEqual(returned.status_code, 302)
+                    returned_id = returned.url.rstrip("/").split("/")[-1]
+                    self.assertNotEqual(returned_id, app_id)
+                    self.assertEqual(get(a, reverse("oq-preview-export", args=[returned_id])).json(), exported)
+                    self.assertEqual(get(b, returned.url).status_code, 404)
         self.assertEqual(get(a, detail).context["application"].revision, 4)
         self.assertEqual(get(a, export).json(), first)

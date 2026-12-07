@@ -75,7 +75,7 @@ def intelligence_catalog():
         value = json.loads(raw)
         if not isinstance(value, dict) or value.get("schema") != "orqevia.studio.source-catalog.v1":
             return None
-        if value.get("source_revision") != "6302a641455d18a26e918af9a185c4f940a2581e":
+        if value.get("source_revision") != "99868d6718ba6ba0f97f24c42e20c400bf7818c6":
             return None
         if value.get("classification") != "SOURCE_INVENTORY_ONLY" or value.get("live_service_status") != "UNVERIFIED" or value.get("execution_authority") is not False:
             return None

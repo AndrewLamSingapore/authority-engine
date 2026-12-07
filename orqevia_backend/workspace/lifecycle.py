@@ -110,10 +110,11 @@ def export(request, application_id):
         return response
 
 
-# Exact canonical source qualified by ORQEVIA PR #547; packaged at build/test
+# Exact canonical candidate from ORQEVIA PR #547; packaged at build/test
 # time, never fetched from a request or from an owner-only runtime endpoint.
-SCAFFOLD_REVISION = "6302a641455d18a26e918af9a185c4f940a2581e"
-SCAFFOLD_BLOB = "ab43fdd19a9fa5f875309e5040ae2ac63031a26f"
+SCAFFOLD_REVISION = "99868d6718ba6ba0f97f24c42e20c400bf7818c6"
+SCAFFOLD_BLOB = "37d444093af85ab273d141145c625e04d0c784d4"
+INVENTORY_FILES = {"inventory.py", "config/app.json", "README.md"}
 SCAFFOLD_FILES = {
     "README.md", "config/app.json", "backend/app.py", "frontend/index.html",
     "frontend/app.js", "tests/test_app.py", "deploy/Dockerfile",
@@ -143,28 +144,35 @@ def scaffold_download(request, application_id):
         return redirect("oq-preview-login")
     with transaction.atomic():
         row = owned(request, application_id)
-        # Only the validated title is sent to the generator, never record data,
+        # Only the validated specification is passed, never record data,
         # credentials, customer identifiers or caller-supplied tool arguments.
-        title = validate(row.payload)["spec"]["title"]
+        spec = validate(row.payload)["spec"]
     generator = scaffold_module()
     if generator is None:
         return JsonResponse({"ok":False,"code":"SCAFFOLD_UNAVAILABLE"},status=503)
     try:
-        result = generator.generate_project({
-            "name":title,
-            "description":"Generic reviewable ORQEVIA source skeleton. Not a conversion of the stored CRUD application.",
-            "include_db":False,
-        })
+        if spec["template"] == "inventory":
+            result = generator.generate_inventory_project(spec)
+            expected = INVENTORY_FILES
+            classification = "OFFLINE_INVENTORY_CANDIDATE_NOT_DEPLOYED_OR_EXECUTED"
+        else:
+            result = generator.generate_project({
+                "name":spec["title"],
+                "description":"Generic reviewable ORQEVIA source skeleton. Not a conversion of the stored CRUD application.",
+                "include_db":False,
+            })
+            expected = SCAFFOLD_FILES
+            classification = "GENERIC_SOURCE_SKELETON_NOT_DEPLOYED_OR_EXECUTED"
     except (ValueError, UnicodeError):
         return JsonResponse({"ok":False,"code":"SCAFFOLD_REJECTED"},status=400)
     files = dict(result.files)
-    if set(files) != SCAFFOLD_FILES or sum(len(v.encode("utf-8")) for v in files.values()) > 256 * 1024:
+    if set(files) != expected or sum(len(v.encode("utf-8")) for v in files.values()) > 256 * 1024:
         return JsonResponse({"ok":False,"code":"SCAFFOLD_OUTPUT_REJECTED"},status=503)
     manifest = {
         "schema":"orqevia.source-candidate.v1",
         "canonical_revision":SCAFFOLD_REVISION,
         "canonical_blob":SCAFFOLD_BLOB,
-        "classification":"GENERIC_SOURCE_SKELETON_NOT_DEPLOYED_OR_EXECUTED",
+        "classification":classification,
         "execution_performed":False,
         "application_records_included":False,
         "artifact":json.loads(result.to_json()),

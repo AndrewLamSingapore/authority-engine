@@ -39,13 +39,13 @@ jobs:
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           repository: AndrewLamSingapore/orqevia
-          ref: 6302a641455d18a26e918af9a185c4f940a2581e
+          ref: 99868d6718ba6ba0f97f24c42e20c400bf7818c6
           path: canonical-scaffold
           persist-credentials: false
       - name: Package verified canonical module for offline Studio acceptance
         run: |
-          test "$(git -C ../canonical-scaffold rev-parse HEAD)" = "6302a641455d18a26e918af9a185c4f940a2581e"
-          test "$(git -C ../canonical-scaffold hash-object app/scaffolding.py)" = "ab43fdd19a9fa5f875309e5040ae2ac63031a26f"
+          test "$(git -C ../canonical-scaffold rev-parse HEAD)" = "99868d6718ba6ba0f97f24c42e20c400bf7818c6"
+          test "$(git -C ../canonical-scaffold hash-object app/scaffolding.py)" = "37d444093af85ab273d141145c625e04d0c784d4"
           python3 package_canonical.py ../canonical-scaffold
       - name: Prepare non-superuser synthetic database role
         run: |
