@@ -16,7 +16,7 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 from .models import Application
-from .validation import TEMPLATES, validate, string
+from .validation import TEMPLATES, validate, string, import_application, MAX_APPLICATION_FILE_BYTES
 
 class ActivationToken(PasswordResetTokenGenerator):
     def _make_hash_value(self, user, timestamp):
@@ -74,8 +74,23 @@ def home(request):
     enabled()
     if not request.user.is_authenticated:
         return redirect("oq-preview-login")
-    form = CreateForm(request.POST if request.method == "POST" else None)
-    if request.method == "POST" and form.is_valid():
+    importing = request.method == "POST" and request.POST.get("operation") == "import"
+    form = CreateForm(request.POST if request.method == "POST" and not importing else None)
+    import_error = None
+    if importing:
+        uploaded = request.FILES.get("application_file")
+        try:
+            if uploaded is None or uploaded.size > MAX_APPLICATION_FILE_BYTES:
+                raise ValueError("invalid file size")
+            payload = import_application(uploaded.read(MAX_APPLICATION_FILE_BYTES + 1))
+        except (ValueError, TypeError, UnicodeError, RecursionError):
+            import_error = "Choose a valid ORQEVIA application JSON file of at most 512 KiB."
+        else:
+            with transaction.atomic():
+                scope(request.user)
+                row = Application.objects.create(owner_id=request.user.pk, application_id=uuid.uuid4().hex, payload=payload)
+            return redirect("oq-preview-detail", application_id=row.application_id)
+    if request.method == "POST" and not importing and form.is_valid():
         template = form.cleaned_data["template"]
         payload = validate({"spec":{"version":1,"template":template,"title":form.cleaned_data["title"],
             "record":{"inventory":"Item","tasks":"Task","contacts":"Contact"}[template],
@@ -89,7 +104,10 @@ def home(request):
         rows = list(Application.objects.filter(owner_id=request.user.pk).order_by("-id")[:101])
     cards = [{"title":row.payload["spec"]["title"], "template":LABELS[row.payload["spec"]["template"]],
               "revision":row.revision, "id":row.application_id} for row in rows[:100]]
-    return screen(request,"workspace",form=form,cards=cards,truncated=len(rows)>100)
+    response = screen(request,"workspace",form=form,cards=cards,truncated=len(rows)>100,import_error=import_error)
+    if import_error:
+        response.status_code = 400
+    return response
 
 @never_cache
 @require_http_methods(["GET","POST"])
