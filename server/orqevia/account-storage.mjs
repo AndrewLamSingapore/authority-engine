@@ -3,7 +3,7 @@ import { exportApplication, importApplication, MAX_APPLICATION_FILE_BYTES } from
 
 const idPattern=/^[A-Za-z0-9_-]{1,80}$/;
 const validId=value=>typeof value==='string'&&idPattern.test(value);
-const validRevision=value=>Number.isSafeInteger(value)&&value>=1&&value<Number.MAX_SAFE_INTEGER;
+const validRevision=value=>Number.isSafeInteger(value)&&value>=1&&value<=Number.MAX_SAFE_INTEGER;
 const failure=code=>({ok:false,code});
 const disabled=()=>failure('CLOUD_STORAGE_DISABLED');
 export const MAX_CLOUD_APPLICATION_BYTES=MAX_APPLICATION_FILE_BYTES;
@@ -55,7 +55,7 @@ export function createAccountStorage({enabled=false,authenticate,repository}={})
     },
     replace(request={}) {
       return run(request,async(ownerId,applicationId)=>{
-        if(!validRevision(request.expectedRevision))return failure('INVALID_REVISION');
+        if(!validRevision(request.expectedRevision)||request.expectedRevision===Number.MAX_SAFE_INTEGER)return failure('INVALID_REVISION');
         let application;
         try{application=validatedApplication(request.application);}catch{return failure('INVALID_APPLICATION');}
         const row=await repository.replaceOwned({ownerId,applicationId,expectedRevision:request.expectedRevision,application});
