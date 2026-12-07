@@ -68,7 +68,11 @@ export function importApplication(raw) {
   if (typeof raw !== 'string' || new TextEncoder().encode(raw).length > MAX_APPLICATION_FILE_BYTES) fail('Application file exceeds the 512 KiB limit.');
   let parsed;
   try { parsed = JSON.parse(raw); } catch { fail('Application file is not valid JSON.'); }
-  if (!plain(parsed) || parsed.schema !== 'orqevia.application.v1') fail('Unsupported application file format.');
-  const clean = JSON.parse(exportApplication(parsed.spec, parsed.records));
+  if (!plain(parsed)) fail('Unsupported application file format.');
+  let payload;
+  if (parsed.schema === 'orqevia.application.v1' && !Object.hasOwn(parsed,'format') && !Object.hasOwn(parsed,'application')) payload=parsed;
+  else if (parsed.format === 'orqevia-application-v1' && !Object.hasOwn(parsed,'schema') && !Object.hasOwn(parsed,'spec') && !Object.hasOwn(parsed,'records') && plain(parsed.application)) payload=parsed.application;
+  else fail('Unsupported application file format.');
+  const clean = JSON.parse(exportApplication(payload.spec, payload.records));
   return {spec:clean.spec,records:clean.records};
 }
