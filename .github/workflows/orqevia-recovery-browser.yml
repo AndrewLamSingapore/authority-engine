@@ -5,6 +5,9 @@ on:
     paths:
       - 'src/components/OrqeviaCreationStudio.jsx'
       - 'src/lib/orqevia-creation-engine.mjs'
+      - 'src/lib/orqevia-device-persistence.mjs'
+      - 'src/pages/OrqeviaControl.jsx'
+      - 'src/pages/orqevia-monochrome.css'
       - '.github/workflows/orqevia-recovery-browser.yml'
   workflow_dispatch:
 permissions:
@@ -99,6 +102,27 @@ jobs:
                           studio.get_by_role("button", name="Cancel").click()
                           assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
                           assert not errors, errors
+                          # Persistence is explicitly enabled after the temporary-mode round trip.
+                          studio.get_by_role("button", name="Save on this device").click()
+                          expect(studio.get_by_text("Saved on this device. Committed changes will be saved automatically.")).to_be_visible()
+                          studio.get_by_role("button", name="Delete " + sample).click()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_have_count(0)
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_text("Saved application recovered from this browser.")).to_be_visible()
+                          assert json.loads(page.evaluate("localStorage.getItem('orqevia.creation.application.v1')"))["records"] == exported["records"][1:]
+                          studio.get_by_label("Confirm removal of saved copy").check()
+                          studio.get_by_role("button", name="Remove saved copy").click()
+                          expect(studio.get_by_text("Saved copy removed from this browser.", exact=False)).to_be_visible()
+                          assert page.evaluate("localStorage.getItem('orqevia.creation.application.v1')") is None
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_role("button", name="Export app + records (JSON)")).to_have_count(0)
+                          # Scoped design tokens and manifesto must match the reference.
+                          assert page.locator(".orqevia-public").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          assert page.locator("#gateway-title").evaluate("(e) => getComputedStyle(e).color") == "rgb(255, 255, 255)"
+                          assert studio.get_by_role("button", name="Generate working application").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)"
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                          assert not errors, errors
+                          page.locator(".oq-manifesto").screenshot(path=output / (file_path.stem + "-manifesto.png"), animations="disabled")
                           studio.screenshot(path=output / (file_path.stem + ".png"), animations="disabled")
                           report.append({"engine": engine, "width": width, "template": template, "passed": True})
                           (output / "report.json").write_text(json.dumps(report, indent=2))
