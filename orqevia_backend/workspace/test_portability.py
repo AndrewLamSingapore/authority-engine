@@ -133,3 +133,27 @@ class PortableApplicationTests(TestCase):
         with transaction.atomic():
             scope(user)
             self.assertEqual(Application.objects.get(owner_id=user.pk, application_id="source-candidate").revision, 1)
+
+
+    def test_intelligence_source_catalog_never_claims_live_availability(self):
+        import os
+        from unittest.mock import patch
+        from .preview import intelligence_catalog
+        user = get_user_model().objects.create_user(username="catalog-owner")
+        self.client.force_login(user)
+        home = reverse("oq-preview-home")
+        with patch("workspace.preview.intelligence_catalog", return_value=None):
+            response = self.client.get(home, secure=True)
+            self.assertContains(response, "Canonical source catalog unavailable.")
+            self.assertContains(response, "Live intelligence services: unverified.")
+        if os.environ.get("ORQEVIA_REQUIRE_CANONICAL_SCAFFOLD") == "1":
+            self.assertEqual(intelligence_catalog(), {
+                "agent_identities": 21, "owned_responsibilities": 29,
+                "fabric_contracts": 36, "academy_rooms": 10,
+            })
+            response = self.client.get(home, secure=True)
+            self.assertContains(response, "21 agent identities")
+            self.assertContains(response, "36 Fabric contracts")
+            self.assertContains(response, "10 Academy rooms")
+            self.assertContains(response, "Live intelligence services: unverified.")
+            self.assertNotContains(response, "ORQEVIA_SPINE_TOKEN")
