@@ -43,7 +43,7 @@ function GatewayStudio() {
   const [brief, setBrief] = useState(null);
   const active = gatewayModes[mode];
   return (
-    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-black pt-24 pb-16 sm:pt-32 sm:pb-20">
+    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-black pt-8 pb-16 sm:pt-12 sm:pb-20">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <div className="oq-manifesto">
@@ -122,7 +122,7 @@ export default function OrqeviaControl() {
   }, []);
   return <>
     <SEO title="ORQEVIA — Independent intelligence gateway" description="Explore ORQEVIA’s Singaporean vision for application creation, intelligence and automation. Preview a project brief, inspect the source and discuss collaboration." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
-    <div className="orqevia-public overflow-hidden pb-20 sm:pb-0">
+    <div className="orqevia-public overflow-hidden">
       <GatewayStudio />
       <OrqeviaCreationStudio />
       <section className="orqevia-hero relative py-12 sm:py-16">
@@ -192,7 +192,7 @@ export default function OrqeviaControl() {
           <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to={CONTACT_URL} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold">Talk with Andrew <ArrowRight className="w-4 h-4" /></Link><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center px-6 py-3.5 rounded-full font-bold">Connect on LinkedIn</a></div>
         </div>
       </section>
-      <aside aria-label="Discuss ORQEVIA with Andrew" className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/20 bg-[#0b0b0b]/95  px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] flex items-center justify-between gap-3"><span className="text-sm text-neutral-300">A question worth exploring?</span><Link to={CONTACT_URL} className="rounded-full bg-white text-black text-sm font-bold px-4 py-3">Talk with Andrew ↗</Link></aside>
+
     </div>
   </>;
 }
