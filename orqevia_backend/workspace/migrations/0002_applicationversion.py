@@ -22,10 +22,10 @@ class Migration(migrations.Migration):
             ALTER TABLE workspace_applicationversion FORCE ROW LEVEL SECURITY;
             CREATE POLICY oq_version_owner ON workspace_applicationversion
               USING (EXISTS (SELECT 1 FROM workspace_application a
-                WHERE a.id = application_id AND a.generation = workspace_applicationversion.generation
+                WHERE a.id = workspace_applicationversion.application_id AND a.generation = workspace_applicationversion.generation
                 AND a.owner_id::text = current_setting('orqevia.owner_id', true)))
               WITH CHECK (EXISTS (SELECT 1 FROM workspace_application a
-                WHERE a.id = application_id AND a.generation = workspace_applicationversion.generation
+                WHERE a.id = workspace_applicationversion.application_id AND a.generation = workspace_applicationversion.generation
                 AND a.owner_id::text = current_setting('orqevia.owner_id', true)));
             CREATE FUNCTION oq_archive_application() RETURNS trigger
               LANGUAGE plpgsql SECURITY INVOKER SET search_path = pg_catalog, public AS $$
