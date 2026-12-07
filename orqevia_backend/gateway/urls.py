@@ -12,6 +12,7 @@ urlpatterns += [
     path("preview/", preview.home, name="oq-preview-home"),
     path("preview/applications/<str:application_id>/", lifecycle.detail, name="oq-preview-detail"),
     path("preview/applications/<str:application_id>/export/", lifecycle.export, name="oq-preview-export"),
+    path("preview/applications/<str:application_id>/scaffold/", lifecycle.scaffold_download, name="oq-preview-scaffold"),
     path("preview/applications/<str:application_id>/history/", history.history, name="oq-preview-history"),
     path("preview/applications/<str:application_id>/records/new/", records.edit, name="oq-preview-record-new"),
     path("preview/applications/<str:application_id>/records/edit/<path:record_id>/", records.edit, name="oq-preview-record-edit"),
