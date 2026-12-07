@@ -16,7 +16,7 @@ from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods
 from .models import Application
-from .validation import TEMPLATES, validate
+from .validation import TEMPLATES, validate, string
 
 class ActivationToken(PasswordResetTokenGenerator):
     def _make_hash_value(self, user, timestamp):
@@ -46,6 +46,11 @@ class LoginForm(forms.Form):
 class CreateForm(forms.Form):
     title = forms.CharField(max_length=80)
     template = forms.ChoiceField(choices=list(LABELS.items()))
+    def clean_title(self):
+        try:
+            return string(self.cleaned_data["title"], 80)
+        except (ValueError, UnicodeError):
+            raise forms.ValidationError("Use a shorter application title.")
 
 def enabled():
     # Deliberately impossible to enable through a public request or environment variable.
