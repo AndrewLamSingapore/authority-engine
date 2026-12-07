@@ -118,19 +118,14 @@ export default function OrqeviaControl() {
     <div className="orqevia-public overflow-hidden pb-20 sm:pb-0">
       <GatewayStudio />
       <OrqeviaCreationStudio />
-      <section className="orqevia-hero relative pt-28 sm:pt-36 pb-20">
+      <section className="orqevia-hero relative py-12 sm:py-16">
         <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="orqevia-orb orqevia-orb-one" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid xl:grid-cols-[.9fr_1.1fr] gap-12 xl:gap-16 items-center">
           <div>
-            <div className="eyebrow">ORQEVIA · By Andrew Lam</div>
-            <h2 className="mt-6 text-4xl sm:text-5xl font-black tracking-[-.055em] leading-tight text-white">Turn a question into<br />work you can inspect.</h2>
+            <div className="eyebrow">Evidence walkthrough · By Andrew Lam</div>
+            <h2 className="mt-6 text-4xl sm:text-5xl font-black tracking-[-.055em] leading-tight text-white">How decisions stay accountable.</h2>
             <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-slate-300">ORQEVIA connects objectives, useful tools and durable memory. Explore how a question becomes evidence, a next step and a recoverable record of work.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#try-orqevia" className="premium-button inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold">Try the decision walkthrough</a>
-              <a href="https://github.com/AndrewLamSingapore/orqevia" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold">Explore the source</a>
-              <Link to={CONTACT_URL} className="ghost-button inline-flex items-center justify-center px-6 py-3.5 rounded-full font-bold">Discuss your use case</Link>
-            </div>
             <p className="mt-5 text-sm text-slate-400">Open public walkthrough. The operational workspace uses separate authenticated access.</p>
             <Link to="/orqevia/agents" className="mt-7 inline-flex items-center gap-2 text-sm text-emerald-300 font-semibold"><Network className="w-4 h-4" /> Explore capabilities and reported evidence <ArrowUpRight className="w-4 h-4" /></Link>
           </div>
@@ -169,7 +164,7 @@ export default function OrqeviaControl() {
 
       <section className="border-y border-white/10 bg-white/[.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
-          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">One gateway.<br />Many possibilities.</h2><p className="mt-5 text-lg leading-relaxed text-slate-400">Discover the connected portfolio through one entry point. ORQEVIA is the intended coordination layer; each app retains its own product purpose, data and release boundaries.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-emerald-300">What could we build together? <ArrowRight className="w-4 h-4" /></Link></div>
+          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">One gateway.<br />Many possibilities.</h2><p className="mt-5 text-lg leading-relaxed text-slate-400">Discover the connected portfolio through one entry point. ORQEVIA is the intended coordination layer; each app retains its own product purpose, data and release boundaries.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-emerald-300">Discuss a collaboration <ArrowRight className="w-4 h-4" /></Link></div>
           <nav aria-label="Explore Andrew’s connected work" className="divide-y divide-white/10">{projects.map(([name, text, to]) => <Link key={name} to={to} className="group flex justify-between gap-5 py-5 first:pt-0"><div><h3 className="font-bold text-xl text-white group-hover:text-emerald-200">{name}</h3><p className="mt-1 text-sm text-slate-400">{text}</p></div><ArrowUpRight className="w-5 h-5 shrink-0 text-emerald-300" /></Link>)}</nav>
         </div>
       </section>
@@ -178,15 +173,15 @@ export default function OrqeviaControl() {
         <div className="rounded-3xl border border-white/10 p-6 sm:p-9">
           <div className="eyebrow">Inspect the evidence</div><h2 className="mt-4 text-3xl font-bold tracking-tight text-white">Follow the evidence behind the interface.</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">The current source uses direct capability handoffs, shared knowledge and recoverable execution records. A capability inventory describes responsibilities; it does not establish which workers or services are running.</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm"><span className="rounded-full border border-emerald-300/20 px-4 py-2 text-emerald-200">Public walkthrough available</span><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md" className="rounded-full border border-white/20 px-4 py-2 text-slate-300">Current source notes</a></div>
-          <p className="mt-5 text-sm leading-relaxed text-slate-500">The examples above are curated illustrations. Private memory and task execution remain in the authenticated workspace. Public website response: Authority {systemSignal?.self?.state || 'not observed'} · Portal {systemSignal?.portal?.state || 'not observed'}.</p>
+          <div className="mt-6 flex flex-wrap gap-3 text-sm"><span className="rounded-full border border-emerald-300/20 px-4 py-2 text-emerald-200">Keyless creation prototype</span><a href="https://github.com/AndrewLamSingapore/authority-engine/pull/226" className="rounded-full border border-white/20 px-4 py-2 text-slate-300">Development PR and checks</a><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md" className="rounded-full border border-white/20 px-4 py-2 text-slate-300">Current source notes</a></div>
+          <p className="mt-5 text-sm leading-relaxed text-slate-500">The decision examples are curated illustrations; the keyless Creation Engine is a bounded interactive prototype. Private memory and task execution remain in the authenticated workspace. Public website response: Authority {systemSignal?.self?.state || 'not observed'} · Portal {systemSignal?.portal?.state || 'not observed'}.</p>
           <a href={CANONICAL_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-emerald-300">Read the source record used here <ArrowUpRight className="w-4 h-4" /></a>
         </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="rounded-[2rem] border border-emerald-300/20 bg-gradient-to-br from-emerald-400/10 to-transparent p-7 sm:p-12 text-center">
-          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">What would you like to make clearer?</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-slate-300">Bring a product idea, operating challenge or research question. We welcome customer pilots, technology partnerships and strategic conversations that can accelerate the platform’s development.</p>
+          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">Build with ORQEVIA.</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-slate-300">Bring a product idea, operating challenge or research question. We welcome customer pilots, technology partnerships and strategic conversations that can accelerate the platform’s development.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to={CONTACT_URL} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold">Talk with Andrew <ArrowRight className="w-4 h-4" /></Link><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center px-6 py-3.5 rounded-full font-bold">Connect on LinkedIn</a></div>
         </div>
       </section>
