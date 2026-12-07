@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { APP_TEMPLATES, createAppSpec, validateAppSpec, emptyRecord, upsertRecord, removeRecord, appMetrics, exportApplication } from '../src/lib/orqevia-creation-engine.mjs';
+import { readFileSync } from 'node:fs';
+import { APP_TEMPLATES, createAppSpec, validateAppSpec, emptyRecord, upsertRecord, removeRecord, appMetrics, exportApplication, importApplication } from '../src/lib/orqevia-creation-engine.mjs';
 
 test('all supported application types generate validated forms without a provider',()=>{
   assert.deepEqual(APP_TEMPLATES,['inventory','tasks','contacts']);
@@ -49,4 +50,14 @@ test('record cap and serialization protect the bounded contract',()=>{
   assert.equal(output.spec.code,undefined);
   assert.equal(output.records[0].secret,undefined);
   assert.equal(output.schema,'orqevia.application.v1');
+});
+
+test('shared portable application fixture and legacy Django wrapper import',()=>{
+  const raw=readFileSync(new URL('./fixtures/orqevia-portable-inventory-v1.json',import.meta.url),'utf8');
+  const fixture=JSON.parse(raw);
+  const {spec,records}=importApplication(raw);
+  assert.deepEqual(JSON.parse(exportApplication(spec,records)),fixture);
+  assert.deepEqual(importApplication(JSON.stringify({format:'orqevia-application-v1',application:{spec,records}})),{spec,records});
+  assert.throws(()=>importApplication(JSON.stringify({...fixture,format:'orqevia-application-v1'})));
+  assert.throws(()=>importApplication(JSON.stringify({format:'orqevia-application-v1',application:{spec,records:[...records,...records]}})));
 });
