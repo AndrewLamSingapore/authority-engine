@@ -83,3 +83,53 @@ class PortableApplicationTests(TestCase):
             fixture["records"][0]["name"] = "unsafe" + invalid
             with self.assertRaises((ValueError, UnicodeError)):
                 import_application(json.dumps(fixture).encode())
+
+
+    def test_scaffold_disabled_and_owner_boundary(self):
+        user = get_user_model().objects.create_user(username="scaffold-owner")
+        other = get_user_model().objects.create_user(username="scaffold-other")
+        fixture = json.loads((Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "orqevia-portable-inventory-v1.json").read_bytes())
+        with transaction.atomic():
+            scope(user)
+            Application.objects.create(owner_id=user.pk, application_id="scaffold-fixture", payload=validate(fixture))
+        url = reverse("oq-preview-scaffold", args=["scaffold-fixture"])
+        self.assertEqual(self.client.post(url, secure=True).status_code, 302)
+        self.client.force_login(other)
+        self.assertEqual(self.client.post(url, secure=True).status_code, 404)
+        self.client.force_login(user)
+        self.assertEqual(self.client.get(url, secure=True).status_code, 405)
+        self.assertEqual(self.client.post(url, secure=True).status_code, 503)
+
+    @override_settings(ORQEVIA_SCAFFOLD_PREVIEW=True)
+    def test_exact_canonical_scaffold_download(self):
+        import hashlib
+        import io
+        import os
+        import zipfile
+        from .lifecycle import scaffold_module, SCAFFOLD_REVISION
+        generator = scaffold_module()
+        if generator is None and os.environ.get("ORQEVIA_REQUIRE_CANONICAL_SCAFFOLD") != "1":
+            self.skipTest("Canonical source package is not installed")
+        self.assertIsNotNone(generator, "Required canonical source package missing or mismatched")
+        user = get_user_model().objects.create_user(username="source-candidate-owner")
+        fixture = json.loads((Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "orqevia-portable-inventory-v1.json").read_bytes())
+        with transaction.atomic():
+            scope(user)
+            Application.objects.create(owner_id=user.pk, application_id="source-candidate", payload=validate(fixture))
+        self.client.force_login(user)
+        url = reverse("oq-preview-scaffold", args=["source-candidate"])
+        response = self.client.post(url, secure=True)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/zip")
+        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+            manifest = json.loads(archive.read("ORQEVIA-SOURCE-CANDIDATE.json"))
+            self.assertEqual(manifest["canonical_revision"], SCAFFOLD_REVISION)
+            self.assertFalse(manifest["execution_performed"])
+            self.assertFalse(manifest["application_records_included"])
+            for name, digest in manifest["artifact"]["files"].items():
+                self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest)
+            self.assertIn("库存", archive.read("frontend/index.html").decode())
+            self.assertNotIn("示例", archive.read("frontend/index.html").decode())
+        with transaction.atomic():
+            scope(user)
+            self.assertEqual(Application.objects.get(owner_id=user.pk, application_id="source-candidate").revision, 1)
