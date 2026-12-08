@@ -180,6 +180,7 @@ function OrqeviaProductHeader() {
       <div className="v2-wrap" style={{display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'0.5rem 1.5rem', paddingBlock:'0.75rem'}}>
         <Link to="/orqevia" className="oq-product-wordmark" aria-label="ORQEVIA home" style={{color:'#fff', fontSize:'1.15rem', fontWeight:600, letterSpacing:'.18em', lineHeight:1.4, textDecoration:'none', display:'inline-flex', alignItems:'center', minHeight:44}}>ORQEVIA</Link>
         <nav aria-label="ORQEVIA product navigation" style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.25rem 1rem', maxWidth:'100%'}}>
+          <Link to="/" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>Portfolio home</Link>
           <a href="#creation-engine" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Create</a>
           <a href="#project-planning" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Plan</a>
           <a href="#try-orqevia" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Evidence</a>
