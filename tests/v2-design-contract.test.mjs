@@ -138,39 +138,39 @@ test('the container yard keeps the specified geometry and accessible links', () 
 
 test('V2 design tokens match the supplied light, dark and bookend palettes', () => {
   const values = [
-    '--bg: #EDF0EE',
-    '--surface: #F7F9F8',
-    '--ink: #10202B',
-    '--ink2: #43565F',
-    '--line: #C6D0D3',
+    '--bg: #FFFFFF',
+    '--surface: #F7F7F7',
+    '--ink: #141414',
+    '--ink2: #525252',
+    '--line: #D4D4D4',
     '--real: #2C5877',
     '--on-real: #FFFFFF',
     '--synth: #9DB8C9',
     '--on-synth: #10202B',
     '--concept: #43565F',
-    '--accent: #C2432B',
+    '--accent: #141414',
     '--on-accent: #FFFFFF',
-    '--band: #10202B',
-    '--on-band: #EDF0EE',
-    '--band-line: #3A4F5C',
-    '--band-muted: #AFC0C8',
-    '--bg: #0D1820',
-    '--surface: #13222C',
-    '--ink: #E7EEF1',
-    '--ink2: #A7B7BF',
-    '--line: #263A46',
+    '--band: #0B0B0B',
+    '--on-band: #FFFFFF',
+    '--band-line: #303030',
+    '--band-muted: #B3B3B3',
+    '--bg: #000000',
+    '--surface: #0B0B0B',
+    '--ink: #FFFFFF',
+    '--ink2: #B3B3B3',
+    '--line: #303030',
     '--real: #4A86AD',
     '--on-real: #06131A',
     '--synth: #2A4557',
     '--on-synth: #E7EEF1',
     '--concept: #A7B7BF',
-    '--accent: #E0684E',
-    '--on-accent: #0D1820',
-    '--band: #13222C',
-    '--on-band: #E7EEF1',
-    '--band-line: #3A5261',
-    '--band-muted: #9DB0B9',
-    '--bk-bg: #0B1A25',
+    '--accent: #FFFFFF',
+    '--on-accent: #000000',
+    '--band: #0B0B0B',
+    '--on-band: #FFFFFF',
+    '--band-line: #303030',
+    '--band-muted: #B3B3B3',
+    '--bk-bg: #000000',
     '--bk-real: #4A86AD',
     '--bk-synth: #9DB8C9',
   ];
@@ -181,8 +181,8 @@ test('the V2 layer stays flat, graded and scope-isolated', () => {
   assert.match(css, /html\[data-shell='v2'\]/);
   assert.ok(!/linear-gradient|radial-gradient/.test(css), 'no gradients are used in the V2 layer');
   assert.ok(!/box-shadow/.test(css), 'no drop shadows are used in the V2 layer');
-  assert.match(css, /background: #0B1A25;/);
-  assert.equal((indexHtml.match(/name="theme-color" content="#0B1A25"/g) || []).length, 1);
+  assert.match(css, /background: #000000;/);
+  assert.equal((indexHtml.match(/name="theme-color" content="#000000"/g) || []).length, 1);
 });
 
 test('evidence filters are URL-driven, accessible and never scroll the page to the top', () => {
@@ -244,4 +244,13 @@ test('SVG container link names begin with their visible title and detail for spe
       `${container.id} includes the complete visible link label in reading order`,
     );
   }
+});
+
+
+test('ORQEVIA monochrome control boundaries and reading text meet source contrast targets', () => {
+  const l = hex => { const v = hex.match(/../g).map(x => parseInt(x,16)/255).map(x => x<=.04045 ? x/12.92 : ((x+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; };
+  const ratio = (a,b) => (Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05);
+  for (const [a,b,min] of [['FFFFFF','000000',7],['B3B3B3','000000',7],['525252','FFFFFF',7],['777777','0B0B0B',3],['767676','FFFFFF',3]]) assert.ok(ratio(a,b)>=min);
+  assert.ok(css.includes('--control-line: #777777'));
+  assert.ok(css.includes('--control-line: #767676'));
 });

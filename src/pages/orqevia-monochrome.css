@@ -27,7 +27,7 @@
 .orqevia-public .premium-button::before,
 .orqevia-public .premium-button::after { display: none; }
 .portfolio-root .orqevia-public .ghost-button,
-.orqevia-public .ghost-button { color: #fff; border: 1px solid #555; background: #0b0b0b; border-radius: 12px; box-shadow: none; }
+.orqevia-public .ghost-button { color: #fff; border: 1px solid #777; background: #0b0b0b; border-radius: 12px; box-shadow: none; }
 .portfolio-root .orqevia-public .ghost-button:hover,
 .orqevia-public .ghost-button:hover { color: #fff; border-color: #fff; background: #1a1a1a; transform: none; }
 .portfolio-root .orqevia-public .system-card,

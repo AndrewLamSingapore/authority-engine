@@ -348,3 +348,23 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-flagship-grid>article{display:flex;flex-direction:column;gap:10px;min-width:0;padding:clamp(20px,3vw,32px);border:1px solid var(--line);border-top:3px solid #168779;border-radius:12px;background:var(--surface)}
 .v2-flagship-grid h3,.v2-flagship-grid p{margin:0}.v2-flagship-grid .v2-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}.v2-portfolio-subheading{margin-bottom:18px}
 @media(max-width:800px){.v2-flagship-grid{grid-template-columns:1fr;gap:12px}}
+
+/* Owner-directed ORQEVIA monochrome public shell. Preserve product artwork and evidence grades. */
+.v2-header,.v2-footer{background:#000000;color:#FFFFFF}
+.v2-header .v2-brand-name,.v2-header .v2-nav-cinematic{color:#FFFFFF}
+.v2-header .v2-project-menu-panel,.v2-root .v2-impact-proof{background:#0B0B0B;color:#FFFFFF}
+.v2-header .v2-btn-accent,.v2-footer .v2-btn-accent,.v2-root .v2-impact-primary{background:#FFFFFF;color:#000000;border-color:#FFFFFF}
+.v2-root .v2-impact-secondary{background:#0B0B0B;color:#FFFFFF;border-color:#777777}
+.v2-root .v2-impact-hero{background:#000000;color:#FFFFFF}
+.v2-root .v2-impact-hero h1,.v2-impact-hero .v2-kicker,.v2-impact-metrics strong,.v2-impact-metrics span,.v2-impact-proof-note a{color:#FFFFFF}
+.v2-root .v2-impact-caption,.v2-impact-proof-note{color:#B3B3B3}
+.v2-impact-hero::after{background:linear-gradient(90deg,#000000f5 0%,#000000d9 35%,#00000040 100%),linear-gradient(0deg,#000000 0%,transparent 65%)}
+.v2-root .v2-flagship-grid>article{border-top-color:var(--control-line)}
+.v2-header :is(.v2-menu-toggle,.v2-theme-toggle,.v2-lang-toggle),.v2-root .v2-question-set textarea{border-color:var(--control-line,#777777)}
+.v2-header :focus-visible,.v2-footer :focus-visible,.v2-impact-hero :focus-visible,.v2-impact-proof :focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.v2-root .v2-kicker,.v2-brand-detail,.v2-root .v2-display-heading,.v2-root .v2-yard-key span,.v2-root .v2-yard-hint,.v2-root .v2-water-scene-label,.v2-root .v2-water-scene p,.v2-root .v2-project-heading .v2-kicker,.v2-root .v2-framework-teaser .v2-kicker,.v2-root .v2-project-meta .v2-note,.v2-root .v2-hero-credentials,.v2-root .v2-about-portrait figcaption,.v2-copyright,.v2-root .v2-impact-caption,.v2-impact-proof-note{font-size:.875rem;line-height:1.5;letter-spacing:.02em}
+.v2-header .v2-nav a,.v2-header .v2-project-menu summary,.v2-root .v2-btn,.v2-root .v2-hero-conversation,.v2-root .v2-compact-more>summary{font-size:1rem;line-height:1.4}
+.v2-root .v2-compact-more>summary{min-height:44px;cursor:pointer}
+.v2-root .v2-display-heading span:last-child{white-space:normal}
+@media(max-width:690px){.v2-impact-hero::after{background:linear-gradient(0deg,#000000 0%,#000000ef 26%,#000000ae 55%,#00000040 100%)}.v2-brand-detail{max-width:140px;overflow-wrap:break-word}.v2-root .v2-impact-hero h1{letter-spacing:-.035em;line-height:1.08}}
+html[lang='zh-CN'] .v2-root :is(p,li){line-height:1.75}
