@@ -1,0 +1,175 @@
+name: ORQEVIA recovery browser acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/components/OrqeviaCreationStudio.jsx'
+      - 'src/lib/orqevia-creation-engine.mjs'
+      - 'src/lib/orqevia-device-persistence.mjs'
+      - 'src/lib/orqevia-version-history.mjs'
+      - 'src/components/OrqeviaVersionHistory.jsx'
+      - 'src/pages/OrqeviaControl.jsx'
+      - 'src/pages/orqevia-monochrome.css'
+      - 'src/v2/components/V2Shell.jsx'
+      - '.github/workflows/orqevia-recovery-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recovery-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund --prefer-offline
+      - run: npm run build
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Test synthetic recovery round trip on desktop and mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/orqevia-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/orqevia >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/orqevia >/dev/null
+          mkdir -p orqevia-browser-evidence
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from playwright.sync_api import sync_playwright, expect
+
+          origin = "http://127.0.0.1:4173"
+          output = Path("orqevia-browser-evidence")
+          cases = [
+              ("Inventory manager", "Packing boxes"),
+              ("Task tracker", "Review shipment"),
+              ("Contact directory", "Demo contact A"),
+          ]
+          report = []
+          with sync_playwright() as p:
+              for engine in ("chromium", "webkit"):
+                  browser = getattr(p, engine).launch()
+                  for width, height in ((390, 844), (1440, 900)):
+                      for template, sample in cases:
+                          context = browser.new_context(viewport={"width": width, "height": height},
+                              accept_downloads=True, service_workers="block", reduced_motion="reduce")
+                          page = context.new_page()
+                          errors = []
+                          page.on("pageerror", lambda error: errors.append(str(error)))
+                          def local_only(route):
+                              request = route.request
+                              if urlsplit(request.url).netloc == "127.0.0.1:4173" and request.method in ("GET", "HEAD", "OPTIONS"):
+                                  route.continue_()
+                              else:
+                                  route.abort()
+                          context.route("**/*", local_only)
+                          page.goto(origin + "/orqevia", wait_until="domcontentloaded")
+                          studio = page.locator("#creation-engine")
+                          studio.get_by_role("radio", name=template, exact=False).check()
+                          studio.get_by_role("button", name="Generate working application").click()
+                          studio.get_by_role("button", name="Load sample data").click()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          with page.expect_download() as download:
+                              studio.get_by_role("button", name="Export app + records (JSON)").click()
+                          file_path = output / (engine + "-" + str(width) + "-" + template.split()[0] + ".json")
+                          download.value.save_as(file_path)
+                          exported = json.loads(file_path.read_text())
+                          assert exported["records"] and exported["records"][0]["name"] == sample
+                          page.reload(wait_until="domcontentloaded")
+                          file_input = studio.get_by_label("Restore saved application")
+                          file_input.set_input_files(file_path)
+                          expect(studio.get_by_text("Application and records restored from your local file.")).to_be_visible()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          file_input.set_input_files(file_path)
+                          expect(studio.get_by_text("Confirm replacement and export your current records before restoring.")).to_be_visible()
+                          studio.get_by_label("Replace current application and discard temporary records").check()
+                          file_input.set_input_files({"name": "invalid.json", "mimeType": "application/json", "buffer": b"not JSON"})
+                          expect(studio.get_by_text("Application file is not valid JSON.")).to_be_visible()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          expect(studio.get_by_label("Replace current application and discard temporary records")).not_to_be_checked()
+                          studio.get_by_role("button", name="Edit " + sample).click()
+                          expect(studio.get_by_role("button", name="Save changes")).to_be_visible()
+                          studio.get_by_role("button", name="Cancel").click()
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                          assert not errors, errors
+                          # Persistence is explicitly enabled after the temporary-mode round trip.
+                          studio.get_by_role("button", name="Save on this device").click()
+                          expect(studio.get_by_text("Saved on this device. Committed changes will be saved automatically.")).to_be_visible()
+                          studio.get_by_label("Checkpoint name").fill("Before deletion")
+                          studio.get_by_role("button", name="Create checkpoint").click()
+                          expect(studio.get_by_text("Checkpoint created.", exact=True)).to_be_visible()
+                          studio.get_by_role("button", name="Delete " + sample).click()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_have_count(0)
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_text("Saved application recovered from this browser.")).to_be_visible()
+                          assert json.loads(page.evaluate("localStorage.getItem('orqevia.creation.application.v1')"))["records"] == exported["records"][1:]
+                          versions = studio.get_by_label("Select checkpoint")
+                          assert versions.locator("option").count() == 2
+                          versions.select_option(index=1)
+                          expect(studio.get_by_role("button", name="Restore checkpoint")).to_be_disabled()
+                          studio.get_by_label("Confirm checkpoint restore, deletion or archive replacement").check()
+                          studio.get_by_role("button", name="Restore checkpoint").click()
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_role("button", name="Edit " + sample)).to_be_visible()
+                          assert studio.get_by_label("Select checkpoint").locator("option").count() == 2
+                          studio.get_by_label("Confirm removal of saved copy").check()
+                          studio.get_by_role("button", name="Remove saved copy").click()
+                          expect(studio.get_by_text("Saved copy removed from this browser.", exact=False)).to_be_visible()
+                          assert page.evaluate("localStorage.getItem('orqevia.creation.application.v1')") is None
+                          page.reload(wait_until="domcontentloaded")
+                          expect(studio.get_by_role("button", name="Export app + records (JSON)")).to_have_count(0)
+                          # Scoped design tokens and manifesto must match the reference.
+                          assert page.locator(".orqevia-public").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          header = page.locator(".oq-product-shell .v2-header")
+                          expect(header).to_be_visible()
+                          expect(header.get_by_role("link", name="ORQEVIA home")).to_be_visible()
+                          nav = header.get_by_role("navigation", name="ORQEVIA product navigation")
+                          expect(nav).to_be_visible()
+                          for label, target in (("Create", "#creation-engine"), ("Plan", "#project-planning"), ("Evidence", "#try-orqevia")):
+                              link = nav.get_by_role("link", name=label, exact=True)
+                              expect(link).to_have_attribute("href", target)
+                              expect(page.locator(target)).to_have_count(1)
+                              link.click()
+                              assert page.evaluate("location.hash") == target
+                          expect(nav.get_by_role("link", name="Contact")).to_have_attribute("href", "/contact?source=orqevia&intent=collaboration")
+                          expect(header.get_by_text("Andrew Lam", exact=True)).to_have_count(0)
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                          header.screenshot(path=output / (file_path.stem + "-navigation.png"), animations="disabled")
+                          assert header.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          assert header.evaluate("(e) => getComputedStyle(e).position") == "relative"
+                          expect(page.locator('aside[aria-label="Discuss ORQEVIA with Andrew"]')).to_have_count(0)
+                          assert page.locator(".oq-product-shell .v2-footer").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(0, 0, 0)"
+                          assert page.locator("#gateway-title").evaluate("(e) => getComputedStyle(e).color") == "rgb(255, 255, 255)"
+                          assert studio.get_by_role("button", name="Generate working application").evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(255, 255, 255)"
+                          assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                          assert not errors, errors
+                          page.locator(".oq-manifesto").screenshot(path=output / (file_path.stem + "-manifesto.png"), animations="disabled")
+                          studio.screenshot(path=output / (file_path.stem + ".png"), animations="disabled")
+                          report.append({"engine": engine, "width": width, "template": template, "passed": True})
+                          (output / "report.json").write_text(json.dumps(report, indent=2))
+                          context.close()
+                  browser.close()
+          assert len(report) == 12
+          PY
+      - name: Preserve synthetic browser evidence
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: orqevia-recovery-browser-evidence
+          path: orqevia-browser-evidence/
+          if-no-files-found: warn
+          retention-days: 14
