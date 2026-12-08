@@ -7,3 +7,7 @@ Frozen source: VELYQUA thermal 6c8a83a929b014634c5e8e441a9cb8c0c85c93ac (#151), 
 Separate repository replay provides reproducibility, not independent biological evidence or independent human review. The synthetic reference shares the estimator equation family. No validated care schedule, prediction superiority, autonomous actuation, or production cutover. Fixed scheduling retained only as synthetic comparator. The protocol uses fixed source pins; new source revisions require an explicit new review rather than silent substitution.
 
 中文：独立仓库复跑仅验证可复现性，不构成真实水环境、动物福利或科学独立验证。合成证据维持 E1，不自动升级或发布。
+
+## MAXWELL commercial replay candidate
+
+Frozen merged source 0f9a8981fd8f774351214283a9f63de514aad794 (PR #18). Original and follow-up producer CI 47725462717 and 47725692122. Reproduce both 480-job synthetic cohorts in a separate Authority Engine workflow and independently recompute deadline outcomes, coverage, common-assignment worker-hours and the locked four-seed decision. Preserve the failed seed and retain fixed baseline. Emit a SHA-256 receipt to CI logs only. The canonical portfolio source enum does not currently include MAXWELL, so no Portfolio Event is created and no alternate source identity is used. No ingestion, publication, commercial claim, physical job or real dispatch. Reproducibility is not independent empirical validation.
