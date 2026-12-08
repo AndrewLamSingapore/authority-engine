@@ -2,6 +2,8 @@
 
 # Andrew Lam — Operations Intelligence & Applied AI
 
+> **TL;DR** — Operations intelligence and applied AI from 20+ years of supply chain: ORQEVIA (governed AI), VELYQUA (aquatic records), Maxwell (container operations). [Open the live portfolio ↗](https://authority-engine-app.vercel.app/) · [Discuss a role](https://authority-engine-app.vercel.app/contact?source=github&intent=role)
+
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
 [**Open Authority Engine ↗**](https://authority-engine-app.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
