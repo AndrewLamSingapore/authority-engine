@@ -368,3 +368,7 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-root .v2-display-heading span:last-child{white-space:normal}
 @media(max-width:690px){.v2-impact-hero::after{background:linear-gradient(0deg,#000000 0%,#000000ef 26%,#000000ae 55%,#00000040 100%)}.v2-brand-detail{max-width:140px;overflow-wrap:break-word}.v2-root .v2-impact-hero h1{letter-spacing:-.035em;line-height:1.08}}
 html[lang='zh-CN'] .v2-root :is(p,li){line-height:1.75}
+
+/* Public functional text floor: retain readable link labels across mobile and desktop. */
+.v2-root .v2-brand-detail,.v2-root a .v2-kicker,.v2-root .v2-value-brief-link,.v2-root .v2-impact-proof-note a { font-size: .875rem; line-height: 1.5; }
+.v2-root .v2-value-brief-link { color: #FFFFFF; }
