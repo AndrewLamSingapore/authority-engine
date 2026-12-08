@@ -41,7 +41,7 @@ export default function RepositoryDirectory() {
                   {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
                   <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
                   <a className="v2-link" href={`${repository}/actions`} target="_blank" rel="noreferrer">Inspect test history</a>
-                  <Link className="v2-link" to={details}>Project context</Link>
+                  {details !== "/" && <Link className="v2-link" to={details}>Project context</Link>}
                 </div>
               </div>
             </article>
