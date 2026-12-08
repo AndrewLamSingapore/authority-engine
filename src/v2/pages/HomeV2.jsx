@@ -82,7 +82,8 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
-            <a className="v2-btn v2-impact-primary" href="/professional-brief.html">View professional brief</a>
+            <a className="v2-btn v2-impact-primary" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{isZh ? '进入自主智能网关' : 'Enter the intelligence gateway'}</a>
+            <a className="v2-btn v2-impact-secondary" href="/professional-brief.html">View professional brief</a>
             <a className="v2-btn v2-impact-secondary" href="#builds">Explore flagship work</a>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=role">Discuss a role</Link>
             <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine&amp;intent=collaboration">Collaborate</Link>
