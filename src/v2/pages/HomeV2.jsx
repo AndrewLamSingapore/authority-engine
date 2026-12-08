@@ -46,7 +46,12 @@ const heroCopy = {
     kicker: 'Andrew Lam · Experience. Intelligence. Evidence.',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
-    subtitle: '20+ years in logistics and supply chain. Turning operational experience into intelligent, verifiable systems.',
+    subtitle: '20+ years in logistics and supply chain. I use analytics and applied AI to make operational decisions clearer and more verifiable.',
+    professionalBrief: 'View professional brief',
+    contact: 'Discuss an opportunity',
+    explore: 'Explore flagship work',
+    gateway: 'Enter the intelligence gateway',
+    film: 'Watch the film',
     mYears: 'Years in operations',
     mJobs: 'Anonymised container jobs',
     mRevenue: 'Recorded revenue',
@@ -58,7 +63,12 @@ const heroCopy = {
     kicker: 'Andrew Lam · 经验。智能。证据。',
     h1a: '运营智能。',
     h1b: '应用 AI。',
-    subtitle: '20 余年物流与供应链经验。把运营经验转化为智能、可验证的系统。',
+    subtitle: '20 余年物流与供应链经验。运用数据分析与应用人工智能，让运营决策更清晰、更可验证。',
+    professionalBrief: '查看职业简介（英文）',
+    contact: '探讨合作与职业机会',
+    explore: '探索核心项目',
+    gateway: '进入自主智能网关',
+    film: '观看影片',
     mYears: '年运营经验',
     mJobs: '匿名集装箱作业',
     mRevenue: '记录收入',
@@ -82,11 +92,10 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
-            <a className="v2-btn v2-impact-primary" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{isZh ? '进入自主智能网关' : 'Enter the intelligence gateway'}</a>
-            <a className="v2-btn v2-impact-secondary" href="/professional-brief.html">View professional brief</a>
-            <a className="v2-btn v2-impact-secondary" href="#builds">Explore flagship work</a>
+            <a className="v2-btn v2-impact-primary" href="/professional-brief.html">{hc.professionalBrief}</a>
+            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine">{hc.contact}</Link>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a> · <a className="v2-value-brief-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a> · <a className="v2-value-brief-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a> · <Link className="v2-value-brief-link" to="/cinematic">Watch the film</Link> · <a className="v2-value-brief-link" href="#builds">Explore the work</a> · <a className="v2-value-brief-link" href="/verification-centre.html">Inspect public verification</a> · <a className="v2-value-brief-link" href="/public-browser-evidence.html">Public browser audit</a> · <a className="v2-value-brief-link" href="/ecosystem-architecture.html">Ecosystem architecture</a></p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -111,7 +120,6 @@ export default function HomeV2() {
           </div>
         </div>
       </section>
-      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 5 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>108/108</h3><p>27 destinations rendered; 16/16 selected synthetic interactions passed. Automated product accessibility: 60/64; overall accessibility gate not passed.</p><p className="v2-note">Earlier production receipt: 76/76 at revision fce8cba, 4 December 2026.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <p className="v2-kicker">Make experience useful</p>
@@ -122,9 +130,10 @@ export default function HomeV2() {
             <article><p className="v2-kicker">03 / Product discovery</p><h3>Explore living water.</h3><p>Try VELYQUA and discuss potential monitoring pilots.</p><Link className="v2-link" to="/velyqua">Explore VELYQUA →</Link><Link className="v2-link" to="/contact?source=velyqua">Discuss a potential pilot →</Link></article>
             <article><p className="v2-kicker">04 / Commercial services</p><h3>Move cargo.</h3><p>Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore.</p><Link className="v2-link" to="/contact?source=maxwell-excel">Request a service quotation →</Link><Link className="v2-link" to="/maxwell-excel">View Maxwell services →</Link></article>
           </div>
-          <div className="v2-value-trust"><a className="v2-link" href="/verification-centre.html">Verification Centre</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
+          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><Link className="v2-link" to="/cinematic">{hc.film}</Link><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><a className="v2-link" href="/ecosystem-architecture.html">Ecosystem architecture</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a><a className="v2-link" href="/verification-centre.html">Verification Centre</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div>
         </div>
       </section>
+      <section className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 5 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>108/108</h3><p>27 destinations rendered; 16/16 selected synthetic interactions passed. Automated product accessibility: 60/64; overall accessibility gate not passed.</p><p className="v2-note">Earlier production receipt: 76/76 at revision fce8cba, 4 December 2026.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section" aria-label="Wider portfolio">
         <div className="v2-wrap">
           <figure style={{maxWidth:'900px',margin:'28px auto 36px'}}><img src="/ecosystem/public-positioning.svg" alt="Andrew Lam leads the public professional identity. Authority Engine presents ORQEVIA, VELYQUA and Maxwell as flagships, with independent supporting work." width="900" height="420" loading="lazy" style={{display:'block',width:'100%',height:'auto',borderRadius:'12px'}}/><figcaption className="v2-note" style={{marginTop:'12px'}}>Human-directed. AI-powered. Evidence-driven. Public positioning, not runtime control. <a className="v2-link" href="/ecosystem-architecture.html">Explore all three architecture views</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive PowerPoint</a></figcaption></figure><h3 className="v2-portfolio-subheading">Explore the wider portfolio</h3>
