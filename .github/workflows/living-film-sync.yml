@@ -11,6 +11,8 @@ on:
       - 'tests/living-film-storyboard.test.mjs'
       - 'scripts/living-film-composer.mjs'
       - 'tests/living-film-composer.test.mjs'
+      - 'scripts/living-film-narration.mjs'
+      - 'tests/living-film-narration.test.mjs'
       - '.github/workflows/living-film-sync.yml'
 
 permissions:
@@ -33,7 +35,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify synchronization logic
-        run: node --test tests/living-film-sync.test.mjs tests/living-film-storyboard.test.mjs tests/living-film-composer.test.mjs
+        run: node --test tests/living-film-sync.test.mjs tests/living-film-storyboard.test.mjs tests/living-film-composer.test.mjs tests/living-film-narration.test.mjs
       - name: Restore last successful default-branch baseline
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -67,7 +69,7 @@ jobs:
       - name: Install free local rendering tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core espeak-ng
       - name: Render independent review scene modules
         shell: bash
         run: |
@@ -80,6 +82,15 @@ jobs:
           set -euo pipefail
           node scripts/living-film-composer.mjs "$RUNNER_TEMP/living-film-evidence/storyboard.json" "$RUNNER_TEMP/living-film-reuse-check" "$RUNNER_TEMP/living-film-evidence"
           node -e 'const a=require(process.argv[1]);if(a.rendered!==0||a.reused!==a.modules.length||a.publication_authorized!==false)process.exit(1)' "$RUNNER_TEMP/living-film-reuse-check/composition.json"
+      - name: Render review-only speech and measured captions
+        run: node scripts/living-film-narration.mjs "$RUNNER_TEMP/living-film-evidence/composition.json" "$RUNNER_TEMP/living-film-evidence" "$RUNNER_TEMP/living-film-prior"
+      - name: Qualify unchanged speech reuse
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/living-film-narration.mjs "$RUNNER_TEMP/living-film-evidence/composition.json" "$RUNNER_TEMP/living-film-reuse-check" "$RUNNER_TEMP/living-film-evidence"
+          node -e 'const a=require(process.argv[1]);if(a.rendered!==0||a.reused!==10||a.publication_authorized!==false)process.exit(1)' "$RUNNER_TEMP/living-film-reuse-check/narration.json"
       - name: Retain review-only evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
@@ -87,5 +98,7 @@ jobs:
           path: |
             ${{ runner.temp }}/living-film-evidence/*.json
             ${{ runner.temp }}/living-film-evidence/clips/*
+            ${{ runner.temp }}/living-film-evidence/speech/*
+            ${{ runner.temp }}/living-film-evidence/captions.vtt
           if-no-files-found: error
           retention-days: 30
