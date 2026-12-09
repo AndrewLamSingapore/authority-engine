@@ -49,7 +49,18 @@ test('one dated production receipt is consistent across visitor-facing evidence'
   assert.equal(r.passed,r.total);
   assert.match(r.run,/^https:\/\/github\.com\/AndrewLamSingapore\/authority-engine\/actions\/runs\/\d+$/);
   const centre=read('public/verification-centre.html').split('<section id="evidence-status">')[1].split('</section>')[0];
-  const browser=read('public/public-browser-evidence.html').split('Latest recorded production observation')[1].split('</section>')[0];
+  const browserPage=read('public/public-browser-evidence.html');
+  const browserSections=[...browserPage.matchAll(/<section(?:\s[^>]*)?>[\s\S]*?<\/section>/g)].map(m=>m[0]);
+  const historical=browserSections.filter(section=>section.includes(r.run));
+  assert.equal(historical.length,1,'historical JSON receipt must match exactly one browser evidence section');
+  const browser=historical[0];
+  assert.match(browser,/Historical production observation/);
+  const latest=browserSections.find(section=>section.includes('id="production-audit-20261209"'));
+  assert.ok(latest,'current dated observation must remain visible separately');
+  assert.ok(latest.includes('3af500afcfff38c1dd2ce413d93b0978fe9e699a'));
+  assert.ok(latest.includes('https://github.com/AndrewLamSingapore/authority-engine/actions/runs/48244073755'));
+  assert.ok(latest.includes('76/76'));
+  assert.match(latest,/not continuous availability or whole-product acceptance/);
   const trust=read('src/v2/components/PublicTrustCentre.jsx');
   for(const text of [centre,browser]){
     assert.ok(text.includes(r.revision));
