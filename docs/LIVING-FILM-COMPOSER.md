@@ -1,0 +1,11 @@
+# LF-004 — Modular Living Film Composer
+
+One fixed-order frame timeline derived from the LF-003 storyboard, ten independently rendered visual scene modules, nine planned half-second crossfades. The current 640 × 360, 24 fps, six-second scene clips are an abstract moving-gradient technical rehearsal, not approved documentary footage. The timeline is 55.5 seconds after planned overlaps; final timing depends on the approved narration. Crossfade execution and final integrated audio/video encoding remain LF-007.
+
+The renderer uses local FFmpeg, DejaVu Sans and a fixed, bounded visual recipe. It reads no private data or arbitrary external media, does not invoke a paid generation API, and publishes nothing. Every candidate is silent and explicitly marked publication_authorized:false. The same source-dependency hash, scene recipe, renderer source, FFmpeg version and font bytes produce the same cache key. Reused files require SHA-256 receipt agreement and ffprobe checks for dimensions, codec, frame rate, frame count, stream count and duration. A corrupt/missing clip is rendered again. The current recipe uses abstract graphics and text; verified footage, natural narration, soundtrack and rights review are separate future qualification steps.
+
+The workflow stores modular MP4s and receipts as review-only artifacts with composition.json. PR CI tests full unchanged-module reuse. The previous successful scheduled/manual main artifact is used for the persistent baseline when available. A source revision change invalidates only its mapped scene unless a shared rendering dependency changes. New repositories require editorial mapping before release.
+
+Local commands: node --test tests/living-film-composer.test.mjs; node scripts/living-film-composer.mjs <storyboard.json> <output-directory> [prior-artifact-directory]. Install FFmpeg and DejaVu Sans at the expected Linux font path. The renderer must not write directly to public/. Hosting and runner quotas remain external constraints.
+
+No 10/10 UX or finished movie claim is justified by this technical rehearsal. Release requires actual assembly, continuous audio, captions, editorial approval, mobile/desktop acceptance, and production verification.
