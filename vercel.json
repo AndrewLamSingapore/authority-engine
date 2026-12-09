@@ -71,6 +71,36 @@
       "source": "/cinematic-assets/hls/:path*",
       "destination": "/cinematic",
       "permanent": true
+    },
+    {
+      "source": "/cinematic-assets/frontier-full.mp4",
+      "destination": "/cinematic",
+      "permanent": false
+    },
+    {
+      "source": "/cinematic-assets/frontier-iphone-light.mp4",
+      "destination": "/cinematic",
+      "permanent": false
+    },
+    {
+      "source": "/cinematic-assets/frontier-compatible.webm",
+      "destination": "/cinematic",
+      "permanent": false
+    },
+    {
+      "source": "/cinematic-assets/frontier-captions.vtt",
+      "destination": "/cinematic",
+      "permanent": false
+    },
+    {
+      "source": "/cinematic-assets/frontier-media-receipt.json",
+      "destination": "/cinematic",
+      "permanent": false
+    },
+    {
+      "source": "/cinematic-mobile.html",
+      "destination": "/cinematic",
+      "permanent": false
     }
   ],
   "headers": [

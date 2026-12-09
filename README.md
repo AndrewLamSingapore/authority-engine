@@ -54,7 +54,7 @@ Five bounded synthetic cross-product receipts are independently tested (70/70 ac
 
 ## Cinematic experiences
 
-**Beyond Boundaries — The Intelligence Frontier** is a 156-second documentary-style film. One continuous edit, two MP4 playback qualities, a browser-compatible WebM fallback of the same edit, revised narration, original composed score and captions. The lightweight version is default; historical film editions are retained in Git history, not the active build. Synthetic narration and conceptual imagery are disclosed. See the [media verification receipt](public/cinematic-assets/frontier-media-receipt.json). Owner authorisation to proceed is recorded; subjective listening and physical-device acceptance are separate. Production publication requires live revision verification.
+**Beyond Boundaries — The Living Intelligence Frontier** is in development. The previous film has been retired from the active build; the nine-chapter portfolio remains available.
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
