@@ -45,3 +45,16 @@ test('one current cinematic, two playback qualities and compatible fallback',()=
  assert.ok(receipt.files['frontier-iphone-light.mp4'].bytes<4500000);
  assert.match(read('src/pages/cinematic-showcase.css').toString(),/prefers-reduced-motion:reduce/);
 });
+
+test('film UX keeps one native player, explicit recovery and chapter navigation',()=>{
+ const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
+ assert.equal((page.match(/<video\b/g)||[]).length,1);
+ assert.match(page,/Cancel loading/);assert.match(page,/Replay film/);
+ assert.match(page,/role="status"/);assert.match(page,/Simple mobile player/);
+ assert.match(page,/onLoadedMetadata=\{applySeek\}/);
+ assert.match(page,/video\.currentTime=pendingSeek\.current/);
+ assert.match(page,/filmChapters\.map/);
+ assert.match(page,/\[64,'ORQEVIA'\]/);
+ assert.match(page,/\[111,'Project Genesis'\]/);
+ assert.match(page,/formatFilmTime\(start\)/);
+});
