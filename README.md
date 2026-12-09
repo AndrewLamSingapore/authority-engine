@@ -58,6 +58,12 @@ Five bounded synthetic cross-product receipts are independently tested (70/70 ac
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
+## Portfolio Marketing Intelligence (PMI)
+
+[Operating model, audience hypotheses, measurement and release gates](docs/PORTFOLIO-MARKETING-INTELLIGENCE.md) · [Deterministic brief source](src/lib/marketing-brief.js) · [Contract tests](tests/marketing-brief.test.mjs) · [Public CI history](https://github.com/AndrewLamSingapore/authority-engine/actions).
+
+This is a planning-only source capability: product, revision, channel and locale are explicit; supplied CI/deployment references are unverified; audience hypotheses and outcomes remain unvalidated. It does not enable tracking, outreach, automatic publication or commercial claims. See the operating model for next milestones and acceptance criteria.
+
 ## Start here
 
 | You want to… | Go to |
