@@ -176,12 +176,14 @@ jobs:
                       await expect(video).to_be_visible()
                       assert await video.locator('source').count()==2
                       assert (await video.locator('source').first.get_attribute('src')).endswith('frontier-iphone-light.mp4')
+                      await page.get_by_text('Playback options',exact=True).click()
                       await expect(page.get_by_role('link',name='Higher quality MP4')).to_be_visible()
                       assert await page.locator('video').count()==1
                       await page.wait_for_function("() => {const v=document.querySelector('.cine-premiere-video');return v && v.currentTime>2 && !v.paused && v.videoWidth>0 && Math.abs(v.duration-156)<0.25}",timeout=25000)
                       assert await video.evaluate("v=>!v.muted && (v.currentSrc.endsWith('frontier-iphone-light.mp4') || v.currentSrc.endsWith('frontier-compatible.webm'))")
                       await page.get_by_role('button',name='Pause film').click()
                       assert await video.evaluate('(v)=>v.paused')
+                      await page.get_by_text('Film chapters · 12',exact=True).click()
                       await page.get_by_role('button',name='ORQEVIA 1:04').click()
                       await page.wait_for_function("() => {const v=document.querySelector('.cine-premiere-video');return v.currentTime>=64 && v.currentTime<70 && !v.paused}",timeout=25000)
                       await page.get_by_role('button',name='Pause film').click()
