@@ -39,3 +39,20 @@
 .cine-premiere-under details{margin:1rem 0;color:#f7f2e8}
 .cine-premiere-under summary{cursor:pointer;min-height:44px;padding:.6rem 0;color:#f0d29b;font-weight:650}
 .cine-premiere-under summary:focus-visible{outline:3px solid #82e7f0;outline-offset:3px}
+
+/* Living film UX foundation: one player, stable frame, intentional controls. */
+.cine-premiere-stage{width:min(1180px,100%);margin-inline:auto}
+.cine-premiere-video{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+.cine-premiere-video:focus-visible{outline:3px solid #82e7f0;outline-offset:-4px}
+.cine-premiere-heading{padding-bottom:20px}
+.cine-film-tools{padding-top:16px}
+.cine-film-status:empty{display:none}
+.cine-film-status:not(:empty){padding:.75rem 1rem;border-left:3px solid #e5c38c;background:#17242c}
+.cine-film-alternatives{display:flex;gap:.5rem 1.25rem;flex-wrap:wrap}
+.cine-film-alternatives a{color:#f0d29b;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;text-decoration:underline}
+.cine-film-chapters{scroll-margin-top:6rem}
+.cine-film-chapter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.5rem}
+.cine-showcase .cine-film-chapter-grid button{justify-content:space-between;text-align:left;gap:1rem;min-height:48px}
+.cine-film-chapter-grid small{color:#f0d29b;font-variant-numeric:tabular-nums;flex:none}
+@media(max-width:480px){.cine-film-alternatives{gap:0 1rem}.cine-film-chapter-grid{grid-template-columns:1fr 1fr}.cine-showcase .cine-film-chapter-grid button{font-size:.82rem;gap:.4rem;padding:.6rem}.cine-premiere-heading{padding-top:16px}}
+@media(max-width:340px){.cine-film-chapter-grid{grid-template-columns:1fr}}
