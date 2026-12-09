@@ -23,7 +23,7 @@ function Premiere(){
   const video=videoRef.current;if(!video)return;
   const request=++playRequest.current;
   setError(false);setEnded(false);setLoading(true);
-  if(typeof seconds==='number'){pendingSeek.current=seconds;if(video.readyState>=1)applySeek();}
+  if(typeof seconds==='number'){pendingSeek.current=seconds;if(video.readyState>=1)applySeek();video.scrollIntoView({block:'center',behavior:'instant'});video.focus({preventScroll:true});}
   if(video.error)video.load();
   video.play().catch(()=>{if(request===playRequest.current)fail();});
  }
@@ -37,7 +37,7 @@ function Premiere(){
    <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={()=>playing||loading?close():watch(ended?0:undefined)}>{playing?'Pause film':loading?'Cancel loading':ended?'Replay film':'Watch the film'} <small>2:36</small></button><a href="#film-chapters">Explore film chapters</a></div>
   </div>
   <div className="cine-premiere-stage" style={{paddingTop:0}}>
-   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="none" width="640" height="360" poster={root+'frontier-poster.png'} aria-label="Beyond Boundaries — The Intelligence Frontier" aria-describedby="film-playback-help" onLoadedMetadata={applySeek} onPlaying={()=>{setPlaying(true);setLoading(false);setEnded(false);setError(false);}} onWaiting={()=>{if(!videoRef.current?.paused)setLoading(true);}} onPause={()=>{setPlaying(false);setLoading(false);}} onEnded={()=>{setPlaying(false);setLoading(false);setEnded(true);}} onError={fail}>
+   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="none" tabIndex={0} width="640" height="360" poster={root+'frontier-poster.png'} aria-label="Beyond Boundaries — The Intelligence Frontier" aria-describedby="film-playback-help" onLoadedMetadata={applySeek} onPlaying={()=>{setPlaying(true);setLoading(false);setEnded(false);setError(false);}} onWaiting={()=>{if(!videoRef.current?.paused)setLoading(true);}} onPause={()=>{setPlaying(false);setLoading(false);}} onEnded={()=>{setPlaying(false);setLoading(false);setEnded(true);}} onError={fail}>
     <source src={mobileFilm} type="video/mp4"/>
     <source src={root+'frontier-compatible.webm'} type="video/webm"/>
     <track kind="captions" src={root+'frontier-captions.vtt'} srcLang="en" label="English"/>
