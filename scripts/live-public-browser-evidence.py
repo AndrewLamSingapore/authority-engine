@@ -100,8 +100,9 @@ async def main():
                         item["sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                         item["passed"] = item["http_status"] == 200 and item["overflow_px"] <= 1 and not errors
                         if path == "/cinematic":
-                            if await page.locator("video").count():
-                                raise RuntimeError("Retired film still visible")
+                            item["film_present"] = bool(await page.locator("video").count())
+                            if expected and item["film_present"]:
+                                raise RuntimeError("Retired film still visible on expected production revision")
                         if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html"):
                             await page.get_by_role("button", name="Verify receipt").click()
                             await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
