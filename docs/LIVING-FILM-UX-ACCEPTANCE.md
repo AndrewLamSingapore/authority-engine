@@ -7,8 +7,8 @@ Status: candidate; no numerical UX score claimed. Existing approved 156-second f
 | --- | --- |
 | First impression | Film title, duration and play affordance immediately identifiable; one coherent story and no forced intro. |
 | Playback | One native player, user-initiated audio, stable 16:9 frame, pause, seek, replay, captions and fullscreen where native support exists. |
-| Navigation | Timestamped chapter shortcuts seek within the same film and return focus to the player; transcript has timestamps. |
-| Recovery | Loading feedback, cancel, meaningful error message, retry and always-available lightweight, full-quality and simple mobile alternatives. |
+| Navigation | Timestamped chapter shortcuts seek within the same film and return focus to the player; transcript has timestamps. Secondary controls are collapsed by default. |
+| Recovery | Loading feedback, cancel, meaningful error message, retry and lightweight, full-quality and simple mobile alternatives in a disclosure that opens on error. |
 | Mobile | No horizontal overflow at 320/390px, usable touch targets, inline iPhone playback, landscape and fullscreen checked on physical device. |
 | Accessibility | Keyboard operation, visible focus, reduced motion, captions/transcript, automated axe checks plus human review. |
 | Performance | Default light encode remains below 4.5 MB; no video autoplay or speculative preload; measure playback on throttled network. |
