@@ -226,3 +226,8 @@ Experience. Intelligence. Evidence. [Professional brief](https://authority-engin
 ## Sky Tablet — Cosmic Address Laboratory (merged source)
 
 [Inspect Sky Tablet PR #49](https://github.com/AndrewLamSingapore/sky-tablet/pull/49). Project Genesis is exploring a bounded synthetic Bayesian model of pulsar phase matching, celestial-event identification and the independent Earth-rotation reference requirement. This is an educational numerical experiment; it does not establish an ancient address, extraterrestrial signal or validated navigation system. Sky Tablet owns the research implementation; Authority Engine only references its evidence. Source merged in PR #49; four main-branch workflows passed. The new public website route has not been observed in production. Independent astronomical and archaeological validation remains required.
+
+
+## Technical interview and independent reproduction
+
+[Technical assessment, reproduction exercise and reviewer criteria](TECHNICAL_ASSESSMENT.md). Independent execution and interview results are not yet certified.
