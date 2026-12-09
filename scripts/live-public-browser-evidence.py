@@ -100,23 +100,8 @@ async def main():
                         item["sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                         item["passed"] = item["http_status"] == 200 and item["overflow_px"] <= 1 and not errors
                         if path == "/cinematic":
-                            await page.get_by_role("button", name="Watch the film", exact=False).click(timeout=10000)
-                            # Avoid Playwright string-predicate eval under production CSP.
-                            # Poll an actual element using direct evaluate; never bypass CSP.
-                            video = page.locator("video").first
-                            await video.wait_for(state="visible", timeout=10000)
-                            for _ in range(50):
-                                playing = await video.evaluate("(v) => v.currentTime > 2 && !v.paused && v.videoWidth > 0")
-                                if playing:
-                                    break
-                                await asyncio.sleep(0.5)
-                            else:
-                                raise RuntimeError("Playback did not advance within 25 seconds")
-                            filename = f"{name}-{width}-{slug}-playing.png"
-                            await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
-                            item["playback_screenshot"] = filename
-                            item["playback_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
-                            item["playback_observed"] = True
+                            if await page.locator("video").count():
+                                raise RuntimeError("Retired film still visible")
                         if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html"):
                             await page.get_by_role("button", name="Verify receipt").click()
                             await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
@@ -175,7 +160,7 @@ async def main():
         "revision_stable": revision_before == revision_after,
         "origin": ORIGIN,
         "observed_at_utc": observed_at,
-        "scope": "Unauthenticated public production, first viewport captures, full home/about, selected film playback. External origins and non-read requests blocked. No physical device, authenticated workflow, audio judgment, or exhaustive audit.",
+        "scope": "Unauthenticated public production, first viewport captures, full home/about, cinematic retirement. External origins and non-read requests blocked. No physical device, authenticated workflow, audio judgment, or exhaustive audit.",
         "passed": sum(r["passed"] for r in results),
         "total": len(results),
         "results": results,

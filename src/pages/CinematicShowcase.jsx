@@ -1,44 +1,11 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
-import narration from '../data/frontier-narration.json';
 import './cinematic-showcase.css';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
-const mobileFilm=root+'frontier-iphone-light.mp4';
-const fullFilm=root+'frontier-full.mp4';
-function Premiere(){
- const videoRef=useRef(null);
- const [error,setError]=useState(false),[playing,setPlaying]=useState(false);
- function watch(){const video=videoRef.current;if(!video)return;setError(false);video.muted=false;video.play().catch(()=>setError(true));}
- function close(){videoRef.current?.pause();}
- return <section className="cine-premiere" id="cine-title" aria-labelledby="cine-premiere-title" data-open={true}>
-  <div className="cine-premiere-under">
-   <p className="cine-kicker">Andrew Lam · Singapore & China</p>
-   <h1 id="cine-premiere-title">Beyond Boundaries.</h1>
-   <p>The Intelligence Frontier · 2 minutes 36 seconds</p>
-   <p>From practical operations to the wider world of research. Recorded public interfaces, disclosed conceptual imagery, synthetic documentary narration and an original composed score.</p>
-   <div className="cine-premiere-actions"><button type="button" className="cine-watch" onClick={playing?close:watch}>{playing?'Pause film':'Watch the film'} <small>2:36</small></button><a href={mobileFilm}>iPhone Light MP4</a><a href={fullFilm}>Higher quality MP4</a></div>
-   <p>One film, two playback qualities. The lightweight edition is the default.</p>
-  </div>
-  <div className="cine-premiere-stage" style={{paddingTop:0}}>
-   <video ref={videoRef} className="cine-premiere-video" controls playsInline preload="none" poster={root+'frontier-poster.png'} aria-label="Beyond Boundaries — The Intelligence Frontier" onPlaying={()=>{setPlaying(true);setError(false);}} onPause={()=>setPlaying(false)} onEnded={()=>setPlaying(false)} onError={()=>{setPlaying(false);setError(true);}}>
-    <source src={mobileFilm} type="video/mp4"/>
-    <source src={root+'frontier-compatible.webm'} type="video/webm"/>
-    <track kind="captions" src={root+'frontier-captions.vtt'} srcLang="en" label="English"/>
-    <a href={mobileFilm}>Open light MP4 directly</a>
-   </video>
-  </div>
-  <div className="cine-premiere-under">
-   {error&&<p role="status">Playback could not start. Open the <a href={mobileFilm}>light MP4 directly</a> or use the <a href="/cinematic-mobile.html">simple mobile player</a>.</p>}
-   <details><summary>Read the film transcript</summary>{narration.scenes.map(([start,,line])=><p key={start}>{line}</p>)}</details>
-   <p>Research illustrations and simulations do not establish an ancient code or independent performance validation.</p>
-   <a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link>
-  </div>
-  <div className="cine-premiere-strip"><span>Operations & experience</span><span>Applied AI & analytics</span><span>Cloud engineering</span><span>Research & curiosity</span></div>
- </section>;
-}
+function Premiere(){return <section className="cine-section cine-intro" id="cine-title" aria-labelledby="cine-premiere-title"><p className="cine-kicker">Andrew Lam · Singapore &amp; China</p><h1 id="cine-premiere-title">Beyond Boundaries.</h1><p>The Living Intelligence Frontier is in development. Explore the work and its evidence below.</p><a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link></section>;}
 function JourneyLink({href,label}){return href.startsWith('/')?<Link to={href}>{label}</Link>:<a href={href}>{label}</a>}
 export default function CinematicShowcase(){
  const [selected,setSelected]=useState(0),[motion,setMotion]=useState(false);

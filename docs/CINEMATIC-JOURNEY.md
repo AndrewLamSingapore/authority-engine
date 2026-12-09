@@ -1,3 +1,9 @@
+# Beyond Boundaries — The Living Intelligence Frontier
+
+The previous 156-second film is retired by owner instruction. Its historical sources remain in Git history; the active site retains the evidence-led nine-chapter journey. No replacement film is currently approved for publication. Future media must pass evidence, continuity, playback, accessibility and physical-device review before release.
+
+Historical record:
+
 # Beyond Boundaries — The Intelligence Frontier
 
 One 156-second documentary-style film. Lightweight iPhone MP4 by default; higher quality MP4 and a browser compatibility WebM encode of the same edit. The 35-shot editorial refinement reframes existing footage and preserves the master narration and score audio packets. No new generated visuals, new operational footage, voice cloning, or paid media calls.
