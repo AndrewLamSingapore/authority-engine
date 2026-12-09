@@ -7,6 +7,8 @@ on:
     paths:
       - 'scripts/living-film-sync.mjs'
       - 'tests/living-film-sync.test.mjs'
+      - 'scripts/living-film-storyboard.mjs'
+      - 'tests/living-film-storyboard.test.mjs'
       - '.github/workflows/living-film-sync.yml'
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify synchronization logic
-        run: node --test tests/living-film-sync.test.mjs
+        run: node --test tests/living-film-sync.test.mjs tests/living-film-storyboard.test.mjs
       - name: Restore last successful default-branch baseline
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -51,6 +53,15 @@ jobs:
           baseline="$RUNNER_TEMP/living-film-prior/snapshot.json"
           if [ ! -f "$baseline" ]; then baseline=--bootstrap; fi
           node scripts/living-film-sync.mjs "$baseline" "$RUNNER_TEMP/living-film-evidence"
+      - name: Compose evidence-aware storyboard candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="$RUNNER_TEMP/living-film-prior/snapshot.json"
+          if [ ! -f "$baseline" ]; then baseline=--bootstrap; fi
+          node scripts/living-film-storyboard.mjs "$RUNNER_TEMP/living-film-evidence/snapshot.json" "$baseline" "$RUNNER_TEMP/living-film-evidence/storyboard.json"
       - name: Retain review-only evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
