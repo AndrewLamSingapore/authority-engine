@@ -77,8 +77,8 @@ export async function renderModules(board,outDir,priorDir=null){
    }catch{
      const temporary=path+'.tmp.mp4';
      const filter=[
-       'drawtext=fontfile='+FONT+':text='+title+':fontsize=28:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-18',
-       'drawtext=fontfile='+FONT+':text='+subtitle+':fontsize=15:fontcolor=0xd3e1e8:x=(w-tw)/2:y=h/2+30',
+       'drawtext=fontfile='+FONT+':text=\''+title+'\':expansion=none:fontsize=28:fontcolor=white:x=(w-tw)/2:y=(h-th)/2-18',
+       'drawtext=fontfile='+FONT+':text=\''+subtitle+'\':expansion=none:fontsize=15:fontcolor=0xd3e1e8:x=(w-tw)/2:y=h/2+30',
        'format=yuv420p'
      ].join(',');
      try{
