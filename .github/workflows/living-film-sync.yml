@@ -1,0 +1,60 @@
+name: Living Film evidence synchronization
+on:
+  schedule:
+    - cron: '20 17 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/living-film-sync.mjs'
+      - 'tests/living-film-sync.test.mjs'
+      - '.github/workflows/living-film-sync.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: living-film-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify synchronization logic
+        run: node --test tests/living-film-sync.test.mjs
+      - name: Restore last successful default-branch baseline
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/workflows/living-film-sync.yml/runs?branch=main&status=success&per_page=100" --jq '.workflow_runs[] | select(.event == "schedule" or .event == "workflow_dispatch") | .id' | sed -n '1p')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name living-film-evidence --dir "$RUNNER_TEMP/living-film-prior"
+            test -s "$RUNNER_TEMP/living-film-prior/snapshot.json"
+          fi
+      - name: Observe public repository heads
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          baseline="$RUNNER_TEMP/living-film-prior/snapshot.json"
+          if [ ! -f "$baseline" ]; then baseline=--bootstrap; fi
+          node scripts/living-film-sync.mjs "$baseline" "$RUNNER_TEMP/living-film-evidence"
+      - name: Retain review-only evidence
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: living-film-evidence
+          path: ${{ runner.temp }}/living-film-evidence/*.json
+          if-no-files-found: error
+          retention-days: 30
