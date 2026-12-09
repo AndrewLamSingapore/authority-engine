@@ -54,7 +54,7 @@ export function buildStoryboard(current,previous=null,verified=[]){
       return {repository:x.repository,sha:x.sha,evidence_url:'https://github.com/'+OWNER+'/'+x.repository+'/commit/'+x.sha,source_status:v?.source==='observed'?'observed':'inventory-only',ci:v?.source==='observed'&&v.ci==='observed-success'?'observed-success':'unestablished'};
     });
     const changed=changes.filter(x=>scene.repositories.some(n=>sameRepository(n,x.repository)));
-    return {id:scene.id,purpose:scene.purpose,sources,dependency_hash:hash(sources),
+    return {id:scene.id,purpose:scene.purpose,sources,dependency_hash:hash({id:scene.id,purpose:scene.purpose,sources:sources.map(({repository,sha})=>({repository,sha}))}),
       render_status:!previous?'baseline-review':changed.length?'review-required':'unchanged',
       changes:changed.map(x=>({repository:x.repository,type:x.type})),
       narration:null,publication_authorized:false};
