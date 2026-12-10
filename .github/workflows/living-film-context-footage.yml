@@ -1,0 +1,40 @@
+name: Living Film — contextual footage acquisition
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/living-film-context-footage.yml'
+      - 'docs/LIVING-FILM-CONTEXTUAL-FOOTAGE.md'
+permissions:
+  contents: read
+concurrency:
+  group: living-film-context-footage-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  acquire:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && github.head_ref == 'film/documentary-editorial-lock-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download and verify public source candidates
+        run: |
+          mkdir -p context-review
+          curl --fail --location --max-time 120 --retry 1 --user-agent 'AuthorityEngineReview/1.0 (documentary contextual footage review; github.com/AndrewLamSingapore/authority-engine)' 'https://upload.wikimedia.org/wikipedia/commons/6/61/Container_reach_stacker%2C_Port_of_Rauma.webm' -o context-review/rauma.webm
+          echo '70488f730a68909d68a9b1bdbfc4adc9bd8fe0ec  context-review/rauma.webm' | sha1sum -c
+          curl --fail --location --max-time 120 --retry 1 --user-agent 'AuthorityEngineReview/1.0 (documentary contextual footage review; github.com/AndrewLamSingapore/authority-engine)' 'https://upload.wikimedia.org/wikipedia/commons/9/95/The_artificial_aquatic_ecosystem.webm' -o context-review/aquarium.webm
+          test "$(stat -c%s context-review/aquarium.webm)" = 37778344
+          sha256sum context-review/*.webm > context-review/SHA256SUMS
+          for f in context-review/*.webm; do
+            ffprobe -v error -show_format -show_streams -of json "$f" > "$f.json"
+            ffmpeg -v error -xerror -i "$f" -map 0:v:0 -an -f null -
+            ffmpeg -v error -i "$f" -vf 'fps=1/10,scale=320:-2,tile=4x5' -frames:v 1 "$f.jpg"
+          done
+          cp docs/LIVING-FILM-CONTEXTUAL-FOOTAGE.md context-review/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contextual-footage-candidates-review-only
+          path: context-review/
+          retention-days: 7
