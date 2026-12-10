@@ -12,19 +12,22 @@ SHOTS=[
  ('opening',ORIGIN+'/about',None,15),
  ('operations',ORIGIN+'/maxwell-excel',None,21),
  ('learning','https://lamportfolio.pythonanywhere.com/',None,17),
- ('living-water',ORIGIN+'/velyqua-receipt.html','Verify receipt',20),
+ ('living-water','https://velyqua.vercel.app/',None,20),
  ('accountable-intelligence',ORIGIN+'/trust-fabric.html','Verify receipt',21),
- ('discovery',ORIGIN+'/portal-receipt.html','Verify receipt',18),
- ('imagined-worlds',ORIGIN+'/living-worlds-receipt.html','Verify receipt',18),
- ('genesis',ORIGIN+'/genesis-receipt.html','Verify receipt',17),
+ ('discovery','https://the-portal-ten.vercel.app/',None,18),
+ ('imagined-worlds','https://living-worlds-andrew-lam-singapore.vercel.app/',None,18),
+ ('genesis','https://sky-tablet.vercel.app/',None,17),
  ('continuity',ORIGIN+'/verification-centre.html',None,21),
- ('closing',ORIGIN+'/cinematic',None,15)
+ ('closing',ORIGIN+'/evidence',None,15)
 ]
 async def main(out):
  out=Path(out).resolve();out.mkdir(parents=True,exist_ok=False); results=[]
  async with async_playwright() as p:
   browser=await p.chromium.launch()
+  selected=set(sys.argv[2:])
+  if selected and not selected.issubset({s[0] for s in SHOTS}):raise ValueError('Unknown scene ID')
   for id,url,button,seconds in SHOTS:
+   if selected and id not in selected:continue
    context=await browser.new_context(viewport={'width':1920,'height':1080},device_scale_factor=1,record_video_dir=str(out),record_video_size={'width':1920,'height':1080},service_workers='block',accept_downloads=False,reduced_motion='reduce')
    async def readonly(route):
     u=urlsplit(route.request.url)
@@ -46,10 +49,13 @@ async def main(out):
      await page.get_by_role('button',name=button,exact=True).click(timeout=12000)
      await page.get_by_role('heading',name='VALID',exact=True).wait_for(timeout=10000)
      rec['synthetic_receipt_verified']=True
-    for _ in range(4):
-     await page.mouse.wheel(0,420)
-     await page.wait_for_timeout(1200)
-    await page.wait_for_timeout(seconds*1000)
+    # Spread deliberate scroll motion throughout the shot rather than a long static hold.
+    for _ in range(8):
+     await page.mouse.wheel(0,240)
+     await page.wait_for_timeout(int(seconds*1000/8)+600)
+    rec['browser_version']=browser.version
+    rec['observed_actions']=['read-only public navigation','paced scroll']+(['verified synthetic receipt'] if button else [])
+    rec['editorial_acceptance']='pending; no real-world operational claim'
     rec['capture_succeeded']=True
    except Exception as e:
     rec['capture_succeeded']=False; rec['error']=str(e)[:500]
