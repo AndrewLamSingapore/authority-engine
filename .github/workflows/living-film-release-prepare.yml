@@ -1,0 +1,145 @@
+name: Documentary — qualified release preparation
+on:
+  push:
+    branches: [release/beyond-boundaries-20261210]
+    paths:
+      - '.github/workflows/living-film-release-prepare.yml'
+      - 'scripts/living-film-release-render.py'
+      - 'src/pages/DocumentaryPlayer.jsx'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: living-film-release-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && github.ref_name == 'release/beyond-boundaries-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: AndrewLamSingapore/authority-engine
+          run-id: 48448813928
+          name: concise-documentary-review-only
+          path: inputs/concise
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: AndrewLamSingapore/authority-engine
+          run-id: 48453135036
+          name: contextual-footage-candidates-review-only
+          path: inputs/context
+      - name: Reproduce the contextual documentary and verify both encodes
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-lato fonts-dejavu-core
+          python -m pip install pillow==11.3.0 playwright==1.57.0
+          python scripts/living-film-release-render.py
+          cp public/cinematic-assets/living-frontier-20261210/receipt.json src/data/living-film-release.json
+      - name: Build and run repository checks
+        run: |
+          npm ci
+          npm run check:server
+          npm run check:portfolio-contracts
+          npm run test:authority
+          npm run lint
+          npm run build
+      - name: Test exact reproduced release media in real browser engines
+        run: |
+          python -m playwright install --with-deps chromium webkit
+          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/release-preview.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/cinematic >/dev/null && break; sleep 1; done
+          python - <<'PY'
+          import asyncio,json
+          from pathlib import Path
+          from playwright.async_api import async_playwright
+          root='http://127.0.0.1:4173'
+          release=json.loads(Path('src/data/living-film-release.json').read_text())
+          results=[]
+          async def main():
+           async with async_playwright() as p:
+            for engine in ['chromium','webkit']:
+             browser=await getattr(p,engine).launch()
+             for width in [320,390,768,1440]:
+              page=await browser.new_page(viewport={'width':width,'height':900},reduced_motion='reduce')
+              await page.goto(root+'/cinematic')
+              v=page.locator('.living-film video')
+              await v.wait_for()
+              await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=20000)
+              assert await v.evaluate('(v)=>v.paused&&!v.autoplay')
+              assert abs(await v.evaluate('(v)=>v.duration')-release['duration_seconds'])<.2
+              assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+              await page.locator('.living-film summary').first.click()
+              for i,c in enumerate(release['timeline']):
+               await page.locator('.living-film-chapters button').nth(i).click()
+               await page.wait_for_function("(t)=>Math.abs(document.querySelector('.living-film video').currentTime-t)<.3&&!document.querySelector('.living-film video').seeking",arg=c['start'],timeout=15000)
+              await page.locator('.living-film-chapters button').nth(3).click()
+              t=release['timeline'][3]['start']
+              await page.locator('.living-film select').select_option('720p')
+              await page.wait_for_function("!document.querySelector('.living-film select').disabled && document.querySelector('.living-film video').readyState>=1")
+              assert abs(await v.evaluate('(v)=>v.currentTime')-t)<.5
+              await v.evaluate('(v)=>v.play()')
+              await page.wait_for_function("!document.querySelector('.living-film video').paused")
+              await v.evaluate('(v)=>v.pause()')
+              assert await v.evaluate('(v)=>v.paused')
+              assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
+              results.append({'engine':engine,'width':width,'chapters':10,'status':'passed'})
+              await page.close()
+             await browser.close()
+          asyncio.run(main())
+          Path('release-work/browser-receipt.json').write_text(json.dumps({'film_sha256':release['files']['film.mp4']['sha256'],'results':results,'scope':'exact reproduced release bytes on local Vite preview; physical devices and independent viewers not tested'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: documentary-qualified-release-assets
+          path: |
+            public/cinematic-assets/living-frontier-20261210/
+            src/data/living-film-release.json
+            release-work/contact.jpg
+            release-work/browser-receipt.json
+          if-no-files-found: warn
+          retention-days: 14
+  stage:
+    needs: prepare
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && github.ref_name == 'release/beyond-boundaries-20261210'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: documentary-qualified-release-assets
+          path: verified-release
+      - name: Commit only verified media to the isolated release branch
+        run: |
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          test -f verified-release/release-work/browser-receipt.json
+          mkdir -p public/cinematic-assets/living-frontier-20261210
+          cp verified-release/public/cinematic-assets/living-frontier-20261210/* public/cinematic-assets/living-frontier-20261210/
+          cp verified-release/src/data/living-film-release.json src/data/living-film-release.json
+          cp verified-release/release-work/browser-receipt.json public/cinematic-assets/living-frontier-20261210/browser-receipt.json
+          node scripts/verify-frontier-media.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cinematic-assets/living-frontier-20261210 src/data/living-film-release.json
+          git commit -m 'Stage verified contextual documentary and browser receipt'
+          git push origin HEAD:refs/heads/release/beyond-boundaries-20261210
+          git rev-parse HEAD
