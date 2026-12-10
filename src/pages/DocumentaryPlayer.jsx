@@ -27,9 +27,10 @@ export default function DocumentaryPlayer(){
  }
  function failed(){
   const p=pending.current;if(p&&p.previous!==quality){setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
-  pending.current=null;setBusy(false);setMessage('Playback unavailable. Use the direct video download below.');
+  pending.current=null;setBusy(false);setMessage('Playback unavailable here. Use Watch directly above or open the simple video page.');
  }
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
+  <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>On iPhone or if the player stays on its poster, use Watch directly to open the MP4 in your browser. English captions are available in the player below.</p></div>
   <video ref={v} key={file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={root+file} onLoadedMetadata={loaded} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
   </video>

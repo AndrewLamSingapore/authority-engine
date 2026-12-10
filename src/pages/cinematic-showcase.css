@@ -41,3 +41,7 @@
 .cine-premiere-under summary:focus-visible{outline:3px solid #82e7f0;outline-offset:3px}
 
 .living-film{max-width:960px;margin:28px 0 20px}.living-film video{width:100%;height:auto;display:block;background:#101820;border-radius:12px;aspect-ratio:16/9}.living-film-controls,.living-film-chapters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:14px 0}.living-film select,.living-film button{background:#17252b;color:#f2f5f4;border:1px solid #81969a;border-radius:8px;padding:10px;min-height:44px;max-width:100%}.living-film summary{cursor:pointer;padding:12px 0;min-height:44px;color:#e2bd81}.living-film details{border-top:1px solid #37434b}.living-film button:focus-visible,.living-film summary:focus-visible,.living-film select:focus-visible,.living-film a:focus-visible{outline:3px solid #92e4cd;outline-offset:4px}
+
+/* Direct browser-native playback remains visible before the embedded player. */
+.living-film-direct{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}.living-film-direct a{display:inline-flex;align-items:center;min-height:44px;color:#f0d29b;font-weight:700;text-decoration:underline;text-underline-offset:3px}.living-film-direct a.living-film-watch{border-radius:9px;padding:12px 18px;background:#e5c38c;color:#17140f;text-decoration:none}.living-film-direct p{flex-basis:100%;margin:0;font-size:.95rem;color:#e2e4e5}.living-film-direct a:focus-visible{outline:3px solid #92e4cd;outline-offset:4px}
+@media(max-width:480px){.living-film-direct a.living-film-watch{width:100%;justify-content:center}}
