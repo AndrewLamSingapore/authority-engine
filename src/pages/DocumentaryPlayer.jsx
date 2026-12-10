@@ -13,18 +13,6 @@ export default function DocumentaryPlayer(){
   const r=recovery.current;
   return ()=>{r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
  },[]);
- // Native media can stall or fail before React receives an error event.
- useEffect(()=>{
-  if(unavailable||busy)return;
-  const el=v.current;
-  if(!el)return;
-  if(el.error){failed();return;}
-  if(el.readyState>=1)return;
-  const timer=setTimeout(()=>{
-   if(v.current===el&&el.readyState<1&&!recovery.current.controller)failed();
-  },15000);
-  return ()=>clearTimeout(timer);
- },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  function releaseLocal(){
   const r=recovery.current;
   if(r.url){URL.revokeObjectURL(r.url);r.url=null;}
@@ -84,6 +72,20 @@ export default function DocumentaryPlayer(){
   const p=pending.current;if(p&&p.previous!==quality){releaseLocal();setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
   pending.current=null;setBusy(false);setUnavailable(true);setMessage('The embedded player could not load the film. Try the recovery option below.');
  }
+ // Observe early failures and metadata stalls even if the browser omits an error event.
+ useEffect(()=>{
+  if(unavailable)return;
+  const el=v.current;
+  if(!el)return;
+  const started=Date.now();
+  const timer=setInterval(()=>{
+   if(v.current!==el){clearInterval(timer);return;}
+   if(recovery.current.controller)return;
+   if(el.error||(el.readyState<1&&Date.now()-started>=15000)){clearInterval(timer);failed();}
+   else if(el.readyState>=1)clearInterval(timer);
+  },250);
+  return ()=>clearInterval(timer);
+ },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
   <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>Watch with English captions below, or open the MP4 directly. In an in-app browser, use its menu to open in Safari if playback is restricted.</p></div>
   {unavailable&&<div><img src={root+'poster.jpg'} alt="Beyond Boundaries film poster" width="1280" height="720" style={{width:'100%',height:'auto',display:'block',borderRadius:'12px'}}/><button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}>{busy?'Loading film…':'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB'}</button><p>Loads the complete verified video instead of streaming byte ranges. If this browser blocks video, open the direct MP4 in Safari.</p></div>}
