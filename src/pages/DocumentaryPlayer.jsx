@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import release from '../data/living-film-release.json';
 
 const root='/cinematic-assets/living-frontier-20261210/';
@@ -6,34 +6,93 @@ const titles=['Opening','Maxwell','Learning','VELYQUA','ORQEVIA','The Portal','L
 export default function DocumentaryPlayer(){
  const v=useRef(null), pending=useRef(null);
  const [quality,setQuality]=useState('480p'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
+ const [unavailable,setUnavailable]=useState(false),[localUrl,setLocalUrl]=useState('');
+ const recovery=useRef({controller:null,url:null});
  const file=quality==='720p'?'film.mp4':'film-480p.mp4';
+ useEffect(()=>{
+  const r=recovery.current;
+  return ()=>{r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
+ },[]);
+ function releaseLocal(){
+  const r=recovery.current;
+  if(r.url){URL.revokeObjectURL(r.url);r.url=null;}
+  setLocalUrl('');
+ }
+ async function recover(){
+  if(recovery.current.controller)return;
+  const r=recovery.current, controller=new AbortController();
+  r.controller=controller;
+  const timer=setTimeout(()=>controller.abort(),45000);
+  const el=v.current;
+  el?.pause();
+  pending.current={time:el?.currentTime||0,playing:false,previous:quality,caption:true};
+  setBusy(true);setMessage('Loading a verified local copy of the film…');
+  try{
+   const response=await fetch(root+file,{signal:controller.signal,cache:'no-store'});
+   if(response.status!==200||!response.headers.get('content-type')?.startsWith('video/mp4'))throw new Error('Invalid media response');
+   const bytes=await response.arrayBuffer();
+   if(bytes.byteLength!==release.files[file].bytes)throw new Error('Incomplete media');
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(hash!==release.files[file].sha256)throw new Error('Media verification failed');
+   if(controller.signal.aborted)throw new Error('Timed out');
+   releaseLocal();
+   r.url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+   setLocalUrl(r.url);setUnavailable(false);
+   setMessage('Film loaded. Press play to watch.');
+  }catch{
+   if(r.controller===controller&&!controller.signal.aborted) setMessage('Could not load the film. Try again or open the direct video in Safari.');
+   else if(r.controller===controller) setMessage('Film loading timed out. Try again or open the direct video in Safari.');
+   pending.current=null;setBusy(false);setUnavailable(true);
+  }finally{
+   clearTimeout(timer);
+   if(r.controller===controller)r.controller=null;
+  }
+ }
  function switchQuality(e){
   const q=e.target.value;if(q===quality||busy||!v.current)return;
   const el=v.current;
   pending.current={time:el.currentTime,playing:!el.paused,previous:quality,caption:Array.from(el.textTracks).find(t=>t.kind==='captions'&&t.mode==='showing')!==undefined};
-  el.pause();setBusy(true);setQuality(q);setMessage('Changing video quality…');
+  el.pause();releaseLocal();setUnavailable(false);setBusy(true);setQuality(q);setMessage('Changing video quality…');
  }
  function loaded(){
   const el=v.current;const p=pending.current;if(!p||!el)return;
   if(el.readyState>=1){el.currentTime=Math.min(p.time,el.duration||p.time);for(const t of el.textTracks)if(t.kind==='captions')t.mode=p.caption?'showing':'disabled';}
-  pending.current=null;setBusy(false);setMessage('');
+  pending.current=null;setBusy(false);setUnavailable(false);setMessage(localUrl?'Film loaded. Press play to watch.':'');
   if(p.playing)el.play().catch(()=>setMessage('Press play to resume.'));
  }
  function seek(t){
   const el=v.current;if(!el)return;
   if(pending.current){pending.current.time=t;return;}
+  if(unavailable){setMessage('Load the film using the recovery button before selecting a chapter.');return;}
   if(el.readyState>=1){el.currentTime=t;setMessage('');}
   else{pending.current={time:t,playing:false,previous:quality,caption:true};el.load();}
  }
  function failed(){
-  const p=pending.current;if(p&&p.previous!==quality){setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
-  pending.current=null;setBusy(false);setMessage('Playback unavailable here. Use Watch directly above or open the simple video page.');
+  if(recovery.current.controller)return;
+  const p=pending.current;if(p&&p.previous!==quality){releaseLocal();setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
+  pending.current=null;setBusy(false);setUnavailable(true);setMessage('The embedded player could not load the film. Try the recovery option below.');
  }
+ // Observe early failures and metadata stalls even if the browser omits an error event.
+ useEffect(()=>{
+  if(unavailable)return;
+  const el=v.current;
+  if(!el)return;
+  const timer=setInterval(()=>{
+   if(v.current!==el||el.readyState>=1){clearInterval(timer);return;}
+   if(el.error&&!recovery.current.controller){clearInterval(timer);failed();}
+  },250);
+  const deadline=setTimeout(()=>{
+   if(v.current===el&&el.readyState<1&&!recovery.current.controller)failed();
+  },15000);
+  return ()=>{clearInterval(timer);clearTimeout(deadline);};
+ },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
-  <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>On iPhone or if the player stays on its poster, use Watch directly to open the MP4 in your browser. English captions are available in the player below.</p></div>
-  <video ref={v} key={file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={root+file} onLoadedMetadata={loaded} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
+  <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>Watch with English captions below, or open the MP4 directly. In an in-app browser, use its menu to open in Safari if playback is restricted.</p></div>
+  {unavailable&&<div><img src={root+'poster.jpg'} alt="Beyond Boundaries film poster" width="1280" height="720" style={{width:'100%',height:'auto',display:'block',borderRadius:'12px'}}/><button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}>{busy?'Loading film…':'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB'}</button><p>Loads the complete verified video instead of streaming byte ranges. If this browser blocks video, open the direct MP4 in Safari.</p></div>}
+  <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} style={unavailable?{display:'none'}:undefined} onLoadedMetadata={loaded} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
   </video>
+  {!unavailable&&<button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}> {busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.8')+' MB'} </button>}
   <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · lower bandwidth</option><option value="720p">720p · standard</option></select></label><a href={root+'film-480p.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
   <p role="status" aria-live="polite">{message}</p>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>

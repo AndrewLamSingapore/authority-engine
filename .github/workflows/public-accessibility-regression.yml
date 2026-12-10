@@ -40,7 +40,36 @@ jobs:
               for engine in ['chromium','webkit']:
                 browser=await getattr(p,engine).launch()
                 await verify(browser,engine)
+                await verify_recovery(browser,engine)
                 await browser.close()
+          async def verify_recovery(browser,engine):
+              context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+              async def broken_media(route):
+                r=route.request
+                if r.url.startswith('blob:'+ORIGIN+'/') and r.method in ('GET','HEAD'):
+                    await route.continue_()
+                elif not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
+                  await route.abort()
+                elif r.resource_type not in ('fetch','xhr') and '/cinematic-assets/living-frontier-20261210/' in r.url and r.url.endswith('.mp4'):
+                  await route.fulfill(status=503,content_type='text/plain',body='Injected native media failure')
+                else:
+                  await route.continue_()
+              await context.route('**/*',broken_media)
+              page=await context.new_page()
+              await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+              await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
+              retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+              await expect(retry).to_be_visible(timeout=30000)
+              await expect(page.get_by_alt_text('Beyond Boundaries film poster')).to_be_visible()
+              await retry.click()
+              video=page.locator('.living-film video')
+              await expect(video).to_be_visible(timeout=60000)
+              await page.wait_for_function("()=>{const v=document.querySelector('.living-film video');return v.currentSrc.startsWith('blob:')&&v.readyState>=1}",timeout=60000)
+              await video.evaluate('(v)=>v.play()')
+              await page.wait_for_function("()=>document.querySelector('.living-film video').currentTime>0.5")
+              await video.evaluate('(v)=>v.pause()')
+              print('PASS',engine,'verified full-file playback recovery',flush=True)
+              await context.close()
           async def verify(browser,engine):
               for width in [390,1440]:
                 for theme in ['light','dark']:
