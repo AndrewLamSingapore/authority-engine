@@ -33,6 +33,16 @@ def http():
             entry['range']=206
         receipt['http'].append(entry);save()
 
+
+async def until(check, label, timeout=30):
+    # Poll function-valued locator evaluations from Python. Never evaluate string
+    # expressions inside the page or relax its Content Security Policy.
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
+        if await check():return
+        await asyncio.sleep(.1)
+    raise AssertionError('Timed out: '+label)
+
 async def browser_run(p):
     for engine in ['chromium','webkit']:
         browser=await getattr(p,engine).launch()
@@ -49,20 +59,22 @@ async def browser_run(p):
             await page.wait_for_url(ORIGIN+'/cinematic')
             v=page.locator('.living-film video')
             await expect(v).to_be_visible()
-            await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=30000)
+            await until(lambda:v.evaluate('(v)=>v.readyState>=1'),'initial media metadata')
             assert await v.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
             assert abs(await v.evaluate('(v)=>v.duration')-EXPECTED['duration_seconds'])<.2
-            assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            assert await page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
             await page.locator('.living-film summary').first.click()
             for i,s in enumerate(EXPECTED['timeline']):
                 await page.locator('.living-film-chapters button').nth(i).click()
-                await page.wait_for_function("(t)=>Math.abs(document.querySelector('.living-film video').currentTime-t)<.3&&!document.querySelector('.living-film video').seeking",arg=s['start'],timeout=20000)
+                await until(lambda:v.evaluate('(v,t)=>Math.abs(v.currentTime-t)<.3&&!v.seeking',s['start']),f"chapter {i+1}",20)
             await page.locator('.living-film-chapters button').nth(3).click()
             await page.locator('.living-film select').select_option('720p')
-            await page.wait_for_function("!document.querySelector('.living-film select').disabled && document.querySelector('.living-film video').readyState>=1",timeout=30000)
+            await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
+            await expect(page.locator('.living-film select')).to_have_value('720p')
+            await until(lambda:v.evaluate('(v)=>v.readyState>=1 && !v.seeking'),'720p metadata and seek')
             assert abs(await v.evaluate('(v)=>v.currentTime')-EXPECTED['timeline'][3]['start'])<.5
             await v.evaluate('(v)=>v.play()')
-            await page.wait_for_function("!document.querySelector('.living-film video').paused")
+            await until(lambda:v.evaluate('(v)=>!v.paused'),'playback started')
             await v.evaluate('(v)=>v.pause()')
             assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
             receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'status':'passed'});save()
@@ -97,6 +109,7 @@ async def main():
 
 try:
     save();http();asyncio.run(main())
+    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
