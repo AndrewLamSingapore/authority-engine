@@ -1,5 +1,5 @@
 """Anonymous public production audit, never authenticated, no writes or third-party requests."""
-import asyncio, hashlib, json, math, time, urllib.request
+import asyncio, hashlib, json, math, os, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from playwright.async_api import async_playwright, expect
@@ -79,31 +79,33 @@ async def browser_run(p):
             assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
             receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'status':'passed'});save()
             await context.close()
-        # Reproduce the mobile failure: native network media requests fail, but
-        # a complete same-origin fetch remains available. Verify real advancement,
-        # not merely metadata or a visible play button.
-        context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
-        async def broken_media(route):
-            r=route.request
-            if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
-                await route.abort()
-            elif r.resource_type=='media' and r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4'):
-                await route.abort()
-            else:
-                await route.continue_()
-        await context.route('**/*',broken_media)
-        page=await context.new_page()
-        await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
-        retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
-        await expect(retry).to_be_visible(timeout=30000)
-        await retry.click()
-        v=page.locator('.living-film video')
-        await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:')&&v.readyState>=1"),'verified local media',60)
-        await v.evaluate('(v)=>v.play()')
-        await until(lambda:v.evaluate('(v)=>v.currentTime>0.5&&!v.paused'),'recovered media advancement')
-        await v.evaluate('(v)=>v.pause()')
-        receipt.setdefault('recovery',[]).append({'engine':engine,'status':'passed','method':'verified full-file blob after native media failure'});save()
-        await context.close()
+        # PR runs observe the previous public release. Recovery is gated by the local PR test.
+        if os.environ.get('GITHUB_EVENT_NAME')!='pull_request':
+            # Reproduce the mobile failure: native network media requests fail, but
+            # a complete same-origin fetch remains available. Verify real advancement,
+            # not merely metadata or a visible play button.
+            context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+            async def broken_media(route):
+                r=route.request
+                if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
+                    await route.abort()
+                elif r.resource_type=='media' and r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4'):
+                    await route.abort()
+                else:
+                    await route.continue_()
+            await context.route('**/*',broken_media)
+            page=await context.new_page()
+            await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+            retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+            await expect(retry).to_be_visible(timeout=30000)
+            await retry.click()
+            v=page.locator('.living-film video')
+            await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:')&&v.readyState>=1"),'verified local media',60)
+            await v.evaluate('(v)=>v.play()')
+            await until(lambda:v.evaluate('(v)=>v.currentTime>0.5&&!v.paused'),'recovered media advancement')
+            await v.evaluate('(v)=>v.pause()')
+            receipt.setdefault('recovery',[]).append({'engine':engine,'status':'passed','method':'verified full-file blob after native media failure'});save()
+            await context.close()
         if engine=='chromium':
             for profile in ['normal','4Mbps-150ms']:
                 times=[]
@@ -134,7 +136,7 @@ async def main():
 
 try:
     save();http();asyncio.run(main())
-    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and len(receipt['recovery'])==2
+    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and (os.environ.get('GITHUB_EVENT_NAME')=='pull_request' or len(receipt['recovery'])==2)
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
