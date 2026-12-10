@@ -1,0 +1,130 @@
+name: Ecosystem security snapshot audit
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/ecosystem-security-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - repo: authority-engine
+            sha: 7a06a51cbd8acd37b3864bd577fa4ae7f689a70a
+          - repo: AndrewLamSingapore
+            sha: f1c89e161a0182ba191698c91bc9dda4ab2b2528
+          - repo: velyqua
+            sha: b884383f588805c578e8e7e1f3cee8b977da1644
+          - repo: the-portal
+            sha: ddfeb37b92b604df0d42c8bdb0d8b5a3ea8405b8
+          - repo: orqevia
+            sha: 26990d0d1ebd3b8f899fdd4987803935044639a7
+          - repo: living-worlds
+            sha: cedc750b9ff199bbd6a6675cdc4329b5b5d6be62
+          - repo: sky-tablet
+            sha: eded3e39783fc83516d88bacb1449a01eab3d042
+          - repo: velyqua-website
+            sha: d9eb7f0e42f690d43c84b9e74866f9704db40656
+          - repo: maxwell-operations-toolkit
+            sha: e096aef5232240dc96f6da90c7ae2557fc1c439e
+          - repo: lam-flask-portfolio
+            sha: 590c1fb0ff8f8e6db7743691196faeef64b545aa
+    env:
+      SCAN_REPO: ${{ matrix.repo }}
+      SCAN_SHA: ${{ matrix.sha }}
+      SEMGREP_SEND_METRICS: "off"
+    steps:
+      - name: Retrieve exact public source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/audit-source"
+          cd "$RUNNER_TEMP/audit-source"
+          git init -q
+          git remote add origin "https://github.com/AndrewLamSingapore/$SCAN_REPO.git"
+          git fetch --depth=1 --no-tags origin "$SCAN_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SCAN_SHA"
+      - name: Install pinned scanner entrypoints
+        run: |
+          python -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/pip" install --disable-pip-version-check --index-url https://pypi.org/simple 'semgrep==1.189.0' 'detect-secrets==1.5.0' 'pip-audit==2.10.1' 'bandit==1.8.6'
+          echo "$RUNNER_TEMP/audit-venv/bin" >> "$GITHUB_PATH"
+      - name: Scan and emit sanitized counts only
+        shell: bash
+        run: |
+          python - <<'PY'
+          import collections, json, os, pathlib, re, shutil, subprocess, sys, tempfile
+          from importlib.metadata import version
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"audit-source"
+          summary={"repository":os.environ["SCAN_REPO"],"revision":os.environ["SCAN_SHA"],"scope":"tracked snapshot; not history or live infrastructure","scanners":{},"coverage_gaps":[]}
+          checks=summary["scanners"]
+          def execute(args,cwd=root,timeout=300):
+              try:
+                  p=subprocess.run(args,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=timeout,check=False)
+                  try: data=json.loads(p.stdout)
+                  except ValueError: data=None
+                  return p.returncode,data
+              except (OSError,subprocess.TimeoutExpired): return -1,None
+          def record(name,rc,data,counts,errors=False):
+              checks[name]={"exit_code":rc,"status":"incomplete" if data is None or errors or rc not in (0,1) else ("findings" if any(counts.values()) else "completed"),"counts":counts}
+          tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).decode("utf-8","replace").split("\0")
+          tracked=[pathlib.Path(p) for p in tracked if p and (root/p).is_file() and not (root/p).is_symlink()]
+          summary["tracked_files"]=len(tracked)
+          summary["tool_versions"]={p:version(p) for p in ("semgrep","detect-secrets","pip-audit","bandit")}
+          rc,d=execute(["detect-secrets","scan","--no-verify"])
+          counts=collections.Counter(x.get("type","unknown") for values in (d or {}).get("results",{}).values() for x in values)
+          record("secret_candidates",rc,d,dict(counts),not isinstance((d or {}).get("results"),dict))
+          rc,d=execute(["semgrep","scan","--config","p/owasp-top-ten","--metrics","off","--disable-version-check","--json","--quiet","."],timeout=420)
+          counts=collections.Counter(x.get("extra",{}).get("severity","unknown") for x in (d or {}).get("results",[]))
+          record("semgrep_owasp",rc,d,dict(counts),bool((d or {}).get("errors")) or not isinstance((d or {}).get("results"),list))
+          if any(p.suffix==".py" for p in tracked):
+              rc,d=execute(["bandit","-r",".","-f","json","-q","-x",".git"])
+              counts=collections.Counter(x.get("issue_severity","unknown") for x in (d or {}).get("results",[]))
+              record("bandit",rc,d,dict(counts),bool((d or {}).get("errors")) or not isinstance((d or {}).get("results"),list))
+          else: checks["bandit"]={"status":"not_applicable","counts":{}}
+          for i,p in enumerate(p for p in tracked if p.name in ("package-lock.json","npm-shrinkwrap.json")):
+              with tempfile.TemporaryDirectory() as td:
+                  tmp=pathlib.Path(td); shutil.copyfile(root/p,tmp/p.name)
+                  manifest=root/p.parent/"package.json"
+                  if not manifest.is_file() or manifest.is_symlink():
+                      summary["coverage_gaps"].append("npm lockfile without manifest"); continue
+                  shutil.copyfile(manifest,tmp/"package.json")
+                  rc,d=execute(["npm","audit","--json","--package-lock-only","--ignore-scripts","--registry=https://registry.npmjs.org"],cwd=tmp)
+                  counts={k:v for k,v in (d or {}).get("metadata",{}).get("vulnerabilities",{}).items() if k!="total"}
+                  record("npm_audit_"+str(i),rc,d,counts,not isinstance((d or {}).get("metadata",{}).get("vulnerabilities"),dict))
+          locked={p.parent for p in tracked if p.name in ("package-lock.json","npm-shrinkwrap.json")}
+          if any(p.name=="package.json" and p.parent not in locked for p in tracked):
+              summary["coverage_gaps"].append("package manifests without npm lockfile; alternate lockfiles not audited")
+          for i,p in enumerate(p for p in tracked if re.fullmatch(r"requirements[^/]*\.txt",p.name)):
+              lines=(root/p).read_text(errors="replace").splitlines()
+              pins=[line.strip() for line in lines if re.fullmatch(r"[A-Za-z0-9_.-]+(?:\[[A-Za-z0-9_,.-]+\])?==[A-Za-z0-9_.+!-]+",line.strip())]
+              active=[line for line in lines if line.strip() and not line.lstrip().startswith("#")]
+              if len(pins)!=len(active): summary["coverage_gaps"].append("requirements file contains unsupported or unpinned entries")
+              if not pins: continue
+              with tempfile.TemporaryDirectory() as td:
+                  req=pathlib.Path(td)/"requirements.txt"; req.write_text("\n".join(pins)+"\n")
+                  rc,d=execute(["pip-audit","--no-deps","--disable-pip","--format","json","-r",str(req)],cwd=td)
+                  deps=(d or {}).get("dependencies",[])
+                  counts={"advisories":sum(len(x.get("vulns",[])) for x in deps),"skipped_packages":sum("skip_reason" in x for x in deps)}
+                  record("pip_audit_"+str(i),rc,d,counts,not isinstance((d or {}).get("dependencies"),list) or bool(counts["skipped_packages"]))
+          if any(p.name in ("pyproject.toml","Pipfile","poetry.lock","uv.lock","Pipfile.lock","yarn.lock","pnpm-lock.yaml","bun.lock","bun.lockb") for p in tracked):
+              summary["coverage_gaps"].append("alternate dependency manifest or lockfile requires separate review")
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"security-summary.json"
+          out.write_text(json.dumps(summary,indent=2))
+          print(json.dumps(summary,indent=2))
+          if summary["coverage_gaps"] or any(x["status"] in ("findings","incomplete") for x in checks.values()): sys.exit(1)
+          PY
+      - name: Preserve sanitized report
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: security-summary-${{ matrix.repo }}
+          path: ${{ runner.temp }}/security-summary.json
+          retention-days: 14
+          if-no-files-found: warn
