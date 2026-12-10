@@ -1,0 +1,10 @@
+# Documentary contextual footage candidates — review only
+
+The actual concise film browser run 48451823321 passed eight configurations (80 chapter seeks), including controls, captions, transcript and range serving. Receipt 16356242528 pins SHA256 08b269e6b8cf563a133c44fc65c12a8e04e22bd6265be023174c1df5ca20e593. Loopback/browser emulation only. The evidence/portrait editions and physical devices remain untested.
+
+## Proposed contextual footage (not founder or project footage)
+
+- Container reach stacker, Port of Rauma (Finland, 2015). Work With Sounds; video Leena Ahonen; sound Teemu Ahola. CC BY 3.0, reviewed by Wikimedia reviewer on 17 July 2016. Source https://commons.wikimedia.org/wiki/File:Container_reach_stacker,_Port_of_Rauma.webm ; license https://creativecommons.org/licenses/by/3.0/ ; SHA-1 published in Commons metadata 70488f730a68909d68a9b1bdbfc4adc9bd8fe0ec. Proposed edit: mute, trim, scale. Label contextual footage, Finland, not Maxwell operations. Credit creator and source in accompanying credits and visible shot credit. No endorsement.
+- The artificial aquatic ecosystem (Raipur, India, 2026), Chandroshni, own work, CC0 as recorded on Commons. Source https://commons.wikimedia.org/wiki/File:The_artificial_aquatic_ecosystem.webm ; license https://creativecommons.org/publicdomain/zero/1.0/ . Proposed edit: mute, trim, scale. Label third-party aquarium footage, not VELYQUA tank or sensor evidence. Record downloaded bytes/hash and check source metadata again before release.
+
+No founder footage found in connected library search; Higgsfield currently zero credits, no available free generations and no projects. Local media retrieval failed due DNS and unavailable download route. This is not a license certification or footage acceptance. A separate review-only acquisition workflow must verify exact media before any editing. Owner consent, contextual disclosure, no confidential data, actual visual suitability and human review remain mandatory. No public deployment or marketing.
