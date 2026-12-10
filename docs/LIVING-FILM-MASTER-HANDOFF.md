@@ -1,0 +1,16 @@
+# Documentary master handoff — review only
+
+PR #256. Do not deploy or promote. No new paid generation authorized or submitted. The connected Higgsfield workspace has zero credits. The current rendering environment cannot resolve the public Authority Engine host, so no live interface footage was acquired here.
+
+1. On a network-enabled production workstation, obtain a single rights-cleared continuous English narration of the editorial candidate. Do not substitute eSpeak or a robotic placeholder. Confirm branded pronunciation and record actual scene boundary timing.
+2. Capture real public interactions listed in LIVING-FILM-DOCUMENTARY-EDITORIAL.md. Keep original recordings and record URL, date, exact deployed revision if observable, synthetic-input labels, provenance and rights. Use only public, non-destructive interactions. For opening and closing, use consenting founder footage or explicitly labelled original illustrative motion. Assemble each scene to the measured timing, with editorial transitions baked in as appropriate.
+3. Install Python 3.11+, NumPy, SoundFile and FFmpeg/ffprobe. Generate the original procedural audition: python scripts/living-film-score.py media/score.wav 183 (replace 183 with actual measured film duration). Review by listening; replace or revise if needed. No third-party samples were used.
+4. Copy docs/living-film-master-manifest.example.json to media/manifest.json. Replace all placeholders with actual evidence and rights information. Update scene times to measured narration and 24fps frame boundaries. Supply a hand-aligned WebVTT with HH:MM:SS.mmm cues.
+5. Run python scripts/living-film-master.py media/manifest.json review-output. The destination must not already exist. The assembler trims and normalizes clips, uses deliberate hard cuts between supplied scene edits, mixes continuous narration with music ducking, creates 1080p and 720p H.264/AAC faststart MP4s, copies captions, decodes both outputs and records SHA-256 receipts. It does not automatically create artistic crossfades, capture real footage, synthesize speech or align captions. Review loudness measurements and actual listening; loudnorm settings are targets, not independently measured results.
+6. Verify both encodes and captions on physical iOS and Android, review the full edit and actual rights, obtain owner media approval, then implement homepage integration in a separate qualified release. Verify live exact-revision playback, byte range/seek and independent public-viewer acceptance before promotion. Do not relax the retired-film gate before approval.
+
+## Observed local technical test
+
+Ten one-second synthetic 24fps test-pattern clips and two ten-second sine-wave audio tracks assembled into a 10-second 1080p master and 720p mobile encode. Both fully decoded and matched frame count and duration; one synthetic caption cue passed basic timing validation. This is not actual narration, genuine footage, audio quality acceptance or a documentary render. Test output was local, not committed. Score audition separately rendered to 48kHz stereo MP3, 183.024 seconds, full decode passed. Subjective quality remains unreviewed.
+
+No production files, retired media, or site behavior changed. All outputs remain review-only.
