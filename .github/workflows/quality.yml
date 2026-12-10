@@ -46,9 +46,7 @@ jobs:
       - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
         with:
           node-version: 22
-      - name: Wait for the Git-connected deployment
-        if: github.event_name == 'push'
-        run: sleep 45
+      # Observe the currently deployed site; merging source no longer triggers deployment.
       - run: node scripts/production-smoke.mjs
         env:
           AUTHORITY_PRODUCTION_URL: ${{ vars.AUTHORITY_PRODUCTION_URL || 'https://authority-engine-app.vercel.app' }}

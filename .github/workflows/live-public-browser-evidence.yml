@@ -6,6 +6,11 @@ on:
       - '.github/workflows/live-public-browser-evidence.yml'
       - 'scripts/live-public-browser-evidence.py'
   workflow_dispatch:
+    inputs:
+      expected_revision:
+        description: 'Exact reviewed production revision (40 lowercase hex characters)'
+        required: true
+        type: string
   schedule:
     - cron: '17 02 * * *'
   push:
@@ -29,7 +34,9 @@ jobs:
           python -m playwright install --with-deps chromium webkit
       - name: Observe live public website
         env:
-          EXPECTED_PRODUCTION_REVISION: ${{ github.event_name == 'push' && github.sha || '' }}
+          EXPECTED_PRODUCTION_REVISION: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_revision || '' }}
+          RELEASE_ACCEPTANCE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          CHECKOUT_REVISION: ${{ github.sha }}
         run: python scripts/live-public-browser-evidence.py
       - name: Preserve screenshots and report
         if: always()
