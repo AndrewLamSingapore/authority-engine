@@ -32,7 +32,7 @@ export default function DocumentaryPlayer(){
    if(controller.signal.aborted)return;
    pending.current=position;
    setLocalSource(URL.createObjectURL(blob));
-   setMessage('Video loaded. Press play to start.');
+   setBusy(false);setMessage('Video loaded. Press play to start.');
   }catch{
    if(!controller.signal.aborted||timedOut){setBusy(false);setRecovery(true);setMessage('The complete video could not load. Try the direct MP4 in Safari or download it.');}
   }finally{
@@ -59,12 +59,13 @@ export default function DocumentaryPlayer(){
   else{pending.current={time:t,playing:false,previous:quality,caption:true};el.load();}
  }
  function failed(){
+  if(downloadController.current)return;
   const p=pending.current;if(p&&p.previous!==quality){setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
   pending.current=null;setBusy(false);setRecovery(true);setMessage('Playback did not start. Retry or load the complete video without streaming.');
  }
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
   <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>On iPhone or if the player stays on its poster, use Watch directly to open the MP4 in your browser. English captions are available in the player below.</p></div>
-  <video ref={v} key={file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localSource||root+file} onLoadedMetadata={loaded} onPlaying={()=>{setRecovery(false);setMessage('');}} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
+  <video ref={v} key={file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localSource||root+file} onLoadedMetadata={loaded} onPlaying={()=>{setRecovery(false);setMessage('');}} onStalled={()=>{if(!busy)setRecovery(true);}} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
   </video>
   <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · lower bandwidth</option><option value="720p">720p · standard</option></select></label><a href={root+'film-480p.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
