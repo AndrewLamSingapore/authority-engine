@@ -1,10 +1,11 @@
 """Anonymous public production audit, never authenticated, no writes or third-party requests."""
-import asyncio, hashlib, json, math, time, urllib.request
+import asyncio, hashlib, json, math, os, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from playwright.async_api import async_playwright, expect
 
-ORIGIN='https://authority-engine-app.vercel.app'
+LOCAL_RECOVERY='--local-recovery' in sys.argv
+ORIGIN='http://127.0.0.1:4173' if LOCAL_RECOVERY else 'https://authority-engine-app.vercel.app'
 ASSETS='/cinematic-assets/living-frontier-20261210/'
 EXPECTED=json.loads(Path('public'+ASSETS+'receipt.json').read_text())
 OUT=Path('anonymous-documentary-receipt.json')
@@ -134,12 +135,23 @@ async def recovery_run(p):
 
 async def main():
     async with async_playwright() as p:
-        await browser_run(p)
-        await recovery_run(p)
+        if LOCAL_RECOVERY:
+            await recovery_run(p)
+        else:
+            await browser_run(p)
+            if os.environ.get('GITHUB_EVENT_NAME')!='pull_request':
+                await recovery_run(p)
+            else:
+                receipt['recovery']={'status':'not-run','reason':'PR checks target the existing production release; recovery is tested against the PR build separately.'}
 
 try:
-    save();http();asyncio.run(main())
-    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
+    save()
+    if not LOCAL_RECOVERY: http()
+    asyncio.run(main())
+    if not LOCAL_RECOVERY:
+        assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
+    else:
+        assert receipt['recovery']['status']=='passed'
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
