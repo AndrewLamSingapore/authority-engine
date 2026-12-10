@@ -23,6 +23,9 @@ test('retired film is absent while the journey remains accessible',()=>{
  for(const name of ['frontier-full.mp4','frontier-iphone-light.mp4','frontier-compatible.webm','frontier-captions.vtt','frontier-media-receipt.json']) assert.equal(existsSync(new URL(name,root)),false,name);
  const page=readFileSync(new URL('../src/pages/CinematicShowcase.jsx',import.meta.url),'utf8');
  assert.doesNotMatch(page,/<video|frontier-.*\\.(mp4|webm)/);
- assert.match(page,/Living Intelligence Frontier is in development/);
+ assert.match(page,/Living Intelligence Frontier · 87-second evidence-led documentary preview/);
+ assert.match(page,/<DocumentaryPlayer/);
+ const player=readFileSync(new URL('../src/pages/DocumentaryPlayer.jsx',import.meta.url),'utf8');assert.match(player,/<video/);assert.match(player,/controls playsInline/);assert.doesNotMatch(player,/autoPlay/);
+ for(const name of ['film.mp4','film-480p.mp4','captions.vtt','poster.jpg','receipt.json'])assert.ok(existsSync(new URL('living-frontier-20261210/'+name,root)),name);
  assert.match(readFileSync(new URL('../src/pages/cinematic-showcase.css',import.meta.url),'utf8'),/prefers-reduced-motion:reduce/);
 });
