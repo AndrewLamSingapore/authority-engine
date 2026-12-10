@@ -1,4 +1,4 @@
-name: Living Film — public rushes and narration review
+name: Living Film — targeted public rushes review
 on:
   pull_request:
     branches: [main]
@@ -12,7 +12,7 @@ permissions:
   contents: read
 concurrency:
   group: living-film-review-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   rushes:
     if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
@@ -26,37 +26,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          pip install playwright==1.51.0
+          pip install playwright==1.57.0
           python -m playwright install --with-deps chromium
-      - run: python scripts/living-film-capture.py review-rushes
+      - run: python scripts/living-film-capture.py review-rushes living-water accountable-intelligence discovery imagined-worlds genesis closing
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: public-documentary-rushes-review-only
+          name: targeted-documentary-rushes-review-only
           path: review-rushes/
-          if-no-files-found: warn
-          retention-days: 7
-  narration:
-    if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y espeak-ng libsndfile1
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install kokoro==0.9.4 soundfile numpy
-      - run: python scripts/living-film-narration-audition.py review-narration
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: neural-narration-audition-review-only
-          path: review-narration/
           if-no-files-found: warn
           retention-days: 7
