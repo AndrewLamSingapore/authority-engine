@@ -1,0 +1,38 @@
+name: Studio security qualification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'studio/package-lock.json'
+      - 'studio/package.json'
+      - '.github/workflows/studio-security-qualification.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Verify dependency graph and install without lifecycle scripts
+        working-directory: studio
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
+      - name: Audit critical threshold (residual findings remain visible)
+        working-directory: studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          set +e
+          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-audit.json"
+          status=$?
+          set -e
+          test "$status" -le 1
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-audit.json"); const v=a.metadata?.vulnerabilities; if(!v || !Number.isInteger(v.critical)) process.exit(2); console.log(JSON.stringify(v)); if(v.critical!==0 || a.vulnerabilities?.["cross-spawn"]) process.exit(1);'
+      - name: Build Studio without deploy or CMS mutation
+        working-directory: studio
+        env:
+          SANITY_TELEMETRY_DISABLED: "1"
+          CI: "true"
+        run: npm run build
