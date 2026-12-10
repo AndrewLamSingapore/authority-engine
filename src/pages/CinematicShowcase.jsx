@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom';
 import { chapters, invitations } from '../data/cinematic-journey.js';
 import { growthTracks } from '../data/growth-programme.js';
 import './cinematic-showcase.css';
+import DocumentaryPlayer from './DocumentaryPlayer.jsx';
 const root='/cinematic-assets/';
 const worlds=[{art:'ashen.webp',name:'The Ashen Gate',alt:'Four characters in a dark fantasy city'},{art:'neon.webp',name:'Neon After Midnight',alt:'Characters at a rain-soaked railway platform'},{art:'expedition.webp',name:'The Last Expedition',alt:'Expedition members in an underwater observatory'}];
-function Premiere(){return <section className="cine-section cine-intro" id="cine-title" aria-labelledby="cine-premiere-title"><p className="cine-kicker">Andrew Lam · Singapore &amp; China</p><h1 id="cine-premiere-title">Beyond Boundaries.</h1><p>The Living Intelligence Frontier is in development. Explore the work and its evidence below.</p><a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link></section>;}
+function Premiere(){return <section className="cine-section cine-intro" id="cine-title" aria-labelledby="cine-premiere-title"><p className="cine-kicker">Andrew Lam · Singapore &amp; China</p><h1 id="cine-premiere-title">Beyond Boundaries.</h1><p>The Living Intelligence Frontier · 87-second evidence-led documentary preview.</p><DocumentaryPlayer /><a href="#cine-projects">Explore the work ↓</a>{' · '}<Link to="/evidence">Inspect the evidence</Link></section>;}
 function JourneyLink({href,label}){return href.startsWith('/')?<Link to={href}>{label}</Link>:<a href={href}>{label}</a>}
 export default function CinematicShowcase(){
  const [selected,setSelected]=useState(0),[motion,setMotion]=useState(false);
