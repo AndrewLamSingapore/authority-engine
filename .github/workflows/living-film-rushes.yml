@@ -1,13 +1,18 @@
-name: Living Film — public rushes review
+name: Living Film — public rushes and narration review
 on:
   pull_request:
     branches: [main]
     paths:
       - 'scripts/living-film-capture.py'
+      - 'scripts/living-film-narration-audition.py'
       - '.github/workflows/living-film-rushes.yml'
+      - 'docs/LIVING-FILM-DOCUMENTARY-EDITORIAL.md'
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: living-film-review-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   rushes:
     if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
@@ -27,5 +32,27 @@ jobs:
         with:
           name: public-documentary-rushes-review-only
           path: review-rushes/
+          if-no-files-found: warn
+          retention-days: 7
+  narration:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng libsndfile1
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile numpy
+      - run: python scripts/living-film-narration-audition.py review-narration
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-narration-audition-review-only
+          path: review-narration/
           if-no-files-found: warn
           retention-days: 7
