@@ -89,13 +89,14 @@ async def browser_run(p):
                 r=route.request
                 if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
                     await route.abort()
-                elif r.resource_type=='media' and r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4'):
-                    await route.abort()
+                elif r.resource_type not in ('fetch','xhr') and r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4'):
+                    await route.fulfill(status=503,content_type='text/plain',body='Injected native media failure')
                 else:
                     await route.continue_()
             await context.route('**/*',broken_media)
             page=await context.new_page()
             await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+            await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
             retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
             await expect(retry).to_be_visible(timeout=30000)
             await retry.click()

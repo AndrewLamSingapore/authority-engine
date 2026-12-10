@@ -13,6 +13,18 @@ export default function DocumentaryPlayer(){
   const r=recovery.current;
   return ()=>{r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
  },[]);
+ // Native media can stall or fail before React receives an error event.
+ useEffect(()=>{
+  if(unavailable||busy)return;
+  const el=v.current;
+  if(!el)return;
+  if(el.error){failed();return;}
+  if(el.readyState>=1)return;
+  const timer=setTimeout(()=>{
+   if(v.current===el&&el.readyState<1&&!recovery.current.controller)failed();
+  },15000);
+  return ()=>clearTimeout(timer);
+ },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  function releaseLocal(){
   const r=recovery.current;
   if(r.url){URL.revokeObjectURL(r.url);r.url=null;}
@@ -24,6 +36,7 @@ export default function DocumentaryPlayer(){
   r.controller=controller;
   const timer=setTimeout(()=>controller.abort(),45000);
   const el=v.current;
+  el?.pause();
   pending.current={time:el?.currentTime||0,playing:false,previous:quality,caption:true};
   setBusy(true);setMessage('Loading a verified local copy of the film…');
   try{
@@ -77,6 +90,7 @@ export default function DocumentaryPlayer(){
   <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} style={unavailable?{display:'none'}:undefined} onLoadedMetadata={loaded} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
   </video>
+  {!unavailable&&<button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}> {busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.8')+' MB'} </button>}
   <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · lower bandwidth</option><option value="720p">720p · standard</option></select></label><a href={root+'film-480p.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
   <p role="status" aria-live="polite">{message}</p>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
