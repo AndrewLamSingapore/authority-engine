@@ -1,0 +1,36 @@
+name: Living Film — frontier project actions
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/living-film-frontier-actions.py'
+      - '.github/workflows/living-film-frontier-actions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: living-film-frontier-actions-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  frontier:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - run: python scripts/living-film-frontier-actions.py review-frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontier-project-action-evidence-review-only
+          path: review-frontier/
+          if-no-files-found: warn
+          retention-days: 7
