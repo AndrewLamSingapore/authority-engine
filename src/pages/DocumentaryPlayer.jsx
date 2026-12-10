@@ -77,14 +77,14 @@ export default function DocumentaryPlayer(){
   if(unavailable)return;
   const el=v.current;
   if(!el)return;
-  const started=Date.now();
   const timer=setInterval(()=>{
-   if(v.current!==el){clearInterval(timer);return;}
-   if(recovery.current.controller)return;
-   if(el.error||(el.readyState<1&&Date.now()-started>=15000)){clearInterval(timer);failed();}
-   else if(el.readyState>=1)clearInterval(timer);
+   if(v.current!==el||el.readyState>=1){clearInterval(timer);return;}
+   if(el.error&&!recovery.current.controller){clearInterval(timer);failed();}
   },250);
-  return ()=>clearInterval(timer);
+  const deadline=setTimeout(()=>{
+   if(v.current===el&&el.readyState<1&&!recovery.current.controller)failed();
+  },15000);
+  return ()=>{clearInterval(timer);clearTimeout(deadline);};
  },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
   <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>Watch with English captions below, or open the MP4 directly. In an in-app browser, use its menu to open in Safari if playback is restricted.</p></div>
