@@ -19,16 +19,31 @@ export function compileTable(bits = 18) {
   for (let state = 0; state < 2 ** bits; state++) bytes[state >>> 2] |= branchVerdict(state) << ((state & 3) * 2);
   return bytes;
 }
+function readVerdict(bytes, state) {
+  const verdict = (bytes[state >>> 2] >>> ((state & 3) * 2)) & 3;
+  if (verdict === 3) throw new RangeError('Undefined verdict in policy table');
+  return verdict;
+}
+// Validate an imported table against the complete branch specification once
+// before use. Callers must not mutate the table after validation.
+export function validateTable(bytes, bits = 18) {
+  if (bits !== 7 && bits !== 18) throw new RangeError('Unsupported table domain');
+  if (!(bytes instanceof Uint8Array) || bytes.length !== 2 ** bits / 4) throw new TypeError('Invalid table layout');
+  for (let state = 0; state < 2 ** bits; state++) {
+    if (readVerdict(bytes, state) !== branchVerdict(state)) throw new RangeError('Policy table differs from branch specification');
+  }
+  return true;
+}
 export function packedVerdict(bytes, state) {
   assertState(state);
   if (!(bytes instanceof Uint8Array) || bytes.length !== STATE_COUNT / 4) throw new TypeError('Expected the complete 64 KiB table');
-  return (bytes[state >>> 2] >>> ((state & 3) * 2)) & 3;
+  return readVerdict(bytes, state);
 }
 export function compactVerdict(bytes, state) {
   assertState(state);
   if (!(bytes instanceof Uint8Array) || bytes.length !== 32) throw new TypeError('Expected the explicit 32-byte table');
   if (state >>> 7) return VERDICT.REJECTED;
-  return (bytes[state >>> 2] >>> ((state & 3) * 2)) & 3;
+  return readVerdict(bytes, state);
 }
 
 // Browser interface only. The kernel above must remain identical to its source.
