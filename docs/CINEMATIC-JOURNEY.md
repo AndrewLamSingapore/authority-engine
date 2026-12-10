@@ -1,6 +1,6 @@
 # Beyond Boundaries — The Living Intelligence Frontier
 
-The previous 156-second film is retired by owner instruction. Its historical sources remain in Git history; the active site retains the evidence-led nine-chapter journey. No replacement film is currently approved for publication. Future media must pass evidence, continuity, playback, accessibility and physical-device review before release.
+The previous 156-second film is retired by owner instruction. Its historical sources remain in Git history; the active site retains the evidence-led nine-chapter journey. Owner has explicitly requested publication of the new documentary. A separately versioned evidence-led public preview is prepared, subject to exact release-build and deployment verification; no independent 10/10 rating, native Full HD, physical-device or listening acceptance is claimed. Preserve the retired film paths. Full flagship acceptance remains separately gated.
 
 Historical record:
 
