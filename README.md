@@ -54,7 +54,7 @@ Five bounded synthetic cross-product receipts are independently tested (70/70 ac
 
 ## Cinematic experiences
 
-**Beyond Boundaries — The Living Intelligence Frontier** is in development. The previous film has been retired from the active build; the nine-chapter portfolio remains available.
+**Beyond Boundaries — The Living Intelligence Frontier** is a published 87-second evidence-led documentary preview. [Watch the film](https://authority-engine-app.vercel.app/cinematic) · [Lightweight native player](https://authority-engine-app.vercel.app/watch-beyond-boundaries.html) · [Release provenance](public/cinematic-assets/living-frontier-20261210/receipt.json). The previous film remains retired. Flagship editorial, physical-device, and independent audience acceptance are separate and remain outstanding.
 
 [Explore the cinematic collection](https://authority-engine-app.vercel.app/cinematic) · [Shared design standard](docs/CINEMATIC-STANDARD.md). A nine-chapter journey connects operational experience, completed AI and analytics study, practical evidence, ongoing cloud learning, VELYQUA, ORQEVIA, THE PORTAL, Living Worlds and Sky Tablet Project Genesis. See the [growth and opportunity framework](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md). Product-specific evidence and enquiry paths remain distinct. See [journey evaluation](docs/CINEMATIC-JOURNEY.md).
 
