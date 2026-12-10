@@ -46,3 +46,7 @@ No baseline, traffic, conversion or revenue figures established. Missing data re
 - PMI-006: structured market research, customer discovery and weekly learning review; no unsolicited automation.
 
 Run `node --test tests/marketing-brief.test.mjs` and existing lint/test/build gates. This phase creates no production endpoints, databases, private records or external accounts. Review source and CI independently; verify actual deployment only when a production change is intended.
+
+## PMI-004 aggregate measurement reference
+
+`src/lib/marketing-measurement.js` accepts only aggregate non-negative safe integer counts within explicit Singapore-date windows and a versioned definition. Unknown counts and undefined ratios are null, never silently zero. Search CTR uses clicks/impressions; session conversion uses unique eligible sessions with a qualified conversion divided by eligible sessions. Qualified enquiries are a separate reviewed count, not interchangeable with converted sessions. Upstream consent, deduplication, attribution, bot exclusion, data minimisation, retention, and evidence validation are required and are not implemented here. Comparisons require adjacent equal-duration windows and identical product, channel and definition. The reference neither accesses providers nor proves evidence, enables analytics, stores data, or authorizes publication. Tests use fictional fixtures. Real metrics remain unknown until an approved provider and protected ingestion path exist.
