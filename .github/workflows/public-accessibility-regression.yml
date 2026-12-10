@@ -29,6 +29,8 @@ jobs:
       - name: Validate public routes, new documentary playback and retired media locally
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
+          for attempt in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/cinematic >/dev/null && break; sleep 1; done
+          python scripts/anonymous-documentary-acceptance.py --local-recovery
           python - <<'PY'
           import asyncio, json
           from pathlib import Path

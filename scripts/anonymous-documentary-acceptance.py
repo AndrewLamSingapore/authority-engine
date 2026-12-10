@@ -1,10 +1,11 @@
 """Anonymous public production audit, never authenticated, no writes or third-party requests."""
-import asyncio, hashlib, json, math, time, urllib.request
+import asyncio, hashlib, json, math, os, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from playwright.async_api import async_playwright, expect
 
-ORIGIN='https://authority-engine-app.vercel.app'
+LOCAL_RECOVERY='--local-recovery' in sys.argv
+ORIGIN='http://127.0.0.1:4173' if LOCAL_RECOVERY else 'https://authority-engine-app.vercel.app'
 ASSETS='/cinematic-assets/living-frontier-20261210/'
 EXPECTED=json.loads(Path('public'+ASSETS+'receipt.json').read_text())
 OUT=Path('anonymous-documentary-receipt.json')
@@ -104,12 +105,53 @@ async def browser_run(p):
                 receipt['timings'].append({'profile':profile,'milliseconds':times,'p75_ms':p75,'target_ms':limit,'passed':p75<=limit,'measurement':'play request to first presented frame after navigation; metadata preload allowed'});save()
         await browser.close()
 
+
+async def recovery_run(p):
+    browser=await p.chromium.launch()
+    try:
+        context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+        async def simulate(route):
+            r=route.request
+            if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
+                await route.abort()
+            elif r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4') and (r.resource_type=='media' or 'range' in r.headers):
+                await route.abort()
+            else:
+                await route.continue_()
+        await context.route('**/*',simulate)
+        page=await context.new_page()
+        await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+        v=page.locator('.living-film video')
+        await expect(page.get_by_role('button',name='Retry playback')).to_be_visible(timeout=30000)
+        await page.get_by_role('button',name='Load complete video',exact=False).click()
+        await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:') && v.readyState>=1"),'complete-file recovery',45)
+        await v.evaluate('(v)=>v.play()')
+        await until(lambda:v.evaluate('(v)=>!v.paused && v.currentTime>0.2'),'recovered video playback')
+        await v.evaluate('(v)=>v.pause()')
+        receipt['recovery']={'status':'passed','scope':'Chromium emulation; failed native media request, complete-file fetch, actual playback progress'}
+        save()
+    finally:
+        await browser.close()
+
 async def main():
-    async with async_playwright() as p:await browser_run(p)
+    async with async_playwright() as p:
+        if LOCAL_RECOVERY:
+            await recovery_run(p)
+        else:
+            await browser_run(p)
+            if os.environ.get('GITHUB_EVENT_NAME')!='pull_request':
+                await recovery_run(p)
+            else:
+                receipt['recovery']={'status':'not-run','reason':'PR checks target the existing production release; recovery is tested against the PR build separately.'}
 
 try:
-    save();http();asyncio.run(main())
-    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
+    save()
+    if not LOCAL_RECOVERY: http()
+    asyncio.run(main())
+    if not LOCAL_RECOVERY:
+        assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
+    else:
+        assert receipt['recovery']['status']=='passed'
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
