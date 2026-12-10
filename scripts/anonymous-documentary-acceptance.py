@@ -104,8 +104,38 @@ async def browser_run(p):
                 receipt['timings'].append({'profile':profile,'milliseconds':times,'p75_ms':p75,'target_ms':limit,'passed':p75<=limit,'measurement':'play request to first presented frame after navigation; metadata preload allowed'});save()
         await browser.close()
 
+
+async def recovery_run(p):
+    browser=await p.chromium.launch()
+    try:
+        context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+        async def simulate(route):
+            r=route.request
+            if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
+                await route.abort()
+            elif r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4') and (r.resource_type=='media' or 'range' in r.headers):
+                await route.abort()
+            else:
+                await route.continue_()
+        await context.route('**/*',simulate)
+        page=await context.new_page()
+        await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+        v=page.locator('.living-film video')
+        await expect(page.get_by_role('button',name='Retry playback')).to_be_visible(timeout=30000)
+        await page.get_by_role('button',name='Load complete video',exact=False).click()
+        await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:') && v.readyState>=1"),'complete-file recovery',45)
+        await v.evaluate('(v)=>v.play()')
+        await until(lambda:v.evaluate('(v)=>!v.paused && v.currentTime>0.2'),'recovered video playback')
+        await v.evaluate('(v)=>v.pause()')
+        receipt['recovery']={'status':'passed','scope':'Chromium emulation; failed native media request, complete-file fetch, actual playback progress'}
+        save()
+    finally:
+        await browser.close()
+
 async def main():
-    async with async_playwright() as p:await browser_run(p)
+    async with async_playwright() as p:
+        await browser_run(p)
+        await recovery_run(p)
 
 try:
     save();http();asyncio.run(main())
