@@ -36,13 +36,18 @@ async def main():
     observed_at = datetime.now(timezone.utc).isoformat()
     async with async_playwright() as p:
         expected = os.environ.get("EXPECTED_PRODUCTION_REVISION", "")
-        for attempt in range(60):
-            revision_before = await read_revision(p)
-            if not expected or revision_before == expected:
-                break
-            if attempt == 59:
-                raise RuntimeError("Expected production revision did not become available")
-            await asyncio.sleep(10)
+        acceptance = os.environ.get("RELEASE_ACCEPTANCE_REQUESTED", "false") == "true"
+        if acceptance and not expected:
+            raise RuntimeError("Exact expected production revision required for release acceptance")
+        if expected and (
+            len(expected) != 40
+            or any(c not in "0123456789abcdef" for c in expected)
+            or expected != os.environ.get("CHECKOUT_REVISION")
+        ):
+            raise RuntimeError("Expected production revision must match reviewed checkout")
+        revision_before = await read_revision(p)
+        if expected and revision_before != expected:
+            raise RuntimeError("Expected production revision is not live; release acceptance held")
         routes = list(ROUTES)
         request = await p.request.new_context()
         try:
@@ -156,6 +161,10 @@ async def main():
             await browser.close()
         revision_after = await read_revision(p)
     report = {
+        "evidence_mode": "exact_revision_acceptance" if expected else "live_observation_only",
+        "expected_revision": expected or None,
+        "checkout_revision": os.environ.get("CHECKOUT_REVISION"),
+        "publication_authorized": False,
         "revision_before": revision_before,
         "revision_after": revision_after,
         "revision_stable": revision_before == revision_after,
