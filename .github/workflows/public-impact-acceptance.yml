@@ -25,7 +25,7 @@ jobs:
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium webkit
           npm install --prefix /tmp/qa-axe --ignore-scripts --no-audit --no-fund axe-core@4.10.3
-      - name: Validate public routes and film retirement locally
+      - name: Validate public routes, new documentary playback and retired media locally
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
           python - <<'PY'
@@ -93,7 +93,8 @@ jobs:
                       assert await page.evaluate('() => document.activeElement !== document.body')
                     if path=='/':
                       await expect(page.locator('main a[href="/zh-CN.html"]')).to_be_visible()
-                      await expect(page.get_by_role('link',name='Explore the journey',exact=True)).to_be_visible()
+                      await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_have_attribute('href','/cinematic')
+                      await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
@@ -159,7 +160,21 @@ jobs:
                       await expect(page.locator('#verdict')).to_have_text('INVALID',timeout=10000)
                       await expect(page.locator('#digest')).to_have_text('FAIL')
                     if path=='/cinematic':
-                      assert await page.locator('video').count()==0
+                      # New film is intentional; retired filenames remain forbidden.
+                      video=page.locator('.living-film video')
+                      await expect(page.locator('video')).to_have_count(1)
+                      await expect(video).to_be_visible()
+                      await expect(video).to_have_attribute('src','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(video.locator('track[kind="captions"][srclang="en"]')).to_have_count(1)
+                      await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=20000)
+                      assert await video.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
+                      assert abs(await video.evaluate('(v)=>v.duration')-86.9583333333)<.2
+                      await video.evaluate('(v)=>v.play()')
+                      await page.wait_for_function("document.querySelector('.living-film video').currentTime>0.1")
+                      await video.evaluate('(v)=>v.pause()')
+                      for retired in ['frontier-full.mp4','frontier-iphone-light.mp4','frontier-compatible.webm','authority-film-v2.mp4','authority-film-v2.webm']:
+                        response=await page.request.get(ORIGIN+'/cinematic-assets/'+retired,headers={'Range':'bytes=0-31'})
+                        assert not response.headers.get('content-type','').startswith('video/'), retired
                       await expect(page.get_by_role('heading',name='Beyond Boundaries.')).to_be_visible()
                     print('PASS',engine,path,width,theme,flush=True)
                   await context.close()
