@@ -52,7 +52,7 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                  for path in ['/','/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
@@ -62,7 +62,7 @@ jobs:
                     # Inspect the uninstrumented page before injecting the test-only axe script.
                     if path in ['/gateway.html','/gateway-zh.html']:
                       assert await page.locator('script,iframe,form').count()==0, (path,width,theme,'unexpected active content')
-                    if path in ['/', '/cinematic','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                    if path in ['/', '/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -160,7 +160,18 @@ jobs:
                       await page.get_by_role('button',name='Verify receipt').click()
                       await expect(page.locator('#verdict')).to_have_text('INVALID',timeout=10000)
                       await expect(page.locator('#digest')).to_have_text('FAIL')
+                    if path=='/watch-beyond-boundaries.html':
+                      assert await page.locator('script').count() == 1, 'Only injected axe script allowed'
+                      await expect(page.get_by_role('link',name='Watch directly · 480p · 3.8 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(page.locator('video')).to_be_visible()
+                      await page.wait_for_function("()=>document.querySelector('video').readyState>=1",timeout=20000)
+                      assert await page.locator('video').evaluate('(v)=>v.paused && v.controls && v.playsInline')
+                      await page.locator('video').evaluate('(v)=>v.play()')
+                      await page.wait_for_function("()=>document.querySelector('video').currentTime>0.1")
+                      await page.locator('video').evaluate('(v)=>v.pause()')
                     if path=='/cinematic':
+                      await expect(page.get_by_role('link',name='▶ Watch directly · 3.8 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(page.get_by_role('link',name='Simple video page')).to_have_attribute('href','/watch-beyond-boundaries.html')
                       # New film is intentional; retired filenames remain forbidden.
                       video=page.locator('.living-film video')
                       await expect(page.locator('video')).to_have_count(1)
