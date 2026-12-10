@@ -1,5 +1,5 @@
 """Anonymous public production audit, never authenticated, no writes or third-party requests."""
-import asyncio, hashlib, json, math, time, urllib.request
+import asyncio, hashlib, json, math, os, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from playwright.async_api import async_playwright, expect
@@ -8,6 +8,8 @@ ORIGIN='https://authority-engine-app.vercel.app'
 ASSETS='/cinematic-assets/living-frontier-20261210/'
 EXPECTED=json.loads(Path('public'+ASSETS+'receipt.json').read_text())
 OUT=Path('anonymous-documentary-receipt.json')
+# PR runs verify the still-live baseline; dispatch on deployed main requires new subtitles.
+REQUIRE_TRANSLATION=os.environ.get('GITHUB_EVENT_NAME')!='pull_request'
 receipt={'started':datetime.now(timezone.utc).isoformat(),'origin':ORIGIN,'scope':'Unauthenticated GitHub-hosted Linux browser emulation; not physical devices, geographic availability in China, independent audience ratings or human listening.','expected_film_sha256':EXPECTED['files']['film.mp4']['sha256'],'http':[],'browsers':[],'timings':[],'status':'running'}
 
 def save():OUT.write_text(json.dumps(receipt,indent=2)+'\n')
@@ -23,10 +25,13 @@ def http():
     assert 'frame-ancestors' in h.get('Content-Security-Policy','')
     live=json.loads(fetch(ASSETS+'receipt.json')[2]);assert live==EXPECTED
     # Supplemental translation is deliberately outside the frozen master receipt.
-    status,h,zh=fetch(ASSETS+'captions.zh-CN.vtt')
-    expected_zh=Path('public'+ASSETS+'captions.zh-CN.vtt').read_bytes()
-    assert status==200 and zh==expected_zh and h.get('Content-Type','').startswith('text/vtt')
-    receipt['supplemental_subtitles']={'language':'zh-CN','bytes':len(zh),'sha256':hashlib.sha256(zh).hexdigest()};save()
+    if REQUIRE_TRANSLATION:
+        status,h,zh=fetch(ASSETS+'captions.zh-CN.vtt')
+        expected_zh=Path('public'+ASSETS+'captions.zh-CN.vtt').read_bytes()
+        assert status==200 and zh==expected_zh and h.get('Content-Type','').startswith('text/vtt')
+        receipt['supplemental_subtitles']={'language':'zh-CN','bytes':len(zh),'sha256':hashlib.sha256(zh).hexdigest()};save()
+    else:
+        receipt['supplemental_subtitles']={'status':'not tested against pre-deployment production baseline'};save()
     for name,meta in EXPECTED['files'].items():
         status,h,body=fetch(ASSETS+name)
         assert status==200 and len(body)==meta['bytes'] and hashlib.sha256(body).hexdigest()==meta['sha256'],name
@@ -73,8 +78,9 @@ async def browser_run(p):
                 await page.locator('.living-film-chapters button').nth(i).click()
                 await until(lambda:v.evaluate('(v,t)=>Math.abs(v.currentTime-t)<.3&&!v.seeking',s['start']),f"chapter {i+1}",20)
             await page.locator('.living-film-chapters button').nth(3).click()
-            await v.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
-            await until(lambda:v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)"),'Chinese subtitle cues')
+            if REQUIRE_TRANSLATION:
+                await v.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
+                await until(lambda:v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)"),'Chinese subtitle cues')
             await page.locator('.living-film select').select_option('720p')
             await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
             await expect(page.locator('.living-film select')).to_have_value('720p')
@@ -83,7 +89,8 @@ async def browser_run(p):
             await v.evaluate('(v)=>v.play()')
             await until(lambda:v.evaluate('(v)=>!v.paused'),'playback started')
             await until(lambda:v.evaluate('(v,t)=>v.currentTime>t+.25',EXPECTED['timeline'][3]['start']),'playback time advanced')
-            assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.language==='zh-CN'&&t.mode==='showing')")
+            if REQUIRE_TRANSLATION:
+                assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.language==='zh-CN'&&t.mode==='showing')")
             await v.evaluate('(v)=>v.pause()')
             assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
             full_playback=False
@@ -93,7 +100,7 @@ async def browser_run(p):
                 await v.evaluate('(v)=>v.play()')
                 await until(lambda:v.evaluate('(v)=>v.ended&&v.currentTime>=v.duration-.2'),'full normal-speed playback',120)
                 full_playback=True
-            receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'chinese_subtitles':'passed','full_normal_speed_playback':full_playback,'status':'passed'});save()
+            receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'chinese_subtitles':'passed' if REQUIRE_TRANSLATION else 'pre-deployment baseline','full_normal_speed_playback':full_playback,'status':'passed'});save()
             await context.close()
         if engine=='chromium':
             for profile in ['normal','4Mbps-150ms']:
