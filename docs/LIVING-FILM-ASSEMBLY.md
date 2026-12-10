@@ -1,0 +1,3 @@
+# LF-007 — Continuous visual review cut
+
+This stage joins the ten existing abstract review scenes into a single 55.5-second H.264 file, executing nine half-second crossfades. It verifies module SHA-256 receipts, ordered timeline, frame count, duration, codec and full decoding. Unmapped sources fail closed. Output remains a review-only workflow artifact, not a public website asset. It is silent and has no integrated captions or approved footage, narration or music. The final narration-driven timeline, rights, listening, physical-device acceptance and production release remain separate. No old Frontier media is restored. Inspect the workflow artifact named living-film-evidence, continuous-review.mp4 and continuous-review.json.
