@@ -1,0 +1,118 @@
+"""Anonymous public production audit, never authenticated, no writes or third-party requests."""
+import asyncio, hashlib, json, math, time, urllib.request
+from pathlib import Path
+from datetime import datetime, timezone
+from playwright.async_api import async_playwright, expect
+
+ORIGIN='https://authority-engine-app.vercel.app'
+ASSETS='/cinematic-assets/living-frontier-20261210/'
+EXPECTED=json.loads(Path('public'+ASSETS+'receipt.json').read_text())
+OUT=Path('anonymous-documentary-receipt.json')
+receipt={'started':datetime.now(timezone.utc).isoformat(),'origin':ORIGIN,'scope':'Unauthenticated GitHub-hosted Linux browser emulation; not physical devices, geographic availability in China, independent audience ratings or human listening.','expected_film_sha256':EXPECTED['files']['film.mp4']['sha256'],'http':[],'browsers':[],'timings':[],'status':'running'}
+
+def save():OUT.write_text(json.dumps(receipt,indent=2)+'\n')
+def fetch(path,headers=None):
+    req=urllib.request.Request(ORIGIN+path,headers={'User-Agent':'AuthorityEngineAnonymousQA/1.0','Accept-Encoding':'identity',**(headers or {})})
+    with urllib.request.urlopen(req,timeout=30) as res:
+        assert res.geturl().startswith(ORIGIN+'/'),(path,res.geturl())
+        return res.status,res.headers,res.read()
+
+def http():
+    status,h,body=fetch('/cinematic')
+    assert status==200 and b'Watch the 87-second evidence-led documentary preview' in body
+    assert 'frame-ancestors' in h.get('Content-Security-Policy','')
+    live=json.loads(fetch(ASSETS+'receipt.json')[2]);assert live==EXPECTED
+    for name,meta in EXPECTED['files'].items():
+        status,h,body=fetch(ASSETS+name)
+        assert status==200 and len(body)==meta['bytes'] and hashlib.sha256(body).hexdigest()==meta['sha256'],name
+        entry={'file':name,'status':status,'bytes':len(body),'sha256':meta['sha256'],'content_type':h.get('Content-Type')}
+        if name.endswith('.mp4'):
+            assert h.get('Content-Type','').startswith('video/mp4')
+            code,rh,part=fetch(ASSETS+name,{'Range':'bytes=0-1023'})
+            assert code==206 and rh.get('Content-Range')==f"bytes 0-1023/{len(body)}" and part==body[:1024],(name,code,rh)
+            entry['range']=206
+        receipt['http'].append(entry);save()
+
+
+async def until(check, label, timeout=30):
+    # Poll function-valued locator evaluations from Python. Never evaluate string
+    # expressions inside the page or relax its Content Security Policy.
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
+        if await check():return
+        await asyncio.sleep(.1)
+    raise AssertionError('Timed out: '+label)
+
+async def browser_run(p):
+    for engine in ['chromium','webkit']:
+        browser=await getattr(p,engine).launch()
+        for width in [320,390,768,1440]:
+            context=await browser.new_context(viewport={'width':width,'height':900},reduced_motion='reduce',service_workers='block')
+            async def safe(route):
+                r=route.request
+                if r.url.startswith(ORIGIN+'/') and r.method in ('GET','HEAD','OPTIONS') and '/api/' not in r.url:await route.continue_()
+                else:await route.abort()
+            await context.route('**/*',safe)
+            page=await context.new_page()
+            await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
+            await page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True).click()
+            await page.wait_for_url(ORIGIN+'/cinematic')
+            v=page.locator('.living-film video')
+            await expect(v).to_be_visible()
+            await until(lambda:v.evaluate('(v)=>v.readyState>=1'),'initial media metadata')
+            assert await v.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
+            assert abs(await v.evaluate('(v)=>v.duration')-EXPECTED['duration_seconds'])<.2
+            assert await page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
+            await page.locator('.living-film summary').first.click()
+            for i,s in enumerate(EXPECTED['timeline']):
+                await page.locator('.living-film-chapters button').nth(i).click()
+                await until(lambda:v.evaluate('(v,t)=>Math.abs(v.currentTime-t)<.3&&!v.seeking',s['start']),f"chapter {i+1}",20)
+            await page.locator('.living-film-chapters button').nth(3).click()
+            await page.locator('.living-film select').select_option('720p')
+            await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
+            await expect(page.locator('.living-film select')).to_have_value('720p')
+            await until(lambda:v.evaluate('(v)=>v.readyState>=1 && !v.seeking'),'720p metadata and seek')
+            assert abs(await v.evaluate('(v)=>v.currentTime')-EXPECTED['timeline'][3]['start'])<.5
+            await v.evaluate('(v)=>v.play()')
+            await until(lambda:v.evaluate('(v)=>!v.paused'),'playback started')
+            await v.evaluate('(v)=>v.pause()')
+            assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
+            receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'status':'passed'});save()
+            await context.close()
+        if engine=='chromium':
+            for profile in ['normal','4Mbps-150ms']:
+                times=[]
+                for _ in range(5):
+                    context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+                    async def allow(route):
+                        if route.request.url.startswith(ORIGIN+'/') and route.request.method in ('GET','HEAD','OPTIONS') and '/api/' not in route.request.url:await route.continue_()
+                        else:await route.abort()
+                    await context.route('**/*',allow)
+                    page=await context.new_page()
+                    cdp=await context.new_cdp_session(page)
+                    await cdp.send('Network.enable')
+                    await cdp.send('Network.setCacheDisabled',{'cacheDisabled':True})
+                    if profile!='normal':
+                        await cdp.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':500000,'uploadThroughput':125000})
+                    await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+                    v=page.locator('.living-film video');await expect(v).to_be_visible()
+                    # Measure play request to first presented frame; cold browser context, metadata preload allowed.
+                    ms=await v.evaluate("""async v=>{if(!v.requestVideoFrameCallback)throw new Error('Frame callback unsupported');let t=performance.now();let frame=new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(new Error('First frame timeout')),20000);v.requestVideoFrameCallback(()=>{clearTimeout(timer);resolve(performance.now()-t)})});await v.play();let ms=await frame;v.pause();return ms}""")
+                    times.append(round(ms));await context.close()
+                p75=sorted(times)[math.ceil(.75*len(times))-1]
+                limit=2500 if profile=='normal' else 5000
+                receipt['timings'].append({'profile':profile,'milliseconds':times,'p75_ms':p75,'target_ms':limit,'passed':p75<=limit,'measurement':'play request to first presented frame after navigation; metadata preload allowed'});save()
+        await browser.close()
+
+async def main():
+    async with async_playwright() as p:await browser_run(p)
+
+try:
+    save();http();asyncio.run(main())
+    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2
+    receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
+    assert receipt['status']=='passed',receipt['timings']
+except Exception as e:
+    receipt['status']='failed';receipt['error']=str(e);raise
+finally:
+    receipt['finished']=datetime.now(timezone.utc).isoformat();save()
