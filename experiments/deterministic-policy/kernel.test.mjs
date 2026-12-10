@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { assessPortfolioEvent } from '../../api/_authority-policy.js';
 import { validatePortfolioEvent } from '../../api/generated/portfolio-contracts.js';
-import { STATE_COUNT, branchVerdict, compileTable, compactVerdict, packedVerdict } from './kernel.mjs';
+import { STATE_COUNT, branchVerdict, compileTable, compactVerdict, packedVerdict, validateTable } from './kernel.mjs';
 const table = compileTable();
 const compact = compileTable(7);
 test('complete 18-bit packed and compact domains match the branch specification', () => {
@@ -34,4 +34,18 @@ test('malformed states and table layouts are rejected', () => {
   assert.throws(() => compileTable(8), RangeError);
   assert.throws(() => packedVerdict(new Uint8Array(1), 0), TypeError);
   assert.throws(() => compactVerdict(new Uint8Array(1), 0), TypeError);
+});
+
+test('imported lookup tables reject undefined and incorrect verdicts', () => {
+  assert.equal(validateTable(table), true);
+  assert.equal(validateTable(compact, 7), true);
+  const damaged = compact.slice();
+  damaged[0] = 3;
+  assert.throws(() => compactVerdict(damaged, 0), RangeError);
+  assert.throws(() => validateTable(damaged, 7), RangeError);
+  damaged[0] = 2;
+  assert.throws(() => validateTable(damaged, 7), RangeError);
+  const damagedPacked = table.slice();
+  damagedPacked[0] = 3;
+  assert.throws(() => packedVerdict(damagedPacked, 0), RangeError);
 });
