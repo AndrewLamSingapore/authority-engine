@@ -87,7 +87,9 @@ async def browser_run(p):
             context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
             async def broken_media(route):
                 r=route.request
-                if not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
+                if r.url.startswith('blob:'+ORIGIN+'/') and r.method in ('GET','HEAD'):
+                    await route.continue_()
+                elif not r.url.startswith(ORIGIN+'/') or r.method not in ('GET','HEAD','OPTIONS') or '/api/' in r.url:
                     await route.abort()
                 elif r.resource_type not in ('fetch','xhr') and r.url.startswith(ORIGIN+ASSETS) and r.url.endswith('.mp4'):
                     await route.fulfill(status=503,content_type='text/plain',body='Injected native media failure')
