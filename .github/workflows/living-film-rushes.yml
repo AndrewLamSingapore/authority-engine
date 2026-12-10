@@ -1,12 +1,10 @@
-name: Living Film — targeted public rushes review
+name: Living Film — evidence-led action capture
 on:
   pull_request:
     branches: [main]
     paths:
-      - 'scripts/living-film-capture.py'
-      - 'scripts/living-film-narration-audition.py'
+      - 'scripts/living-film-evidence-capture.py'
       - '.github/workflows/living-film-rushes.yml'
-      - 'docs/LIVING-FILM-DOCUMENTARY-EDITORIAL.md'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,10 +12,10 @@ concurrency:
   group: living-film-review-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  rushes:
+  evidence:
     if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,14 +23,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: |
-          pip install playwright==1.57.0
+      - name: Prepare isolated public Flask source reproduction
+        run: |
+          git init /tmp/film-flask
+          git -C /tmp/film-flask fetch --depth=1 https://github.com/AndrewLamSingapore/lam-flask-portfolio.git ae649adf3f376703a3dea90a5e3c7d241569e944
+          git -C /tmp/film-flask checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/film-flask rev-parse HEAD)" = ae649adf3f376703a3dea90a5e3c7d241569e944
+          python -m pip install -r /tmp/film-flask/requirements.txt playwright==1.57.0
           python -m playwright install --with-deps chromium
-      - run: python scripts/living-film-capture.py review-rushes living-water accountable-intelligence discovery imagined-worlds genesis closing
+      - name: Record actual read-only interactions
+        run: |
+          export APP_DATABASE_PATH=/tmp/film-flask-disposable.sqlite
+          (
+            cd /tmp/film-flask
+            python -m flask --app flask_app init-db
+            exec python -m flask --app flask_app run --host 127.0.0.1 --port 5071
+          ) >/tmp/film-flask.log 2>&1 &
+          flask_pid=$!
+          trap 'kill "$flask_pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 25); do
+            if curl --fail --silent http://127.0.0.1:5071/database-lab >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:5071/database-lab >/dev/null
+          python scripts/living-film-evidence-capture.py review-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: targeted-documentary-rushes-review-only
-          path: review-rushes/
+          name: documentary-action-evidence-review-only
+          path: review-evidence/
           if-no-files-found: warn
           retention-days: 7
