@@ -12,14 +12,16 @@ permissions:
   contents: read
 concurrency:
   group: living-film-review-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   rushes:
     if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -36,10 +38,12 @@ jobs:
           retention-days: 7
   narration:
     if: github.repository == 'AndrewLamSingapore/authority-engine' && (github.head_ref == 'film/documentary-editorial-lock-20261210' || github.ref_name == 'film/documentary-editorial-lock-20261210')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
