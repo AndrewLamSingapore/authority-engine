@@ -1,0 +1,256 @@
+{
+  "kind": "owner-requested public preview release candidate; not independent UX acceptance",
+  "source_film_sha256": "08b269e6b8cf563a133c44fc65c12a8e04e22bd6265be023174c1df5ca20e593",
+  "frozen_local_reference_sha256": "b9bb07e4bcd7997d3c26ee61bf99e9355aea2a5ba8af4f82ba2304f4f4fa2bd4",
+  "reproduction": "same source, chronology, evidence and audio; renderer/credit layout may differ; do not claim byte-identical",
+  "frames": 2087,
+  "duration_seconds": 86.95833333333333,
+  "audio_packet_hash": "SHA256=2815e60632601072c64eecf8a99ec7f61e8a40a127c9bd7017b54bd1711c204e",
+  "subtitle_packet_hash": "SHA256=6d651fe1b20f2ba5e4d8164341a548af7282b4a4b98d47819f2c113ff66351bd",
+  "files": {
+    "film.mp4": {
+      "sha256": "837520e4a12e54b03c1659104c39fcf86c654d35c3efd433a5d1da37c13aac78",
+      "bytes": 7485393
+    },
+    "film-480p.mp4": {
+      "sha256": "50ca8afeb8feedab5b5c62e0cd0bf54a4a797f1bdd6c4d114e662f72316c9b81",
+      "bytes": 3804105
+    },
+    "captions.vtt": {
+      "sha256": "94e1579291679416d0200b5011f64866031c35babd1b61932dbc360b73dfd3d6",
+      "bytes": 1466
+    },
+    "poster.jpg": {
+      "sha256": "bbfb607c39f964fb73b9fb633da6384a93bb564be77f85a8388039b19c9af6f5",
+      "bytes": 68928
+    }
+  },
+  "timeline": [
+    {
+      "scene": "opening",
+      "start": 0.0,
+      "end": 6.791666666666667,
+      "sentences": [
+        "Every good decision starts with something we notice.",
+        "What matters is what we do next."
+      ],
+      "source_shots": [
+        {
+          "id": "operations",
+          "offset": 2.0,
+          "frames": 54,
+          "sha256": "800f754deb2636ac9ffd08df28639f82701aacd9ac4d463dfa56513f56568ac6"
+        },
+        {
+          "id": "living-water",
+          "offset": 3.0,
+          "frames": 54,
+          "sha256": "ebd797e27d61baf7b5a441d0cb07ea3e32106790211d82d8741d3b1ecd4988fb"
+        },
+        {
+          "id": "accountable-intelligence",
+          "offset": 4.0,
+          "frames": 55,
+          "sha256": "dad08a60f43eaff7ac7b54982986a1b54f764c480f3d4300b17898bd023a46d3"
+        }
+      ]
+    },
+    {
+      "scene": "operations",
+      "start": 6.791666666666667,
+      "end": 17.416666666666668,
+      "sentences": [
+        "From container operations, Maxwell turns illustrative workload scenarios into transparent, repeatable estimates."
+      ],
+      "source_shots": [
+        {
+          "id": "operations",
+          "offset": 0.25,
+          "frames": 255,
+          "sha256": "800f754deb2636ac9ffd08df28639f82701aacd9ac4d463dfa56513f56568ac6"
+        }
+      ]
+    },
+    {
+      "scene": "learning",
+      "start": 17.416666666666668,
+      "end": 29.375,
+      "sentences": [
+        "Learning becomes tangible: a real database transaction commits, rolls back, or rejects a duplicate."
+      ],
+      "source_shots": [
+        {
+          "id": "learning",
+          "offset": 0.25,
+          "frames": 287,
+          "sha256": "f69c50edaf77c67dac1f66120f9f8529d5b13054eb32723a641f0faa8bfd99ef"
+        }
+      ]
+    },
+    {
+      "scene": "living-water",
+      "start": 29.375,
+      "end": 36.75,
+      "sentences": [
+        "VELYQUA asks what changes when evidence is missing.",
+        "It does not invent a measurement."
+      ],
+      "source_shots": [
+        {
+          "id": "living-water",
+          "offset": 0.25,
+          "frames": 177,
+          "sha256": "ebd797e27d61baf7b5a441d0cb07ea3e32106790211d82d8741d3b1ecd4988fb"
+        }
+      ]
+    },
+    {
+      "scene": "accountable-intelligence",
+      "start": 36.75,
+      "end": 43.958333333333336,
+      "sentences": [
+        "A synthetic receipt passes verification.",
+        "Tamper with it, and the same test rejects it."
+      ],
+      "source_shots": [
+        {
+          "id": "accountable-intelligence",
+          "offset": 0.25,
+          "frames": 173,
+          "sha256": "dad08a60f43eaff7ac7b54982986a1b54f764c480f3d4300b17898bd023a46d3"
+        }
+      ]
+    },
+    {
+      "scene": "discovery",
+      "start": 43.958333333333336,
+      "end": 51.791666666666664,
+      "sentences": [
+        "The Portal drafts hypotheses locally.",
+        "The ideas still need evidence, better questions, and testing."
+      ],
+      "source_shots": [
+        {
+          "id": "discovery",
+          "offset": 0.25,
+          "frames": 188,
+          "sha256": "a9c90ab3544138e88ba1ccdf82eea682e65ca91ac675595671a142a1c0b3a114"
+        }
+      ]
+    },
+    {
+      "scene": "imagined-worlds",
+      "start": 51.791666666666664,
+      "end": 63.125,
+      "sentences": [
+        "Living Worlds lets choices change a character's behaviour.",
+        "Here, the example runs entirely in the browser."
+      ],
+      "source_shots": [
+        {
+          "id": "imagined-worlds",
+          "offset": 0.25,
+          "frames": 272,
+          "sha256": "27ca2e53132f60898a4bfd7d5db7a81000d7253e71284e217a7a9395e6449094"
+        }
+      ]
+    },
+    {
+      "scene": "genesis",
+      "start": 63.125,
+      "end": 73.625,
+      "sentences": [
+        "Sky Tablet tests how assumptions change a geometric result.",
+        "Numerical proximity does not establish ancient intent."
+      ],
+      "source_shots": [
+        {
+          "id": "genesis",
+          "offset": 0.25,
+          "frames": 252,
+          "sha256": "ddd76310e935782d7ea3ed50befe4e6a09917db2cca02b560cfec959aa2b8cc8"
+        }
+      ]
+    },
+    {
+      "scene": "continuity",
+      "start": 73.625,
+      "end": 80.95833333333333,
+      "sentences": [
+        "Authority Engine connects these experiments to their sources, so people can investigate for themselves."
+      ],
+      "source_shots": [
+        {
+          "id": "learning",
+          "offset": 5.0,
+          "frames": 58,
+          "sha256": "f69c50edaf77c67dac1f66120f9f8529d5b13054eb32723a641f0faa8bfd99ef"
+        },
+        {
+          "id": "discovery",
+          "offset": 3.0,
+          "frames": 58,
+          "sha256": "a9c90ab3544138e88ba1ccdf82eea682e65ca91ac675595671a142a1c0b3a114"
+        },
+        {
+          "id": "genesis",
+          "offset": 5.0,
+          "frames": 60,
+          "sha256": "ddd76310e935782d7ea3ed50befe4e6a09917db2cca02b560cfec959aa2b8cc8"
+        }
+      ]
+    },
+    {
+      "scene": "closing",
+      "start": 80.95833333333333,
+      "end": 86.95833333333333,
+      "sentences": [
+        "Keep learning, keep building, and make the next decision better."
+      ],
+      "source_shots": [
+        {
+          "id": "imagined-worlds",
+          "offset": 4.0,
+          "frames": 48,
+          "sha256": "27ca2e53132f60898a4bfd7d5db7a81000d7253e71284e217a7a9395e6449094"
+        },
+        {
+          "id": "living-water",
+          "offset": 3.0,
+          "frames": 48,
+          "sha256": "ebd797e27d61baf7b5a441d0cb07ea3e32106790211d82d8741d3b1ecd4988fb"
+        },
+        {
+          "id": "operations",
+          "offset": 6.0,
+          "frames": 48,
+          "sha256": "800f754deb2636ac9ffd08df28639f82701aacd9ac4d463dfa56513f56568ac6"
+        }
+      ]
+    }
+  ],
+  "credits": [
+    {
+      "source": "Container reach stacker, Port of Rauma",
+      "author": "Work With Sounds; video Leena Ahonen; sound Teemu Ahola",
+      "license": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Container_reach_stacker,_Port_of_Rauma.webm",
+      "sha256": "ea6ea1b7e91486e9a7e8e913d3be3641741e898b3e6b9f9fbd3fc8ea733f40b2",
+      "changes": "trimmed, muted, scaled, credited titles/panel; not Maxwell operations"
+    },
+    {
+      "source": "The artificial aquatic ecosystem",
+      "author": "Chandroshni",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:The_artificial_aquatic_ecosystem.webm",
+      "sha256": "0b9dfa3c08da5627e6a87d27cb38b3bc5d741fb437a4cfdd87a13340b1726165",
+      "changes": "trimmed, muted, scaled, credited titles/panel; not VELYQUA monitoring"
+    }
+  ],
+  "voice": "Generic Kokoro bm_george synthetic narration; not Andrew Lam's voice. Model Apache-2.0: https://huggingface.co/hexgrad/Kokoro-82M",
+  "limitations": [
+    "720p browser evidence edit; not native 1080p",
+    "Third-party contextual footage, no founder footage",
+    "Independent viewer, physical-device and listening acceptance not established"
+  ]
+}

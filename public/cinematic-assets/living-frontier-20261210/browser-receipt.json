@@ -1,0 +1,54 @@
+{
+  "film_sha256": "837520e4a12e54b03c1659104c39fcf86c654d35c3efd433a5d1da37c13aac78",
+  "results": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "chromium",
+      "width": 768,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 768,
+      "chapters": 10,
+      "status": "passed"
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "chapters": 10,
+      "status": "passed"
+    }
+  ],
+  "scope": "exact reproduced release bytes on local Vite preview; physical devices and independent viewers not tested"
+}
