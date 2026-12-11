@@ -16,7 +16,7 @@ export default function Contact() {
         title={isMaxwellInquiry ? 'Contact Maxwell Excel Service' : 'Contact Andrew Lam'}
         description={isMaxwellInquiry
           ? 'Contact Maxwell Excel Service Pte. Ltd. about 20ft and 40ft container stuffing and unstuffing in Singapore. Share the job details for a service quotation.'
-          : 'Discuss Singapore operations intelligence, AI-enabled operations, analytics and cloud roles, or a potential VELYQUA customer pilot with Andrew Lam.'}
+          : 'Discuss employment opportunities in operations, analytics, applied AI and cloud support with Andrew Lam, or make a separate modular software enquiry.'}
         overridePage={isMaxwellInquiry}
         standaloneTitle={isMaxwellInquiry}
       />
@@ -120,7 +120,7 @@ function ContactForm({ context }) {
           <div className="lg:sticky lg:top-32">
             <div className="eyebrow">{isMaxwellInquiry ? 'Maxwell Excel Service · Singapore' : 'Start a conversation'}</div>
             <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.055em] leading-[.94] text-white">{isMaxwellInquiry ? <>Contact <span className="text-gradient">Maxwell Excel Service.</span></> : <>Let’s find a <span className="text-gradient">useful connection.</span></>}</h1>
-            <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-xl">{isMaxwellInquiry ? 'For container services, share the operation, size, quantity, location, date and handling requirements. For an analytics conversation, describe the decision or planning problem. Development ideas are discussed separately from confirmed service capabilities.' : 'I’m open to Singapore-based operations intelligence, AI-enabled operations, analytics and cloud support opportunities. I also welcome conversations with aquarium and aquaculture operators about monitoring problems and potential VELYQUA pilots.'}</p>
+            <p className="mt-6 text-lg leading-relaxed text-slate-400 max-w-xl">{isMaxwellInquiry ? 'For container services, share the operation, size, quantity, location, date and handling requirements. For an analytics conversation, describe the decision or planning problem. Development ideas are discussed separately from confirmed service capabilities.' : 'My primary focus is employment in Singapore-based operations intelligence, supply-chain analytics, AI-enabled operations and cloud support. Separately, I welcome scoped modular software evaluations, potential licensing discussions and VELYQUA pilot enquiries. Software distribution is subject to rights, readiness and agreed terms.'}</p>
             <div className="mt-9 hidden lg:grid gap-3">
               <div className="signal-card rounded-2xl p-5 flex gap-4"><MapPin className="w-5 h-5 text-amber-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">Singapore</div><div className="text-sm text-slate-500 mt-1">{isMaxwellInquiry ? 'Service availability is confirmed against the job location and date' : 'On-site, hybrid and remote opportunities'}</div></div></div>
               <div className="signal-card rounded-2xl p-5 flex gap-4"><ShieldCheck className="w-5 h-5 text-emerald-300 shrink-0 mt-0.5"/><div><div className="font-semibold text-white">{isMaxwellInquiry ? 'Clear job accountability' : '20+ years in operations'}</div><div className="text-sm text-slate-500 mt-1">{isMaxwellInquiry ? 'Scope and operating conditions reviewed before confirmation' : 'Frontline experience combined with analytics and AI'}</div></div></div>
