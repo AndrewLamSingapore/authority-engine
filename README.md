@@ -6,6 +6,17 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
+## First-time visitor
+
+Authority Engine is the public portfolio and evidence gateway. Visitors can explore the creator's work, examine project claims and find relevant demonstrations. It is not the private ORQEVIA execution workspace.
+
+[Explore the portfolio](https://authority-engine-app.vercel.app/) · [Inspect evidence](https://authority-engine-app.vercel.app/evidence) · [Explore ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
+
+**What is established:** Operating records, synthetic examples and research claims have different evidence grades; deployment and independent acceptance are separate.
+
+[Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
+
+
 [**Open Authority Engine ↗**](https://authority-engine-app.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 > Repository slug: `authority-engine`
