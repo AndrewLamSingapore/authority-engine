@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'experiments/deterministic-policy/**'
+      - 'authority_core/**'
+      - 'tests/test_offline_policy_core.py'
       - '.github/workflows/python-kernel-parity.yml'
   workflow_dispatch:
 permissions:
@@ -25,3 +27,5 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s experiments/deterministic-policy -p test_kernel_python.py -v
+
+      - run: python -m unittest discover -s tests -p test_offline_policy_core.py -v
