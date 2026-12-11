@@ -229,3 +229,7 @@ Living Worlds 的叙事访客预览已公开部署。其原始六区域桌游棋
 ## Sky Tablet — 宇宙地址实验室（已合并源码）
 
 [查看 Sky Tablet PR #49](https://github.com/AndrewLamSingapore/sky-tablet/pull/49)。Project Genesis 正在探索一个有界的合成贝叶斯模型，涉及脉冲星相位匹配、天体事件识别与独立地球自转参考要求。这是一个教育性数值实验；它不确立古代地址、地外信号或经验证的导航系统。Sky Tablet 拥有研究实现；Authority Engine 仅引用其证据。源码在 PR #49 合并；四条 main 分支工作流通过。新公开网站路由尚未在生产中观测到。独立天文与考古验证仍是必需的。
+
+## Neural Fabric 神经通信研究证据（2026 年 12 月 11 日）
+
+[全连接兼容性测试](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48803768638) 已通过 90 个有向仓库组合：23,040 次合成评估中 22,770 次正确（98.83%）。相同的 256 个合成用例在独立检出的仓库模块之间重复测试，运行于同一进程，并非生产分布式网络。[当前基线 PR #669](https://github.com/AndrewLamSingapore/orqevia/pull/669) 替代 #667，合并状态与完整回归结果可独立核查。[领域集成 PR #668](https://github.com/AndrewLamSingapore/orqevia/pull/668) 已合并；[领域测试](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48802599470) 在五个产品的选定合成特征与八个阈值上取得 40/40 正确结果。确定性计算仍具有最终决策权。上述结果不证明原生大语言模型互操作、生产通信或实际业务收益。[ORQEVIA 镜像推送记录](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48803334246) 显示审计版本已推送至 Gitee 和 AtomGit，当前匿名访问与完整一致性需另行核验。
