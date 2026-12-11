@@ -1,5 +1,6 @@
 export const careerInquiryType = 'Operations Intelligence or AI Opportunity';
-export const inquiryTypes = [careerInquiryType,'Operations Excellence Opportunity','Supply Chain or Analytics Collaboration','ORQEVIA / Governed AI Conversation','VELYQUA / Water Intelligence','The Portal / Discovery Collaboration','Living Worlds / Creative Collaboration','Sky Tablet / Research Conversation','Professional Inquiry','Maxwell Container Service'];
+export const technologyInquiryType = 'Modular Software Technology / Licensing Enquiry';
+export const inquiryTypes = [careerInquiryType,technologyInquiryType,'Operations Excellence Opportunity','Supply Chain or Analytics Collaboration','ORQEVIA / Governed AI Conversation','VELYQUA / Water Intelligence','The Portal / Discovery Collaboration','Living Worlds / Creative Collaboration','Sky Tablet / Research Conversation','Professional Inquiry','Maxwell Container Service'];
 const sources = {
   'authority-engine': ['Authority Engine',careerInquiryType,''],
   github: ['GitHub','Professional Inquiry',''],
@@ -13,6 +14,7 @@ const sources = {
   orqevia: ['ORQEVIA','ORQEVIA / Governed AI Conversation','I’d like to discuss a practical governed-AI use case.'],
 };
 const intents = {
+  technology: [technologyInquiryType, 'I’d like to discuss a modular software capability, controlled evaluation, integration or potential licensing. My use case is: '],
   role: [careerInquiryType, 'I’d like to discuss an operations intelligence, AI-enabled operations, analytics or cloud support opportunity in Singapore.'],
   collaboration: ['Supply Chain or Analytics Collaboration', 'I’d like to explore a project or collaboration with you.'],
   research: ['Sky Tablet / Research Conversation', 'I’ve explored The Sky Tablet and would like to share a question, source or research idea.'],

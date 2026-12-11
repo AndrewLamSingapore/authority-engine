@@ -137,7 +137,10 @@ jobs:
                       for destination in ['/orqevia','/velyqua','/maxwell-excel']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==5
-                      assert await page.locator('.v2-value-paths article').count()==4
+                      assert await page.locator('.v2-value-paths article').count()==5
+                      await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/contact?source=authority-engine&intent=role')
+                      await expect(page.locator('.v2-value-paths article').nth(1)).to_have_attribute('id','modular-technology')
+                      await expect(page.locator('#modular-technology a[href="/contact?source=authority-engine&intent=technology"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
                       for art in await page.locator('.v2-impact-project-art img').all():

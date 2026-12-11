@@ -46,9 +46,9 @@ const heroCopy = {
     kicker: 'Andrew Lam · Experience. Intelligence. Evidence.',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
-    subtitle: '20+ years in logistics and supply chain. I use analytics and applied AI to make operational decisions clearer and more verifiable.',
+    subtitle: 'Open to employment: 20+ years in logistics and supply chain, combined with Python, SQL, Power BI and applied AI. Seeking operations intelligence, supply-chain analytics, AI-enabled operations and cloud support roles.',
     professionalBrief: 'View professional brief',
-    contact: 'Discuss an opportunity',
+    contact: 'Discuss a role',
     explore: 'Explore flagship work',
     gateway: 'Enter the intelligence gateway',
     film: 'Explore the journey',
@@ -63,9 +63,9 @@ const heroCopy = {
     kicker: 'Andrew Lam · 经验。智能。证据。',
     h1a: '运营智能。',
     h1b: '应用 AI。',
-    subtitle: '20 余年物流与供应链经验。运用数据分析与应用人工智能，让运营决策更清晰、更可验证。',
+    subtitle: '求职优先：拥有20余年物流与供应链经验，结合 Python、SQL、Power BI 与应用人工智能。寻求运营智能、供应链分析、AI 赋能运营及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
-    contact: '探讨合作与职业机会',
+    contact: '探讨职业机会',
     explore: '探索核心项目',
     gateway: '进入自主智能网关',
     film: '探索旅程',
@@ -92,10 +92,10 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
-            <a className="v2-btn v2-impact-primary" href="/professional-brief.html">{hc.professionalBrief}</a>
-            <Link className="v2-btn v2-impact-secondary" to="/contact?source=authority-engine">{hc.contact}</Link>
+            <Link className="v2-btn v2-impact-primary" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
+            <a className="v2-btn v2-impact-secondary" href="/professional-brief.html">{hc.professionalBrief}</a>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="#repositories">{isZh ? "全部项目与源码" : "All projects and source"}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#modular-technology">{isZh ? "模块化软件技术咨询" : "Modular software enquiries"}</a> · <a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="#repositories">{isZh ? "全部项目与源码" : "All projects and source"}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -126,9 +126,10 @@ export default function HomeV2() {
           <h2 id="audience-title">{isZh ? "与我合作。" : "Work with me."}</h2>
           <div className="v2-impact-paths v2-value-paths">
             <article><p className="v2-kicker">{isZh ? "01 / 职业机会" : "01 / Careers"}</p><h3>{isZh ? "经验创造价值。" : "Hire experience."}</h3><p>{isZh ? "运营智能、数据分析、应用 AI 与云支持。" : "Operations intelligence, analytics, applied AI and cloud support."}</p><a className="v2-link" href="/professional-brief.html">{isZh ? "查看职业简介（英文）→" : "Read the career brief →"}</a><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=role">{isZh ? "探讨职业机会 →" : "Discuss a role →"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "02 / 运营" : "02 / Operations"}</p><h3>{isZh ? "发现运营瓶颈。" : "Find the bottleneck."}</h3><p>{isZh ? "从真实运营记录与实际决策出发。" : "Start with real operating evidence and a practical decision."}</p><Link className="v2-link" to="/evidence?grade=real">{isZh ? "查看运营证据（英文）→" : "Inspect operating evidence →"}</Link><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=collaboration">{isZh ? "探讨实际挑战 →" : "Discuss a challenge →"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "03 / 产品探索" : "03 / Product discovery"}</p><h3>{isZh ? "探索水族养护。" : "Explore living water."}</h3><p>{isZh ? "体验 VELYQUA 并探讨潜在监测试点。" : "Try VELYQUA and discuss potential monitoring pilots."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）→" : "Explore VELYQUA →"}</Link><Link className="v2-link" to="/contact?source=velyqua">{isZh ? "探讨潜在试点 →" : "Discuss a potential pilot →"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "04 / 商业服务" : "04 / Commercial services"}</p><h3>{isZh ? "集装箱装卸服务。" : "Move cargo."}</h3><p>{isZh ? "新加坡 20 英尺和 40 英尺集装箱装卸服务，按作业范围报价。" : "Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore."}</p><Link className="v2-link" to="/contact?source=maxwell-excel">{isZh ? "咨询服务报价 →" : "Request a service quotation →"}</Link><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 服务（英文）→" : "View Maxwell services →"}</Link></article>
+            <article id="modular-technology"><p className="v2-kicker">{isZh ? "02 / 模块化软件技术" : "02 / Modular software technology"}</p><h3>{isZh ? "探讨技术授权与集成。" : "Explore modular software."}</h3><p>{isZh ? "欢迎探讨受控评估、集成与潜在授权；须确认权利、技术成熟度及条款。现阶段不提供无限制下载或生产服务承诺。" : "Discuss governed AI, analytics and reusable software modules through scoped evaluations, integration or potential licensing. Rights, readiness and agreed terms govern any distribution; no unrestricted licence or production commitment is implied."}</p><Link className="v2-link" to="/contact?source=authority-engine&intent=technology">{isZh ? "咨询软件技术 →" : "Discuss modular technology →"}</Link><a className="v2-link" href="#repositories">{isZh ? "查看项目源码 →" : "Inspect projects and source →"}</a></article>
+            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>{isZh ? "发现运营瓶颈。" : "Find the bottleneck."}</h3><p>{isZh ? "从真实运营记录与实际决策出发。" : "Start with real operating evidence and a practical decision."}</p><Link className="v2-link" to="/evidence?grade=real">{isZh ? "查看运营证据（英文）→" : "Inspect operating evidence →"}</Link><Link className="v2-link" to="/contact?source=authority-engine&amp;intent=collaboration">{isZh ? "探讨实际挑战 →" : "Discuss a challenge →"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "04 / 产品探索" : "04 / Product discovery"}</p><h3>{isZh ? "探索水族养护。" : "Explore living water."}</h3><p>{isZh ? "体验 VELYQUA 并探讨潜在监测试点。" : "Try VELYQUA and discuss potential monitoring pilots."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）→" : "Explore VELYQUA →"}</Link><Link className="v2-link" to="/contact?source=velyqua">{isZh ? "探讨潜在试点 →" : "Discuss a potential pilot →"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "05 / 商业服务" : "05 / Commercial services"}</p><h3>{isZh ? "集装箱装卸服务。" : "Move cargo."}</h3><p>{isZh ? "新加坡 20 英尺和 40 英尺集装箱装卸服务，按作业范围报价。" : "Job-scoped 20ft and 40ft container stuffing and unstuffing in Singapore."}</p><Link className="v2-link" to="/contact?source=maxwell-excel">{isZh ? "咨询服务报价 →" : "Request a service quotation →"}</Link><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 服务（英文）→" : "View Maxwell services →"}</Link></article>
           </div>
           <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><Link className="v2-link" to="/cinematic">{isZh ? "观看纪录片预览（英文）" : "Watch Beyond Boundaries · 87 seconds"}</Link><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a></div><details className="v2-compact-more"><summary>{isZh ? "更多技术证据与源码（部分英文）" : "More: technical evidence and source"}</summary><div className="v2-value-trust"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><a className="v2-link" href="/ecosystem-architecture.html">Ecosystem architecture</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div></details>
         </div>
