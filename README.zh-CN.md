@@ -2,6 +2,19 @@
 
 # Andrew Lam — 运营智能与应用 AI
 
+> English: [README.md](README.md)
+
+## 初次访问
+
+Authority Engine 是公开专业作品集与证据入口。访客可了解作者的工作、检查项目声明并找到相关演示。它并非 ORQEVIA 的私有执行工作区。
+
+[浏览作品集](https://authority-engine-app.vercel.app/) · [查看证据](https://authority-engine-app.vercel.app/evidence) · [了解 ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
+
+**当前边界：** 运营记录、合成示例与研究声明具有不同的证据等级；部署与独立验收需分别确认。
+
+[浏览完整作品集](https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md#精选项目)。
+
+
 [**打开 Authority Engine ↗**](https://authority-engine-app.vercel.app/) · [**讨论本项目**](https://authority-engine-app.vercel.app/contact?source=github) · [**认识 Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 > 仓库标识：`authority-engine`
