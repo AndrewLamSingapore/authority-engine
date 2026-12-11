@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { careerInquiryType, contactContext, inquiryTypes } from '../src/lib/contact-context.js';
+import { careerInquiryType, technologyInquiryType, contactContext, inquiryTypes } from '../src/lib/contact-context.js';
 test('external project links carry a valid, relevant enquiry and source', () => {
   for (const source of ['github','portal','velyqua','living-worlds','sky-tablet','maxwell-excel','maxwell-toolkit','maxwell-analytics','orqevia']) {
     const result = contactContext(`?source=${source}`);
@@ -48,4 +48,15 @@ test('career and VELYQUA pilot handoffs retain distinct purposes and legacy draf
   const legacy = contactContext('', { inquiryType: 'Operations Excellence Opportunity', message: 'Existing draft' });
   assert.equal(legacy.inquiryType, 'Operations Excellence Opportunity');
   assert.equal(legacy.message, 'Existing draft');
+});
+
+
+test('modular technology enquiries remain separate from employment', () => {
+  for (const source of ['authority-engine', 'github']) {
+    const commercial = contactContext(`?source=${source}&intent=technology`);
+    assert.equal(commercial.inquiryType, technologyInquiryType);
+    assert.ok(inquiryTypes.includes(commercial.inquiryType));
+    assert.match(commercial.message, /potential licensing/);
+    assert.equal(contactContext(`?source=${source}&intent=role`).inquiryType, careerInquiryType);
+  }
 });
