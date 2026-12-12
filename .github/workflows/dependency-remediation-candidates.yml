@@ -50,9 +50,26 @@ jobs:
               try: return p.returncode,json.loads(p.stdout)
               except ValueError: return p.returncode,None
           def summarize(rc,data):
-              if rc not in (0,1) or not isinstance(data,dict) or not isinstance(data.get("metadata",{}).get("vulnerabilities"),dict):
-                  return {"status":"incomplete","exit":rc}
-              return {"exit":rc,"counts":data["metadata"]["vulnerabilities"],"packages":[{"name":k,"severity":v.get("severity"),"fix_available":v.get("fixAvailable")} for k,v in data.get("vulnerabilities",{}).items()]}
+              incomplete={"status":"incomplete","exit":rc}
+              if rc not in (0,1) or not isinstance(data,dict):
+                  return incomplete
+              metadata=data.get("metadata")
+              counts=metadata.get("vulnerabilities") if isinstance(metadata,dict) else None
+              packages=data.get("vulnerabilities")
+              levels=("info","low","moderate","high","critical")
+              if not isinstance(counts,dict) or not isinstance(packages,dict):
+                  return incomplete
+              if any(type(counts.get(k)) is not int or counts[k]<0 for k in (*levels,"total")):
+                  return incomplete
+              if counts["total"]!=sum(counts[k] for k in levels) or counts["total"]!=len(packages):
+                  return incomplete
+              if rc!=(1 if counts["total"] else 0):
+                  return incomplete
+              if any(not isinstance(v,dict) or v.get("severity") not in levels for v in packages.values()):
+                  return incomplete
+              if any(counts[k]!=sum(v["severity"]==k for v in packages.values()) for k in levels):
+                  return incomplete
+              return {"exit":rc,"counts":counts,"packages":[{"name":k,"severity":v.get("severity"),"fix_available":v.get("fixAvailable")} for k,v in packages.items()]}
           failed=not bool(paths)
           for i,p in enumerate(paths):
               if not p.is_file() or p.is_symlink() or not (p.parent/"package.json").is_file():
@@ -73,7 +90,7 @@ jobs:
                   before=summarize(rc,a)
                   print("BEFORE",json.dumps({"index":i,"path":str(p.relative_to(root)),**before}))
                   if before.get("status")=="incomplete": failed=True; continue
-                  if before["counts"].get("total",0)==0:
+                  if before["counts"]["total"]==0:
                       (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":before,"candidate_needed":False},indent=2))
                       continue
                   rc,f=run(base+["audit","fix","--package-lock-only","--json"],tmp)
@@ -87,10 +104,17 @@ jobs:
                       print("manifest changed; requires manual review"); failed=True; continue
                   if any(not re.fullmatch(r"https://registry\.npmjs\.org/[A-Za-z0-9@%_./+~-]+",v["resolved"]) for v in new.get("packages",{}).values() if isinstance(v.get("resolved"),str)):
                       print("unsupported candidate source"); failed=True; continue
-                  # Candidate file is not merged or installed; record exact changes for review.
+                  # Never present a regressed lockfile as a remediation candidate.
+                  levels=("info","low","moderate","high","critical","total")
+                  regression=any(after["counts"][k]>before["counts"][k] for k in levels)
+                  (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":after,"candidate_rejected":regression},indent=2))
+                  if regression:
+                      print("candidate rejected: severity or total count increased")
+                      failed=True
+                      continue
+                  # Non-regressed candidates are still not merged or installed.
                   (out/f"{i}-package-lock.json").write_text(json.dumps(new,indent=2)+"\n")
-                  (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":after},indent=2))
-                  if after["counts"].get("total",0): failed=True
+                  if after["counts"]["total"]: failed=True
           if failed: raise SystemExit(1)
           PY
       - name: Preserve candidates for review
