@@ -90,6 +90,20 @@ jobs:
           counts=collections.Counter(x.get("extra",{}).get("severity","unknown") for x in (d or {}).get("results",[]))
           record("semgrep_owasp",rc,d,dict(counts),bool((d or {}).get("errors")) or not isinstance((d or {}).get("results"),list))
           checks["semgrep_owasp"]["reported_errors"]=len((d or {}).get("errors",[]))
+          # Publish aggregate fingerprints, never paths, source snippets or error messages.
+          # Hash rule IDs so even unexpected scanner-provided strings cannot leak.
+          import hashlib
+          def rule_fingerprint(value):
+              if not isinstance(value,str) or not value or len(value)>512:
+                  return "unknown"
+              return hashlib.sha256(value.encode("utf-8")).hexdigest()
+          checks["semgrep_owasp"]["rule_fingerprints"]=dict(collections.Counter(
+              rule_fingerprint(x.get("check_id")) for x in (d or {}).get("results",[]) if isinstance(x,dict)))
+          # Error kinds, not messages or filenames, distinguish parser gaps from timeouts.
+          known_error_kinds={"Syntax error","Parse error","PartialParsing","Timeout","Lexical error","Internal error","InvalidRuleSchemaError","Invalid pattern","SemgrepError"}
+          checks["semgrep_owasp"]["error_kind_counts"]=dict(collections.Counter(
+              x.get("type") if isinstance(x,dict) and isinstance(x.get("type"),str) and x["type"] in known_error_kinds else "other"
+              for x in (d or {}).get("errors",[])))
           paths=(d or {}).get("paths",{})
           if isinstance(paths,dict):
               checks["semgrep_owasp"]["reported_scanned_paths"]=len(paths.get("scanned",[]))
@@ -98,6 +112,9 @@ jobs:
               rc,d=execute(["bandit","-r",".","-f","json","-q","-x",".git"])
               counts=collections.Counter(x.get("issue_severity","unknown") for x in (d or {}).get("results",[]))
               record("bandit",rc,d,dict(counts),bool((d or {}).get("errors")) or not isinstance((d or {}).get("results"),list))
+              checks["bandit"]["rule_counts"]=dict(collections.Counter(
+                  x["test_id"] if isinstance(x.get("test_id"),str) and re.fullmatch(r"B[0-9]{3}",x["test_id"]) else "unknown"
+                  for x in (d or {}).get("results",[]) if isinstance(x,dict)))
           else: checks["bandit"]={"status":"not_applicable","counts":{}}
           for i,p in enumerate(p for p in tracked if p.name in ("package-lock.json","npm-shrinkwrap.json")):
               with tempfile.TemporaryDirectory() as td:
