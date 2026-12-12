@@ -15,25 +15,25 @@ jobs:
       matrix:
         include:
           - repo: authority-engine
-            sha: 7a06a51cbd8acd37b3864bd577fa4ae7f689a70a
+            sha: bd7ad5d6797b483d29853591d5f3f0f1cfadbb0a
           - repo: AndrewLamSingapore
-            sha: f1c89e161a0182ba191698c91bc9dda4ab2b2528
+            sha: 845ee369a8950a8fe59cde8596044f0c6c7aeed5
           - repo: velyqua
-            sha: b884383f588805c578e8e7e1f3cee8b977da1644
+            sha: aa337b644878d489cca5a1fea99a403a1c8088b3
           - repo: the-portal
-            sha: ddfeb37b92b604df0d42c8bdb0d8b5a3ea8405b8
+            sha: 6b79ad91d72e4b7d7f0413a647497bc4f6b43569
           - repo: orqevia
-            sha: 26990d0d1ebd3b8f899fdd4987803935044639a7
+            sha: 85a182142f74a86c13d75d99f7971e3799c7d55a
           - repo: living-worlds
-            sha: cedc750b9ff199bbd6a6675cdc4329b5b5d6be62
+            sha: 06023b152a5ce30c4e0230c4baa4fc324296efe8
           - repo: sky-tablet
-            sha: eded3e39783fc83516d88bacb1449a01eab3d042
+            sha: c9c01e717d8ad6810af122ede1c220225be73436
           - repo: velyqua-website
-            sha: d9eb7f0e42f690d43c84b9e74866f9704db40656
+            sha: 38824cd2599eed7969aeabcd27a01e0a7a9da65e
           - repo: maxwell-operations-toolkit
-            sha: e096aef5232240dc96f6da90c7ae2557fc1c439e
+            sha: 95ee56031c6f08e59a8aaaf262189d5af18987a7
           - repo: lam-flask-portfolio
-            sha: 590c1fb0ff8f8e6db7743691196faeef64b545aa
+            sha: 5d84cda1da6f83361da23bf247d66e4644d426b8
     env:
       SCAN_REPO: ${{ matrix.repo }}
       SCAN_SHA: ${{ matrix.sha }}
