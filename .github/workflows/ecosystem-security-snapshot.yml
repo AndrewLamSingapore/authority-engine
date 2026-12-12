@@ -153,8 +153,82 @@ jobs:
                   deps=(d or {}).get("dependencies",[])
                   counts={"advisories":sum(len(x.get("vulns",[])) for x in deps),"skipped_packages":sum("skip_reason" in x for x in deps)}
                   record("pip_audit_"+str(i),rc,d,counts,not isinstance((d or {}).get("dependencies"),list) or bool(counts["skipped_packages"]))
-          if any(p.name in ("pyproject.toml","Pipfile","poetry.lock","uv.lock","Pipfile.lock","yarn.lock","pnpm-lock.yaml","bun.lock","bun.lockb") for p in tracked):
-              summary["coverage_gaps"].append("alternate dependency manifest or lockfile requires separate review")
+          # Read public-registry uv lock entries without resolving, installing,
+          # evaluating project hooks, or following local/private dependency URLs.
+          import tomllib
+          from packaging.utils import canonicalize_name
+          from packaging.version import Version, InvalidVersion
+          def uv_pins(lock, manifest):
+              if type(lock.get("version")) is not int or lock["version"]!=1:
+                  raise ValueError("unsupported uv lock schema")
+              rows=lock.get("package")
+              if not isinstance(rows,list) or not 0<len(rows)<=2000:
+                  raise ValueError("unsupported package inventory")
+              project=manifest.get("project",{})
+              pins=set()
+              local=0
+              for row in rows:
+                  name=row["name"]; ver=row["version"]; source=row["source"]
+                  if not isinstance(name,str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*",name):
+                      raise ValueError("invalid package name")
+                  if not isinstance(ver,str) or not re.fullmatch(r"[A-Za-z0-9_.+!-]+",ver):
+                      raise ValueError("invalid package version")
+                  identity=(canonicalize_name(name),str(Version(ver)))
+                  if source=={"virtual":"."} and name==project.get("name") and ver==project.get("version"):
+                      local+=1
+                      if local>1: raise ValueError("duplicate virtual root")
+                      continue
+                  if source not in ({"registry":"https://pypi.org/simple"},{"registry":"https://pypi.org/simple/"}):
+                      raise ValueError("unsupported package source")
+                  pins.add(identity)
+              if not pins: raise ValueError("no public registry pins")
+              # Separate versions of the same package to avoid resolver ambiguity.
+              batches=[]
+              for name,ver in sorted(pins):
+                  for batch in batches:
+                      if name not in batch:
+                          batch[name]=ver
+                          break
+                  else: batches.append({name:ver})
+              return batches,local,len(pins)
+          for i,p in enumerate(p for p in tracked if p.name=="uv.lock"):
+              try:
+                  manifest=p.parent/"pyproject.toml"
+                  if manifest not in tracked or (root/p).stat().st_size>5_000_000 or (root/manifest).stat().st_size>1_000_000:
+                      raise ValueError("unavailable or oversized manifest")
+                  batches,local,pin_count=uv_pins(tomllib.loads((root/p).read_text(encoding="utf-8")),
+                                                tomllib.loads((root/manifest).read_text(encoding="utf-8")))
+              except (OSError,ValueError,KeyError,TypeError,AttributeError,InvalidVersion):
+                  summary["coverage_gaps"].append("uv lock inventory incomplete or unsupported")
+                  continue
+              summary.setdefault("uv_lock_inventories",[]).append({"index":i,"registry_name_version_pairs":pin_count,"virtual_roots_excluded":local,"batches":len(batches)})
+              for j,batch in enumerate(batches):
+                  with tempfile.TemporaryDirectory() as td:
+                      req=pathlib.Path(td)/"requirements.txt"
+                      req.write_text("\n".join(name+"=="+ver for name,ver in batch.items())+"\n")
+                      rc,d=execute(["pip-audit","--no-deps","--disable-pip","--format","json","-r",str(req)],cwd=td)
+                      deps=d.get("dependencies") if isinstance(d,dict) else None
+                      valid=isinstance(deps,list)
+                      observed=set()
+                      advisories=0
+                      if valid:
+                          for row in deps:
+                              try:
+                                  if not isinstance(row,dict) or "skip_reason" in row or not isinstance(row.get("vulns"),list):
+                                      raise ValueError("incomplete package receipt")
+                                  identity=(canonicalize_name(row["name"]),str(Version(row["version"])))
+                                  if identity in observed: raise ValueError("duplicate package receipt")
+                                  observed.add(identity)
+                                  advisories+=len(row["vulns"])
+                              except (KeyError,TypeError,ValueError,AttributeError):
+                                  valid=False
+                                  break
+                      valid=valid and observed==set(batch.items()) and rc==(1 if advisories else 0)
+                      record("uv_lock_audit_"+str(i)+"_"+str(j),rc,d,{"advisories":advisories},not valid)
+          # Lock inventory auditing does not establish manifest freshness, build
+          # dependencies, unsupported lock formats or installed-environment parity.
+          if any(p.name in ("pyproject.toml","Pipfile","poetry.lock","Pipfile.lock","yarn.lock","pnpm-lock.yaml","bun.lock","bun.lockb") for p in tracked):
+              summary["coverage_gaps"].append("manifest freshness, build dependencies or alternate lockfile requires separate review")
           out=pathlib.Path(os.environ["RUNNER_TEMP"])/"security-summary.json"
           out.write_text(json.dumps(summary,indent=2))
           print(json.dumps(summary,indent=2))
