@@ -74,7 +74,12 @@ jobs:
           def record(name,rc,data,counts,errors=False):
               checks[name]={"exit_code":rc,"status":"incomplete" if data is None or errors or rc not in (0,1) or (rc == 1 and not any(counts.values())) else ("findings" if any(counts.values()) else "completed"),"counts":counts}
           tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).decode("utf-8","replace").split("\0")
-          tracked=[pathlib.Path(p) for p in tracked if p and (root/p).is_file() and not (root/p).is_symlink()]
+          listed=[pathlib.Path(p) for p in tracked if p]
+          excluded=[p for p in listed if (root/p).is_symlink() or not (root/p).is_file()]
+          if excluded:
+              summary["coverage_gaps"].append("tracked symlink, submodule or unavailable file not inspected")
+          summary["excluded_tracked_entries"]=len(excluded)
+          tracked=[p for p in listed if (root/p).is_file() and not (root/p).is_symlink()]
           summary["tracked_files"]=len(tracked)
           summary["dependency_manifest_counts"]=dict(collections.Counter(p.name for p in tracked if p.name in ("package.json","package-lock.json","npm-shrinkwrap.json","pyproject.toml","Pipfile","poetry.lock","uv.lock","Pipfile.lock","yarn.lock","pnpm-lock.yaml","bun.lock","bun.lockb") or re.fullmatch(r"requirements[^/]*\.txt",p.name)))
           summary["tool_versions"]={p:version(p) for p in ("semgrep","detect-secrets","pip-audit","bandit")}
@@ -102,8 +107,20 @@ jobs:
                       summary["coverage_gaps"].append("npm lockfile without manifest"); continue
                   shutil.copyfile(manifest,tmp/"package.json")
                   rc,d=execute(["npm","audit","--json","--package-lock-only","--ignore-scripts","--registry=https://registry.npmjs.org"],cwd=tmp)
-                  counts={k:v for k,v in (d or {}).get("metadata",{}).get("vulnerabilities",{}).items() if k!="total"}
-                  record("npm_audit_"+str(i),rc,d,counts,not isinstance((d or {}).get("metadata",{}).get("vulnerabilities"),dict))
+                  levels=("info","low","moderate","high","critical")
+                  metadata=d.get("metadata") if isinstance(d,dict) else None
+                  reported=metadata.get("vulnerabilities") if isinstance(metadata,dict) else None
+                  packages=d.get("vulnerabilities") if isinstance(d,dict) else None
+                  valid=(isinstance(reported,dict) and isinstance(packages,dict)
+                         and all(type(reported.get(k)) is int and reported[k]>=0 for k in (*levels,"total")))
+                  if valid:
+                      valid=(reported["total"]==sum(reported[k] for k in levels)==len(packages)
+                             and rc==(1 if reported["total"] else 0)
+                             and all(isinstance(v,dict) and v.get("severity") in levels for v in packages.values()))
+                  if valid:
+                      valid=all(reported[k]==sum(v["severity"]==k for v in packages.values()) for k in levels)
+                  counts={k:reported[k] for k in levels} if valid else {}
+                  record("npm_audit_"+str(i),rc,d,counts,not valid)
           locked={p.parent for p in tracked if p.name in ("package-lock.json","npm-shrinkwrap.json")}
           if any(p.name=="package.json" and p.parent not in locked for p in tracked):
               summary["coverage_gaps"].append("package manifests without npm lockfile; alternate lockfiles not audited")
