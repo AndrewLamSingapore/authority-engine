@@ -10,6 +10,8 @@ on:
       - 'scripts/living-film-storyboard.mjs'
       - 'tests/living-film-storyboard.test.mjs'
       - 'scripts/living-film-composer.mjs'
+      - 'scripts/living-film-assembly.mjs'
+      - 'tests/living-film-assembly.test.mjs'
       - 'tests/living-film-composer.test.mjs'
       - '.github/workflows/living-film-sync.yml'
 
@@ -33,7 +35,7 @@ jobs:
         with:
           node-version: '22'
       - name: Verify synchronization logic
-        run: node --test tests/living-film-sync.test.mjs tests/living-film-storyboard.test.mjs tests/living-film-composer.test.mjs
+        run: node --test tests/living-film-sync.test.mjs tests/living-film-storyboard.test.mjs tests/living-film-composer.test.mjs tests/living-film-assembly.test.mjs
       - name: Restore last successful default-branch baseline
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
@@ -80,12 +82,15 @@ jobs:
           set -euo pipefail
           node scripts/living-film-composer.mjs "$RUNNER_TEMP/living-film-evidence/storyboard.json" "$RUNNER_TEMP/living-film-reuse-check" "$RUNNER_TEMP/living-film-evidence"
           node -e 'const a=require(process.argv[1]);if(a.rendered!==0||a.reused!==a.modules.length||a.publication_authorized!==false)process.exit(1)' "$RUNNER_TEMP/living-film-reuse-check/composition.json"
+      - name: Assemble and decode continuous silent review cut
+        run: node scripts/living-film-assembly.mjs "$RUNNER_TEMP/living-film-evidence"
       - name: Retain review-only evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: living-film-evidence
           path: |
             ${{ runner.temp }}/living-film-evidence/*.json
+            ${{ runner.temp }}/living-film-evidence/continuous-review.mp4
             ${{ runner.temp }}/living-film-evidence/clips/*
           if-no-files-found: error
           retention-days: 30
