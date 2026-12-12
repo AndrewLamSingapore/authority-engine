@@ -14,13 +14,13 @@ jobs:
       matrix:
         include:
           - repo: authority-engine
-            sha: 7a06a51cbd8acd37b3864bd577fa4ae7f689a70a
+            sha: bd7ad5d6797b483d29853591d5f3f0f1cfadbb0a
             scope: "studio"
           - repo: velyqua
-            sha: b884383f588805c578e8e7e1f3cee8b977da1644
+            sha: aa337b644878d489cca5a1fea99a403a1c8088b3
             scope: "."
           - repo: AndrewLamSingapore
-            sha: f1c89e161a0182ba191698c91bc9dda4ab2b2528
+            sha: 346c0e93e741155a6d9c7dd14284a4715cffa5a7
             scope: "ALL"
     env:
       SCAN_REPO: ${{ matrix.repo }}
@@ -50,10 +50,10 @@ jobs:
               try: return p.returncode,json.loads(p.stdout)
               except ValueError: return p.returncode,None
           def summarize(rc,data):
-              if not isinstance(data,dict) or not isinstance(data.get("metadata",{}).get("vulnerabilities"),dict):
+              if rc not in (0,1) or not isinstance(data,dict) or not isinstance(data.get("metadata",{}).get("vulnerabilities"),dict):
                   return {"status":"incomplete","exit":rc}
               return {"exit":rc,"counts":data["metadata"]["vulnerabilities"],"packages":[{"name":k,"severity":v.get("severity"),"fix_available":v.get("fixAvailable")} for k,v in data.get("vulnerabilities",{}).items()]}
-          failed=False
+          failed=not bool(paths)
           for i,p in enumerate(paths):
               if not p.is_file() or p.is_symlink() or not (p.parent/"package.json").is_file():
                   print("missing lock or manifest"); failed=True; continue
@@ -73,7 +73,9 @@ jobs:
                   before=summarize(rc,a)
                   print("BEFORE",json.dumps({"index":i,"path":str(p.relative_to(root)),**before}))
                   if before.get("status")=="incomplete": failed=True; continue
-                  if before["counts"].get("total",0)==0: continue
+                  if before["counts"].get("total",0)==0:
+                      (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":before,"candidate_needed":False},indent=2))
+                      continue
                   rc,f=run(base+["audit","fix","--package-lock-only","--json"],tmp)
                   rc,a=run(base+["audit","--json","--package-lock-only"],tmp)
                   after=summarize(rc,a)
@@ -98,4 +100,4 @@ jobs:
           name: dependency-candidates-${{ matrix.repo }}
           path: ${{ runner.temp }}/dependency-candidates/
           retention-days: 14
-          if-no-files-found: warn
+          if-no-files-found: error
