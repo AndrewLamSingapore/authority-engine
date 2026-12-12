@@ -1,0 +1,127 @@
+name: Dependency remediation candidates
+on:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/dependency-remediation-candidates.yml']
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: authority-engine
+            sha: bd7ad5d6797b483d29853591d5f3f0f1cfadbb0a
+            scope: "studio"
+          - repo: velyqua
+            sha: aa337b644878d489cca5a1fea99a403a1c8088b3
+            scope: "."
+          - repo: AndrewLamSingapore
+            sha: 346c0e93e741155a6d9c7dd14284a4715cffa5a7
+            scope: "ALL"
+    env:
+      SCAN_REPO: ${{ matrix.repo }}
+      SCAN_SHA: ${{ matrix.sha }}
+      SCAN_SCOPE: ${{ matrix.scope }}
+    steps:
+      - name: Retrieve exact snapshot
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/audit-source"
+          cd "$RUNNER_TEMP/audit-source"
+          git init -q
+          git fetch --depth=1 --no-tags "https://github.com/AndrewLamSingapore/$SCAN_REPO.git" "$SCAN_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SCAN_SHA"
+      - name: Generate compatible lockfile-only fixes without scripts or force
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, re, shutil, subprocess, tempfile
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])/"audit-source"
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"dependency-candidates"
+          out.mkdir(exist_ok=True)
+          scope=os.environ["SCAN_SCOPE"]
+          paths=sorted(root.rglob("package-lock.json")) if scope=="ALL" else [root/scope/"package-lock.json"]
+          def run(args,cwd):
+              p=subprocess.run(args,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=360)
+              try: return p.returncode,json.loads(p.stdout)
+              except ValueError: return p.returncode,None
+          def summarize(rc,data):
+              incomplete={"status":"incomplete","exit":rc}
+              if rc not in (0,1) or not isinstance(data,dict):
+                  return incomplete
+              metadata=data.get("metadata")
+              counts=metadata.get("vulnerabilities") if isinstance(metadata,dict) else None
+              packages=data.get("vulnerabilities")
+              levels=("info","low","moderate","high","critical")
+              if not isinstance(counts,dict) or not isinstance(packages,dict):
+                  return incomplete
+              if any(type(counts.get(k)) is not int or counts[k]<0 for k in (*levels,"total")):
+                  return incomplete
+              if counts["total"]!=sum(counts[k] for k in levels) or counts["total"]!=len(packages):
+                  return incomplete
+              if rc!=(1 if counts["total"] else 0):
+                  return incomplete
+              if any(not isinstance(v,dict) or v.get("severity") not in levels for v in packages.values()):
+                  return incomplete
+              if any(counts[k]!=sum(v["severity"]==k for v in packages.values()) for k in levels):
+                  return incomplete
+              return {"exit":rc,"counts":counts,"packages":[{"name":k,"severity":v.get("severity"),"fix_available":v.get("fixAvailable")} for k,v in packages.items()]}
+          failed=not bool(paths)
+          for i,p in enumerate(paths):
+              if not p.is_file() or p.is_symlink() or not (p.parent/"package.json").is_file():
+                  print("missing lock or manifest"); failed=True; continue
+              with tempfile.TemporaryDirectory() as td:
+                  tmp=pathlib.Path(td)
+                  original=json.loads(p.read_text())
+                  manifest=json.loads((p.parent/"package.json").read_text())
+                  # Never execute repo scripts, use repo npmrc, or fetch private/git dependencies.
+                  if any(not re.fullmatch(r"https://registry\.npmjs\.org/[A-Za-z0-9@%_./+~-]+",v["resolved"]) for v in original.get("packages",{}).values() if isinstance(v.get("resolved"),str)):
+                      print("unsupported non-public-registry dependency"); failed=True; continue
+                  if any(not re.fullmatch(r"[A-Za-z0-9@_./*~^<>=| +!-]+",str(v)) or str(v).startswith(("file:","git:","http:","workspace:")) for k in ("dependencies","devDependencies","optionalDependencies","peerDependencies") for v in manifest.get(k,{}).values()):
+                      print("unsupported dependency spec"); failed=True; continue
+                  shutil.copyfile(p,tmp/"package-lock.json")
+                  shutil.copyfile(p.parent/"package.json",tmp/"package.json")
+                  base=["npm","--ignore-scripts","--registry=https://registry.npmjs.org"]
+                  rc,a=run(base+["audit","--json","--package-lock-only"],tmp)
+                  before=summarize(rc,a)
+                  print("BEFORE",json.dumps({"index":i,"path":str(p.relative_to(root)),**before}))
+                  if before.get("status")=="incomplete": failed=True; continue
+                  if before["counts"]["total"]==0:
+                      (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":before,"candidate_needed":False},indent=2))
+                      continue
+                  rc,f=run(base+["audit","fix","--package-lock-only","--json"],tmp)
+                  rc,a=run(base+["audit","--json","--package-lock-only"],tmp)
+                  after=summarize(rc,a)
+                  print("AFTER",json.dumps({"index":i,**after}))
+                  if after.get("status")=="incomplete": failed=True; continue
+                  new=json.loads((tmp/"package-lock.json").read_text())
+                  new_manifest=json.loads((tmp/"package.json").read_text())
+                  if new_manifest!=manifest or new.get("packages",{}).get("")!=original.get("packages",{}).get(""):
+                      print("manifest changed; requires manual review"); failed=True; continue
+                  if any(not re.fullmatch(r"https://registry\.npmjs\.org/[A-Za-z0-9@%_./+~-]+",v["resolved"]) for v in new.get("packages",{}).values() if isinstance(v.get("resolved"),str)):
+                      print("unsupported candidate source"); failed=True; continue
+                  # Never present a regressed lockfile as a remediation candidate.
+                  levels=("info","low","moderate","high","critical","total")
+                  regression=any(after["counts"][k]>before["counts"][k] for k in levels)
+                  (out/f"{i}-metadata.json").write_text(json.dumps({"path":str(p.relative_to(root)),"before":before,"after":after,"candidate_rejected":regression},indent=2))
+                  if regression:
+                      print("candidate rejected: severity or total count increased")
+                      failed=True
+                      continue
+                  # Non-regressed candidates are still not merged or installed.
+                  (out/f"{i}-package-lock.json").write_text(json.dumps(new,indent=2)+"\n")
+                  if after["counts"]["total"]: failed=True
+          if failed: raise SystemExit(1)
+          PY
+      - name: Preserve candidates for review
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: dependency-candidates-${{ matrix.repo }}
+          path: ${{ runner.temp }}/dependency-candidates/
+          retention-days: 14
+          if-no-files-found: error
