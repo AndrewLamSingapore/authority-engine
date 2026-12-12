@@ -17,19 +17,19 @@ jobs:
           - repo: authority-engine
             sha: bd7ad5d6797b483d29853591d5f3f0f1cfadbb0a
           - repo: AndrewLamSingapore
-            sha: 845ee369a8950a8fe59cde8596044f0c6c7aeed5
+            sha: 346c0e93e741155a6d9c7dd14284a4715cffa5a7
           - repo: velyqua
             sha: aa337b644878d489cca5a1fea99a403a1c8088b3
           - repo: the-portal
             sha: 6b79ad91d72e4b7d7f0413a647497bc4f6b43569
           - repo: orqevia
-            sha: 85a182142f74a86c13d75d99f7971e3799c7d55a
+            sha: 38ffaace3892b88004c27a4da7fd40f70cf738bb
           - repo: living-worlds
-            sha: 06023b152a5ce30c4e0230c4baa4fc324296efe8
+            sha: 1f88ee0d69829c99c5fbcb72fb9a9f7f753eb3f2
           - repo: sky-tablet
-            sha: c9c01e717d8ad6810af122ede1c220225be73436
+            sha: 0869821016b0935a245f6a388eedac90275b5d0d
           - repo: velyqua-website
-            sha: 38824cd2599eed7969aeabcd27a01e0a7a9da65e
+            sha: 8a335409c5560ebbcc727856a131c943b00523ba
           - repo: maxwell-operations-toolkit
             sha: 95ee56031c6f08e59a8aaaf262189d5af18987a7
           - repo: lam-flask-portfolio
@@ -72,10 +72,11 @@ jobs:
                   return p.returncode,data
               except (OSError,subprocess.TimeoutExpired): return -1,None
           def record(name,rc,data,counts,errors=False):
-              checks[name]={"exit_code":rc,"status":"incomplete" if data is None or errors or rc not in (0,1) else ("findings" if any(counts.values()) else "completed"),"counts":counts}
+              checks[name]={"exit_code":rc,"status":"incomplete" if data is None or errors or rc not in (0,1) or (rc == 1 and not any(counts.values())) else ("findings" if any(counts.values()) else "completed"),"counts":counts}
           tracked=subprocess.check_output(["git","ls-files","-z"],cwd=root).decode("utf-8","replace").split("\0")
           tracked=[pathlib.Path(p) for p in tracked if p and (root/p).is_file() and not (root/p).is_symlink()]
           summary["tracked_files"]=len(tracked)
+          summary["dependency_manifest_counts"]=dict(collections.Counter(p.name for p in tracked if p.name in ("package.json","package-lock.json","npm-shrinkwrap.json","pyproject.toml","Pipfile","poetry.lock","uv.lock","Pipfile.lock","yarn.lock","pnpm-lock.yaml","bun.lock","bun.lockb") or re.fullmatch(r"requirements[^/]*\.txt",p.name)))
           summary["tool_versions"]={p:version(p) for p in ("semgrep","detect-secrets","pip-audit","bandit")}
           rc,d=execute(["detect-secrets","scan","--no-verify"])
           counts=collections.Counter(x.get("type","unknown") for values in (d or {}).get("results",{}).values() for x in values)
@@ -83,6 +84,11 @@ jobs:
           rc,d=execute(["semgrep","scan","--config","p/owasp-top-ten","--metrics","off","--disable-version-check","--json","--quiet","."],timeout=420)
           counts=collections.Counter(x.get("extra",{}).get("severity","unknown") for x in (d or {}).get("results",[]))
           record("semgrep_owasp",rc,d,dict(counts),bool((d or {}).get("errors")) or not isinstance((d or {}).get("results"),list))
+          checks["semgrep_owasp"]["reported_errors"]=len((d or {}).get("errors",[]))
+          paths=(d or {}).get("paths",{})
+          if isinstance(paths,dict):
+              checks["semgrep_owasp"]["reported_scanned_paths"]=len(paths.get("scanned",[]))
+              checks["semgrep_owasp"]["reported_skipped_paths"]=len(paths.get("skipped",[]))
           if any(p.suffix==".py" for p in tracked):
               rc,d=execute(["bandit","-r",".","-f","json","-q","-x",".git"])
               counts=collections.Counter(x.get("issue_severity","unknown") for x in (d or {}).get("results",[]))
@@ -127,4 +133,4 @@ jobs:
           name: security-summary-${{ matrix.repo }}
           path: ${{ runner.temp }}/security-summary.json
           retention-days: 14
-          if-no-files-found: warn
+          if-no-files-found: error
