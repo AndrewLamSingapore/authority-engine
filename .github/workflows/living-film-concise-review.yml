@@ -1,0 +1,58 @@
+name: Living Film — concise review render
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/living-film-concise-review.py'
+      - '.github/workflows/living-film-concise-review.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: living-film-concise-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && github.head_ref == 'film/documentary-editorial-lock-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: AndrewLamSingapore/authority-engine
+          run-id: 48445102369
+          name: documentary-action-evidence-review-only
+          path: prior-action
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: AndrewLamSingapore/authority-engine
+          run-id: 48445399636
+          name: frontier-project-action-evidence-review-only
+          path: prior-frontier
+      - name: Render with the existing score and generic voice model
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng libsndfile1 ffmpeg fonts-dejavu-core
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install kokoro==0.9.4 soundfile numpy
+          python scripts/living-film-concise-review.py concise-review prior-action prior-frontier
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: concise-documentary-review-only
+          path: |
+            concise-review/concise-review.mp4
+            concise-review/captions.vtt
+            concise-review/concise-narration.wav
+            concise-review/audio-review.wav
+            concise-review/receipt.json
+          if-no-files-found: warn
+          retention-days: 7

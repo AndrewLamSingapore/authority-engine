@@ -1,0 +1,45 @@
+name: Living Film — V4.1 interface acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'review/living-film-v41/**'
+      - 'scripts/living-film-v41-interface-qa.py'
+      - '.github/workflows/living-film-v41-interface-qa.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: living-film-v41-interface-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  v41-interface:
+    if: github.repository == 'AndrewLamSingapore/authority-engine' && github.head_ref == 'film/documentary-editorial-lock-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: AndrewLamSingapore/authority-engine
+          run-id: 48448813928
+          name: concise-documentary-review-only
+          path: actual-film
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium webkit
+          command -v ffmpeg || sudo apt-get install -y ffmpeg
+      - run: python scripts/living-film-v41-interface-qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v41-interface-receipt
+          path: v41-interface-receipt.json
+          if-no-files-found: warn
+          retention-days: 7
