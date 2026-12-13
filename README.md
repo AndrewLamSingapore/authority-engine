@@ -42,7 +42,7 @@ Authority Engine is the public portfolio and evidence gateway. Visitors can expl
 [Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
 
 
-[**Open Authority Engine ↗**](https://authority-engine-app.vercel.app/) · [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
+[**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
 
 > Repository slug: `authority-engine`
 
