@@ -37,6 +37,40 @@ function downloadProjectBrief(brief) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const experienceReleases = [
+  ['v51', 'Objective-first Command Center', 828],
+  ['v52', 'Mission draft safety and clear outcomes', 829],
+  ['v53', 'Knowledge scope and accessible navigation', 831],
+  ['v54', 'Live observations and efficient rendering', 832],
+  ['v55', 'Responsive tables and readable identifiers', 833],
+  ['v56', 'Map resource cleanup and recovery', 834],
+];
+
+function ExperienceEvidence() {
+  return (
+    <section id="experience-evidence" aria-labelledby="experience-title" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-12 sm:px-8 sm:py-16">
+      <div className="eyebrow">Product experience · Engineering evidence</div>
+      <h2 id="experience-title" className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">Designed for 10/10 UX and 10/10 UI.</h2>
+      <p className="mt-4 max-w-3xl text-base leading-relaxed text-neutral-300">Our design target is exceptional usability and interface quality. Six consecutive improvements to the authenticated ORQEVIA workspace have merged with browser, quality and governance checks passing. These are source-level results, not a user rating or independent certification.</p>
+      <div className="mt-7 grid gap-6 border-y border-white/20 py-6 sm:grid-cols-2">
+        <div><h3 className="text-lg font-bold text-white">User experience</h3><p className="mt-2 text-sm leading-relaxed text-neutral-300">Review objectives before execution, preserve unfinished drafts, keep evidence scope explicit, and distinguish unsuccessful outcomes from completed work.</p></div>
+        <div><h3 className="text-lg font-bold text-white">User interface</h3><p className="mt-2 text-sm leading-relaxed text-neutral-300">Objective-first layout, keyboard focus, stronger control contrast, responsive task records and updates that avoid unnecessary redraws.</p></div>
+      </div>
+      <details className="mt-5 rounded-xl border border-white/20 px-4 sm:px-5">
+        <summary className="flex min-h-12 cursor-pointer items-center gap-2 py-3 text-sm font-semibold text-white">Inspect the six merged releases <span aria-hidden="true">↓</span></summary>
+        <ul className="divide-y divide-white/10 pb-2">
+          {experienceReleases.map(([version, title, pr]) => <li key={version}><a href={`https://github.com/AndrewLamSingapore/orqevia/pull/${pr}`} className="flex min-h-12 flex-wrap items-center justify-between gap-2 py-3 text-sm text-neutral-300 hover:text-white"><span><strong className="mr-2 text-white">{version}</strong>{title}</span><span className="inline-flex items-center gap-1">Merged PR #{pr}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></span></a></li>)}
+        </ul>
+      </details>
+      <p className="mt-5 text-sm leading-relaxed text-neutral-300">Evidence checked 13 December 2026. Authenticated production deployment, physical-device acceptance, measured performance and full accessibility conformance remain unverified. The public creation prototype and walkthrough are separate from the private workspace.</p>
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
+        <a href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/49112009452" className="inline-flex min-h-11 items-center gap-2 text-white">Latest browser and quality checks <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+        <a href="https://github.com/AndrewLamSingapore/orqevia/issues/773" className="inline-flex min-h-11 items-center gap-2 text-white">Remaining acceptance criteria <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+      </div>
+    </section>
+  );
+}
+
 function GatewayStudio() {
   const [mode, setMode] = useState(0);
   const [prompt, setPrompt] = useState('');
@@ -92,6 +126,7 @@ function GatewayStudio() {
           </div>
         </div>
         <div className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-neutral-300">
+          <a href="#experience-evidence" className="min-h-11 inline-flex items-center gap-2 hover:text-white">UX and UI engineering evidence <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           <a href="#try-orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-white">Explore the decision walkthrough <ArrowRight className="h-4 w-4" /></a>
           <a href="https://github.com/AndrewLamSingapore/orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-white">Inspect the source <ArrowUpRight className="h-4 w-4" /></a>
         </div>
@@ -124,6 +159,7 @@ export default function OrqeviaControl() {
     <SEO title="ORQEVIA — Independent intelligence gateway" description="Explore ORQEVIA’s Singaporean vision for application creation, intelligence and automation. Preview a project brief, inspect the source and discuss collaboration." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
     <div className="orqevia-public overflow-hidden">
       <GatewayStudio />
+      <ExperienceEvidence />
       <OrqeviaCreationStudio />
       <section className="orqevia-hero relative py-12 sm:py-16">
         <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />

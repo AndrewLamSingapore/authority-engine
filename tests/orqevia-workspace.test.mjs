@@ -34,3 +34,15 @@ test('public decision pathway makes missing evidence explicit without granting a
   assert.match(source, /role="status"/);
   assert.equal((source.match(/fetch\s*\(/g) || []).length, 1);
 });
+
+test('experience showcase separates design targets from independently qualified source and runtime claims', () => {
+  assert.match(source, /Designed for 10\/10 UX and 10\/10 UI/);
+  assert.match(source, /Our design target is exceptional usability and interface quality/);
+  assert.match(source, /source-level results, not a user rating or independent certification/);
+  assert.match(source, /Authenticated production deployment, physical-device acceptance, measured performance and full accessibility conformance remain unverified/);
+  assert.match(source, /href="#experience-evidence"/);
+  assert.match(source, /id="experience-evidence" aria-labelledby="experience-title"/);
+  assert.equal([...source.matchAll(/\['v5[1-6]', '[^']+', (\d+)\]/g)].map(match => Number(match[1])).join(','), '828,829,831,832,833,834');
+  assert.match(source, /actions\/runs\/49112009452/);
+  assert.match(source, /issues\/773/);
+});
