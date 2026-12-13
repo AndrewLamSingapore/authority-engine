@@ -10,26 +10,7 @@
 
 ## Neural Fabric — public research evidence
 
-**11 December 2026 — expanded verification:** [Full-mesh CI](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48803768638) passed all 90 ordered repository pairs: 22,770/23,040 correct (98.83%), repeating the same 256 synthetic cases across pairs in one process with separately checked-out modules. [Current-base PR #669](https://github.com/AndrewLamSingapore/orqevia/pull/669) supersedes #667; merge and all regression gates remain separately verifiable. [Domain integration #668](https://github.com/AndrewLamSingapore/orqevia/pull/668) merged after four workflows passed; [domain CI](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48802599470) produced 40/40 correct on five selected product-derived feature values and eight thresholds each. Exact deterministic results remain authoritative. Neither experiment establishes native LLM interoperability, live distributed communication or operational benefit. [ORQEVIA mirror push](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48803334246) succeeded to both Gitee and AtomGit at the audited revision; current anonymous parity remains separate.
-
-A portfolio-wide, offline learned-activation communication experiment, **not a production LLM network**. On 11 December 2026, ten dedicated GitHub Actions workflows passed; 20 directed handoffs between separately checked-out repository processes produced 480/500 correct synthetic predictions (96%). The same 25 fictional cases per direction were repeated, not 500 independent cases. The original lab achieved 253/256 (98.83%); deterministic text and binary baselines remain exact. The raw latent vector uses eight bytes versus one byte for an unsigned binary integer; full envelope and transport costs are additional. No superiority, business benefit, native LLM interoperability or live deployment is established.
-
-[Original laboratory and full qualification](https://github.com/AndrewLamSingapore/orqevia/pull/666). The table links to dated compatibility evidence and live PR status; a successful research check does not imply all repository gates or deployment checks passed.
-
-| Repository | Research source / merge status | Dated compatibility CI |
-| --- | --- | --- |
-| ORQEVIA | [PR #667](https://github.com/AndrewLamSingapore/orqevia/pull/667) | [Passed run](https://github.com/AndrewLamSingapore/orqevia/actions/runs/48799698599) |
-| The Portal | [PR #181](https://github.com/AndrewLamSingapore/the-portal/pull/181) | [Passed run](https://github.com/AndrewLamSingapore/the-portal/actions/runs/48799705185) |
-| VELYQUA | [PR #178](https://github.com/AndrewLamSingapore/velyqua/pull/178) | [Passed run](https://github.com/AndrewLamSingapore/velyqua/actions/runs/48799717085) |
-| Living Worlds | [PR #136](https://github.com/AndrewLamSingapore/living-worlds/pull/136) | [Passed run](https://github.com/AndrewLamSingapore/living-worlds/actions/runs/48799719759) |
-| Sky Tablet | [PR #72](https://github.com/AndrewLamSingapore/sky-tablet/pull/72) | [Passed run](https://github.com/AndrewLamSingapore/sky-tablet/actions/runs/48799727284) |
-| Maxwell Operations Toolkit | [PR #33](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/pull/33) | [Passed run](https://github.com/AndrewLamSingapore/maxwell-operations-toolkit/actions/runs/48799736292) |
-| Authority Engine | [PR #276](https://github.com/AndrewLamSingapore/authority-engine/pull/276) | [Passed run](https://github.com/AndrewLamSingapore/authority-engine/actions/runs/48799743795) |
-| VELYQUA Website | [PR #53](https://github.com/AndrewLamSingapore/velyqua-website/pull/53) | [Passed run](https://github.com/AndrewLamSingapore/velyqua-website/actions/runs/48799751755) |
-| GitHub Profile | [PR #162](https://github.com/AndrewLamSingapore/AndrewLamSingapore/pull/162) | [Passed run](https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/48799757267) |
-| Flask Portfolio | [PR #25](https://github.com/AndrewLamSingapore/lam-flask-portfolio/pull/25) | [Passed run](https://github.com/AndrewLamSingapore/lam-flask-portfolio/actions/runs/48799765753) |
-
-Reproduce from the linked research commit with `python3 research/neural_fabric_peer.py`; inspect the workflow for pinned peer revisions and bidirectional tests. Protocol and model metadata are public; peer names are labels, not authentication. Only fictional inputs are permitted. Private data, credentials, physical machines, commercial rights and product execution remain outside the experiment. Employment and practical analytics evidence remain the primary portfolio pathway.
+[Full research evidence, methods and dated CI register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#neural-fabric--public-research-evidence). These offline synthetic experiments do not establish a production LLM network, native interoperability or operational benefit.
 
 ## First-time visitor
 
