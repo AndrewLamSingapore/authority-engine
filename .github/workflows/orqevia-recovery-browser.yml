@@ -13,45 +13,100 @@ on:
       - 'src/v2/components/V2Shell.jsx'
       - '.github/workflows/orqevia-recovery-browser.yml'
   workflow_dispatch:
+    inputs:
+      expected_production_revision:
+        description: 'Exact production revision for release acceptance (optional for observation)'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
   recovery-browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [candidate, production]
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
+      - if: matrix.target == 'candidate'
+        uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --no-audit --no-fund --prefer-offline
-      - run: npm run build
+      - if: matrix.target == 'candidate'
+        run: npm ci --no-audit --no-fund --prefer-offline
+      - if: matrix.target == 'candidate'
+        run: npm run build
       - run: |
           python -m pip install playwright==1.57.0
           python -m playwright install --with-deps chromium webkit
       - name: Test synthetic recovery round trip on desktop and mobile
         shell: bash
+        env:
+          AUDIT_TARGET: ${{ matrix.target }}
+          EXPECTED_PRODUCTION_REVISION: ${{ inputs.expected_production_revision || '' }}
+          REVIEWED_BASE_REVISION: ${{ github.event.pull_request.base.sha || github.sha }}
         run: |
           set -euo pipefail
-          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/orqevia-preview.log 2>&1 &
-          server=$!
-          trap 'kill "$server" 2>/dev/null || true' EXIT
-          for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:4173/orqevia >/dev/null; then break; fi
-            sleep 1
-          done
-          curl -fsS http://127.0.0.1:4173/orqevia >/dev/null
+          if [[ "$AUDIT_TARGET" == candidate ]]; then
+            export AUDIT_ORIGIN=http://127.0.0.1:4173
+            npm run preview -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/orqevia-preview.log 2>&1 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true' EXIT
+            for attempt in {1..30}; do
+              if curl -fsS "$AUDIT_ORIGIN/orqevia" >/dev/null; then break; fi
+              sleep 1
+            done
+          else
+            export AUDIT_ORIGIN=https://authority-engine-app.vercel.app
+          fi
+          curl -fsS "$AUDIT_ORIGIN/orqevia" >/dev/null
           mkdir -p orqevia-browser-evidence
           python - <<'PY'
           import json
+          import os
+          import re
           from pathlib import Path
           from urllib.parse import urlsplit
           from playwright.sync_api import sync_playwright, expect
 
-          origin = "http://127.0.0.1:4173"
+          origin = os.environ["AUDIT_ORIGIN"]
+          production = os.environ["AUDIT_TARGET"] == "production"
+          expected = os.environ.get("EXPECTED_PRODUCTION_REVISION", "")
+          reviewed_base = os.environ.get("REVIEWED_BASE_REVISION", "")
+          if expected and not re.fullmatch(r"[0-9a-f]{40}", expected):
+              raise ValueError("Expected production revision must be an exact commit SHA")
+
+          def observe_public_revision(p):
+              request = p.request.new_context()
+              try:
+                  response = request.get(origin + "/api/health", max_redirects=0)
+                  assert response.status == 200
+                  health = response.json()
+                  revision = health.get("revision")
+                  assert health.get("service") == "authority-engine"
+                  assert isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision)
+                  status = request.get(origin + "/api/orqevia-status", max_redirects=0)
+                  assert status.status == 200
+                  body = status.json()
+                  assert body.get("boundary") == "sanitized public operational metadata only"
+                  assert body.get("self", {}).get("revision") == revision
+                  assert body.get("orqevia", {}).get("private_network_exposure") is False
+                  assert body.get("orqevia", {}).get("state") == "unverified"
+                  page = request.get(origin + "/orqevia", max_redirects=0)
+                  assert page.status == 200
+                  headers = page.headers
+                  assert headers.get("x-content-type-options") == "nosniff"
+                  assert headers.get("x-frame-options", "").upper() == "DENY"
+                  assert "frame-ancestors 'none'" in headers.get("content-security-policy", "")
+                  assert "max-age=" in headers.get("strict-transport-security", "")
+                  return revision
+              finally:
+                  request.dispose()
           output = Path("orqevia-browser-evidence")
           cases = [
               ("Inventory manager", "Packing boxes"),
@@ -60,6 +115,9 @@ jobs:
           ]
           report = []
           with sync_playwright() as p:
+              revision_before = observe_public_revision(p) if production else None
+              if production and expected:
+                  assert revision_before == expected, "Expected revision is not publicly live"
               for engine in ("chromium", "webkit"):
                   browser = getattr(p, engine).launch()
                   for width, height in ((390, 844), (1440, 900)):
@@ -71,12 +129,14 @@ jobs:
                           page.on("pageerror", lambda error: errors.append(str(error)))
                           def local_only(route):
                               request = route.request
-                              if urlsplit(request.url).netloc == "127.0.0.1:4173" and request.method in ("GET", "HEAD", "OPTIONS"):
+                              if (urlsplit(request.url).scheme, urlsplit(request.url).netloc) == (urlsplit(origin).scheme, urlsplit(origin).netloc) and request.method in ("GET", "HEAD", "OPTIONS"):
                                   route.continue_()
                               else:
                                   route.abort()
                           context.route("**/*", local_only)
-                          page.goto(origin + "/orqevia", wait_until="domcontentloaded")
+                          response = page.goto(origin + "/orqevia", wait_until="domcontentloaded")
+                          assert response and response.status == 200
+                          assert urlsplit(page.url).netloc == urlsplit(origin).netloc
                           studio = page.locator("#creation-engine")
                           studio.get_by_role("radio", name=template, exact=False).check()
                           studio.get_by_role("button", name="Generate working application").click()
@@ -160,16 +220,24 @@ jobs:
                           page.locator(".oq-manifesto").screenshot(path=output / (file_path.stem + "-manifesto.png"), animations="disabled")
                           studio.screenshot(path=output / (file_path.stem + ".png"), animations="disabled")
                           report.append({"engine": engine, "width": width, "template": template, "passed": True})
-                          (output / "report.json").write_text(json.dumps(report, indent=2))
+                          (output / "report.json").write_text(json.dumps({"target": os.environ["AUDIT_TARGET"], "revision_before": revision_before, "cases": report}, indent=2))
                           context.close()
                   browser.close()
+              revision_after = observe_public_revision(p) if production else None
           assert len(report) == 12
+          assert revision_before == revision_after, 'Production changed during acceptance'
+          summary = {"target": os.environ["AUDIT_TARGET"], "revision_before": revision_before,
+                     "revision_after": revision_after, "reviewed_base_revision": reviewed_base,
+                     "expected_revision": expected or None, "revision_matches_reviewed_base": bool(production and revision_before == reviewed_base),
+                     "passed": len(report), "cases": report}
+          (output / "report.json").write_text(json.dumps(summary, indent=2))
+          print("ORQEVIA_ACCEPTANCE", json.dumps(summary), flush=True)
           PY
       - name: Preserve synthetic browser evidence
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
-          name: orqevia-recovery-browser-evidence
+          name: orqevia-recovery-browser-evidence-${{ matrix.target }}
           path: orqevia-browser-evidence/
           if-no-files-found: warn
           retention-days: 14
