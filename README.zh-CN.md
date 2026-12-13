@@ -57,7 +57,7 @@ Authority Engine 是五域合成 Trust Fabric 演示与拟议运营协议的公�
 
 ## 电影级体验
 
-**Beyond Boundaries — The Living Intelligence Frontier** 正在开发中。旧影片已从当前构建中移除，九章项目旅程仍可访问。
+**Beyond Boundaries — The Living Intelligence Frontier** 已发布 87 秒的证据导向纪录片预览。[观看影片](https://authority-engine-app.vercel.app/cinematic) · [轻量原生播放器](https://authority-engine-app.vercel.app/watch-beyond-boundaries.html) · [发布来源记录](public/cinematic-assets/living-frontier-20261210/receipt.json)。旧影片仍保持下线；旗舰版本的编辑评审、真实设备测试和独立观众验收仍待完成。
 
 [探索电影级合集](https://authority-engine-app.vercel.app/cinematic) · [共享设计标准](docs/CINEMATIC-STANDARD.md)。一段九章旅程连接运营经验、已完成的 AI 与数据分析学习、实用证据、持续云学习、VELYQUA、ORQEVIA、THE PORTAL、Living Worlds 与 Sky Tablet Project Genesis。见[成长与机会框架](docs/GROWTH-OPPORTUNITY-INTELLIGENCE.md)。产品特定证据与咨询路径保持独立。见[旅程评估](docs/CINEMATIC-JOURNEY.md)。
 

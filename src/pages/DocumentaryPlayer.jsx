@@ -3,6 +3,7 @@ import release from '../data/living-film-release.json';
 
 const root='/cinematic-assets/living-frontier-20261210/';
 const titles=['Opening','Maxwell','Learning','VELYQUA','ORQEVIA','The Portal','Living Worlds','Sky Tablet','Authority Engine','Closing'];
+const selectedLanguage=el=>el?Array.from(el.textTracks).find(t=>['captions','subtitles'].includes(t.kind)&&t.mode==='showing')?.language??null:'en';
 export default function DocumentaryPlayer(){
  const v=useRef(null), pending=useRef(null);
  const [quality,setQuality]=useState('480p'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
@@ -25,7 +26,7 @@ export default function DocumentaryPlayer(){
   const timer=setTimeout(()=>controller.abort(),45000);
   const el=v.current;
   el?.pause();
-  pending.current={time:el?.currentTime||0,playing:false,previous:quality,caption:true};
+  pending.current={time:el?.currentTime||0,playing:false,previous:quality,captionLanguage:selectedLanguage(el)};
   setBusy(true);setMessage('Loading a verified local copy of the film…');
   try{
    const response=await fetch(root+file,{signal:controller.signal,cache:'no-store'});
@@ -51,12 +52,12 @@ export default function DocumentaryPlayer(){
  function switchQuality(e){
   const q=e.target.value;if(q===quality||busy||!v.current)return;
   const el=v.current;
-  pending.current={time:el.currentTime,playing:!el.paused,previous:quality,caption:Array.from(el.textTracks).find(t=>t.kind==='captions'&&t.mode==='showing')!==undefined};
+  pending.current={time:el.currentTime,playing:!el.paused,previous:quality,captionLanguage:selectedLanguage(el)};
   el.pause();releaseLocal();setUnavailable(false);setBusy(true);setQuality(q);setMessage('Changing video quality…');
  }
  function loaded(){
   const el=v.current;const p=pending.current;if(!p||!el)return;
-  if(el.readyState>=1){el.currentTime=Math.min(p.time,el.duration||p.time);for(const t of el.textTracks)if(t.kind==='captions')t.mode=p.caption?'showing':'disabled';}
+  if(el.readyState>=1){el.currentTime=Math.min(p.time,el.duration||p.time);for(const t of el.textTracks)if(['captions','subtitles'].includes(t.kind))t.mode=t.language===p.captionLanguage?'showing':'disabled';}
   pending.current=null;setBusy(false);setUnavailable(false);setMessage(localUrl?'Film loaded. Press play to watch.':'');
   if(p.playing)el.play().catch(()=>setMessage('Press play to resume.'));
  }
@@ -65,7 +66,7 @@ export default function DocumentaryPlayer(){
   if(pending.current){pending.current.time=t;return;}
   if(unavailable){setMessage('Load the film using the recovery button before selecting a chapter.');return;}
   if(el.readyState>=1){el.currentTime=t;setMessage('');}
-  else{pending.current={time:t,playing:false,previous:quality,caption:true};el.load();}
+  else{pending.current={time:t,playing:false,previous:quality,captionLanguage:selectedLanguage(el)};el.load();}
  }
  function failed(){
   if(recovery.current.controller)return;
@@ -87,15 +88,16 @@ export default function DocumentaryPlayer(){
   return ()=>{clearInterval(timer);clearTimeout(deadline);};
  },[file,localUrl,unavailable,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
-  <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>Watch with English captions below, or open the MP4 directly. In an in-app browser, use its menu to open in Safari if playback is restricted.</p></div>
+  <div className="living-film-direct"><a className="living-film-watch" href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a><p>Watch with English captions or Simplified Chinese subtitles below, or open the MP4 directly. In an in-app browser, use its menu to open in Safari if playback is restricted.</p></div>
   {unavailable&&<div><img src={root+'poster.jpg'} alt="Beyond Boundaries film poster" width="1280" height="720" style={{width:'100%',height:'auto',display:'block',borderRadius:'12px'}}/><button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}>{busy?'Loading film…':'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB'}</button><p>Loads the complete verified video instead of streaming byte ranges. If this browser blocks video, open the direct MP4 in Safari.</p></div>}
   <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} style={unavailable?{display:'none'}:undefined} onLoadedMetadata={loaded} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
+   <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
   </video>
   {!unavailable&&<button type="button" className="living-film-watch" disabled={busy} onClick={recover} style={{width:'100%',marginTop:'12px'}}> {busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.8')+' MB'} </button>}
   <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · lower bandwidth</option><option value="720p">720p · standard</option></select></label><a href={root+'film-480p.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
   <p role="status" aria-live="polite">{message}</p>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
-  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; independent viewer and physical-device acceptance remain outstanding.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a></details>
+  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; independent viewer and physical-device acceptance remain outstanding.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a>{' · '}<a href={root+'captions.zh-CN.vtt'}>Simplified Chinese subtitle file</a></details>
  </div>;
 }

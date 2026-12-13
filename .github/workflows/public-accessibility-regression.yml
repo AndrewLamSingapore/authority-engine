@@ -210,12 +210,19 @@ jobs:
                       await expect(video).to_be_visible()
                       await expect(video).to_have_attribute('src','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
                       await expect(video.locator('track[kind="captions"][srclang="en"]')).to_have_count(1)
+                      await expect(video.locator('track[kind="subtitles"][srclang="zh-CN"]')).to_have_count(1)
                       await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=20000)
                       assert await video.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
                       assert abs(await video.evaluate('(v)=>v.duration')-86.9583333333)<.2
                       await video.evaluate('(v)=>v.play()')
                       await page.wait_for_function("document.querySelector('.living-film video').currentTime>0.1")
                       await video.evaluate('(v)=>v.pause()')
+                      if width==390:
+                        await video.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
+                        await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)")
+                        await page.locator('.living-film select').select_option('720p')
+                        await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
+                        await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.mode==='showing'&&t.cues&&t.cues.length===16)")
                       for retired in ['frontier-full.mp4','frontier-iphone-light.mp4','frontier-compatible.webm','authority-film-v2.mp4','authority-film-v2.webm']:
                         response=await page.request.get(ORIGIN+'/cinematic-assets/'+retired,headers={'Range':'bytes=0-31'})
                         assert not response.headers.get('content-type','').startswith('video/'), retired
