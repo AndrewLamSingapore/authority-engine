@@ -51,6 +51,38 @@ jobs:
           SQL
           docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres < db/authority-content.sql
           docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres < db/test-authority-content.sql
+          # Use only synthetic documents, never production exports or secrets.
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"; docker rm -f authority-content-fixture >/dev/null 2>&1 || true' EXIT
+          cat > "$work/data.ndjson" <<'JSON'
+          {"_id":"post-1","_type":"post","title":"Fixture","slug":{"current":"fixture"},"body":[{"children":[{"text":"Quote \" and newline\n and backslash \\"}]}]}
+          {"_id":"drafts.post-1","_type":"post","title":"Private fixture"}
+          {"_id":"evidence-1","_type":"portfolioEvidenceCandidate","eventJson":"{\"synthetic\":true}","status":"pending_review"}
+          JSON
+          docker cp "$work/data.ndjson" authority-content-fixture:/tmp/data.ndjson
+          import_fixture() {
+            docker exec -i -w /tmp authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres < db/import-authority-content.sql
+          }
+          import_fixture
+          import_fixture
+          test "$(docker exec authority-content-fixture psql -XAt -U postgres -c 'select count(*) from public.authority_documents')" = 3
+          # A different payload for an existing identity must fail atomically.
+          cp "$work/data.ndjson" "$work/original.ndjson"
+          sed 's/"title":"Fixture"/"title":"Changed"/' "$work/original.ndjson" > "$work/data.ndjson"
+          printf '%s\n' '{"_id":"must-not-import","_type":"post"}' >> "$work/data.ndjson"
+          docker cp "$work/data.ndjson" authority-content-fixture:/tmp/data.ndjson
+          if import_fixture; then echo 'Conflicting import accepted'; exit 1; fi
+          test "$(docker exec authority-content-fixture psql -XAt -U postgres -c 'select count(*) from public.authority_documents')" = 3
+          # Duplicate IDs and an incomplete source must also fail.
+          cat "$work/original.ndjson" "$work/original.ndjson" > "$work/data.ndjson"
+          docker cp "$work/data.ndjson" authority-content-fixture:/tmp/data.ndjson
+          if import_fixture; then echo 'Duplicate export accepted'; exit 1; fi
+          head -n 1 "$work/original.ndjson" > "$work/data.ndjson"
+          docker cp "$work/data.ndjson" authority-content-fixture:/tmp/data.ndjson
+          if import_fixture; then echo 'Incomplete export accepted'; exit 1; fi
+          test "$(docker exec authority-content-fixture psql -XAt -U postgres -c 'select count(*) from public.authority_documents')" = 3
+          docker cp "$work/original.ndjson" authority-content-fixture:/tmp/data.ndjson
+          import_fixture
       - run: npm run test:decision-kernel
       - name: Verify synthetic evidence boundaries and generated page
         run: |
