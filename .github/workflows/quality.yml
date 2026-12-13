@@ -33,6 +33,24 @@ jobs:
       - run: npm run check:agent-registry
       - run: npm run check:portfolio-contracts
       - run: npm run test:authority
+      - name: Verify PostgreSQL storage contract with synthetic records
+        run: |
+          set -euo pipefail
+          docker pull postgres:17
+          docker image inspect postgres:17 --format '{{json .RepoDigests}}'
+          docker run --rm -d --name authority-content-fixture --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17
+          trap 'docker rm -f authority-content-fixture >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 30); do
+            if docker exec authority-content-fixture pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres <<'SQL'
+          CREATE ROLE anon NOLOGIN;
+          CREATE ROLE authenticated NOLOGIN;
+          CREATE ROLE service_role NOLOGIN BYPASSRLS;
+          SQL
+          docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres < db/authority-content.sql
+          docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres < db/test-authority-content.sql
       - run: npm run test:decision-kernel
       - name: Verify synthetic evidence boundaries and generated page
         run: |
@@ -50,7 +68,6 @@ jobs:
       - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
         with:
           node-version: 22
-      # Observe the currently deployed site; merging source no longer triggers deployment.
       - run: node scripts/production-smoke.mjs
         env:
           AUTHORITY_PRODUCTION_URL: ${{ vars.AUTHORITY_PRODUCTION_URL || 'https://authority-engine-app.vercel.app' }}
