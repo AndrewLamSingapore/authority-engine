@@ -6,7 +6,9 @@ BEGIN
        OR has_table_privilege('anon', 'public.authority_documents', 'INSERT')
        OR has_table_privilege('authenticated', 'public.authority_documents', 'UPDATE')
        OR has_table_privilege('service_role', 'public.authority_documents', 'DELETE')
-       OR NOT has_table_privilege('service_role', 'public.authority_documents', 'SELECT,INSERT,UPDATE')
+       OR NOT has_table_privilege('service_role', 'public.authority_documents', 'SELECT')
+       OR NOT has_table_privilege('service_role', 'public.authority_documents', 'INSERT')
+       OR NOT has_table_privilege('service_role', 'public.authority_documents', 'UPDATE')
        OR NOT (SELECT relrowsecurity FROM pg_class WHERE oid = 'public.authority_documents'::regclass)
     THEN RAISE EXCEPTION 'authority document access boundary failed';
     END IF;
