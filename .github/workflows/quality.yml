@@ -41,7 +41,7 @@ jobs:
           docker run --rm -d --name authority-content-fixture --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17
           trap 'docker rm -f authority-content-fixture >/dev/null 2>&1 || true' EXIT
           for attempt in $(seq 1 30); do
-            if docker exec authority-content-fixture pg_isready -U postgres; then break; fi
+            if docker exec authority-content-fixture pg_isready -h 127.0.0.1 -U postgres; then break; fi
             sleep 1
           done
           docker exec -i authority-content-fixture psql -X -v ON_ERROR_STOP=1 -U postgres <<'SQL'
