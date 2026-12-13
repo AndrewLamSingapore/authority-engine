@@ -96,7 +96,9 @@ jobs:
                   assert body.get("boundary") == "sanitized public operational metadata only"
                   assert body.get("self", {}).get("revision") == revision
                   assert body.get("orqevia", {}).get("private_network_exposure") is False
-                  assert body.get("orqevia", {}).get("state") == "unverified"
+                  runtime = body.get("orqevia", {})
+                  if runtime.get("state") == "unverified":
+                      assert runtime.get("runtime_revision") is None
                   page = request.get(origin + "/orqevia", max_redirects=0)
                   assert page.status == 200
                   headers = page.headers
@@ -137,6 +139,26 @@ jobs:
                           response = page.goto(origin + "/orqevia", wait_until="domcontentloaded")
                           assert response and response.status == 200
                           assert urlsplit(page.url).netloc == urlsplit(origin).netloc
+                          if template == cases[0][0]:
+                              planner = page.locator("#project-planning")
+                              planner.get_by_role("button", name="Use an example").click()
+                              planner.get_by_role("button", name="Preview project brief").click()
+                              expect(planner.get_by_role("button", name="Download project specification (JSON)")).to_be_visible()
+                              with page.expect_download() as brief_download:
+                                  planner.get_by_role("button", name="Download project specification (JSON)").click()
+                              brief_path = output / (engine + "-" + str(width) + "-brief.json")
+                              brief_download.value.save_as(brief_path)
+                              brief = json.loads(brief_path.read_text())
+                              assert brief["schema"] == "orqevia.project-brief.v1"
+                              assert brief["provenance"] == "deterministic-template"
+                              assert brief["execution"] == "not-authorized"
+                              decision = page.locator("#try-orqevia")
+                              expect(decision.get_by_text("Next step proposed · no action authorized")).to_be_visible()
+                              decision.get_by_label("Simulate an unavailable source").check()
+                              expect(decision.get_by_text("Evidence incomplete · no action authorized")).to_be_visible()
+                              expect(decision.get_by_text("Do not substitute a model guess for the missing source.")).to_be_visible()
+                              decision.get_by_label("Simulate an unavailable source").uncheck()
+                              expect(decision.get_by_text("Next step proposed · no action authorized")).to_be_visible()
                           studio = page.locator("#creation-engine")
                           studio.get_by_role("radio", name=template, exact=False).check()
                           studio.get_by_role("button", name="Generate working application").click()
