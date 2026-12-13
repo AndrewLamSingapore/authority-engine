@@ -54,7 +54,7 @@ function GatewayStudio() {
             <div className="oq-manifesto-rule" aria-hidden="true" />
             <p className="oq-manifesto-action">Create. Validate. Execute. Publish.</p>
           </div>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">Explore the working keyless creation prototype and plan your next application. Live AI generation and hosted publication are development milestones.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">Build a local inventory, task or contact app. No AI generation or hosting is available yet.</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">Create a working app <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">Plan a project</a></div>
           <p className="mt-4 text-sm text-neutral-300">Three supported application types · No account or AI key required · Local browser prototype</p>
         </div>
@@ -74,7 +74,7 @@ function GatewayStudio() {
               <button type="submit" disabled={!prompt.trim()} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-black disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Preview project brief <ArrowRight className="h-4 w-4" /></button>
             </div>
           </form>
-          <p className="mt-4 text-xs leading-relaxed text-neutral-300">This preview uses a local planning template, not a live AI model. The brief does not create or deploy software; the separate Creation Engine below assembles approved local applications. Your text stays in this page until you explicitly choose to discuss it. Avoid entering confidential information.</p>
+          <p className="mt-4 text-xs leading-relaxed text-neutral-300">The planner uses templates, not AI. It does not build or deploy apps. Avoid confidential information; your text stays here unless you choose to discuss it.</p>
           <div aria-live="polite" aria-atomic="true">
             {brief && <div className="mt-6 rounded-2xl border border-white/25 bg-[#0b0b0b] p-5">
               <div className="text-xs font-bold uppercase tracking-widest text-white">Draft · {brief.output}</div>
@@ -95,9 +95,7 @@ function GatewayStudio() {
           <a href="#try-orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-white">Explore the decision walkthrough <ArrowRight className="h-4 w-4" /></a>
           <a href="https://github.com/AndrewLamSingapore/orqevia" className="min-h-11 inline-flex items-center gap-2 hover:text-white">Inspect the source <ArrowUpRight className="h-4 w-4" /></a>
         </div>
-        <div className="mx-auto mt-10 grid max-w-4xl gap-3 sm:grid-cols-3">
-          {[[ 'Provider choice', 'Target: qualified local and regional models, without a compulsory hosted AI provider.' ], [ 'Evidence by design', 'Review the sources, boundaries and records behind decisions.' ], [ 'Global ambition', 'Singaporean roots, with China and ASEAN as strategic markets.' ]].map(([title, description]) => <article key={title} className="rounded-2xl border border-white/10 bg-white/[.03] p-5"><h2 className="font-bold text-white">{title}</h2><p className="mt-2 text-sm leading-relaxed text-neutral-300">{description}</p></article>)}
-        </div>
+
       </div>
     </section>
   );
@@ -121,7 +119,7 @@ export default function OrqeviaControl() {
     return () => controller.abort();
   }, []);
   return <>
-    <SEO title="ORQEVIA — Independent intelligence gateway" description="Explore ORQEVIA’s Singaporean vision for application creation, intelligence and automation. Preview a project brief, inspect the source and discuss collaboration." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
+    <SEO title="ORQEVIA — Independent intelligence gateway" description="Create a local template-based app, plan a project and inspect decision examples. No AI key or account required." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
     <div className="orqevia-public overflow-hidden">
       <GatewayStudio />
       <OrqeviaCreationStudio />
@@ -132,7 +130,7 @@ export default function OrqeviaControl() {
           <div>
             <div className="eyebrow">Evidence walkthrough · By Andrew Lam</div>
             <h2 className="mt-6 text-4xl sm:text-5xl font-black tracking-[-.055em] leading-tight text-white">How decisions stay accountable.</h2>
-            <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-neutral-300">ORQEVIA connects objectives, useful tools and durable memory. Explore how a question becomes evidence, a next step and a recoverable record of work.</p>
+            <p className="mt-7 max-w-xl text-lg sm:text-xl leading-relaxed text-neutral-300">Try a decision example and see how missing evidence affects the proposed next step.</p>
             <p className="mt-5 text-sm text-neutral-300">Open public walkthrough. The operational workspace uses separate authenticated access.</p>
             <Link to="/orqevia/agents" className="mt-7 inline-flex items-center gap-2 text-sm text-white font-semibold"><Network className="w-4 h-4" /> Explore capabilities and reported evidence <ArrowUpRight className="w-4 h-4" /></Link>
           </div>
@@ -171,7 +169,7 @@ export default function OrqeviaControl() {
 
       <section className="border-y border-white/10 bg-white/[.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
-          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">One gateway.<br />Many possibilities.</h2><p className="mt-5 text-lg leading-relaxed text-neutral-300">Discover the connected portfolio through one entry point. ORQEVIA is the intended coordination layer; each app retains its own product purpose, data and release boundaries.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-white">Discuss a collaboration <ArrowRight className="w-4 h-4" /></Link></div>
+          <div><div className="eyebrow">One connected body of work</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">Related projects</h2><p className="mt-5 text-lg leading-relaxed text-neutral-300">Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.</p><Link to={CONTACT_URL} className="mt-7 inline-flex items-center gap-2 font-bold text-white">Discuss a collaboration <ArrowRight className="w-4 h-4" /></Link></div>
           <nav aria-label="Explore Andrew’s connected work" className="divide-y divide-white/10">{projects.map(([name, text, to]) => <Link key={name} to={to} className="group flex justify-between gap-5 py-5 first:pt-0"><div><h3 className="font-bold text-xl text-white group-hover:text-white">{name}</h3><p className="mt-1 text-sm text-neutral-300">{text}</p></div><ArrowUpRight className="w-5 h-5 shrink-0 text-white" /></Link>)}</nav>
         </div>
       </section>
@@ -188,7 +186,7 @@ export default function OrqeviaControl() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="rounded-[2rem] border border-white/20 bg-gradient-to-br from-white/[.03] to-transparent p-7 sm:p-12 text-center">
-          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">Build with ORQEVIA.</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-neutral-300">Bring a product idea, operating challenge or research question. We welcome customer pilots, technology partnerships and strategic conversations that can accelerate the platform’s development.</p>
+          <div className="eyebrow">Start with your question</div><h2 className="mt-5 text-4xl sm:text-5xl font-black tracking-[-.04em] text-white">Build with ORQEVIA.</h2><p className="mt-5 max-w-2xl mx-auto text-lg leading-relaxed text-neutral-300">Discuss a product idea, workflow or research question with Andrew.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to={CONTACT_URL} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold">Talk with Andrew <ArrowRight className="w-4 h-4" /></Link><a href="https://www.linkedin.com/in/lam-teck-sing-andrew-79886719" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center px-6 py-3.5 rounded-full font-bold">Connect on LinkedIn</a></div>
         </div>
       </section>
