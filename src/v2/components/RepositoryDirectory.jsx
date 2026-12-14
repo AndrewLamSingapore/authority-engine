@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import repositoryProfiles from '../../data/repository-profiles.json';
+import PortfolioMark from './PortfolioMark';
 
 export default function RepositoryDirectory({ compact = false }) {
   const { hash } = useLocation();
@@ -19,7 +20,7 @@ export default function RepositoryDirectory({ compact = false }) {
             <article className="v2-repository-entry" key={slug}>
               <div>
                 <p className="v2-kicker">{kind}</p>
-                <h3>{name}</h3>
+                <h3 className="v2-identity-heading"><PortfolioMark slug={slug} /><span>{name}</span></h3>
                 <p className="v2-note v2-repository-slug">AndrewLamSingapore/{slug}</p>
               </div>
               <div>
