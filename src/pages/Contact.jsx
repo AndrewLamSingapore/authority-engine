@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { MapPin, Send, ShieldCheck, CheckCircle2, Loader2, ArrowUpRight } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import SEO from '../components/SEO';
-import { contactContext, inquiryTypes } from '../lib/contact-context';
+import { contactContext, inquiryTypesForSource } from '../lib/contact-context';
 import { resolveContactFormId } from '../lib/contact-form-routing';
 import { containerOperations, containerSizes, emptyContainerDetails, isMaxwellServiceRequest, prepareContainerDetails } from '../lib/maxwell-inquiry';
 
@@ -61,6 +61,10 @@ function ContactForm({ context }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (requestRef.current) return;
+    if (!inquiryTypesForSource(context.source).includes(formData.inquiryType)) {
+      setError('Please choose an enquiry type for this contact form.');
+      return;
+    }
     if (!formData.name.trim() || !formData.message.trim()) {
       setError('Please add your name and a message before sending.');
       return;
@@ -145,7 +149,7 @@ function ContactForm({ context }) {
                   <div><label htmlFor="email" className="block text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Email *</label><input type="email" id="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange} className="w-full bg-[#080F0E] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-400/60" placeholder="name@company.com"/></div>
                   <div><label htmlFor="company" className="block text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Company (optional)</label><input type="text" id="company" name="company" autoComplete="organization" value={formData.company} onChange={handleChange} className="w-full bg-[#080F0E] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-400/60" placeholder="Organisation"/></div>
                 </div>
-                <div><label htmlFor="inquiryType" className="block text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Inquiry</label><select id="inquiryType" name="inquiryType" value={formData.inquiryType} onChange={handleChange} className="w-full bg-[#080F0E] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-400/60">{inquiryTypes.map(type => <option key={type}>{type}</option>)}</select></div>
+                <div><label htmlFor="inquiryType" className="block text-sm font-semibold uppercase tracking-wider text-slate-400 mb-2">Inquiry</label><select id="inquiryType" name="inquiryType" value={formData.inquiryType} onChange={handleChange} className="w-full bg-[#080F0E] border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-emerald-400/60">{inquiryTypesForSource(context.source).map(type => <option key={type}>{type}</option>)}</select><p className="mt-2 text-sm text-slate-400">{isMaxwellInquiry ? <Link to="/contact?source=authority-engine" className="underline">Other professional or product enquiries</Link> : <Link to="/contact?source=maxwell-excel" className="underline">Request a Maxwell container quotation instead</Link>}</p></div>
                 {serviceRequest && (
                   <fieldset className="rounded-2xl border border-amber-300/20 bg-amber-300/[0.03] p-4 sm:p-5 space-y-4">
                     <legend className="px-2 text-sm font-bold uppercase tracking-wider text-amber-200">Container job details</legend>
