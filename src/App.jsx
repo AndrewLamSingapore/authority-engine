@@ -46,7 +46,16 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Analytics />
+      <Analytics beforeSend={(event) => {
+        try {
+          const url = new URL(event.url);
+          url.search = '';
+          url.hash = '';
+          return { ...event, url: url.toString() };
+        } catch {
+          return null;
+        }
+      }} />
       <Routes>
         <Route element={<V2Shell />}>
           <Route path="cinematic" element={<><SEO title="From experience to possibility — Authority Engine" description="Follow Andrew Lam from operational evidence through applied AI, intelligent products, Project Genesis and cloud engineering. Find a role, pilot or collaboration pathway." /><CinematicShowcase /></>} />
