@@ -16,6 +16,34 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Derive scoped fixes for the two remaining high-severity dependency entries
+        working-directory: studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Refuse major-version substitution; qualify only compatible patched versions.
+          npm view js-yaml@3.15.2 version --registry=https://registry.npmjs.org
+          npm view smol-toml@1.9.1 version --registry=https://registry.npmjs.org
+          node - <<'JS'
+          const fs = require('node:fs');
+          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          p.overrides = {...p.overrides, '@vercel/frameworks@3.29.0': {'js-yaml': '3.15.2', 'smol-toml': '1.9.1'}};
+          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
+          JS
+          npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/studio-scoped-candidate"
+          cp package.json package-lock.json "$RUNNER_TEMP/studio-scoped-candidate/"
+          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-scoped-candidate/npm-audit.json" || test "$?" -eq 1
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-scoped-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.high)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exit(1)'
+          (cd "$RUNNER_TEMP/studio-scoped-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
+      - name: Retain candidate manifests for exact source qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-scoped-candidate
+          path: ${{ runner.temp }}/studio-scoped-candidate/
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
@@ -35,4 +63,19 @@ jobs:
         env:
           SANITY_TELEMETRY_DISABLED: "1"
           CI: "true"
-        run: npm run build
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('sanity.config.ts', 'sanity.cli.ts'):
+              path = Path(name)
+              source = path.read_text()
+              source, project = re.subn(r"projectId:\s*'[^']+'", "projectId: 'fixture0'", source)
+              source, dataset = re.subn(r"dataset:\s*'[^']+'", "dataset: 'fixture'", source)
+              assert project == 1 and dataset == 1
+              source = re.sub(r"appId:\s*'[^']+'", "appId: 'fixture0'", source)
+              path.write_text(source)
+          PY
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- env PATH="$PATH" HOME="$HOME" CI=true SANITY_TELEMETRY_DISABLED=1 npm run build
+          test -s dist/index.html
