@@ -508,9 +508,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 .portal-evidence-note { margin:0; padding:18px clamp(1.5rem,5vw,4rem); background:#0003; color:#9ea9a1; font-size:14px; line-height:1.8; border-top:1px solid #b5c5b918; }
 @media(max-width:600px) { .portal-evidence-footer { grid-template-columns:1fr; gap:16px; } .portal-evidence-feature { border-radius:1.25rem; } .portal-evidence-orbit { right:-420px; opacity:.65; } .portal-evidence-enter { width:100%; gap:16px; } }
 
-/* Contact controls retain a visible focus indicator in every browser. */
-.contact-field:focus {
+/* Contact controls are dark in both themes; keep their focus ring independent of shell tokens. */
+main form .contact-field:focus {
   border-color: #6ee7b7;
-  outline: 2px solid #6ee7b7;
+  outline-style: solid;
+  outline-width: 3px;
+  outline-color: #6ee7b7;
   outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  main form .contact-field:focus { outline-color: Highlight; }
 }
