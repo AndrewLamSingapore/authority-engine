@@ -9,7 +9,7 @@ export const projects = [
   {
     id: 'orqevia', name: 'ORQEVIA', category: 'Governed AI orchestration',
     description: 'Coordinate authorized work across AI models and tools, record decisions and produce verifiable execution receipts. Explore the public prototypes and evidence.',
-    status: 'Source and public prototypes', boundary: 'Public prototypes do not execute private AI tasks. Commercial Results as a Service and independent cloud acceptance are not established.',
+    status: 'Source and public prototypes', boundary: 'The public walkthrough does not execute private AI tasks. Commercial Results as a Service and independent cloud acceptance are not established.',
     path: '/orqevia', href: '/orqevia', external: false, linkLabel: 'Explore the walkthrough',
   },
   {
