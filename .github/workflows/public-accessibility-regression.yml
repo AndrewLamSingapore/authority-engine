@@ -40,8 +40,75 @@ jobs:
               for engine in ['chromium','webkit']:
                 browser=await getattr(p,engine).launch()
                 await verify(browser,engine)
+                await verify_navigation(browser,engine)
+                await verify_contact(browser,engine)
                 await verify_recovery(browser,engine)
                 await browser.close()
+          async def verify_navigation(browser,engine):
+              context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
+              await context.add_init_script("Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Storage unavailable', 'SecurityError'); } });")
+              page=await context.new_page()
+              await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
+              await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
+              await expect(page.locator('html')).to_have_attribute('lang','en')
+              toggle=page.locator('.v2-menu-toggle')
+              await toggle.click()
+              menu=page.locator('#site-navigation')
+              await expect(toggle).to_have_attribute('aria-expanded','true')
+              projects=menu.locator('details')
+              summary=projects.locator('summary')
+              await summary.click()
+              await projects.locator('a').first.focus()
+              await page.keyboard.press('Escape')
+              await expect(summary).to_be_focused()
+              assert not await projects.evaluate('(el)=>el.open')
+              await expect(toggle).to_have_attribute('aria-expanded','true')
+              await page.keyboard.press('Escape')
+              await expect(toggle).to_be_focused()
+              await expect(toggle).to_have_attribute('aria-expanded','false')
+              await page.get_by_role('button',name='Switch to Simplified Chinese').click()
+              await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
+              await expect(page.locator('main h1')).to_contain_text('运营智能。')
+              print('PASS',engine,'storage-denied navigation and focus recovery',flush=True)
+              await context.close()
+          async def verify_contact(browser,engine):
+              for width in [320,390,1440]:
+                context=await browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
+                async def safe(route):
+                  r=route.request
+                  if r.url.startswith(ORIGIN+'/') and r.method in ('GET','HEAD','OPTIONS') and '/api/' not in r.url:
+                    await route.continue_()
+                  else:
+                    await route.abort()
+                await context.route('**/*',safe)
+                page=await context.new_page()
+                await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
+                for path,expected in [
+                  ('/contact?source=authority-engine&intent=role','Operations Intelligence or AI Opportunity'),
+                  ('/contact?source=authority-engine&intent=technology','Modular Software Technology / Licensing Enquiry'),
+                  ('/contact?source=authority-engine&intent=collaboration','Supply Chain or Analytics Collaboration'),
+                  ('/contact?source=velyqua','VELYQUA / Water Intelligence'),
+                  ('/contact?source=maxwell-excel','Maxwell Container Service')]:
+                  await page.goto(ORIGIN+path,wait_until='domcontentloaded')
+                  await expect(page.locator('#inquiryType')).to_have_value(expected)
+                  await page.evaluate('() => document.fonts.ready')
+                  assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'), (path,width)
+                  await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
+                  violations=await page.evaluate("""async () => (await axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
+                  assert not violations,(engine,width,path,violations)
+                  await page.keyboard.press('Tab')
+                  field=page.locator('#name')
+                  await field.focus()
+                  await expect(field).to_be_focused()
+                  # Sample after rendering and preserve computed focus evidence on failure.
+                  await field.evaluate("el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                  focus=await field.evaluate("""el=>{const s=getComputedStyle(el);return {outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,outlineColor:s.outlineColor,outlineOffset:s.outlineOffset,boxShadow:s.boxShadow,borderColor:s.borderColor,focused:el.matches(':focus'),focusVisible:el.matches(':focus-visible'),scopedRule:el.matches('main form .contact-field:focus'),className:el.className,activeElement:document.activeElement?.id,theme:document.documentElement.dataset.theme}}""")
+                  visible=focus['outlineStyle'] not in ('none','hidden') and float(focus['outlineWidth'].removesuffix('px'))>=2
+                  assert visible,(engine,width,path,'visible focus missing',focus)
+                  if expected=='Maxwell Container Service':
+                    await expect(page.locator('#operation')).to_be_visible()
+                  print('PASS',engine,'contact accessibility',width,path,flush=True)
+                await context.close()
           async def verify_recovery(browser,engine):
               context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
               async def broken_media(route):
@@ -126,6 +193,11 @@ jobs:
                       await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_have_attribute('href','/cinematic')
                       await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
+                      await expect(page.locator('.v2-hero-identity strong')).to_have_text('Andrew Lam')
+                      reading=await page.locator('#audience article p').first.evaluate("el=>{const s=getComputedStyle(el);return {family:s.fontFamily,size:parseFloat(s.fontSize),spacing:parseFloat(s.lineHeight)/parseFloat(s.fontSize)}}")
+                      assert 'system-ui' in reading['family'] and reading['size']>=17 and reading['spacing']>=1.65, reading
+                      notes=await page.locator('#builds .v2-note').first.evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")
+                      assert notes>=15, notes
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==3
@@ -136,18 +208,33 @@ jobs:
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
                       for destination in ['/orqevia','/velyqua','/maxwell-excel']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
-                      assert await page.locator('.v2-impact-project-art img').count()==5
-                      assert await page.locator('.v2-value-paths article').count()==5
+                      assert await page.locator('.v2-impact-project-art img').count()==0
+                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(2)
+                      await expect(page.locator('.v2-impact-projects .v2-portfolio-mark')).to_have_count(3)
+                      for slug in ['orqevia','velyqua','the-portal','living-worlds','sky-tablet']:
+                        await expect(page.locator('main img.v2-portfolio-mark[src="/brands/identity-candidates/'+slug+'.svg"]').first).to_be_visible()
+                      assert await page.locator('.v2-value-paths article').count()==3
+                      assert await page.locator('.v2-value-paths .v2-audience-primary').count()==3
                       await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/contact?source=authority-engine&intent=role')
-                      await expect(page.locator('.v2-value-paths article').nth(1)).to_have_attribute('id','modular-technology')
+                      await expect(page.locator('.v2-value-paths article').nth(2)).to_have_attribute('id','modular-technology')
                       await expect(page.locator('#modular-technology a[href="/contact?source=authority-engine&intent=technology"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
-                      for art in await page.locator('.v2-impact-project-art img').all():
-                        await art.scroll_into_view_if_needed()
-                        await expect(art).to_be_visible()
-                        await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await art.element_handle())
-                      assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                      await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=collaboration"]')).to_be_visible()
+                      await expect(page.locator('#repositories > div > details')).not_to_have_attribute('open','')
+                      await page.locator('#modular-technology a[href="#repositories"]').click()
+                      await expect(page.locator('#repositories > div > details')).to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
+                      marks=page.locator('#repositories .v2-repository-entry img.v2-portfolio-mark')
+                      await expect(marks).to_have_count(10)
+                      expected=['maxwell','lam-flask-portfolio','velyqua','velyqua','orqevia','the-portal','living-worlds','sky-tablet','andrew-lam','andrew-lam']
+                      assert await marks.evaluate_all('(imgs)=>imgs.map(i=>i.getAttribute("src"))')==['/brands/identity-candidates/'+name+'.svg' for name in expected]
+                      for mark in await page.locator('main img.v2-portfolio-mark').all():
+                        await mark.scroll_into_view_if_needed()
+                        await expect(mark).to_be_visible()
+                        await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await mark.element_handle())
+                        await expect(mark).to_have_attribute('alt','')
+                        assert await mark.evaluate('(img)=>{const r=img.getBoundingClientRect();return r.width>=32 && r.height>=32 && r.left>=0 && r.right<=window.innerWidth}'), 'Identity mark clipped or too small'
                     if path in ['/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       await page.get_by_role('button',name='Verify receipt').click()
                       await expect(page.locator('#verdict')).to_have_text('VALID')

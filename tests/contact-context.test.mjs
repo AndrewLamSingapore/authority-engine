@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { careerInquiryType, technologyInquiryType, contactContext, inquiryTypes } from '../src/lib/contact-context.js';
+import { careerInquiryType, technologyInquiryType, contactContext, inquiryTypes, inquiryTypesForSource } from '../src/lib/contact-context.js';
 test('external project links carry a valid, relevant enquiry and source', () => {
   for (const source of ['github','portal','velyqua','living-worlds','sky-tablet','maxwell-excel','maxwell-toolkit','maxwell-analytics','orqevia']) {
     const result = contactContext(`?source=${source}`);
@@ -59,4 +59,14 @@ test('modular technology enquiries remain separate from employment', () => {
     assert.match(commercial.message, /potential licensing/);
     assert.equal(contactContext(`?source=${source}&intent=role`).inquiryType, careerInquiryType);
   }
+});
+
+test('dedicated Maxwell and general forms cannot accept mismatched enquiry types', () => {
+  const maxwell = inquiryTypesForSource('Maxwell Excel');
+  assert.deepEqual(maxwell.sort(), ['Maxwell Container Service', 'Supply Chain or Analytics Collaboration'].sort());
+  assert.ok(!inquiryTypesForSource('Authority Engine').includes('Maxwell Container Service'));
+  assert.equal(contactContext('?source=maxwell-excel&intent=role').inquiryType, 'Maxwell Container Service');
+  assert.equal(contactContext('?source=maxwell-excel', {inquiryType:careerInquiryType}).inquiryType, 'Maxwell Container Service');
+  assert.equal(contactContext('?source=github', {inquiryType:'Maxwell Container Service'}).inquiryType, 'Professional Inquiry');
+  assert.equal(contactContext('?source=maxwell-analytics').inquiryType, 'Supply Chain or Analytics Collaboration');
 });

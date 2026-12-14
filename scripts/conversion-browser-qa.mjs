@@ -47,7 +47,7 @@ try {
   await open('/locked-demo');
   check('No personal input or simulated unlock', await page.locator('main input').count() === 0);
   await open('/');
-  check('All five projects in homepage body', await page.locator('#builds article').count() === 5);
+  check('Three flagship projects in homepage body', await page.locator('#builds .v2-flagship-grid article').count() === 3);
   await page.getByRole('tab', { name: "I'm hiring", exact: true }).click();
   await page.getByLabel('Your message (editable)').fill('Keep my hiring draft');
   await page.getByRole('tab', { name: 'I have an operations problem', exact: true }).click();
@@ -76,10 +76,21 @@ try {
   await page.getByRole('alert').waitFor();
   check('Contact failure preserves message', (await page.locator('textarea[name="message"]').inputValue()) === message && submissions === 1);
   await page.unroute('https://formspree.io/**');
+  let releaseSubmission;
+  const pendingSubmission = new Promise(resolve => { releaseSubmission = resolve; });
+  await page.route('https://formspree.io/**', async route => { submissions++; await pendingSubmission; await route.fulfill({ status: 429, json: { error: 'rate limit' } }); });
+  await page.getByRole('button', { name: 'Start the conversation', exact: true }).click();
+  try {
+    await page.locator('textarea[name="message"]:disabled').waitFor();
+    check('Contact draft locked while pending', await page.locator('input[name="name"]').isDisabled() && await page.locator('input[name="email"]').isDisabled() && await page.locator('select[name="inquiryType"]').isDisabled());
+  } finally { releaseSubmission(); }
+  await page.getByRole('alert').waitFor();
+  check('Contact rate limit preserves editable draft', (await page.getByRole('alert').innerText()).includes('wait before trying again') && (await page.locator('textarea[name="message"]').inputValue()) === message && await page.locator('textarea[name="message"]').isEnabled() && submissions === 2);
+  await page.unroute('https://formspree.io/**');
   await page.route('https://formspree.io/**', async route => { submissions++; await route.fulfill({ json: { ok: true } }); });
   await page.getByRole('button', { name: 'Start the conversation', exact: true }).click();
   await page.getByRole('heading', { name: 'Message submitted.', exact: true }).waitFor();
-  check('Contact success (delivery intercepted)', submissions === 2);
+  check('Contact success (delivery intercepted)', submissions === 3);
   await open('/evidence?grade=synth');
   check('Evidence deep link filter', await page.locator('.v2-evidence-row').count() === 1 && (await page.locator('.v2-evidence-title').innerText()).includes('Cold-chain'));
   await open('/frameworks?model=not-a-model');

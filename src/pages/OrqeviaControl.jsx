@@ -50,13 +50,14 @@ function GatewayStudio() {
             <h1 id="gateway-title" className="text-4xl font-medium tracking-[.19em] text-white sm:text-6xl lg:text-7xl">ORQEVIA</h1>
             <p className="oq-manifesto-subtitle">Singaporean Innovation · Global Ambition</p>
             <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-statement">Nothing unnecessary.<br />Nothing misleading.</p>
+            <p className="oq-manifesto-statement">Intelligence that acts.<br />Results you can verify.</p>
             <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-action">Create. Validate. Execute. Publish.</p>
+            <p className="oq-manifesto-action">Pay for outcomes.<br />Not effort.</p>
+            <p className="mt-3 text-sm text-neutral-300">Results as a Service · Proposed commercial model</p>
           </div>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">Build a local inventory, task or contact app. No AI generation or hosting is available yet.</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">ORQEVIA is a Python framework and authenticated workspace for coordinating authorized work across AI models and tools, recording decisions and producing verifiable execution receipts. Its proposed business model is payment for accepted outcomes; commercial operation and independent cloud acceptance are not established.</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">Create a working app <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">Plan a project</a></div>
-          <p className="mt-4 text-sm text-neutral-300">Three supported application types · No account or AI key required · Local browser prototype</p>
+          <p className="mt-4 text-sm text-neutral-300">Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.</p>
         </div>
         <div id="project-planning" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-3xl border border-white/25 bg-[#0b0b0b] p-4 shadow-none sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -119,7 +120,7 @@ export default function OrqeviaControl() {
     return () => controller.abort();
   }, []);
   return <>
-    <SEO title="ORQEVIA — Independent intelligence gateway" description="Create a local template-based app, plan a project and inspect decision examples. No AI key or account required." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
+    <SEO title="ORQEVIA — Governed AI orchestration" description="Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
     <div className="orqevia-public overflow-hidden">
       <GatewayStudio />
       <OrqeviaCreationStudio />
@@ -179,6 +180,7 @@ export default function OrqeviaControl() {
           <div className="eyebrow">Inspect the evidence</div><h2 className="mt-4 text-3xl font-bold tracking-tight text-white">Follow the evidence behind the interface.</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-neutral-300">The current source uses direct capability handoffs, shared knowledge and recoverable execution records. A capability inventory describes responsibilities; it does not establish which workers or services are running.</p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm"><span className="rounded-full border border-white/20 px-4 py-2 text-white">Keyless creation prototype</span><a href="https://github.com/AndrewLamSingapore/authority-engine/pull/226" className="rounded-full border border-white/20 px-4 py-2 text-neutral-300">Development PR and checks</a><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/ORQEVIA-CURRENT-STATE.md" className="rounded-full border border-white/20 px-4 py-2 text-neutral-300">Current source notes</a></div>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-neutral-300"><strong className="text-white">Runtime qualification milestone · 14 December 2026.</strong> The reconciled runtime candidate passed nine automated workflows, including native AMD64 and ARM64 release and isolated recovery checks. Independent review and production acceptance remain outstanding. <a href="https://github.com/AndrewLamSingapore/orqevia/pull/851" className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Inspect the qualification evidence</a>.</p>
           <p className="mt-5 text-sm leading-relaxed text-neutral-300">The decision examples are curated illustrations; the keyless Creation Engine is a bounded interactive prototype. Private memory and task execution remain in the authenticated workspace. Public website response: Authority {systemSignal?.self?.state || 'not observed'} · Portal {systemSignal?.portal?.state || 'not observed'}.</p>
           <a href={CANONICAL_URL} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white">Read the source record used here <ArrowUpRight className="w-4 h-4" /></a>
         </div>
