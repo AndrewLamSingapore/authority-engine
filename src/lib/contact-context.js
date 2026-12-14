@@ -1,6 +1,11 @@
 export const careerInquiryType = 'Operations Intelligence or AI Opportunity';
 export const technologyInquiryType = 'Modular Software Technology / Licensing Enquiry';
 export const inquiryTypes = [careerInquiryType,technologyInquiryType,'Operations Excellence Opportunity','Supply Chain or Analytics Collaboration','ORQEVIA / Governed AI Conversation','VELYQUA / Water Intelligence','The Portal / Discovery Collaboration','Living Worlds / Creative Collaboration','Sky Tablet / Research Conversation','Professional Inquiry','Maxwell Container Service'];
+export function inquiryTypesForSource(source) {
+  return source === 'Maxwell Excel'
+    ? inquiryTypes.filter(type => type === 'Maxwell Container Service' || type === 'Supply Chain or Analytics Collaboration')
+    : inquiryTypes.filter(type => type !== 'Maxwell Container Service');
+}
 const sources = {
   'authority-engine': ['Authority Engine',careerInquiryType,''],
   github: ['GitHub','Professional Inquiry',''],
@@ -28,5 +33,7 @@ export function contactContext(search = '', state = {}) {
   const selected = intent === 'collaboration' && Object.hasOwn(sources, key) && key !== 'authority-engine' && key !== 'github'
     ? [inquiryType, message]
     : Object.hasOwn(intents, intent) ? intents[intent] : [inquiryType, message];
-  return { source, inquiryType: inquiryTypes.includes(state?.inquiryType) ? state.inquiryType : selected[0], message: typeof state?.message === 'string' ? state.message.slice(0,4000) : selected[1] };
+  const allowed = inquiryTypesForSource(source);
+  const compatible = allowed.includes(selected[0]) ? selected : [inquiryType, message];
+  return { source, inquiryType: allowed.includes(state?.inquiryType) ? state.inquiryType : compatible[0], message: typeof state?.message === 'string' ? state.message.slice(0,4000) : compatible[1] };
 }
