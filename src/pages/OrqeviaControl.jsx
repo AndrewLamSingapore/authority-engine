@@ -48,11 +48,12 @@ function GatewayStudio() {
         <div className="mx-auto max-w-4xl text-center">
           <div className="oq-manifesto">
             <h1 id="gateway-title" className="text-4xl font-medium tracking-[.19em] text-white sm:text-6xl lg:text-7xl">ORQEVIA</h1>
-            <p className="oq-manifesto-subtitle">Governed AI orchestration and verifiable execution</p>
+            <p className="oq-manifesto-subtitle">Singaporean Innovation · Global Ambition</p>
             <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-statement">Coordinate authorized work.<br />Verify the outcome.</p>
+            <p className="oq-manifesto-statement">Intelligence that acts.<br />Results you can verify.</p>
             <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-action">Results as a Service (proposed)</p>
+            <p className="oq-manifesto-action">Pay for outcomes.<br />Not effort.</p>
+            <p className="mt-3 text-sm text-neutral-300">Results as a Service · Proposed commercial model</p>
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">ORQEVIA is a Python framework and authenticated workspace for coordinating authorized work across AI models and tools, recording decisions and producing verifiable execution receipts. Its proposed business model is payment for accepted outcomes; commercial operation and independent cloud acceptance are not established.</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">Create a working app <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">Plan a project</a></div>
