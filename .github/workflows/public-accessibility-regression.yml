@@ -136,13 +136,19 @@ jobs:
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
                       for destination in ['/orqevia','/velyqua','/maxwell-excel']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
-                      assert await page.locator('.v2-impact-project-art img').count()==5
-                      assert await page.locator('.v2-value-paths article').count()==5
+                      assert await page.locator('.v2-impact-project-art img').count()==3
+                      assert await page.locator('.v2-value-paths article').count()==3
+                      assert await page.locator('.v2-value-paths .v2-audience-primary').count()==3
                       await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/contact?source=authority-engine&intent=role')
-                      await expect(page.locator('.v2-value-paths article').nth(1)).to_have_attribute('id','modular-technology')
+                      await expect(page.locator('.v2-value-paths article').nth(2)).to_have_attribute('id','modular-technology')
                       await expect(page.locator('#modular-technology a[href="/contact?source=authority-engine&intent=technology"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
+                      await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=collaboration"]')).to_be_visible()
+                      await expect(page.locator('#repositories > div > details')).not_to_have_attribute('open','')
+                      await page.locator('#modular-technology a[href="#repositories"]').click()
+                      await expect(page.locator('#repositories > div > details')).to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
                       for art in await page.locator('.v2-impact-project-art img').all():
                         await art.scroll_into_view_if_needed()
                         await expect(art).to_be_visible()
