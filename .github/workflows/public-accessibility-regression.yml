@@ -154,6 +154,11 @@ jobs:
                       await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_have_attribute('href','/cinematic')
                       await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
+                      await expect(page.locator('.v2-hero-identity strong')).to_have_text('Andrew Lam')
+                      reading=await page.locator('#audience article p').first.evaluate("el=>{const s=getComputedStyle(el);return {family:s.fontFamily,size:parseFloat(s.fontSize),spacing:parseFloat(s.lineHeight)/parseFloat(s.fontSize)}}")
+                      assert 'system-ui' in reading['family'] and reading['size']>=17 and reading['spacing']>=1.65, reading
+                      notes=await page.locator('#builds .v2-note').first.evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")
+                      assert notes>=15, notes
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==3
