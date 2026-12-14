@@ -130,8 +130,8 @@ export const chapters = [
     "copy": "Coordinate useful work, preserve its record and keep decisions within their authority.",
     "status": "Public illustrative walkthrough",
     "boundary": "Protected task execution and private runtime health are not established by the public walkthrough.",
-    "art": "orqevia.png",
-    "alt": "Official ORQEVIA symbol",
+    "art": "orqevia.svg",
+    "alt": "ORQEVIA monochrome mark",
     "links": [
       [
         "/orqevia",

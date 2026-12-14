@@ -67,7 +67,7 @@ export default function AgentNetwork() {
     return registry.agents.map((agent) => ({ source: agent.reports_to, target: agent.id, type: 'reports_to' }));
   }, [registry]);
 
-  const metadata = <SEO title="ORQEVIA — Agent Roles and Reported Evidence" description="Explore the ORQEVIA capability inventory, recorded relationships and scoped execution reports. Source records remain separate from current runtime status." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />;
+  const metadata = <SEO title="ORQEVIA — Agent Roles and Reported Evidence" description="Explore the ORQEVIA capability inventory, recorded relationships and scoped execution reports. Source records remain separate from current runtime status." favicon="/brands/identity-candidates/orqevia.svg" />;
   if (error) {
     return <>{metadata}<Shell><h1 className="text-4xl font-black">Agent registry unavailable</h1><p className="text-slate-400 mt-4">{error}</p></Shell></>;
   }

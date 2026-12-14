@@ -19,7 +19,7 @@ Authority Engine `/cinematic` is the image-led showcase: nine narrative chapters
 | portal.webp | [The Portal](https://github.com/AndrewLamSingapore/the-portal/blob/main/portal-cinematic.webp) | PR #34, 2026-08-31; original model/prompt unverified |
 | ashen.webp, neon.webp, expedition.webp | [Living Worlds cast art](https://github.com/AndrewLamSingapore/living-worlds/tree/main/assets/worlds) | PR #11, 2026-08-31; original model/prompt unverified |
 | sky.webp | [Sky Tablet](https://github.com/AndrewLamSingapore/sky-tablet/blob/main/sky-atmosphere.webp) | Interpretive artwork; not an archaeological scan or historical reconstruction |
-| orqevia.png | [ORQEVIA icon](https://github.com/AndrewLamSingapore/orqevia/blob/main/clients/pwa/icons/orqevia-official-v1-192.png) | Official brand icon |
+| orqevia.svg | [Portfolio ORQEVIA mark](../public/brands/identity-candidates/orqevia.svg) | Matching published portfolio geometry; prior raster [provenance](https://github.com/AndrewLamSingapore/authority-engine/blob/3657b81f3770b6b0e5c6b7629fe6921560410942/public/brands/orqevia/provenance.json) retained in history |
 | velyqua.svg | [VELYQUA icon](https://github.com/AndrewLamSingapore/velyqua/blob/main/assets/icon.svg) | Official brand icon |
 
 The October Higgsfield promotional campaign is separate from the August key art. Preserve source links; do not imply a new license or third-party reuse rights.
