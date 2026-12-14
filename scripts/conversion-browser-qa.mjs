@@ -47,7 +47,7 @@ try {
   await open('/locked-demo');
   check('No personal input or simulated unlock', await page.locator('main input').count() === 0);
   await open('/');
-  check('All five projects in homepage body', await page.locator('#builds article').count() === 5);
+  check('Three flagship projects in homepage body', await page.locator('#builds .v2-flagship-grid article').count() === 3);
   await page.getByRole('tab', { name: "I'm hiring", exact: true }).click();
   await page.getByLabel('Your message (editable)').fill('Keep my hiring draft');
   await page.getByRole('tab', { name: 'I have an operations problem', exact: true }).click();
