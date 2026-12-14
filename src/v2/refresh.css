@@ -384,3 +384,9 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 /* Public functional text floor: retain readable link labels across mobile and desktop. */
 .v2-root .v2-brand-detail,.v2-root a .v2-kicker,.v2-root .v2-value-brief-link,.v2-root .v2-impact-proof-note a { font-size: .875rem; line-height: 1.5; }
 .v2-root .v2-value-brief-link { color: #FFFFFF; }
+
+/* Candidate identity marks: visible in either theme, with no decorative motion. */
+.v2-identity-heading { display:flex; align-items:center; gap:12px; min-width:0; }
+.v2-identity-heading > :not(img) { min-width:0; overflow-wrap:anywhere; }
+.v2-portfolio-mark { display:block; width:48px; height:48px; flex:0 0 48px; }
+.v2-impact-projects .v2-project-heading { margin-top:24px; }

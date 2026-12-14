@@ -205,7 +205,11 @@ jobs:
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
                       for destination in ['/orqevia','/velyqua','/maxwell-excel']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
-                      assert await page.locator('.v2-impact-project-art img').count()==3
+                      assert await page.locator('.v2-impact-project-art img').count()==0
+                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(2)
+                      await expect(page.locator('.v2-impact-projects .v2-portfolio-mark')).to_have_count(3)
+                      for slug in ['orqevia','velyqua','the-portal','living-worlds','sky-tablet']:
+                        await expect(page.locator('main img.v2-portfolio-mark[src="/brands/identity-candidates/'+slug+'.svg"]').first).to_be_visible()
                       assert await page.locator('.v2-value-paths article').count()==3
                       assert await page.locator('.v2-value-paths .v2-audience-primary').count()==3
                       await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/contact?source=authority-engine&intent=role')
@@ -218,11 +222,16 @@ jobs:
                       await page.locator('#modular-technology a[href="#repositories"]').click()
                       await expect(page.locator('#repositories > div > details')).to_have_attribute('open','')
                       await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
-                      for art in await page.locator('.v2-impact-project-art img').all():
-                        await art.scroll_into_view_if_needed()
-                        await expect(art).to_be_visible()
-                        await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await art.element_handle())
-                      assert await page.locator('.v2-impact-project-art img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
+                      marks=page.locator('#repositories .v2-repository-entry img.v2-portfolio-mark')
+                      await expect(marks).to_have_count(10)
+                      expected=['maxwell','lam-flask-portfolio','velyqua','velyqua','orqevia','the-portal','living-worlds','sky-tablet','andrew-lam','andrew-lam']
+                      assert await marks.evaluate_all('(imgs)=>imgs.map(i=>i.getAttribute("src"))')==['/brands/identity-candidates/'+name+'.svg' for name in expected]
+                      for mark in await page.locator('main img.v2-portfolio-mark').all():
+                        await mark.scroll_into_view_if_needed()
+                        await expect(mark).to_be_visible()
+                        await page.wait_for_function('(img)=>img.complete && img.naturalWidth>0',arg=await mark.element_handle())
+                        await expect(mark).to_have_attribute('alt','')
+                        assert await mark.evaluate('(img)=>{const r=img.getBoundingClientRect();return r.width>=32 && r.height>=32 && r.left>=0 && r.right<=window.innerWidth}'), 'Identity mark clipped or too small'
                     if path in ['/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       await page.get_by_role('button',name='Verify receipt').click()
                       await expect(page.locator('#verdict')).to_have_text('VALID')

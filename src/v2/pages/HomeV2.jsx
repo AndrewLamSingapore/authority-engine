@@ -4,14 +4,9 @@ import TalkSection from '../components/TalkSection';
 import ProfessionalDirection from '../components/ProfessionalDirection';
 import VelyquaFeature from '../components/VelyquaFeature';
 import RepositoryDirectory from '../components/RepositoryDirectory';
+import PortfolioMark from '../components/PortfolioMark';
 import { buildItems } from '../data/content';
 import { frameworks } from '../data/frameworks';
-
-const projectArt = {
-  portal: '/cinematic-assets/portal.webp',
-  'living-worlds': '/cinematic-assets/ashen.webp',
-  'sky-tablet': '/cinematic-assets/sky.webp',
-};
 
 const shortProjects = {
   "portal": [
@@ -98,8 +93,8 @@ export default function HomeV2() {
             {isZh ? "三个核心项目展示实际价值，其他研究与创意项目提供支持。" : "Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio."}
           </p>
           <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
-            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3>ORQEVIA</h3><p>{isZh ? "受控 AI 决策、权限与可追溯证据。" : "Governed AI decisions, permissions and traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to="/orqevia">{isZh ? "探索 ORQEVIA（英文）" : "Explore ORQEVIA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3>VELYQUA</h3><p>{isZh ? "水族观察、水质记录与养护决策支持。" : "Aquarium observations, water records and care decision support."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）" : "Explore VELYQUA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "受控 AI 决策、权限与可追溯证据。" : "Governed AI decisions, permissions and traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to="/orqevia">{isZh ? "探索 ORQEVIA（英文）" : "Explore ORQEVIA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "水族观察、水质记录与养护决策支持。" : "Aquarium observations, water records and care decision support."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）" : "Explore VELYQUA"}</Link></article>
             <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "从真实集装箱作业记录到运营分析。" : "Real container job records and operational analysis."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 运营案例（英文）" : "Inspect Maxwell operating case"}</Link></article>
           </div>
         </div>
@@ -143,8 +138,8 @@ export default function HomeV2() {
           <div className="v2-project-grid v2-impact-projects">
             {buildItems.filter((item) => item.id !== 'orqevia' && item.id !== 'velyqua').map((item) => (
               <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>
-                <div className="v2-impact-project-art" data-project={item.id}><img src={projectArt[item.id]} alt="" loading="lazy" decoding="async" /></div><div className="v2-project-heading"><p className="v2-kicker">{item.category}</p></div>
-                <h3><Link to={item.path}>{item.name} </Link></h3>
+                <div className="v2-project-heading"><p className="v2-kicker">{item.category}</p></div>
+                <h3 className="v2-identity-heading"><PortfolioMark slug={item.id} /><Link to={item.path}>{item.name}</Link></h3>
                 <p className="v2-prose">{shortProjects[item.id]?.[0] || item.description}</p>
                 <div className="v2-project-meta">
                   <p className="v2-row-status">
