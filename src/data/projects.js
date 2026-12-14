@@ -7,9 +7,9 @@ export const projects = [
     path: '/portal', href: 'https://the-portal-ten.vercel.app/', external: true, linkLabel: 'Open The Portal',
   },
   {
-    id: 'orqevia', name: 'ORQEVIA', category: 'Decisions with a record',
-    description: 'Follow how a question becomes a reasoned decision, with assumptions and evidence made visible.',
-    status: 'Illustrative walkthrough', boundary: 'The public walkthrough does not execute private AI tasks.',
+    id: 'orqevia', name: 'ORQEVIA', category: 'Governed AI orchestration',
+    description: 'Coordinate authorized work across AI models and tools, record decisions and produce verifiable execution receipts. Explore the public prototypes and evidence.',
+    status: 'Source and public prototypes', boundary: 'Public prototypes do not execute private AI tasks. Commercial Results as a Service and independent cloud acceptance are not established.',
     path: '/orqevia', href: '/orqevia', external: false, linkLabel: 'Explore the walkthrough',
   },
   {
