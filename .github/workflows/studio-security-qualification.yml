@@ -16,6 +16,27 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Derive compatible security update without forcing major versions
+        working-directory: studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/studio-lock-candidate"
+          cp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
+          npm audit fix --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-fund || test "$?" -eq 1
+          cmp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
+          cp package.json package-lock.json "$RUNNER_TEMP/studio-lock-candidate/"
+          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-lock-candidate/npm-audit.json" || test "$?" -eq 1
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-lock-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.high)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities))'
+          (cd "$RUNNER_TEMP/studio-lock-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
+      - name: Preserve generated lock candidate for independent review
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-compatible-lock-candidate
+          path: ${{ runner.temp }}/studio-lock-candidate/
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
