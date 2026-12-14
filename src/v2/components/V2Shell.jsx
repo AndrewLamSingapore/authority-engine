@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { applyShell, applyTheme, preferredTheme } from '../theme';
 import { products, profile } from '../data/content';
@@ -71,9 +71,11 @@ const shellCopy = {
 };
 
 function readLang() {
-  if (typeof localStorage === 'undefined') return 'en';
-  const saved = localStorage.getItem(LANG_KEY);
-  return saved === 'zh' ? 'zh' : 'en';
+  try {
+    return window.localStorage.getItem(LANG_KEY) === 'zh' ? 'zh' : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 function ContainerEndMark() {
@@ -128,6 +130,7 @@ function LangToggle({ lang, onToggle }) {
 function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuToggle = useRef(null);
   const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(`${to}/`));
   const closeMenu = () => setMenuOpen(false);
 
@@ -138,7 +141,13 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
           <ContainerEndMark />
           <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">{copy.brandDetail}</span></span>
         </Link>
-        <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'} data-open={menuOpen} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu(); }}>
+        <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'} data-open={menuOpen} onKeyDown={(event) => {
+          if (event.key === 'Escape' && menuOpen) {
+            event.preventDefault();
+            closeMenu();
+            menuToggle.current?.focus();
+          }
+        }}>
           <ul>
             {navItems.map(({ en, zh, to }) => (
               <li key={to}>
@@ -148,7 +157,14 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
               </li>
             ))}
             <li>
-              <details className="v2-project-menu" onKeyDown={(event) => { if (event.key === 'Escape') event.currentTarget.removeAttribute('open'); }}>
+              <details className="v2-project-menu" onKeyDown={(event) => {
+                if (event.key === 'Escape' && event.currentTarget.open) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  event.currentTarget.open = false;
+                  event.currentTarget.querySelector('summary')?.focus();
+                }
+              }}>
                 <summary>{copy.projects} <span aria-hidden="true">⌄</span></summary>
                 <div className="v2-project-menu-panel">
                   {products.map(({ name, to }) => <Link key={to} to={to} onClick={(event) => { event.currentTarget.closest('details').removeAttribute('open'); closeMenu(); }}>{name}</Link>)}
@@ -165,7 +181,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
           <Link to="/contact" className="v2-btn v2-btn-accent" onClick={closeMenu}>
             {copy.letsTalk}
           </Link>
-          <button type="button" className="v2-menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? copy.menuClose : copy.menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+          <button ref={menuToggle} type="button" className="v2-menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? copy.menuClose : copy.menuOpen} onClick={() => setMenuOpen((open) => !open)}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d={menuOpen ? 'M5 5l10 10M15 5 5 15' : 'M3 5h14M3 10h14M3 15h14'} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
           </button>
         </div>
