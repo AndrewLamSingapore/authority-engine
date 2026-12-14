@@ -1,7 +1,7 @@
 import React from 'react';
 import { Activity, ArrowRight, Database, ExternalLink, ShieldCheck, Waves } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import velyquaLogo from '../assets/velyqua-logo.svg';
+const velyquaLogo = '/brands/identity-candidates/velyqua.svg';
 
 const velyquaUrl = 'https://velyqua.vercel.app/';
 const repositoryUrl = 'https://github.com/AndrewLamSingapore/velyqua';

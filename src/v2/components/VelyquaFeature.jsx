@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import velyquaLogo from '../../assets/velyqua-logo.svg';
+const velyquaLogo = '/brands/identity-candidates/velyqua.svg';
 
 function WaterIllustration() {
   return (
