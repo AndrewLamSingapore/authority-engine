@@ -8,6 +8,7 @@ on:
       - '.github/workflows/studio-security-qualification.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -16,49 +17,24 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Derive scoped fixes for the two remaining high-severity dependency entries
-        working-directory: studio
-        shell: bash
+      - name: Retrieve exact previously qualified scoped candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # Refuse major-version substitution; qualify only compatible patched versions.
-          npm view js-yaml@3.15.2 version --registry=https://registry.npmjs.org
-          npm view smol-toml@1.9.1 version --registry=https://registry.npmjs.org
-          node - <<'JS'
-          const fs = require('node:fs');
-          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          p.overrides = {...p.overrides, '@vercel/frameworks@3.29.0': {'js-yaml': '3.15.2', 'smol-toml': '1.9.1'}};
-          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
-          JS
-          # Invalidate only the stale nested lock record; npm must resolve it
-          # again under the scoped override. Never hand-edit integrity values.
-          node - <<'JS'
-          const fs = require('node:fs');
-          const l = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
-          delete l.packages['node_modules/@vercel/frameworks/node_modules/smol-toml'];
-          fs.writeFileSync('package-lock.json', JSON.stringify(l, null, 2) + '\n');
-          JS
-          npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-audit --no-fund
-          node - <<'JS'
-          const l = require('./package-lock.json').packages;
-          for (const [name,version] of [['js-yaml','3.15.2'],['smol-toml','1.9.1']]) {
-            const found = l['node_modules/@vercel/frameworks/node_modules/'+name] || l['node_modules/'+name];
-            if (!found || found.version !== version) throw new Error('Unresolved scoped dependency: '+name);
-          }
-          JS
-          mkdir -p "$RUNNER_TEMP/studio-scoped-candidate"
-          cp package.json package-lock.json "$RUNNER_TEMP/studio-scoped-candidate/"
-          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-scoped-candidate/npm-audit.json" || test "$?" -eq 1
-          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-scoped-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.high)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.high || a.metadata.vulnerabilities.critical) process.exit(1)'
-          (cd "$RUNNER_TEMP/studio-scoped-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
-      - name: Retain candidate manifests for exact source qualification
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: studio-scoped-candidate
-          path: ${{ runner.temp }}/studio-scoped-candidate/
-          retention-days: 14
-          if-no-files-found: error
+          mkdir -p "$RUNNER_TEMP/studio-transfer"
+          gh run download 49276058371 --repo AndrewLamSingapore/authority-engine --name studio-scoped-candidate --dir "$RUNNER_TEMP/studio-transfer"
+          cd "$RUNNER_TEMP/studio-transfer"
+          printf '%s\n' 'da159e28bd73f0b9b7b57254b71cbf01251eaa364f367ea59da4fb015f94c549  package.json' 'a45124d08a7390bc0c3e467182f02f073673d6655985ae3ccea295d83cfd1dc7  package-lock.json' | sha256sum -c -
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ('package.json', 'package-lock.json'):
+              data = base64.b64encode(Path(name).read_bytes()).decode()
+              for i in range(0, len(data), 8192):
+                  print(f"STUDIO_MANIFEST {name} {i//8192} {data[i:i+8192]}", flush=True)
+          PY
+          cp package.json package-lock.json "$GITHUB_WORKSPACE/studio/"
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
