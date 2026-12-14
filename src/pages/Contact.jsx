@@ -6,7 +6,7 @@ import { contactContext, inquiryTypesForSource } from '../lib/contact-context';
 import { resolveContactFormId } from '../lib/contact-form-routing';
 import { containerOperations, containerSizes, emptyContainerDetails, isMaxwellServiceRequest, prepareContainerDetails } from '../lib/maxwell-inquiry';
 
-const fieldClassName = 'w-full bg-[#080F0E] border border-slate-500 rounded-xl px-4 py-3.5 text-white focus:border-emerald-300 focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-emerald-300';
+const fieldClassName = 'w-full bg-[#080F0E] border border-slate-500 rounded-xl px-4 py-3.5 text-white contact-field';
 
 export default function Contact() {
   const location = useLocation();
