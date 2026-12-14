@@ -95,25 +95,11 @@ This is a planning-only source capability: product, revision, channel and locale
 
 ## Connected work
 
-[**Explore ORQEVIA**](https://authority-engine-app.vercel.app/orqevia) · [**Meet Andrew**](https://authority-engine-app.vercel.app/about) · [**Start a conversation**](https://authority-engine-app.vercel.app/contact?source=authority-engine&intent=collaboration)
-
-ORQEVIA’s public walkthrough connects this project to Andrew’s wider work. Public navigation and enquiries do not merge accounts, data or runtime authority. Each product owns its source and domain records. Current operation requires its own deployment and runtime evidence; this README describes source capabilities.
+[ORQEVIA walkthrough](https://authority-engine-app.vercel.app/orqevia) · [About Andrew](https://authority-engine-app.vercel.app/about) · [Collaboration enquiries](https://authority-engine-app.vercel.app/contact?source=authority-engine&intent=collaboration). Each project retains its own accounts, data and runtime authority.
 
 ## Operations experience. An emerging Industrial AI focus.
 
-**Live:** https://authority-engine-app.vercel.app
-
-This is Andrew Lam's public **PROVE layer**: a recruiter- and decision-maker-facing portfolio connecting more than 20 years of supply-chain and warehouse operations with analytics, data and AI.
-
-The current direction has two connected tracks: build a stronger Singapore career in operations intelligence, AI-enabled operations, analytics or cloud support, while developing **VELYQUA** through customer discovery and a measurable pilot. Industrial AI and AI solutions roles are the direction of development, supported by existing operational experience and completed applied AI training.
-
-VELYQUA currently provides manual aquarium water tests, observations and care history. AI-assisted monitoring, sensor performance and commercial outcomes require further development and validation. The portfolio distinguishes completed credentials, ongoing cloud training and future learning goals.
-
-The refreshed public experience includes shared mobile navigation across all routes, light/dark portfolio themes, a VELYQUA feature, issuer-linked credentials, real operating evidence, interactive decision frameworks and career/pilot enquiry paths. Social previews and machine-readable profile content use the same positioning.
-
-The repository slug is historical; the public identity is deliberately **Andrew Lam — Operations Intelligence** so the work is attributable to a person rather than confused with unrelated businesses using similar names.
-
-> **What can the evidence actually support?**
+The portfolio connects 20+ years of supply-chain and warehouse operations with analytics and applied AI. Singapore employment is the primary goal; VELYQUA customer discovery and a measurable pilot are secondary. Cloud training is ongoing. The public interface presents credentials, real operating records, synthetic decision demonstrations and career or pilot enquiries. VELYQUA currently supports manual records and care history; sensing and commercial outcomes remain unvalidated.
 
 ## What this system proves
 
@@ -140,7 +126,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Operating thesis
 
-**OBSERVE → CONNECT → ANTICIPATE → DECIDE → ACT → LEARN**
+Use operating records to identify a question, test an intervention and measure the outcome.
 
 ## Public projects and source
 
