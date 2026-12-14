@@ -41,6 +41,7 @@ jobs:
                 browser=await getattr(p,engine).launch()
                 await verify(browser,engine)
                 await verify_navigation(browser,engine)
+                await verify_contact(browser,engine)
                 await verify_recovery(browser,engine)
                 await browser.close()
           async def verify_navigation(browser,engine):
@@ -70,6 +71,41 @@ jobs:
               await expect(page.locator('main h1')).to_contain_text('运营智能。')
               print('PASS',engine,'storage-denied navigation and focus recovery',flush=True)
               await context.close()
+          async def verify_contact(browser,engine):
+              for width in [320,390,1440]:
+                context=await browser.new_context(viewport={'width':width,'height':844},service_workers='block',reduced_motion='reduce')
+                async def safe(route):
+                  r=route.request
+                  if r.url.startswith(ORIGIN+'/') and r.method in ('GET','HEAD','OPTIONS') and '/api/' not in r.url:
+                    await route.continue_()
+                  else:
+                    await route.abort()
+                await context.route('**/*',safe)
+                page=await context.new_page()
+                await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
+                for path,expected in [
+                  ('/contact?source=authority-engine&intent=role','Operations Intelligence or AI Opportunity'),
+                  ('/contact?source=authority-engine&intent=technology','Modular Software Technology / Licensing Enquiry'),
+                  ('/contact?source=authority-engine&intent=collaboration','Supply Chain or Analytics Collaboration'),
+                  ('/contact?source=velyqua','VELYQUA / Water Intelligence'),
+                  ('/contact?source=maxwell-excel','Maxwell Container Service')]:
+                  await page.goto(ORIGIN+path,wait_until='domcontentloaded')
+                  await expect(page.locator('#inquiryType')).to_have_value(expected)
+                  await page.evaluate('() => document.fonts.ready')
+                  assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'), (path,width)
+                  await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
+                  violations=await page.evaluate("""async () => (await axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
+                  assert not violations,(engine,width,path,violations)
+                  await page.keyboard.press('Tab')
+                  field=page.locator('#name')
+                  await field.focus()
+                  await expect(field).to_be_focused()
+                  visible=await field.evaluate("el=>{const s=getComputedStyle(el);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2}")
+                  assert visible,(engine,width,path,'visible focus missing')
+                  if expected=='Maxwell Container Service':
+                    await expect(page.locator('#operation')).to_be_visible()
+                  print('PASS',engine,'contact accessibility',width,path,flush=True)
+                await context.close()
           async def verify_recovery(browser,engine):
               context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
               async def broken_media(route):
