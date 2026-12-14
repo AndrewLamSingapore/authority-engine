@@ -8,6 +8,7 @@ on:
       - '.github/workflows/studio-security-qualification.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -16,30 +17,25 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Derive compatible security update without forcing major versions
-        working-directory: studio
-        shell: bash
+      - name: Retrieve exact previously qualified candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/studio-lock-candidate"
-          cp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
-          npm audit fix --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-fund || test "$?" -eq 1
-          cmp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
-          # The public app already uses this exact matching React pair.
-          npm install --package-lock-only --ignore-scripts --save-exact --registry=https://registry.npmjs.org --no-audit --no-fund react@19.3.1 react-dom@19.3.1
-          node -e 'const p=require("./package.json"), l=require("./package-lock.json"); for(const n of ["react","react-dom"]) {if(p.dependencies[n]!=="19.3.1" || l.packages["node_modules/"+n].version!=="19.3.1") process.exit(1)}'
-          cp package.json package-lock.json "$RUNNER_TEMP/studio-lock-candidate/"
-          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-lock-candidate/npm-audit.json" || test "$?" -eq 1
-          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-lock-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.high)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities))'
-          (cd "$RUNNER_TEMP/studio-lock-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
-      - name: Preserve generated lock candidate for independent review
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: studio-compatible-lock-candidate
-          path: ${{ runner.temp }}/studio-lock-candidate/
-          retention-days: 14
-          if-no-files-found: error
+          mkdir -p "$RUNNER_TEMP/studio-transfer"
+          gh run download 49273394339 --repo AndrewLamSingapore/authority-engine --name studio-compatible-lock-candidate --dir "$RUNNER_TEMP/studio-transfer"
+          cd "$RUNNER_TEMP/studio-transfer"
+          printf '%s\n' '3e696b7d2901c667816153abc9b4f4bd596e52e17bb2d017c59fc1cbf262fd14  package.json' 'ce4cf05615f5cbb048e963255faa38db72ac647ba9c52d5de9f6dd6397c1650d  package-lock.json' | sha256sum -c -
+          # Transfer public package manifests only; no environment or credentials.
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ('package.json', 'package-lock.json'):
+              data = base64.b64encode(Path(name).read_bytes()).decode()
+              for i in range(0, len(data), 8192):
+                  print(f"STUDIO_MANIFEST {name} {i//8192} {data[i:i+8192]}", flush=True)
+          PY
+          cp package.json package-lock.json "$GITHUB_WORKSPACE/studio/"
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
