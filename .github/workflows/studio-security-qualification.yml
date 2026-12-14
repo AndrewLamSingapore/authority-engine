@@ -16,6 +16,44 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
+      - name: Qualify the remaining minimatch dependency in isolation
+        working-directory: studio
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          npm view @oclif/core@4 version --json --registry=https://registry.npmjs.org
+          npm view minimatch@11.0.13 version engines --json --registry=https://registry.npmjs.org
+          node - <<'JS'
+          const fs = require('node:fs');
+          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const l = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          if (l.packages['node_modules/@oclif/core'].version !== '4.14.0') throw new Error('Reassess parent before overriding');
+          if (l.packages['node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch'].version !== '11.0.13') throw new Error('Expected reviewed major already in graph');
+          p.overrides = {...p.overrides, '@oclif/core@4.14.0': {'minimatch': '11.0.13'}};
+          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
+          delete l.packages['node_modules/@oclif/core/node_modules/minimatch'];
+          fs.writeFileSync('package-lock.json', JSON.stringify(l, null, 2) + '\n');
+          JS
+          npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-audit --no-fund
+          node - <<'JS'
+          const l = require('./package-lock.json').packages;
+          const found = l['node_modules/@oclif/core/node_modules/minimatch'] || l['node_modules/minimatch'];
+          if (!found || found.version !== '11.0.13') throw new Error('Unresolved scoped dependency');
+          JS
+          mkdir -p "$RUNNER_TEMP/studio-scoped-candidate"
+          cp package.json package-lock.json "$RUNNER_TEMP/studio-scoped-candidate/"
+          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-scoped-candidate/npm-audit.json" || test "$?" -eq 1
+          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-scoped-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.total)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.total!==0) process.exit(1)'
+          (cd "$RUNNER_TEMP/studio-scoped-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
+      - name: Retain candidate manifests for exact source qualification
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-scoped-candidate
+          path: ${{ runner.temp }}/studio-scoped-candidate/
+          retention-days: 14
+          if-no-files-found: error
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
@@ -35,4 +73,20 @@ jobs:
         env:
           SANITY_TELEMETRY_DISABLED: "1"
           CI: "true"
-        run: npm run build
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('sanity.config.ts', 'sanity.cli.ts'):
+              path = Path(name)
+              source = path.read_text()
+              source, project = re.subn(r"projectId:\s*'[^']+'", "projectId: 'fixture0'", source)
+              source, dataset = re.subn(r"dataset:\s*'[^']+'", "dataset: 'fixture'", source)
+              assert project == 1 and dataset == 1
+              source = re.sub(r"appId:\s*'[^']+'", "appId: 'fixture0'", source)
+              path.write_text(source)
+          PY
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- env PATH="$PATH" HOME="$HOME" CI=true SANITY_TELEMETRY_DISABLED=1 npm run build
+          test -s dist/index.html
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- env PATH="$PATH" HOME="$HOME" CI=true SANITY_TELEMETRY_DISABLED=1 node_modules/.bin/sanity --help
