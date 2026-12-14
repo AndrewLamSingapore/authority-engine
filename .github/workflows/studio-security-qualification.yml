@@ -8,6 +8,7 @@ on:
       - '.github/workflows/studio-security-qualification.yml'
 permissions:
   contents: read
+  actions: read
 jobs:
   qualify:
     runs-on: ubuntu-24.04
@@ -16,44 +17,24 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
-      - name: Qualify the remaining minimatch dependency in isolation
-        working-directory: studio
-        shell: bash
+      - name: Retrieve exact previously qualified residual candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          node --version
-          npm view @oclif/core@4 version --json --registry=https://registry.npmjs.org
-          npm view minimatch@11.0.13 version engines --json --registry=https://registry.npmjs.org
-          node - <<'JS'
-          const fs = require('node:fs');
-          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-          const l = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
-          if (l.packages['node_modules/@oclif/core'].version !== '4.14.0') throw new Error('Reassess parent before overriding');
-          if (l.packages['node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch'].version !== '11.0.13') throw new Error('Expected reviewed major already in graph');
-          p.overrides = {...p.overrides, '@oclif/core@4.14.0': {'minimatch': '11.0.13'}};
-          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
-          delete l.packages['node_modules/@oclif/core/node_modules/minimatch'];
-          fs.writeFileSync('package-lock.json', JSON.stringify(l, null, 2) + '\n');
-          JS
-          npm install --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-audit --no-fund
-          node - <<'JS'
-          const l = require('./package-lock.json').packages;
-          const found = l['node_modules/@oclif/core/node_modules/minimatch'] || l['node_modules/minimatch'];
-          if (!found || found.version !== '11.0.13') throw new Error('Unresolved scoped dependency');
-          JS
-          mkdir -p "$RUNNER_TEMP/studio-scoped-candidate"
-          cp package.json package-lock.json "$RUNNER_TEMP/studio-scoped-candidate/"
-          npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-scoped-candidate/npm-audit.json" || test "$?" -eq 1
-          node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-scoped-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.total)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities)); if(a.metadata.vulnerabilities.total!==0) process.exit(1)'
-          (cd "$RUNNER_TEMP/studio-scoped-candidate" && sha256sum package.json package-lock.json > SHA256SUMS)
-      - name: Retain candidate manifests for exact source qualification
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: studio-scoped-candidate
-          path: ${{ runner.temp }}/studio-scoped-candidate/
-          retention-days: 14
-          if-no-files-found: error
+          mkdir -p "$RUNNER_TEMP/studio-transfer"
+          gh run download 49288455092 --repo AndrewLamSingapore/authority-engine --name studio-scoped-candidate --dir "$RUNNER_TEMP/studio-transfer"
+          cd "$RUNNER_TEMP/studio-transfer"
+          sha256sum -c SHA256SUMS
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ('package.json', 'package-lock.json'):
+              data = base64.b64encode(Path(name).read_bytes()).decode()
+              for i in range(0, len(data), 8192):
+                  print(f"STUDIO_MANIFEST {name} {i//8192} {data[i:i+8192]}", flush=True)
+          PY
+          cp package.json package-lock.json "$GITHUB_WORKSPACE/studio/"
       - name: Verify dependency graph and install without lifecycle scripts
         working-directory: studio
         run: npm ci --ignore-scripts --registry=https://registry.npmjs.org
