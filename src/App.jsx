@@ -1,5 +1,6 @@
 import React, { lazy } from 'react';
 import { BrowserRouter as Router, Navigate, Route, Routes, Link } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import ScrollToTop from './components/ScrollToTop';
 import SEO from './components/SEO';
 import V2Shell from './v2/components/V2Shell';
@@ -45,6 +46,7 @@ export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <Analytics />
       <Routes>
         <Route element={<V2Shell />}>
           <Route path="cinematic" element={<><SEO title="From experience to possibility — Authority Engine" description="Follow Andrew Lam from operational evidence through applied AI, intelligent products, Project Genesis and cloud engineering. Find a role, pilot or collaboration pathway." /><CinematicShowcase /></>} />
