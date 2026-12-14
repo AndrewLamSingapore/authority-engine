@@ -25,6 +25,9 @@ jobs:
           cp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
           npm audit fix --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org --no-fund || test "$?" -eq 1
           cmp package.json "$RUNNER_TEMP/studio-lock-candidate/original-package.json"
+          # The public app already uses this exact matching React pair.
+          npm install --package-lock-only --ignore-scripts --save-exact --registry=https://registry.npmjs.org --no-audit --no-fund react@19.3.1 react-dom@19.3.1
+          node -e 'const p=require("./package.json"), l=require("./package-lock.json"); for(const n of ["react","react-dom"]) {if(p.dependencies[n]!=="19.3.1" || l.packages["node_modules/"+n].version!=="19.3.1") process.exit(1)}'
           cp package.json package-lock.json "$RUNNER_TEMP/studio-lock-candidate/"
           npm audit --json --package-lock-only --ignore-scripts --registry=https://registry.npmjs.org > "$RUNNER_TEMP/studio-lock-candidate/npm-audit.json" || test "$?" -eq 1
           node -e 'const a=require(process.env.RUNNER_TEMP+"/studio-lock-candidate/npm-audit.json"); if(a.error || !Number.isInteger(a.metadata?.vulnerabilities?.high)) process.exit(1); console.log(JSON.stringify(a.metadata.vulnerabilities))'
@@ -56,4 +59,19 @@ jobs:
         env:
           SANITY_TELEMETRY_DISABLED: "1"
           CI: "true"
-        run: npm run build
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in ('sanity.config.ts', 'sanity.cli.ts'):
+              path = Path(name)
+              source = path.read_text()
+              source, project = re.subn(r"projectId:\s*'[^']+'", "projectId: 'fixture0'", source)
+              source, dataset = re.subn(r"dataset:\s*'[^']+'", "dataset: 'fixture'", source)
+              assert project == 1 and dataset == 1
+              source = re.sub(r"appId:\s*'[^']+'", "appId: 'fixture0'", source)
+              path.write_text(source)
+          PY
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- env PATH="$PATH" HOME="$HOME" CI=true SANITY_TELEMETRY_DISABLED=1 npm run build
+          test -s dist/index.html
