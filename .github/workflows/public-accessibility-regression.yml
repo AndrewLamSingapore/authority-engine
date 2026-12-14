@@ -100,8 +100,11 @@ jobs:
                   field=page.locator('#name')
                   await field.focus()
                   await expect(field).to_be_focused()
-                  visible=await field.evaluate("el=>{const s=getComputedStyle(el);return s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>=2}")
-                  assert visible,(engine,width,path,'visible focus missing')
+                  # Sample after rendering and preserve computed focus evidence on failure.
+                  await field.evaluate("el=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+                  focus=await field.evaluate("""el=>{const s=getComputedStyle(el);return {outlineStyle:s.outlineStyle,outlineWidth:s.outlineWidth,outlineColor:s.outlineColor,outlineOffset:s.outlineOffset,boxShadow:s.boxShadow,borderColor:s.borderColor,focused:el.matches(':focus'),focusVisible:el.matches(':focus-visible'),scopedRule:el.matches('main form .contact-field:focus'),className:el.className,activeElement:document.activeElement?.id,theme:document.documentElement.dataset.theme}}""")
+                  visible=focus['outlineStyle'] not in ('none','hidden') and float(focus['outlineWidth'].removesuffix('px'))>=2
+                  assert visible,(engine,width,path,'visible focus missing',focus)
                   if expected=='Maxwell Container Service':
                     await expect(page.locator('#operation')).to_be_visible()
                   print('PASS',engine,'contact accessibility',width,path,flush=True)
