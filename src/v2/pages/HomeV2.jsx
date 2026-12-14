@@ -30,15 +30,14 @@ const shortProjects = {
 
 const heroCopy = {
   en: {
-    kicker: 'Andrew Lam · Experience. Intelligence. Evidence.',
+    kicker: 'Experience. Intelligence. Evidence.',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
-    subtitle: 'Open to employment: 20+ years in logistics and supply chain, combined with Python, SQL, Power BI and applied AI. Seeking operations intelligence, supply-chain analytics, AI-enabled operations and cloud support roles.',
+    subtitle: '20+ years in logistics and supply chain, combined with Python, SQL, Power BI and applied AI. Open to operations intelligence, analytics and cloud support roles in Singapore.',
     professionalBrief: 'View professional brief',
     contact: 'Discuss a role',
     explore: 'Explore flagship work',
     gateway: 'Enter the intelligence gateway',
-    film: 'Explore the journey',
     mYears: 'Years in operations',
     mJobs: 'Anonymised container jobs',
     mRevenue: 'Recorded revenue',
@@ -47,15 +46,14 @@ const heroCopy = {
     inspectEvidence: 'Inspect the evidence',
   },
   zh: {
-    kicker: 'Andrew Lam · 经验。智能。证据。',
+    kicker: '经验。智能。证据。',
     h1a: '运营智能。',
     h1b: '应用 AI。',
-    subtitle: '求职优先：拥有20余年物流与供应链经验，结合 Python、SQL、Power BI 与应用人工智能。寻求运营智能、供应链分析、AI 赋能运营及云支持职位。',
+    subtitle: '拥有20余年物流与供应链经验，结合 Python、SQL、Power BI 与应用人工智能。寻求新加坡的运营智能、数据分析及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
     contact: '探讨职业机会',
     explore: '探索核心项目',
     gateway: '进入自主智能网关',
-    film: '探索旅程',
     mYears: '年运营经验',
     mJobs: '匿名集装箱作业',
     mRevenue: '记录收入',
@@ -74,14 +72,14 @@ export default function HomeV2() {
       <section className="v2-impact-hero" aria-labelledby="home-title">
         <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
         <div className="v2-wrap v2-impact-hero-copy">
-          <p className="v2-kicker">{hc.kicker}</p>
+          <p className="v2-kicker v2-hero-identity"><strong>Andrew Lam</strong><span>{hc.kicker}</span></p>
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
             <Link className="v2-btn v2-impact-primary" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
             <a className="v2-btn v2-impact-secondary" href="/professional-brief.html">{hc.professionalBrief}</a>
           </div>
-          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Find your path"}</a> · <a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
+          <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Work with me"}</a> · <a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
@@ -100,9 +98,9 @@ export default function HomeV2() {
             {isZh ? "三个核心项目展示实际价值，其他研究与创意项目提供支持。" : "Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio."}
           </p>
           <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
-            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3>ORQEVIA</h3><p>{isZh ? "受控 AI 与可追溯证据。" : "Governed AI and traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to="/orqevia">{isZh ? "探索 ORQEVIA（英文）" : "Explore ORQEVIA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3>VELYQUA</h3><p>{isZh ? "可解释的水族养护。" : "Explainable care for living water."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）" : "Explore VELYQUA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "真实集装箱运营记录。" : "Real container operations evidence."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 运营案例（英文）" : "Inspect Maxwell operating case"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3>ORQEVIA</h3><p>{isZh ? "受控 AI 决策、权限与可追溯证据。" : "Governed AI decisions, permissions and traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to="/orqevia">{isZh ? "探索 ORQEVIA（英文）" : "Explore ORQEVIA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3>VELYQUA</h3><p>{isZh ? "水族观察、水质记录与养护决策支持。" : "Aquarium observations, water records and care decision support."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）" : "Explore VELYQUA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "从真实集装箱作业记录到运营分析。" : "Real container job records and operational analysis."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 运营案例（英文）" : "Inspect Maxwell operating case"}</Link></article>
           </div>
         </div>
       </section>

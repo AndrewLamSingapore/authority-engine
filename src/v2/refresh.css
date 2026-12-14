@@ -310,6 +310,9 @@ body[data-shell='v2'], .v2-root { font-size: 1.0625rem; line-height: 1.65; }
 .v2-impact-paths.v2-value-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 #audience,#modular-technology,#repositories{scroll-margin-top:150px}
 .v2-value-paths>article .v2-audience-primary{font-weight:750}
+.v2-root .v2-impact-hero .v2-hero-identity{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.v2-hero-identity strong{font-size:clamp(1.3rem,2.4vw,1.85rem);font-weight:750;text-transform:none;letter-spacing:-.025em}
+.v2-hero-identity span{font-size:.875rem}
 .v2-value-paths>article{display:flex;flex-direction:column;gap:10px;min-width:0;padding:clamp(24px,4vw,38px);border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .v2-value-paths>article h3{margin:0}
 .v2-value-paths>article>p:not(.v2-kicker){color:var(--ink2)}
