@@ -120,7 +120,7 @@ export default function OrqeviaControl() {
     return () => controller.abort();
   }, []);
   return <>
-    <SEO title="ORQEVIA — Governed AI orchestration" description="Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed." image="https://authority-engine-app.vercel.app/brands/orqevia/generated-original.png" favicon="/brands/orqevia/generated-original.png" />
+    <SEO title="ORQEVIA — Governed AI orchestration" description="Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed." favicon="/brands/identity-candidates/orqevia.svg" />
     <div className="orqevia-public overflow-hidden">
       <GatewayStudio />
       <OrqeviaCreationStudio />

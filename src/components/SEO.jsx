@@ -23,7 +23,7 @@ export default function SEO({ title, description, image, favicon, canonical, noi
     const icon = previous || document.createElement('link');
     icon.setAttribute('rel', 'icon');
     icon.setAttribute('href', favicon);
-    icon.setAttribute('type', 'image/png');
+    icon.setAttribute('type', favicon.endsWith('.svg') ? 'image/svg+xml' : 'image/png');
     if (!previous) document.head.appendChild(icon);
     return () => {
       if (icon.getAttribute('href') !== favicon) return;
