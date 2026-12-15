@@ -162,13 +162,13 @@ export default function MaxwellExcel() {
       />
       <nav aria-label={t("Maxwell company navigation")} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 border-b border-white/10">
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-200">
-          <li><a href="#maxwell-home" className="hover:text-emerald-200">{t({t("Overview")})}</a></li>
-          <li><a href="#maxwell-company" className="hover:text-emerald-200">{t({t("About us")})}</a></li>
-          <li><a href="#maxwell-services" className="hover:text-emerald-200">{t({t("Our services")})}</a></li>
-          <li><a href="#maxwell-clients-partners" className="hover:text-emerald-200">{t({t("Our clients & partners")})}</a></li>
-          <li><a href="#maxwell-approach" className="hover:text-emerald-200">{t({t("Our approach")})}</a></li>
-          <li><a href="/maxwell-capability.html" className="hover:text-emerald-200">{t({t("Company profile")})}</a></li>
-          <li><Link to={contactUrl('maxwell-excel')} className="text-emerald-200 underline underline-offset-4">{t({t("Request a quote")})}</Link></li>
+          <li><a href="#maxwell-home" className="hover:text-emerald-200">{t("Overview")}</a></li>
+          <li><a href="#maxwell-company" className="hover:text-emerald-200">{t("About us")}</a></li>
+          <li><a href="#maxwell-services" className="hover:text-emerald-200">{t("Our services")}</a></li>
+          <li><a href="#maxwell-clients-partners" className="hover:text-emerald-200">{t("Our clients & partners")}</a></li>
+          <li><a href="#maxwell-approach" className="hover:text-emerald-200">{t("Our approach")}</a></li>
+          <li><a href="/maxwell-capability.html" className="hover:text-emerald-200">{t("Company profile")}</a></li>
+          <li><Link to={contactUrl('maxwell-excel')} className="text-emerald-200 underline underline-offset-4">{t("Request a quote")}</Link></li>
         </ul>
       </nav>
       <section id="maxwell-home" className="relative scroll-mt-28 px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
@@ -184,20 +184,20 @@ export default function MaxwellExcel() {
               className="mb-8 h-32 w-32 rounded-2xl bg-white object-contain shadow-2xl shadow-blue-950/30 ring-1 ring-white/15 sm:h-36 sm:w-36"
             />
             <div className="eyebrow">Maxwell Excel Service Pte. Ltd.</div>
-            <h1 className={zh ? "mt-5 text-4xl sm:text-6xl font-bold leading-snug text-white" : "mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white"}>{t({t("Container handling.")})}<br /><span className="text-gradient">{t({t("Built around your job.")})}</span></h1>
-            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">{t({t("Singapore container stuffing and unstuffing, coordinated around your cargo, site and schedule. We review each 20ft or 40ft container assignment with you, from quantities and SKU complexity to timing and access, before confirming the scope.")})}</p>
+            <h1 className={zh ? "mt-5 text-4xl sm:text-6xl font-bold leading-snug text-white" : "mt-5 text-5xl sm:text-7xl font-black tracking-[-0.06em] leading-[.9] text-white"}>{t("Container handling.")}<br /><span className="text-gradient">{t("Built around your job.")}</span></h1>
+            <p className="mt-7 max-w-2xl text-lg sm:text-xl leading-relaxed text-slate-400">{t("Singapore container stuffing and unstuffing, coordinated around your cargo, site and schedule. We review each 20ft or 40ft container assignment with you, from quantities and SKU complexity to timing and access, before confirming the scope.")}</p>
             <div className="mt-6 flex flex-wrap gap-2 text-xs font-semibold tracking-wide">
-              <span className="rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] px-3 py-2 text-emerald-200">{t({t("Established work · Container operations")})}</span>
-              <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">{t({t("Development direction · Analytics & AI")})}</span>
+              <span className="rounded-full border border-emerald-300/25 bg-emerald-400/[0.08] px-3 py-2 text-emerald-200">{t("Established work · Container operations")}</span>
+              <span className="rounded-full border border-amber-300/25 bg-amber-400/[0.07] px-3 py-2 text-amber-200">{t("Development direction · Analytics & AI")}</span>
             </div>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link to={contactUrl('maxwell-excel')} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("Request a quote")})} <ArrowRight className="w-4 h-4" /></Link>
-              <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("Meet our operating leadership")})}</Link>
-              <a href="/maxwell-capability.html" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("View / print company profile")})}</a>
-              <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("Maxwell on LinkedIn")})} <ArrowRight className="w-4 h-4" /></a>
+              <Link to={contactUrl('maxwell-excel')} className="premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("Request a quote")} <ArrowRight className="w-4 h-4" /></Link>
+              <Link to="/about" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("Meet our operating leadership")}</Link>
+              <a href="/maxwell-capability.html" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("View / print company profile")}</a>
+              <a href="https://www.linkedin.com/company/maxwell-excel-service-pte-ltd/" target="_blank" rel="noopener noreferrer" className="ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("Maxwell on LinkedIn")} <ArrowRight className="w-4 h-4" /></a>
             </div>
             <address className="mt-7 not-italic text-sm leading-relaxed text-slate-300">
-              <span className="block font-semibold text-emerald-200">{t({t("Direct Maxwell business enquiries")})}</span>
+              <span className="block font-semibold text-emerald-200">{t("Direct Maxwell business enquiries")}</span>
               <a className="mt-2 inline-block hover:text-white underline underline-offset-4" href="tel:+6594452260">+65 9445 2260</a>
               <span className="mx-3 text-slate-600" aria-hidden="true">·</span>
               <a className="inline-block hover:text-white underline underline-offset-4 break-all" href="mailto:maxwell1008acc@gmail.com">maxwell1008acc@gmail.com</a>
@@ -205,14 +205,14 @@ export default function MaxwellExcel() {
           </div>
           <div className="signal-card rounded-[2rem] p-7 sm:p-9">
             <Building2 className="w-8 h-8 text-emerald-300" />
-            <div className="mt-10 text-sm tracking-[.18em] text-amber-300 font-bold">{t({t("VERIFIED OPERATING EVIDENCE")})}</div>
+            <div className="mt-10 text-sm tracking-[.18em] text-amber-300 font-bold">{t("VERIFIED OPERATING EVIDENCE")}</div>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">391</div><div className="mt-2 text-sm text-slate-500">{t({t("anonymised job records")})}</div></div>
-              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">7</div><div className="mt-2 text-sm text-slate-500">{t({t("reporting periods")})}</div></div>
-              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">20ft</div><div className="mt-2 text-sm text-slate-500">{t({t("container service")})}</div></div>
-              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">40ft</div><div className="mt-2 text-sm text-slate-500">{t({t("container service")})}</div></div>
+              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">391</div><div className="mt-2 text-sm text-slate-500">{t("anonymised job records")}</div></div>
+              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">7</div><div className="mt-2 text-sm text-slate-500">{t("reporting periods")}</div></div>
+              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">20ft</div><div className="mt-2 text-sm text-slate-500">{t("container service")}</div></div>
+              <div className="rounded-2xl border border-white/[0.08] bg-black/20 p-5"><div className="text-3xl font-black text-white">40ft</div><div className="mt-2 text-sm text-slate-500">{t("container service")}</div></div>
             </div>
-            <p className="mt-6 text-sm leading-relaxed text-slate-600">{t({t("Records are verified and anonymised. Customer identity, negotiated prices and worker information are not published.")})}</p>
+            <p className="mt-6 text-sm leading-relaxed text-slate-600">{t("Records are verified and anonymised. Customer identity, negotiated prices and worker information are not published.")}</p>
           </div>
         </div>
       </section>
@@ -234,15 +234,15 @@ export default function MaxwellExcel() {
             </figcaption>
           </figure>
           <div>
-            <div className="eyebrow">{t({t("Singapore container operations")})}</div>
-            <h2 id="maxwell-operations-heading" className="mt-4 text-4xl sm:text-5xl font-black tracking-[-0.04em] text-white">{t({t("See the work behind the service.")})}</h2>
-            <p className="mt-6 text-lg leading-relaxed text-slate-400">{t({t("From tightly packed cartons to different load configurations, practical container handling starts with understanding the work on the ground.")})}</p>
-            <p className="mt-4 text-base leading-relaxed text-slate-400">{t({t("Maxwell coordinates stuffing and unstuffing services for ")})}<span className="font-semibold text-slate-100">{t({t("20ft and 40ft containers")})}</span>{t({t(" in Singapore. Job requirements, access, timing and handling complexity shape each quotation.")})}</p>
+            <div className="eyebrow">{t("Singapore container operations")}</div>
+            <h2 id="maxwell-operations-heading" className="mt-4 text-4xl sm:text-5xl font-black tracking-[-0.04em] text-white">{t("See the work behind the service.")}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-slate-400">{t("From tightly packed cartons to different load configurations, practical container handling starts with understanding the work on the ground.")}</p>
+            <p className="mt-4 text-base leading-relaxed text-slate-400">{t("Maxwell coordinates stuffing and unstuffing services for ")}<span className="font-semibold text-slate-100">{t("20ft and 40ft containers")}</span>{t(" in Singapore. Job requirements, access, timing and handling complexity shape each quotation.")}</p>
             <div className="mt-7 flex flex-wrap gap-2 text-sm font-semibold">
-              <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-4 py-2 text-emerald-200">{t({t("20ft & 40ft handling")})}</span>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-slate-300">{t({t("Stuffing & unstuffing")})}</span>
+              <span className="rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-4 py-2 text-emerald-200">{t("20ft & 40ft handling")}</span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-slate-300">{t("Stuffing & unstuffing")}</span>
             </div>
-            <Link to={contactUrl('maxwell-excel')} className="mt-9 premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("Contact Maxwell Excel Service")})} <ArrowRight className="w-4 h-4" /></Link>
+            <Link to={contactUrl('maxwell-excel')} className="mt-9 premium-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("Contact Maxwell Excel Service")} <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
       </section>
@@ -251,9 +251,9 @@ export default function MaxwellExcel() {
         <div className="grid lg:grid-cols-[.72fr_1.28fr] gap-10 lg:gap-16 items-start">
           <div>
             <BadgeCheck className="w-8 h-8 text-emerald-300" />
-            <div className="mt-8 eyebrow">{t({t("Registered company particulars")})}</div>
-            <h2 id="company-particulars-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t({t("A named, registered Singapore entity.")})}</h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-400">{t({t("These particulars identify the legal operating entity behind the service. The registered residential address is intentionally not republished here.")})}</p>
+            <div className="mt-8 eyebrow">{t("Registered company particulars")}</div>
+            <h2 id="company-particulars-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t("A named, registered Singapore entity.")}</h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-400">{t("These particulars identify the legal operating entity behind the service. The registered residential address is intentionally not republished here.")}</p>
             <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.08] px-4 py-2 text-sm font-bold text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
               {t('Live company')}
@@ -267,16 +267,16 @@ export default function MaxwellExcel() {
               </div>
             ))}
             <div className="grid sm:grid-cols-[.78fr_1.22fr] gap-2 sm:gap-8 py-5 sm:py-6">
-              <dt className="text-sm font-semibold text-slate-500">{t({t("Issuance agency")})}</dt>
-              <dd className="text-base font-semibold text-slate-100">{t({t("Accounting and Corporate Regulatory Authority (ACRA)")})}</dd>
+              <dt className="text-sm font-semibold text-slate-500">{t("Issuance agency")}</dt>
+              <dd className="text-base font-semibold text-slate-100">{t("Accounting and Corporate Regulatory Authority (ACRA)")}</dd>
             </div>
           </dl>
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-slate-600">{t({t("Company particulars reproduced from the registry record supplied for this Authority Engine entry.")})}</p>
+        <p className="mt-5 text-sm leading-relaxed text-slate-600">{t("Company particulars reproduced from the registry record supplied for this Authority Engine entry.")}</p>
       </section>
 
       <section id="maxwell-services" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-28 border-t border-white/[0.07]" aria-labelledby="maxwell-service-title">
-        <div className="max-w-3xl"><div className="eyebrow">{t({t("Our services")})}</div><h2 id="maxwell-service-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t({t("The job defines the service.")})}</h2><p className="mt-5 text-lg text-slate-400">{t({t("The quotation begins with the real operating conditions so expectations are clear before deployment.")})}</p></div>
+        <div className="max-w-3xl"><div className="eyebrow">{t("Our services")}</div><h2 id="maxwell-service-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t("The job defines the service.")}</h2><p className="mt-5 text-lg text-slate-400">{t("The quotation begins with the real operating conditions so expectations are clear before deployment.")}</p></div>
         <div className="mt-12 grid md:grid-cols-3 gap-4">
           {services.map(({ Icon, title, text }) => (
             <div key={title} className="system-card rounded-3xl p-7">
@@ -291,8 +291,8 @@ export default function MaxwellExcel() {
       <MaxwellClientsPartners />
 
       <section id="maxwell-approach" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-28 border-t border-white/[0.07]" aria-labelledby="maxwell-approach-title">
-        <div className="eyebrow">{t({t("Our approach")})}</div>
-        <h2 id="maxwell-approach-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t({t("From your enquiry to a clear work scope.")})}</h2>
+        <div className="eyebrow">{t("Our approach")}</div>
+        <h2 id="maxwell-approach-title" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t("From your enquiry to a clear work scope.")}</h2>
         <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             ['01', t('Understand the job'), t('Share operation, container size, quantity, cargo and site requirements.')],
@@ -301,30 +301,30 @@ export default function MaxwellExcel() {
             ['04', t('Coordinate the assignment'), t('Confirm operational arrangements and communicate any changes with the relevant parties.')],
           ].map(([step,title,copy])=><li key={step} className="system-card rounded-3xl p-6"><span className="text-sm font-bold text-emerald-300">{step}</span><h3 className="mt-5 text-xl font-black text-white">{title}</h3><p className="mt-3 leading-relaxed text-slate-400">{t(copy)}</p></li>)}
         </ol>
-        <p className="mt-6 text-sm text-slate-400">{t({t("Availability, terms and work arrangements are confirmed per assignment. This is a service enquiry process, not a guaranteed booking.")})}</p>
+        <p className="mt-6 text-sm text-slate-400">{t("Availability, terms and work arrangements are confirmed per assignment. This is a service enquiry process, not a guaranteed booking.")}</p>
       </section>
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 border-t border-white/[0.07]" aria-labelledby="intelligence-heading">
         <div className="grid lg:grid-cols-[.88fr_1.12fr] gap-10 lg:gap-16 items-start">
           <div>
             <BarChart3 className="w-8 h-8 text-amber-300" />
-            <div className="mt-8 eyebrow">{t({t("Operational intelligence · Development direction")})}</div>
-            <h2 id="intelligence-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t({t("From job records to better planning questions.")})}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate-400">{t({t("Real container operations create useful evidence about workload, job complexity and service variation. We are exploring how structured data, simple dashboards and AI-assisted analysis can support clearer future decisions.")})}</p>
-            <p className="mt-4 text-sm leading-relaxed text-amber-200/80">{t({t("This is a development direction, not a claim that Maxwell currently delivers a commercial AI product or measured AI-driven performance gains.")})}</p>
-            <Link to={contactUrl('maxwell-analytics')} className="mt-8 ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t({t("Contact Maxwell Excel Service")})} <ArrowRight className="w-4 h-4" /></Link>
+            <div className="mt-8 eyebrow">{t("Operational intelligence · Development direction")}</div>
+            <h2 id="intelligence-heading" className="mt-4 text-4xl sm:text-5xl font-black text-white">{t("From job records to better planning questions.")}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-400">{t("Real container operations create useful evidence about workload, job complexity and service variation. We are exploring how structured data, simple dashboards and AI-assisted analysis can support clearer future decisions.")}</p>
+            <p className="mt-4 text-sm leading-relaxed text-amber-200/80">{t("This is a development direction, not a claim that Maxwell currently delivers a commercial AI product or measured AI-driven performance gains.")}</p>
+            <Link to={contactUrl('maxwell-analytics')} className="mt-8 ghost-button inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-semibold">{t("Contact Maxwell Excel Service")} <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="grid gap-4">
             <div className="signal-card rounded-3xl p-7">
-              <div className="text-xs font-bold tracking-[.16em] text-emerald-300">{t({t("REAL OPERATING EVIDENCE")})}</div>
-              <h3 className="mt-3 text-2xl font-black text-white">{t({t("391 anonymised container jobs")})}</h3>
-              <p className="mt-3 leading-relaxed text-slate-400">{t({t("Seven reporting periods show how job volume, handling complexity and amendments can become traceable management information. Customer and worker details remain private.")})}</p>
-              <Link to="/evidence" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200">{t({t("Explore the evidence")})} <ArrowRight className="w-4 h-4" /></Link>
+              <div className="text-xs font-bold tracking-[.16em] text-emerald-300">{t("REAL OPERATING EVIDENCE")}</div>
+              <h3 className="mt-3 text-2xl font-black text-white">{t("391 anonymised container jobs")}</h3>
+              <p className="mt-3 leading-relaxed text-slate-400">{t("Seven reporting periods show how job volume, handling complexity and amendments can become traceable management information. Customer and worker details remain private.")}</p>
+              <Link to="/evidence" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200">{t("Explore the evidence")} <ArrowRight className="w-4 h-4" /></Link>
             </div>
             <div className="signal-card rounded-3xl p-7">
-              <div className="text-xs font-bold tracking-[.16em] text-amber-300">{t({t("ILLUSTRATIVE ANALYTICS WORK")})}</div>
-              <h3 className="mt-3 text-2xl font-black text-white">{t({t("Complexity-aware manpower planning")})}</h3>
-              <p className="mt-3 leading-relaxed text-slate-400">{t({t("A separate synthetic case study explores container complexity scoring and capacity planning. It is a portfolio demonstration—not a workplace deployment or a measured service result.")})}</p>
+              <div className="text-xs font-bold tracking-[.16em] text-amber-300">{t("ILLUSTRATIVE ANALYTICS WORK")}</div>
+              <h3 className="mt-3 text-2xl font-black text-white">{t("Complexity-aware manpower planning")}</h3>
+              <p className="mt-3 leading-relaxed text-slate-400">{t("A separate synthetic case study explores container complexity scoring and capacity planning. It is a portfolio demonstration—not a workplace deployment or a measured service result.")}</p>
             </div>
           </div>
         </div>
@@ -333,9 +333,9 @@ export default function MaxwellExcel() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12 lg:gap-20 items-start">
           <div>
-            <div className="eyebrow">{t({t("Quotation inputs")})}</div>
-            <h2 className="mt-4 text-4xl sm:text-5xl font-black text-white">{t({t("Tell us what the work actually requires.")})}</h2>
-            <p className="mt-5 text-lg leading-relaxed text-slate-400">{t({t("Complete information produces a faster, clearer quotation and reduces avoidable exceptions on the day of work.")})}</p>
+            <div className="eyebrow">{t("Quotation inputs")}</div>
+            <h2 className="mt-4 text-4xl sm:text-5xl font-black text-white">{t("Tell us what the work actually requires.")}</h2>
+            <p className="mt-5 text-lg leading-relaxed text-slate-400">{t("Complete information produces a faster, clearer quotation and reduces avoidable exceptions on the day of work.")}</p>
           </div>
           <div className="signal-card rounded-[2rem] p-7 sm:p-9">
             <div className="grid sm:grid-cols-2 gap-4">
@@ -352,9 +352,9 @@ export default function MaxwellExcel() {
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="rounded-[2rem] border border-amber-300/15 bg-amber-300/[0.035] p-8 sm:p-12 grid md:grid-cols-3 gap-8">
-          <div><ShieldCheck className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t({t("Evidence boundary")})}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t({t("No unverified profit, savings, productivity or expansion claim is presented.")})}</p></div>
-          <div><TimerReset className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t({t("Scope before confirmation")})}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t({t("Timing, access and special conditions should be disclosed before the service is confirmed.")})}</p></div>
-          <div><MapPin className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t({t("Singapore operations")})}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t({t("Service availability depends on the requested location, date and operating requirements.")})}</p></div>
+          <div><ShieldCheck className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t("Evidence boundary")}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t("No unverified profit, savings, productivity or expansion claim is presented.")}</p></div>
+          <div><TimerReset className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t("Scope before confirmation")}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t("Timing, access and special conditions should be disclosed before the service is confirmed.")}</p></div>
+          <div><MapPin className="w-7 h-7 text-amber-300" /><h3 className="mt-6 text-xl font-black text-white">{t("Singapore operations")}</h3><p className="mt-3 text-sm leading-relaxed text-slate-400">{t("Service availability depends on the requested location, date and operating requirements.")}</p></div>
         </div>
       </section>
 
@@ -362,12 +362,12 @@ export default function MaxwellExcel() {
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16">
         <div className="max-w-5xl mx-auto text-center rounded-[2.2rem] border border-white/[0.08] bg-gradient-to-br from-emerald-400/[0.08] to-white/[0.02] p-10 sm:p-16">
-          <div className="eyebrow">{t({t("Request a quotation")})}</div>
-          <h2 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.05em] text-white">{t({t("Start with the container job.")})}</h2>
-          <p className="mt-5 text-lg text-slate-400">{t({t("Provide the operation, container size, quantity, location, required date and handling conditions.")})}</p>
-          <Link to={contactUrl('maxwell-excel')} className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">{t({t("Contact Maxwell Excel Service")})} <ArrowRight className="w-4 h-4" /></Link>
-          <p className="mt-6 text-sm text-slate-300">{t({t("Or contact Maxwell directly: ")})}<a href="tel:+6594452260" className="text-emerald-200 underline underline-offset-4">+65 9445 2260</a> · <a href="mailto:maxwell1008acc@gmail.com" className="text-emerald-200 underline underline-offset-4 break-all">maxwell1008acc@gmail.com</a></p>
-          <div className="mt-8 text-sm text-slate-600">{t({t("Maxwell Excel Service Pte. Ltd. · Singapore UEN 202441264C")})}</div>
+          <div className="eyebrow">{t("Request a quotation")}</div>
+          <h2 className="mt-5 text-4xl sm:text-6xl font-black tracking-[-0.05em] text-white">{t("Start with the container job.")}</h2>
+          <p className="mt-5 text-lg text-slate-400">{t("Provide the operation, container size, quantity, location, required date and handling conditions.")}</p>
+          <Link to={contactUrl('maxwell-excel')} className="mt-9 premium-button inline-flex items-center gap-2 px-7 py-4 rounded-full font-bold">{t("Contact Maxwell Excel Service")} <ArrowRight className="w-4 h-4" /></Link>
+          <p className="mt-6 text-sm text-slate-300">{t("Or contact Maxwell directly: ")}<a href="tel:+6594452260" className="text-emerald-200 underline underline-offset-4">+65 9445 2260</a> · <a href="mailto:maxwell1008acc@gmail.com" className="text-emerald-200 underline underline-offset-4 break-all">maxwell1008acc@gmail.com</a></p>
+          <div className="mt-8 text-sm text-slate-600">{t("Maxwell Excel Service Pte. Ltd. · Singapore UEN 202441264C")}</div>
         </div>
       </section>
     </div>
