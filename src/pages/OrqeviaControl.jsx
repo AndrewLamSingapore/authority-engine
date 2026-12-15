@@ -280,7 +280,8 @@ export default function OrqeviaControl() {
     <SEO title={zh?'ORQEVIA — 受控 AI 任务协调':'ORQEVIA — Governed AI orchestration'} description={zh?'探索受控 AI 任务协调、执行证据及公开模板原型。成果即服务仍是拟议商业模式。':'Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed.'} favicon="/brands/identity-candidates/orqevia.svg" />
     <div className="orqevia-public overflow-hidden">
       <GatewayStudio zh={zh} />
-      {zh ? <div><p className="mx-auto max-w-5xl px-4 pt-5 text-sm text-neutral-300">应用创建工具目前为英文界面；您可以使用上方中文项目规划。</p><div lang="en"><OrqeviaCreationStudio /></div></div> : <OrqeviaCreationStudio />}
+      {zh && <p className="mx-auto max-w-5xl px-4 pt-5 text-sm text-neutral-300">应用创建工具目前为英文界面；您可以使用上方中文项目规划。</p>}
+      <div lang={zh ? "en" : undefined}><OrqeviaCreationStudio /></div>
       <section className="orqevia-hero relative py-12 sm:py-16">
         <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className="orqevia-orb orqevia-orb-one" aria-hidden="true" />

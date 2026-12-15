@@ -288,7 +288,8 @@ export default function MaxwellExcel() {
         </div>
       </section>
 
-      <MaxwellClientsPartners />
+      {zh && <p className="max-w-7xl mx-auto px-4 text-sm text-slate-300">以下客户与合作伙伴资料为英文。</p>}
+      <div lang={zh ? "en" : undefined}><MaxwellClientsPartners /></div>
 
       <section id="maxwell-approach" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 scroll-mt-28 border-t border-white/[0.07]" aria-labelledby="maxwell-approach-title">
         <div className="eyebrow">{t("Our approach")}</div>
@@ -358,7 +359,8 @@ export default function MaxwellExcel() {
         </div>
       </section>
 
-      <MaxwellToolkitDemo />
+      {zh && <p className="max-w-7xl mx-auto px-4 text-sm text-slate-300">以下作业量计算示例为英文。</p>}
+      <div lang={zh ? "en" : undefined}><MaxwellToolkitDemo /></div>
 
       <section className="px-4 sm:px-6 lg:px-8 pt-16">
         <div className="max-w-5xl mx-auto text-center rounded-[2.2rem] border border-white/[0.08] bg-gradient-to-br from-emerald-400/[0.08] to-white/[0.02] p-10 sm:p-16">

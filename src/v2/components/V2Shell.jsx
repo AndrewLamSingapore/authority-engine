@@ -71,6 +71,9 @@ const shellCopy = {
 };
 
 function readLang() {
+  const explicit = new URLSearchParams(window.location.search).get('lang');
+  if (explicit === 'zh-CN') return 'zh';
+  if (explicit === 'en') return 'en';
   try {
     return window.localStorage.getItem(LANG_KEY) === 'zh' ? 'zh' : 'en';
   } catch {
