@@ -23,11 +23,16 @@ class ChinaPublicationTests(unittest.TestCase):
             self.assertIn('https://authority-engine-app.vercel.app/contact?', page)
             self.assertIn('href="https://authority-engine-app.vercel.app/gateway-zh.html"', page)
             self.assertNotIn('href="/gateway-zh.html"', page)
+            for route in ("orqevia", "portal", "maxwell-excel", "velyqua", "living-worlds", "sky-tablet"):
+                self.assertIn(f'href="https://authority-engine-app.vercel.app/{route}?lang=zh-CN"', page)
+                self.assertNotIn(f'href="/{route}?lang=zh-CN"', page)
+            self.assertIn('href="https://authority-engine-app.vercel.app/?lang=en"', page)
+            self.assertNotIn('href="/?lang=en"', page)
             self.assertIn("选择应用（国际站）", page)
             self.assertLess(page.index('id="projects"'), page.index('id="evidence"'))
             self.assertIn('href="#contact"', page)
             self.assertIn('href="#main" lang="en"', page)
-            self.assertIn("Gitee 镜像尚待验证", page)
+            self.assertIn("全部产品镜像一致性仍需独立核验", page)
             self.assertNotIn("<script", page.lower())
             self.assertIn("https://publication.example/", (out / "sitemap.xml").read_text())
             for file, digest in receipt["files"].items():
