@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import { localizeCreationError, localizeStorageFailure } from '../lib/orqevia-creation-localization.mjs';
 import { APP_TEMPLATES, createAppSpec, emptyRecord, upsertRecord, removeRecord, appMetrics, exportApplication, importApplication, MAX_APPLICATION_FILE_BYTES } from '../lib/orqevia-creation-engine.mjs';
 
 import { DEVICE_APPLICATION_KEY, readDeviceApplication, saveDeviceApplication, clearDeviceApplication } from '../lib/orqevia-device-persistence.mjs';
@@ -142,14 +143,14 @@ function GeneratedApp({spec,rows,setRows,zh}) {
   }
   return <div className="mt-6 rounded-2xl border border-white/25 bg-[#0b0b0b] p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><p className="text-xs uppercase tracking-widest text-white">{tr("Generated from specification · v1")}</p><h3 ref={heading} tabIndex={-1} className="mt-2 break-words text-2xl font-bold text-white focus-visible:outline-2 focus-visible:outline-white">{spec.title}</h3></div>
+      <div><p className="text-xs uppercase tracking-widest text-white">{tr("Generated from specification · v1")}</p><h3 ref={heading} tabIndex={-1} className="mt-2 break-words text-2xl font-bold text-white focus-visible:outline-2 focus-visible:outline-white">{spec.title === createAppSpec(spec.template).title ? tr(spec.title) : spec.title}</h3></div>
       <button className={button} type="button" onClick={()=>download(spec,rows)}>{tr("Export app + records (JSON)")}</button>
     </div>
     <div className="mt-5 grid gap-3 sm:grid-cols-3">{appMetrics(spec,rows).map(metric=><div key={tr(metric.label)} className="rounded-xl border border-white/10 bg-white/[.03] p-4"><p className="text-sm text-neutral-300">{metric.label}</p><p className="mt-2 text-3xl font-bold tabular-nums text-white">{metric.value.toLocaleString()}</p></div>)}</div>
     <form onSubmit={submit} className="mt-6 rounded-xl border border-white/10 p-4">
       <h4 ref={formHeading} tabIndex={-1} className="font-semibold text-white focus-visible:outline-2 focus-visible:outline-white">{zh ? tr(editing?'Edit':'Add')+tr(spec.record) : (editing?'Edit':'Add')+' '+spec.record.toLowerCase()}</h4>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">{spec.fields.map(f=><label key={f.id} className="flex flex-col gap-2 text-sm font-medium text-neutral-300">{tr(f.label)}{f.type==='boolean'?<input className="h-6 w-6 accent-white" type="checkbox" checked={draft[f.id]} onChange={e=>setDraft({...draft,[f.id]:e.target.checked})}/>:<input className={control} type={f.type==='integer'?'number':'text'} min={f.type==='integer'?0:undefined} max={f.type==='integer'?1000000000:undefined} step={f.type==='integer'?1:undefined} maxLength={f.type==='text'?200:undefined} required value={draft[f.id]} onChange={e=>setDraft({...draft,[f.id]:f.type==='integer'?(e.target.value===''?'':Number(e.target.value)):e.target.value})}/>}</label>)}</div>
-      {error&&<p role="alert" className="mt-3 text-sm text-white">{tr(error)}</p>}
+      {error&&<p role="alert" className="mt-3 text-sm text-white">{zh && tr(error) === error ? localizeCreationError(error,zh) : tr(error)}</p>}
       <div className="mt-4 flex flex-wrap gap-2"><button type="submit" className={primary}>{tr(editing?'Save changes':'Add record')}</button>{editing&&<button type="button" className={button} onClick={reset}>{tr("Cancel")}</button>}</div>
     </form>
     <p role="status" className="mt-3 text-sm text-white">{tr(notice)}</p>
@@ -250,7 +251,7 @@ export default function OrqeviaCreationStudio() {
         <label className="flex flex-col gap-2 text-sm font-medium text-neutral-300">{tr("02 · Application name (optional)")}<input disabled={locked} className={control} maxLength={80} value={title} onChange={e=>setTitle(e.target.value)} placeholder={tr(createAppSpec(template).title)}/></label>
       </div>
       {instance&&<label className="mt-4 flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" disabled={locked} checked={replace} onChange={e=>setReplace(e.target.checked)}/> {tr("Replace current application and discard temporary records")}</label>}
-      {error&&<p role="alert" className="mt-3 text-sm text-white">{tr(error)}</p>}
+      {error&&<p role="alert" className="mt-3 text-sm text-white">{zh && tr(error) === error ? localizeCreationError(error,zh) : tr(error)}</p>}
       <div className="mt-5 flex flex-wrap items-center gap-3"><button type="submit" disabled={locked} className={primary+' disabled:opacity-50'}>{tr("Generate working application")}</button><label className="flex flex-col gap-1 text-sm font-semibold text-neutral-300">{tr("Restore saved application")}<input type="file" accept=".json,application/json" disabled={locked} onChange={restore} className="max-w-full text-sm text-neutral-300 file:mr-3 file:min-h-11 file:rounded-lg file:border-0 file:bg-white/10 file:px-3 file:font-semibold file:text-white focus-visible:outline-2 focus-visible:outline-white"/></label></div><p role="status" className="mt-3 text-sm text-white">{tr(restoring?'Validating saved application…':notice)}</p>
     </form>
     <section aria-label={tr("Device persistence")} className="mt-5 rounded-2xl border border-white/20 bg-[#0b0b0b] p-4 sm:p-6">
@@ -258,7 +259,7 @@ export default function OrqeviaCreationStudio() {
         <div><h3 className="font-semibold text-white">{tr("Device persistence")}</h3><p className="mt-2 text-sm text-neutral-300">{tr("One saved application in this browser. Use one editing tab. Only committed records and checkpoints are saved.")}</p></div>
         <button type="button" className={button} disabled={!instance||locked||autosave||(storageError&&hasSavedCopy)} onClick={()=>persist(instance)}>{tr("Save on this device")}</button>
       </div>
-      <p role={storageError?'alert':'status'} className="mt-3 break-words text-sm text-white">{tr(storageNotice)}</p>
+      <p role={storageError?'alert':'status'} className="mt-3 break-words text-sm text-white">{localizeStorageFailure(tr(storageNotice),zh)}</p>
       {(autosave||hasSavedCopy||storageError)&&<div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm text-neutral-300"><input type="checkbox" checked={confirmClear} disabled={locked} onChange={e=>setConfirmClear(e.target.checked)}/> {tr("Confirm removal of saved copy")}</label>
         <button type="button" className={button} disabled={!confirmClear||locked} onClick={clearSaved}>{tr("Remove saved copy")}</button>

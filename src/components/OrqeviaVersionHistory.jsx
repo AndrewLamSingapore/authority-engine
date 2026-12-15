@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import {localizeCreationError} from '../lib/orqevia-creation-localization.mjs';
 import {addCheckpoint,deleteCheckpoint,exportHistory,importHistory,restoreCheckpoint,MAX_VERSIONS,MAX_HISTORY_BYTES} from '../lib/orqevia-version-history.mjs';
 
 const button='min-h-11 rounded-xl border border-white/40 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50';
@@ -97,6 +98,6 @@ export default function OrqeviaVersionHistory({instance,apply,disabled,onBusy,zh
       <label className="mt-2 flex flex-col gap-2 text-sm text-neutral-300">{tr("Import version archive")}<input type="file" accept=".json,application/json" disabled={!confirm} onChange={importArchive} className="max-w-full text-sm text-neutral-300"/></label>
     </div>
     <p role="status" className="mt-3 text-sm text-white">{tr(busy?'Validating archive…':notice)}</p>
-    {error&&<p role="alert" className="mt-2 text-sm text-white">{tr(error)}</p>}
+    {error&&<p role="alert" className="mt-2 text-sm text-white">{zh && tr(error) === error ? localizeCreationError(error,zh) : tr(error)}</p>}
   </fieldset>;
 }
