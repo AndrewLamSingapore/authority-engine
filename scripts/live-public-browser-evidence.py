@@ -64,6 +64,29 @@ async def observe_chinese(p, results):
             await route.continue_()
 
     await context.route("**/*", read_only)
+    # Linux WebKit's navigator.maxTouchPoints may remain zero under an
+    # emulated iPhone descriptor. Verify real delivered touch events instead
+    # of treating this diagnostic value as a hardware capability certificate.
+    probe = await context.new_page()
+    try:
+        await probe.set_content("""<button id="probe">Touch probe</button>
+          <script>
+          window.touchEvidence = {touchstart:0,touchend:0,pointerTouch:0,click:0};
+          const b = document.getElementById('probe');
+          for (const t of ['touchstart','touchend','click'])
+            b.addEventListener(t,e=>{if(e.isTrusted) window.touchEvidence[t]++});
+          b.addEventListener('pointerdown',e=>{
+            if(e.isTrusted && e.pointerType==='touch') window.touchEvidence.pointerTouch++;
+          });
+          </script>""")
+        await probe.locator("#probe").tap()
+        touch_evidence = await probe.evaluate("() => window.touchEvidence")
+        if not (touch_evidence["click"] > 0 and
+                ((touch_evidence["touchstart"] > 0 and touch_evidence["touchend"] > 0)
+                 or touch_evidence["pointerTouch"] > 0)):
+            raise RuntimeError("Emulated touch input not demonstrated: " + json.dumps(touch_evidence))
+    finally:
+        await probe.close()
     try:
         for path in CHINESE_ROUTES:
             page = await context.new_page()
@@ -82,7 +105,8 @@ async def observe_chinese(p, results):
                     "h1": await page.locator("main h1").first.inner_text(),
                     "language": await page.locator("html").get_attribute("lang"),
                     "overflow_px": await page.evaluate("() => Math.max(0,document.documentElement.scrollWidth-innerWidth)"),
-                    "touch_points": await page.evaluate("() => navigator.maxTouchPoints"),
+                    "touch_points_reported": await page.evaluate("() => navigator.maxTouchPoints"),
+                    "emulated_touch_evidence": touch_evidence,
                     "navigation_timing_ms": await page.evaluate("""() => {
                       const n=performance.getEntriesByType('navigation')[0];
                       return n ? {responseStart:Math.round(n.responseStart),domContentLoaded:Math.round(n.domContentLoadedEventEnd)} : null;
@@ -110,7 +134,7 @@ async def observe_chinese(p, results):
                     item["language_reload_verified"] = True
                 item["page_errors"] = errors
                 item["passed"] = (item["http_status"] == 200 and item["overflow_px"] <= 1
-                                  and item["touch_points"] > 0 and not errors)
+                                  and not errors)
             except Exception as exc:
                 item["passed"] = False
                 item["error"] = str(exc)[:500]
