@@ -9,6 +9,14 @@ jobs:
   visual:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # The matching official image contains browsers and their OS libraries.
+    # Keep the image and Python package versions aligned.
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
+      options: --ipc=host
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - uses: actions/setup-node@2028fbc5c25fe9cf00d9f06a71cc4710d4507903 # v6.0.0
@@ -21,11 +29,26 @@ jobs:
         run: python -m unittest discover -s tests -p test_china_publication.py -v
       - name: Verify independent Git source recovery against disposable repository
         run: python -m unittest discover -s tests -p test_ecosystem_recovery.py -v
-      - name: Install browser and accessibility tools
+      - name: Install pinned Python browser bindings
+        timeout-minutes: 4
+        run: python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0
+      - name: Install pinned accessibility engine
+        timeout-minutes: 3
+        run: npm install --prefix /tmp/qa-axe --ignore-scripts --no-audit --no-fund --fetch-retries=2 --fetch-timeout=30000 axe-core@4.10.3
+      - name: Smoke-test both preinstalled browser engines
+        timeout-minutes: 3
         run: |
-          python -m pip install playwright==1.57.0
-          python -m playwright install --with-deps chromium webkit
-          npm install --prefix /tmp/qa-axe --ignore-scripts --no-audit --no-fund axe-core@4.10.3
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for name in ("chromium", "webkit"):
+                  with getattr(p, name).launch() as browser:
+                      page = browser.new_page()
+                      page.set_content("<title>Browser ready</title><h1>Browser ready</h1>")
+                      assert page.title() == "Browser ready"
+                      assert page.locator("h1").inner_text() == "Browser ready"
+                      print("READY", name, browser.version, flush=True)
+          PY
       - name: Validate public routes, new documentary playback and retired media locally
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
