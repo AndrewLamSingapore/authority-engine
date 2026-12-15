@@ -179,6 +179,15 @@ jobs:
                       assert not violations, (path,width,theme,violations)
                     if path in ['/','/about']:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
+                    if path in ['/zh-CN.html','/gateway-zh.html']:
+                      typography=await page.locator('.hero .lede').evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
+                      assert typography['size']>=17 and typography['line']/typography['size']>=1.7, (engine,path,width,theme,typography)
+                      assert 'PingFang SC' in typography['family'], (engine,path,typography)
+                      header=await page.locator('header').bounding_box()
+                      assert header and header['height']<=110, (engine,path,width,theme,header)
+                      for link in await page.locator('header a,.hero .actions a').all():
+                        rect=await link.bounding_box()
+                        assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1, (engine,path,width,rect)
                     if path in ['/gateway.html','/gateway-zh.html']:
                       zh = path.endswith('-zh.html')
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN' if zh else 'en')
@@ -199,7 +208,11 @@ jobs:
                       await expect(page.locator('#projects article')).to_have_count(10)
                       await expect(page.locator('main a[href="/gateway-zh.html"]')).to_be_visible()
                       await expect(page.get_by_role('link',name='English',exact=True)).to_have_attribute('href','/')
-                      await page.get_by_role('link',name='探索人工智能合作方向').click()
+                      await expect(page.locator('main h1')).to_contain_text('用 AI 解决实际问题。')
+                      await expect(page.locator('.hero .actions a')).to_have_count(2)
+                      await page.locator('.hero .primary').click()
+                      assert page.url.endswith('#projects')
+                      await page.get_by_role('link',name='了解研发合作',exact=True).click()
                       assert page.url.endswith('#services')
                       await page.keyboard.press('Tab')
                       assert await page.evaluate('() => document.activeElement !== document.body')
