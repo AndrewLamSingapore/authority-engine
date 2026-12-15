@@ -45,6 +45,7 @@ jobs:
                 await verify_recovery(browser,engine)
                 await verify_chinese_projects(browser,engine)
                 await verify_chinese_core_products(browser,engine)
+                await verify_chinese_tools(browser,engine)
                 await browser.close()
           async def verify_navigation(browser,engine):
               context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block',reduced_motion='reduce')
@@ -226,6 +227,37 @@ jobs:
                     await expect(page.locator('main h2').filter(has_text='证据').last).to_be_visible()
                   print('PASS',engine,'Chinese core product',path,width,flush=True)
                 await context.close()
+          async def verify_chinese_tools(browser,engine):
+              for width in [390,1440]:
+                context=await browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
+                async def safe(route):
+                  req=route.request
+                  if req.url.startswith(ORIGIN+'/') and req.method in ('GET','HEAD','OPTIONS') and '/api/' not in req.url: await route.continue_()
+                  else: await route.abort()
+                await context.route('**/*',safe)
+                page=await context.new_page()
+                await page.goto(ORIGIN+'/maxwell-excel?lang=zh-CN',wait_until='domcontentloaded')
+                await expect(page.get_by_role('heading',name='体验工作量估算')).to_be_visible()
+                await page.get_by_label('纸箱数量',exact=True).fill('100')
+                await page.get_by_label('不同 SKU 数量',exact=True).fill('101')
+                await expect(page.get_by_text('请输入有效数量以计算示例工作量。SKU 数量不得超过纸箱数量。')).to_be_visible()
+                await page.get_by_label('不同 SKU 数量',exact=True).fill('1')
+                await expect(page.get_by_text('预计总工时（人时）',exact=True)).to_be_visible()
+                await page.goto(ORIGIN+'/orqevia?lang=zh-CN',wait_until='domcontentloaded')
+                studio=page.locator('#creation-engine')
+                await studio.get_by_role('button',name='生成可运行应用',exact=True).click()
+                await expect(studio.get_by_label('物品名称',exact=True)).to_be_visible()
+                await studio.get_by_role('button',name='加载示例数据',exact=True).click()
+                await expect(studio.get_by_role('status').filter(has_text='已加载合成示例记录。')).to_be_visible()
+                await studio.get_by_role('button',name='创建检查点',exact=True).click()
+                await expect(studio.get_by_text('已创建检查点。',exact=True)).to_be_visible()
+                await studio.get_by_role('button',name='保存在此设备',exact=True).click()
+                await expect(studio.get_by_text('已保存在此设备，后续提交的修改将自动保存。',exact=True)).to_be_visible()
+                await page.reload(wait_until='domcontentloaded')
+                await expect(studio.get_by_text('已从当前浏览器恢复保存的应用。',exact=True)).to_be_visible()
+                assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'),(engine,width,'Chinese tools')
+                await context.close()
+                print('PASS',engine,'Chinese tools',width,flush=True)
           async def verify(browser,engine):
               for width in [390,1440]:
                 for theme in ['light','dark']:
