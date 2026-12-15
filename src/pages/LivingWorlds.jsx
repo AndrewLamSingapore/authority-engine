@@ -23,7 +23,7 @@ export default function LivingWorlds() {
     />
     <section className="max-w-6xl mx-auto px-6 py-20">
       <div className="eyebrow">{t("BUILD · E2 WORKING PROTOTYPE", "E2 · 可运行原型")}</div>
-      <h1 className="mt-5 text-5xl md:text-7xl font-black text-white">{t("Enter a world that remembers.", "走进一个会记住你选择的世界。")}</h1>
+      <h1 className={zh ? "mt-5 text-4xl md:text-6xl font-bold leading-snug text-white" : "mt-5 text-5xl md:text-7xl font-black text-white"}>{t("Enter a world that remembers.", "走进一个会记住你选择的世界。")}</h1>
       <p className="mt-6 max-w-3xl text-xl text-slate-300">
         {t("Choose an original story opening and explore a persistent guest campaign. No email or password is required;\n        guest access stays with your browser. Living Worlds is independently deployed and owns its game authority.", "选择原创故事开篇，体验可延续的访客战役。无需邮箱或密码；访客访问与当前浏览器绑定。Living Worlds 独立部署并管理游戏规则。")}
       </p>
