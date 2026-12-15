@@ -3,7 +3,7 @@ const SUMMARY_FIELDS = new Set(['registered_agents','active_agents','executions_
 const PROOF_FIELDS = new Set(['prime_commit','schema_version','external_action']);
 const GATE_METRICS = new Set(['source_coverage','supported_claims','contradiction_resistance','uncertainty_calibration','required_evidence','policy_conformance','task_success']);
 const GATE_DECISIONS = new Set(['released','withheld']);
-const DEFAULT_TRACE_SOURCE = 'https://bksyjvppcwfgwoelnyvp.supabase.co/functions/v1/orqevia-trace-relay';
+const DEFAULT_TRACE_SOURCE = '';
 const ALLOWED_STATES = new Set(['verified_events','connected_idle','stale','disabled','no_public_trace']);
 
 function sanitizeGate(value) {
@@ -57,7 +57,8 @@ function sanitizeSummary(value) {
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   if (req.method !== 'GET') { res.setHeader('Allow','GET'); return res.status(405).json({ error:'Method not allowed.' }); }
-  const emptySummary = sanitizeSummary(null); const source = process.env.ORQEVIA_PUBLIC_TRACE_URL || DEFAULT_TRACE_SOURCE;
+  const emptySummary = sanitizeSummary(null); const source = (process.env.ORQEVIA_PUBLIC_TRACE_URL || DEFAULT_TRACE_SOURCE).trim();
+  if (!source) return res.status(200).json({ ok:true,state:'source_unavailable',generated_at:new Date().toISOString(),source_generated_at:null,summary:emptySummary,events:[],boundary:'Trace source not configured; no synthetic events substituted.' });
   const controller = new AbortController(); const timer = setTimeout(()=>controller.abort(),4000);
   try {
     const response = await fetch(source,{headers:{accept:'application/json'},signal:controller.signal});
