@@ -51,6 +51,20 @@ jobs:
               await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
               await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               await expect(page.locator('html')).to_have_attribute('lang','en')
+              async def verify_compact_header():
+                  await page.evaluate('() => document.fonts.ready')
+                  header=page.locator('.v2-header')
+                  bounds=await header.bounding_box()
+                  assert bounds and bounds['height']<=110,(engine,'closed mobile header height',bounds)
+                  await expect(header.locator('.v2-brand-name')).to_be_visible()
+                  await expect(header.locator('.v2-brand-detail')).to_be_hidden()
+                  for control in await header.locator('.v2-header-actions button').all():
+                      await expect(control).to_be_visible()
+                      rect=await control.bounding_box()
+                      assert rect and rect['width']>=44 and rect['height']>=44,(engine,'mobile touch target',rect)
+                      assert rect['x']>=0 and rect['x']+rect['width']<=391,(engine,'mobile target clipped',rect)
+                  assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
+              await verify_compact_header()
               toggle=page.locator('.v2-menu-toggle')
               await toggle.click()
               menu=page.locator('#site-navigation')
@@ -69,6 +83,7 @@ jobs:
               await page.get_by_role('button',name='Switch to Simplified Chinese').click()
               await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
               await expect(page.locator('main h1')).to_contain_text('运营智能。')
+              await verify_compact_header()
               print('PASS',engine,'storage-denied navigation and focus recovery',flush=True)
               await context.close()
           async def verify_contact(browser,engine):
