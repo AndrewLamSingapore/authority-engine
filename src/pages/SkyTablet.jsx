@@ -11,7 +11,7 @@ export default function SkyTablet(){
  const t=(en,cn)=>zh?cn:en;
  return <div className="min-h-screen bg-[#050807] text-white pt-28 pb-20 px-4 sm:px-6 lg:px-8">
   <div className="max-w-6xl mx-auto">
-   <Link to={zh ? "/zh-CN.html" : "/"} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/>{t("Back to Authority Engine","返回 Authority Engine")}</Link>
+   <a href={zh ? "/zh-CN.html" : "/"} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white"><ArrowLeft className="w-4 h-4"/>{t("Back to Authority Engine","返回 Authority Engine")}</a>
    <figure className="mt-8 overflow-hidden rounded-3xl border border-white/15"><img src="/cinematic-assets/sky.webp" alt={t("Artistic interpretation of an ancient sky and Mesopotamian architecture","古代星空与美索不达米亚建筑的艺术诠释")} className="w-full aspect-[21/9] object-cover" decoding="async"/><figcaption className="px-5 py-3 text-sm text-slate-300">{t("Genesis · Interpretive artwork, not a historical reconstruction.","Genesis · 艺术诠释，并非历史复原。")}</figcaption></figure>
    <div className="mt-10 grid lg:grid-cols-[1.05fr_.95fr] gap-10 items-start">
     <div>
