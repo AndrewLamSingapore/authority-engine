@@ -1,6 +1,6 @@
 [![ANDREW LAM — From operating records to explainable decisions.](docs/repository-banner.svg)](https://authority-engine-app.vercel.app/)
 
-# Andrew Lam — Operations Intelligence & Applied AI
+# Authority Engine — Andrew Lam's Operations Intelligence & Applied AI Portfolio
 
 > **Employment first:** Andrew Lam brings 20+ years of logistics and supply-chain experience to operations intelligence, analytics and applied AI. [Discuss a role](https://authority-engine-app.vercel.app/contact?source=github&intent=role) · [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html) · [Live portfolio](https://authority-engine-app.vercel.app/)
 
@@ -8,19 +8,19 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
-## Neural Fabric — public research evidence
-
-[Full research evidence, methods and dated CI register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#neural-fabric--public-research-evidence). These offline synthetic experiments do not establish a production LLM network, native interoperability or operational benefit.
-
 ## First-time visitor
 
-Authority Engine is the public portfolio and evidence gateway. Visitors can explore the creator's work, examine project claims and find relevant demonstrations. It is not the private ORQEVIA execution workspace.
+Authority Engine is Andrew Lam's professional portfolio and evidence gateway for operations analytics and applied AI. Start with the Maxwell container-operations case to examine real operating records, or open the evidence register to distinguish measured results from prototypes and research. Private ORQEVIA execution is separate.
 
 [Explore the portfolio](https://authority-engine-app.vercel.app/) · [Inspect evidence](https://authority-engine-app.vercel.app/evidence) · [Explore ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
 
 **What is established:** Operating records, synthetic examples and research claims have different evidence grades; deployment and independent acceptance are separate.
 
 [Browse the complete portfolio](https://github.com/AndrewLamSingapore#selected-projects).
+
+## Neural Fabric — public research evidence
+
+[Full research evidence, methods and dated CI register](https://github.com/AndrewLamSingapore/AndrewLamSingapore#neural-fabric--public-research-evidence). These offline synthetic experiments do not establish a production LLM network, native interoperability or operational benefit.
 
 
 [**Discuss this project**](https://authority-engine-app.vercel.app/contact?source=github) · [**Meet Andrew Lam**](https://authority-engine-app.vercel.app/about)
