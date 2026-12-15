@@ -1,12 +1,12 @@
 [![ANDREW LAM —— 从运营记录到可解释决策。](docs/repository-banner.svg)](https://authority-engine-app.vercel.app/)
 
-# Andrew Lam — 运营智能与应用 AI
+# Authority Engine — Andrew Lam 的运营智能与应用 AI 作品集
 
 > English: [README.md](README.md)
 
 ## 初次访问
 
-Authority Engine 是公开专业作品集与证据入口。访客可了解作者的工作、检查项目声明并找到相关演示。它并非 ORQEVIA 的私有执行工作区。
+Authority Engine 是 Andrew Lam 的运营分析与应用 AI 专业作品集及证据入口。可先查看 Maxwell 集装箱运营案例中的真实运营记录，或通过证据登记区分实测结果、原型与研究。ORQEVIA 私有执行工作区独立运行。
 
 [浏览作品集](https://authority-engine-app.vercel.app/) · [查看证据](https://authority-engine-app.vercel.app/evidence) · [了解 ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
 
