@@ -40,6 +40,19 @@ class ChinaPublicationTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 build(out, "https://publication.example")
 
+    def test_chinese_entry_points_offer_localized_overviews_first(self):
+        for file in ("zh-CN.html", "gateway-zh.html"):
+            page = (ROOT / "public" / file).read_text(encoding="utf-8")
+            for route in ("orqevia", "portal", "maxwell-excel", "velyqua", "living-worlds", "sky-tablet"):
+                with self.subTest(file=file, route=route):
+                    self.assertIn(f'href="/{route}?lang=zh-CN"', page)
+                    card = next(part for part in page.split("<article") if f'href="/{route}?lang=zh-CN"' in part)
+                    self.assertEqual(card.split('href="', 1)[1].split('"', 1)[0], f"/{route}?lang=zh-CN")
+            self.assertIn('property="og:locale" content="zh_CN"', page)
+            self.assertIn('rel="alternate" hreflang="zh-CN"', page)
+        home = (ROOT / "public" / "zh-CN.html").read_text(encoding="utf-8")
+        self.assertIn('class="language" href="/?lang=en"', home)
+
     def test_origin_validation(self):
         for bad in ("http://example.com", "https://u:p@example.com", "https://example.com/path",
                     "https://example.com?token=secret", "https://example.com:443"):
