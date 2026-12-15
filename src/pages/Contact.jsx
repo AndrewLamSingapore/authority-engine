@@ -111,7 +111,7 @@ export default function Contact() {
         overridePage={isMaxwellInquiry}
         standaloneTitle={isMaxwellInquiry}
       />
-      <ContactForm key={location.key} context={context} zh={zh} hasCustomMessage={typeof location.state?.message === 'string'} />
+      <ContactForm key={JSON.stringify([context.source, context.inquiryType, context.message])} context={context} zh={zh} hasCustomMessage={typeof location.state?.message === 'string'} />
     </>
   );
 }
