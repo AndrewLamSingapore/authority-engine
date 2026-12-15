@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classifyTrace, sanitizeEvent, sanitizeGate, sanitizeProof, sanitizeSummary, DEFAULT_TRACE_SOURCE } from '../api/orqevia-agent-trace.js';
+import handler, { classifyTrace, sanitizeEvent, sanitizeGate, sanitizeProof, sanitizeSummary, DEFAULT_TRACE_SOURCE } from '../api/orqevia-agent-trace.js';
 
 test('trace sanitizer exposes only allowlisted metadata',()=>{const event=sanitizeEvent({trace_id:'trace-1',timestamp:'2026-09-03T12:00:00Z',agent_id:'A19',stage:'verification',status:'complete',sequence:2,prompt:'secret',endpoint:'http://private',credentials:'secret',result:'sensitive'});assert.deepEqual(event,{trace_id:'trace-1',timestamp:'2026-09-03T12:00:00Z',agent_id:'A19',stage:'verification',status:'complete',sequence:2});});
 test('release gate strips private text',()=>{const gate=sanitizeGate({decision:'withheld',score:.514321,blocking_metrics:['source_coverage','required_evidence','invented_metric'],evidence_gap_count:2,unsupported_claim_count:1,contradiction_count:0,evaluator_valid:true,evaluation_version:'2.1',rationale:'PRIVATE',prompt:'SECRET'});assert.deepEqual(gate,{decision:'withheld',score:.5143,blocking_metrics:['required_evidence','source_coverage'],evidence_gap_count:2,unsupported_claim_count:1,contradiction_count:0,evaluator_valid:true,evaluation_version:'2.1'});assert.equal(JSON.stringify(gate).includes('PRIVATE'),false);});
@@ -9,7 +9,18 @@ test('trace sanitizer nests valid gate and proof',()=>{const event=sanitizeEvent
 test('trace sanitizer rejects incomplete events',()=>{assert.equal(sanitizeEvent({trace_id:'trace-1',agent_id:'A19'}),null);assert.equal(sanitizeEvent(null),null);});
 test('summary sanitizer is bounded and strips private fields',()=>{assert.deepEqual(sanitizeSummary({registered_agents:999,active_agents:4,executions_today:8,withheld_executions_today:3,denied_handoffs_today:2,average_latency_ms:12.5,active_window_seconds:99999,prompt:'secret'}),{registered_agents:21,active_agents:4,executions_today:8,withheld_executions_today:3,denied_handoffs_today:2,average_latency_ms:12.5,active_window_seconds:3600});});
 test('empty summary preserves unknown runtime activity',()=>{const s=sanitizeSummary(null);assert.equal(s.registered_agents,21);assert.equal(s.active_agents,null);assert.equal(s.executions_today,null);});
-test('default trace source is durable and credential-free',()=>{assert.equal(DEFAULT_TRACE_SOURCE,'https://bksyjvppcwfgwoelnyvp.supabase.co/functions/v1/orqevia-trace-relay');assert.ok(DEFAULT_TRACE_SOURCE.startsWith('https://'));assert.equal(DEFAULT_TRACE_SOURCE.includes('@'),false);assert.equal(DEFAULT_TRACE_SOURCE.includes('token='),false);});
+test('trace source is opt-in',()=>{assert.equal(DEFAULT_TRACE_SOURCE,'');});
+
+test('unconfigured trace source never performs network I/O', async t=>{
+ const previous = process.env.ORQEVIA_PUBLIC_TRACE_URL;
+ delete process.env.ORQEVIA_PUBLIC_TRACE_URL;
+ t.after(()=>{if(previous===undefined) delete process.env.ORQEVIA_PUBLIC_TRACE_URL; else process.env.ORQEVIA_PUBLIC_TRACE_URL=previous;});
+ const fetchMock=t.mock.method(globalThis,'fetch',()=>{throw new Error('unexpected network request');});
+ let status, payload;
+ const res={setHeader(){},status(code){status=code;return this;},json(value){payload=value;return this;}};
+ await handler({method:'GET'},res);
+ assert.equal(status,200);assert.equal(payload.state,'source_unavailable');assert.deepEqual(payload.events,[]);assert.equal(payload.summary.active_agents,null);assert.equal(fetchMock.mock.callCount(),0);
+});
 
 test('relay event presence cannot establish ABEX acceptance',()=>{
  const now=Date.parse('2026-09-16T12:00:00Z');
