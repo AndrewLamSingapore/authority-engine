@@ -117,7 +117,7 @@ def build(output: Path, domain: str, public: Path = ROOT / "public") -> dict:
         page = page.replace("访问英文主页（英文为主）", "访问国际站 Authority Engine")
         page = page.replace("按实际需求选择应用", "选择应用（国际站）")
         page = page.replace("（英文为主）", "（国际站点，国内可达性待验证）")
-        page = page.replace("联系 Andrew（英文表单）", "联系 Andrew（国际站英文表单）")
+        page = page.replace("联系 Andrew", "联系 Andrew（国际站，国内可达性待验证）")
         (stage / "index.html").write_text(page, encoding="utf-8")
         for name in ("zh-CN.css", "favicon.svg", "og-preview.png"):
             shutil.copyfile(public / name, stage / name)
