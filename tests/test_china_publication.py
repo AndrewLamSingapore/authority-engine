@@ -23,17 +23,35 @@ class ChinaPublicationTests(unittest.TestCase):
             self.assertIn('https://authority-engine-app.vercel.app/contact?', page)
             self.assertIn('href="https://authority-engine-app.vercel.app/gateway-zh.html"', page)
             self.assertNotIn('href="/gateway-zh.html"', page)
+            for route in ("orqevia", "portal", "maxwell-excel", "velyqua", "living-worlds", "sky-tablet"):
+                self.assertIn(f'href="https://authority-engine-app.vercel.app/{route}?lang=zh-CN"', page)
+                self.assertNotIn(f'href="/{route}?lang=zh-CN"', page)
+            self.assertIn('href="https://authority-engine-app.vercel.app/?lang=en"', page)
+            self.assertNotIn('href="/?lang=en"', page)
             self.assertIn("选择应用（国际站）", page)
             self.assertLess(page.index('id="projects"'), page.index('id="evidence"'))
             self.assertIn('href="#contact"', page)
             self.assertIn('href="#main" lang="en"', page)
-            self.assertIn("Gitee 镜像尚待验证", page)
+            self.assertIn("全部产品镜像一致性仍需独立核验", page)
             self.assertNotIn("<script", page.lower())
             self.assertIn("https://publication.example/", (out / "sitemap.xml").read_text())
             for file, digest in receipt["files"].items():
                 self.assertEqual(hashlib.sha256((out / file).read_bytes()).hexdigest(), digest)
             with self.assertRaises(FileExistsError):
                 build(out, "https://publication.example")
+
+    def test_chinese_entry_points_offer_localized_overviews_first(self):
+        for file in ("zh-CN.html", "gateway-zh.html"):
+            page = (ROOT / "public" / file).read_text(encoding="utf-8")
+            for route in ("orqevia", "portal", "maxwell-excel", "velyqua", "living-worlds", "sky-tablet"):
+                with self.subTest(file=file, route=route):
+                    self.assertIn(f'href="/{route}?lang=zh-CN"', page)
+                    card = next(part for part in page.split("<article") if f'href="/{route}?lang=zh-CN"' in part)
+                    self.assertEqual(card.split('href="', 1)[1].split('"', 1)[0], f"/{route}?lang=zh-CN")
+            self.assertIn('property="og:locale" content="zh_CN"', page)
+            self.assertIn('rel="alternate" hreflang="zh-CN"', page)
+        home = (ROOT / "public" / "zh-CN.html").read_text(encoding="utf-8")
+        self.assertIn('class="language" href="/?lang=en"', home)
 
     def test_origin_validation(self):
         for bad in ("http://example.com", "https://u:p@example.com", "https://example.com/path",
