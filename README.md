@@ -10,7 +10,7 @@
 
 ## First-time visitor
 
-Authority Engine is Andrew Lam's professional portfolio and evidence gateway for operations analytics and applied AI. Start with the Maxwell container-operations case to examine real operating records, or open the evidence register to distinguish measured results from prototypes and research. Private ORQEVIA execution is separate.
+Explore how 20+ years of logistics and supply-chain experience translate into practical analytics and applied AI. Start with the real Maxwell container-operations case, compare the evidence behind each project, or discuss a role in Singapore. The public portfolio is separate from private ORQEVIA execution.
 
 [Explore the portfolio](https://authority-engine-app.vercel.app/) · [Inspect evidence](https://authority-engine-app.vercel.app/evidence) · [Explore ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
 
