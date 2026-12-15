@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { applyShell, applyTheme, preferredTheme } from '../theme';
 import { products, profile } from '../data/content';
 import AuthorityMotion from '../../components/AuthorityMotion';
@@ -70,10 +70,14 @@ const shellCopy = {
   },
 };
 
+function explicitLanguage(search) {
+  const value = new URLSearchParams(search).get('lang');
+  return value === 'zh-CN' ? 'zh' : value === 'en' ? 'en' : null;
+}
+
 function readLang() {
-  const explicit = new URLSearchParams(window.location.search).get('lang');
-  if (explicit === 'zh-CN') return 'zh';
-  if (explicit === 'en') return 'en';
+  const explicit = explicitLanguage(window.location.search);
+  if (explicit) return explicit;
   try {
     return window.localStorage.getItem(LANG_KEY) === 'zh' ? 'zh' : 'en';
   } catch {
@@ -113,13 +117,13 @@ function ThemeToggle({ theme, onToggle }) {
   );
 }
 
-function LangToggle({ lang, onToggle }) {
+function LangToggle({ lang, onToggle, monochrome = false }) {
   const target = lang === 'en' ? 'zh' : 'en';
   return (
     <button
       type="button"
       className="v2-lang-toggle"
-      style={{ border: '1px solid var(--bk-line)', background: 'transparent', color: 'var(--bk-ink)', font: 'inherit', minHeight: 44, paddingInline: 12, borderRadius: 999, cursor: 'pointer' }}
+      style={{ border: monochrome ? '1px solid #555' : '1px solid var(--bk-line)', background: 'transparent', color: monochrome ? '#fff' : 'var(--bk-ink)', font: 'inherit', minHeight: 44, paddingInline: 12, borderRadius: 999, cursor: 'pointer' }}
       onClick={onToggle}
       aria-pressed={lang === 'zh'}
       aria-label={target === 'zh' ? 'Switch to Simplified Chinese' : 'Switch to English'}
@@ -193,17 +197,20 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
   );
 }
 
-function OrqeviaProductHeader() {
+function OrqeviaProductHeader({lang, toggleLang}) {
+  const zh = lang === 'zh';
+  const contact = '/contact?source=orqevia&intent=collaboration' + (zh ? '&lang=zh-CN' : '');
   return (
     <header className="v2-header" style={{background:'#000', color:'#fff', borderBottom:'1px solid #303030'}}>
       <div className="v2-wrap" style={{display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'0.5rem 1.5rem', paddingBlock:'0.75rem'}}>
-        <Link to="/orqevia" className="oq-product-wordmark" aria-label="ORQEVIA home" style={{color:'#fff', fontSize:'1.15rem', fontWeight:600, letterSpacing:'.18em', lineHeight:1.4, textDecoration:'none', display:'inline-flex', alignItems:'center', minHeight:44}}>ORQEVIA</Link>
-        <nav aria-label="ORQEVIA product navigation" style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.25rem 1rem', maxWidth:'100%'}}>
-          <Link to="/" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>Portfolio home</Link>
-          <a href="#creation-engine" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Create</a>
-          <a href="#project-planning" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Plan</a>
-          <a href="#try-orqevia" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Evidence</a>
-          <Link to="/contact?source=orqevia&intent=collaboration" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>Contact</Link>
+        <Link to={zh ? "/orqevia?lang=zh-CN" : "/orqevia"} className="oq-product-wordmark" aria-label={zh ? "ORQEVIA 首页" : "ORQEVIA home"} style={{color:'#fff', fontSize:'1.15rem', fontWeight:600, letterSpacing:'.18em', lineHeight:1.4, textDecoration:'none', display:'inline-flex', alignItems:'center', minHeight:44}}>ORQEVIA</Link>
+        <nav aria-label={zh ? "ORQEVIA 产品导航" : "ORQEVIA product navigation"} style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.25rem 1rem', maxWidth:'100%'}}>
+          {zh ? <a href="/zh-CN.html" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>作品集首页</a> : <Link to="/" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>Portfolio home</Link>}
+          <a href="#creation-engine" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '创建' : 'Create'}</a>
+          <a href="#project-planning" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '规划' : 'Plan'}</a>
+          <a href="#try-orqevia" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '证据' : 'Evidence'}</a>
+          <Link to={contact} style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '联系' : 'Contact'}</Link>
+          <LangToggle lang={lang} onToggle={toggleLang} monochrome />
         </nav>
       </div>
     </header>
@@ -280,7 +287,9 @@ export default function V2Shell({ legacy = false }) {
   const [theme, setTheme] = useState(() => preferredTheme());
   const [lang, setLang] = useState(readLang);
   const copy = shellCopy[lang];
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { pathname, search } = location;
   const isOrqevia = pathname === '/orqevia' || pathname === '/orqevia/';
 
   useEffect(() => {
@@ -293,7 +302,15 @@ export default function V2Shell({ legacy = false }) {
   }, [theme]);
 
   useEffect(() => {
+    const requested = explicitLanguage(search);
+    if (requested) setLang(requested);
+  }, [search]);
+
+  useEffect(() => {
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    try { window.localStorage.setItem(LANG_KEY, lang); } catch {
+      // Storage is optional; the current URL still preserves explicit language.
+    }
   }, [lang]);
 
   const onToggle = useCallback(() => {
@@ -301,16 +318,12 @@ export default function V2Shell({ legacy = false }) {
   }, []);
 
   const toggleLang = useCallback(() => {
-    setLang((current) => {
-      const next = current === 'zh' ? 'en' : 'zh';
-      try {
-        localStorage.setItem(LANG_KEY, next);
-      } catch (error) {
-        // Storage may be unavailable; the in-memory preference still applies.
-      }
-      return next;
-    });
-  }, []);
+    const next = lang === 'zh' ? 'en' : 'zh';
+    const params = new URLSearchParams(location.search);
+    params.set('lang', next === 'zh' ? 'zh-CN' : 'en');
+    setLang(next);
+    navigate({ pathname: location.pathname, search: '?' + params.toString(), hash: location.hash }, { replace: true, state: location.state, preventScrollReset: true });
+  }, [lang, location, navigate]);
 
   return (
     <div className={(legacy ? 'portfolio-root' : 'v2-root') + (isOrqevia ? ' oq-product-shell' : '')}>
@@ -318,7 +331,7 @@ export default function V2Shell({ legacy = false }) {
       <a className="v2-skip" href="#v2-main">
         {copy.skip}
       </a>
-      {isOrqevia ? <OrqeviaProductHeader /> : <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} copy={copy} />}
+      {isOrqevia ? <OrqeviaProductHeader lang={lang} toggleLang={toggleLang} /> : <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} copy={copy} />}
       <main id="v2-main" className={legacy ? 'portfolio-experience' : undefined} tabIndex={-1}>
         <Suspense fallback={<div className="v2-wrap v2-section" role="status">{copy.loading}</div>}>
           <Outlet context={{ theme, lang }} />
