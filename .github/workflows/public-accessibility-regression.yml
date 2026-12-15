@@ -43,6 +43,7 @@ jobs:
                 await verify_navigation(browser,engine)
                 await verify_contact(browser,engine)
                 await verify_recovery(browser,engine)
+                await verify_chinese_projects(browser,engine)
                 await verify_chinese_core_products(browser,engine)
                 await browser.close()
           async def verify_navigation(browser,engine):
@@ -169,6 +170,29 @@ jobs:
               await video.evaluate('(v)=>v.pause()')
               print('PASS',engine,'verified full-file playback recovery',flush=True)
               await context.close()
+          async def verify_chinese_projects(browser,engine):
+              for width in [320,390,1440]:
+                context=await browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
+                async def safe(route):
+                  req=route.request
+                  if req.url.startswith(ORIGIN+'/') and req.method in ('GET','HEAD','OPTIONS') and '/api/' not in req.url: await route.continue_()
+                  else: await route.abort()
+                await context.route('**/*',safe)
+                page=await context.new_page()
+                for path,heading,cta in [
+                  ('/velyqua','让照护决策更清晰。','讨论试点合作'),
+                  ('/living-worlds','走进一个会记住你选择的世界。','讨论创意合作'),
+                  ('/sky-tablet','Sky Tablet — Project Genesis','与 Andrew 讨论构想')]:
+                  await page.goto(ORIGIN+path+'?lang=zh-CN',wait_until='domcontentloaded')
+                  await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
+                  await expect(page.locator('main h1')).to_contain_text(heading)
+                  link=page.get_by_role('link',name=cta,exact=True)
+                  await expect(link).to_be_visible()
+                  assert (await link.get_attribute('href')).endswith('lang=zh-CN'), (path,width,cta)
+                  await page.evaluate('() => document.fonts.ready')
+                  assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'),(engine,path,width)
+                  print('PASS',engine,'Chinese project',path,width,flush=True)
+                await context.close()
           async def verify_chinese_core_products(browser,engine):
               for width in [320,390,1440]:
                 context=await browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')
