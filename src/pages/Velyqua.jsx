@@ -104,11 +104,11 @@ export default function Velyqua() {
         </section>
 
         <section className="mt-14 grid md:grid-cols-3 gap-4">
-          {principles.map(({Icon,title,text},i)=>({Icon,title:t(title,["先明确照护决策","明确不确定性","持续积累照护记录"][i]),text:t(text,["将手动水质检测、观察及照护操作汇入同一记录，从饲养者需要作出的决策出发。","区分观察事实、测量结果、可能原因与未知因素，不会凭空保证水环境安全。","回顾照护历史并跟踪结果。访客记录保存在当前设备；账号功能详见源码。"][i])})).map(({ Icon, title, text }) => (
+          {principles.map(({ Icon, title, text }, index) => (
             <div key={title} className="system-card rounded-3xl p-7">
               <Icon className="w-7 h-7 text-emerald-300" />
-              <h2 className="mt-10 text-xl font-black">{title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{text}</p>
+              <h2 className="mt-10 text-xl font-black">{t(title, ["先明确照护决策", "明确不确定性", "持续积累照护记录"][index])}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{t(text, ["将手动水质检测、观察及照护操作汇入同一记录，从饲养者需要作出的决策出发。", "区分观察事实、测量结果、可能原因与未知因素，不会凭空保证水环境安全。", "回顾照护历史并跟踪结果。访客记录保存在当前设备；账号功能详见源码。"][index])}</p>
             </div>
           ))}
         </section>
