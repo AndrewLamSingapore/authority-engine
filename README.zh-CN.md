@@ -6,9 +6,9 @@
 
 ## 初次访问
 
-Authority Engine 是 Andrew Lam 的运营分析与应用 AI 专业作品集及证据入口。可先查看 Maxwell 集装箱运营案例中的真实运营记录，或通过证据登记区分实测结果、原型与研究。ORQEVIA 私有执行工作区独立运行。
+从二十余年物流与供应链运营经验出发，了解如何用数据分析和应用 AI 解决实际问题。可先查看 Maxwell 真实集装箱运营案例，再体验技术项目或探讨新加坡职业及研发合作机会。公开作品集与 ORQEVIA 私有执行工作区相互独立。
 
-[浏览作品集](https://authority-engine-app.vercel.app/) · [查看证据](https://authority-engine-app.vercel.app/evidence) · [了解 ORQEVIA](https://authority-engine-app.vercel.app/orqevia)
+[浏览中文作品集](https://authority-engine-app.vercel.app/zh-CN.html) · [查看证据](https://authority-engine-app.vercel.app/evidence) · [了解 ORQEVIA](https://authority-engine-app.vercel.app/orqevia?lang=zh-CN)
 
 **当前边界：** 运营记录、合成示例与研究声明具有不同的证据等级；部署与独立验收需分别确认。
 

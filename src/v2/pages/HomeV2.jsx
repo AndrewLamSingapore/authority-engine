@@ -15,11 +15,11 @@ const shortProjects = {
   ],
   "living-worlds": [
     "Persistent story campaigns and browser-only tabletop practice.",
-    "Guest continuity is browser-bound; saved tabletop is not released."
+    "Device-local practice is separate from authenticated hosted campaigns."
   ],
   "sky-tablet": [
     "Ancient knowledge, cinematic education and reproducible mathematical experiments.",
-    "Cosmic Address Laboratory is merged in source; website release pending. No verified ancient code or scientific discovery."
+    "Research experiments are exploratory; numerical similarities do not establish ancient intent or scientific discovery."
   ]
 };
 
@@ -28,7 +28,7 @@ const heroCopy = {
     kicker: 'Experience. Intelligence. Evidence.',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
-    subtitle: '20+ years in logistics and supply chain, combined with Python, SQL, Power BI and applied AI. Open to operations intelligence, analytics and cloud support roles in Singapore.',
+    subtitle: 'I turn logistics and supply-chain records into clearer workload, performance and resource decisions. 20+ years of operations experience, with Python, SQL, Power BI and applied AI. Open to operations intelligence, analytics and cloud support roles in Singapore.',
     professionalBrief: 'View professional brief',
     contact: 'Discuss a role',
     explore: 'Explore flagship work',
@@ -44,7 +44,7 @@ const heroCopy = {
     kicker: '经验。智能。证据。',
     h1a: '运营智能。',
     h1b: '应用 AI。',
-    subtitle: '拥有20余年物流与供应链经验，结合 Python、SQL、Power BI 与应用人工智能。寻求新加坡的运营智能、数据分析及云支持职位。',
+    subtitle: '从物流与供应链运营记录出发，分析作业量、绩效与资源配置。拥有20余年运营经验，结合 Python、SQL、Power BI 与应用 AI，寻求新加坡的运营智能、数据分析及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
     contact: '探讨职业机会',
     explore: '探索核心项目',
@@ -93,9 +93,9 @@ export default function HomeV2() {
             {isZh ? "三个核心项目展示实际价值，其他研究与创意项目提供支持。" : "Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio."}
           </p>
           <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
-            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "受控 AI 决策、权限与可追溯证据。" : "Governed AI decisions, permissions and traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to="/orqevia">{isZh ? "探索 ORQEVIA（英文）" : "Explore ORQEVIA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "水族观察、水质记录与养护决策支持。" : "Aquarium observations, water records and care decision support."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to="/velyqua">{isZh ? "探索 VELYQUA（英文）" : "Explore VELYQUA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "从真实集装箱作业记录到运营分析。" : "Real container job records and operational analysis."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to="/maxwell-excel">{isZh ? "查看 Maxwell 运营案例（英文）" : "Inspect Maxwell operating case"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务、分析决策、创建本地示例应用，并查看可追溯证据。" : "Plan a task, review a decision and build a local sample application with traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to={isZh ? "/orqevia?lang=zh-CN" : "/orqevia"}>{isZh ? "探索 ORQEVIA" : "Explore ORQEVIA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质测试、查看照护历史，了解缺失读数对建议的影响。" : "Record water tests, review care history and understand how missing measurements affect guidance."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to={isZh ? "/velyqua?lang=zh-CN" : "/velyqua"}>{isZh ? "探索 VELYQUA" : "Explore VELYQUA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "查看391条匿名集装箱作业记录，分析作业量、服务结构与人员配置。" : "Explore 391 anonymised container jobs and compare workload, service mix and staffing questions."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to={isZh ? "/maxwell-excel?lang=zh-CN" : "/maxwell-excel"}>{isZh ? "查看 Maxwell 运营案例" : "Inspect Maxwell operating case"}</Link></article>
           </div>
         </div>
       </section>
@@ -131,7 +131,7 @@ export default function HomeV2() {
         </div>
       </section>
       {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下详细工程证据和项目说明主要为英文。<a className="v2-link" href="/zh-CN.html">查看完整中文简介</a>。</p>}
-      <section lang="en" className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 5 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>108/108</h3><p>27 destinations rendered; 16/16 selected synthetic interactions passed. Automated product accessibility: 60/64; overall accessibility gate not passed.</p><p className="v2-note">Earlier production receipt: 76/76 at revision fce8cba, 4 December 2026.</p><a className="v2-link" href="/public-browser-evidence.html">Inspect the dated audit</a></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
+      <section lang="en" className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
       <section className="v2-section" aria-label="Wider portfolio">
         <div className="v2-wrap">
           <h2 className="v2-portfolio-subheading">Explore the wider portfolio</h2>
