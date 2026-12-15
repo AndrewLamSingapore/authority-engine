@@ -29,6 +29,99 @@ ORIGIN = "https://authority-engine-app.vercel.app"
 ROUTES = ["/", "/about", "/evidence", "/frameworks", "/cinematic", "/orqevia", "/velyqua", "/contact", "/professional-brief.html"]
 OUT = Path("public-browser-evidence")
 OUT.mkdir(exist_ok=True)
+CHINESE_ROUTES = (
+    "/zh-CN.html", "/gateway-zh.html",
+    "/orqevia?lang=zh-CN", "/portal?lang=zh-CN",
+    "/maxwell-excel?lang=zh-CN", "/velyqua?lang=zh-CN",
+    "/living-worlds?lang=zh-CN", "/sky-tablet?lang=zh-CN",
+    "/contact?source=orqevia&intent=collaboration&lang=zh-CN",
+)
+CHINESE_PRODUCTS = CHINESE_ROUTES[2:8]
+CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-480p.mp4"
+RETIRED_FILMS = (
+    "/cinematic-assets/frontier-full.mp4",
+    "/cinematic-assets/frontier-iphone-light.mp4",
+    "/cinematic-assets/frontier-compatible.webm",
+    "/cinematic-assets/authority-film-v2.mp4",
+    "/cinematic-assets/authority-film-v2.webm",
+)
+
+
+async def observe_chinese(p, revision, results):
+    # Browser emulation is not physical iOS Safari, WeChat or mainland carrier evidence.
+    browser = await p.webkit.launch()
+    context = await browser.new_context(
+        **p.devices["iPhone 13"], locale="zh-CN", color_scheme="light",
+        reduced_motion="reduce", service_workers="block", accept_downloads=False,
+    )
+
+    async def read_only(route):
+        req = route.request
+        u = urlsplit(req.url)
+        if req.method not in ("GET", "HEAD", "OPTIONS") or u.scheme != "https" or u.netloc != urlsplit(ORIGIN).netloc:
+            await route.abort()
+        else:
+            await route.continue_()
+
+    await context.route("**/*", read_only)
+    try:
+        for path in CHINESE_ROUTES:
+            page = await context.new_page()
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)[:240]))
+            item = {"browser": "webkit", "device": "iPhone 13 emulation", "route": path,
+                    "physical_device": False, "network_scope": "CI runner; not a mainland carrier"}
+            try:
+                response = await page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=30000)
+                await page.locator("main h1").first.wait_for(timeout=15000)
+                await page.wait_for_function("document.documentElement.lang === 'zh-CN'")
+                await page.evaluate("() => document.fonts.ready")
+                item.update({
+                    "http_status": response.status if response else None,
+                    "final_url": page.url,
+                    "h1": await page.locator("main h1").first.inner_text(),
+                    "language": await page.locator("html").get_attribute("lang"),
+                    "overflow_px": await page.evaluate("() => Math.max(0,document.documentElement.scrollWidth-innerWidth)"),
+                    "touch_points": await page.evaluate("() => navigator.maxTouchPoints"),
+                    "navigation_timing_ms": await page.evaluate("""() => {
+                      const n=performance.getEntriesByType('navigation')[0];
+                      return n ? {responseStart:Math.round(n.responseStart),domContentLoaded:Math.round(n.domContentLoadedEventEnd)} : null;
+                    }"""),
+                })
+                slug = urlsplit(path).path.strip("/").replace("/", "-").replace(".html", "")
+                filename = f"webkit-iphone13-zh-{slug}.png"
+                await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
+                item["screenshot"] = filename
+                item["sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
+                if path in ("/zh-CN.html", "/gateway-zh.html"):
+                    links = await page.locator("main a").evaluate_all("(els) => els.map(a=>a.getAttribute('href'))")
+                    item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
+                    if path == "/gateway-zh.html" or revision == os.environ.get("CHECKOUT_REVISION"):
+                        if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
+                            raise RuntimeError("Missing Chinese product overview link")
+                if path == "/orqevia?lang=zh-CN":
+                    nav = page.get_by_role("navigation", name="ORQEVIA 产品导航")
+                    await nav.get_by_role("link", name="创建", exact=True).wait_for(state="visible")
+                    await nav.get_by_role("button", name="Switch to English", exact=True).tap()
+                    await page.wait_for_function("document.documentElement.lang === 'en'")
+                    await page.reload(wait_until="domcontentloaded")
+                    await page.wait_for_function("document.documentElement.lang === 'en'")
+                    await page.get_by_role("button", name="Switch to Simplified Chinese", exact=True).tap()
+                    await page.wait_for_function("document.documentElement.lang === 'zh-CN'")
+                    item["language_reload_verified"] = True
+                item["page_errors"] = errors
+                item["passed"] = (item["http_status"] == 200 and item["overflow_px"] <= 1
+                                  and item["touch_points"] > 0 and not errors)
+            except Exception as exc:
+                item["passed"] = False
+                item["error"] = str(exc)[:500]
+            finally:
+                await page.close()
+            results.append(item)
+            print("CHINESE_MOBILE_BROWSER", json.dumps(item, ensure_ascii=True), flush=True)
+    finally:
+        await context.close()
+        await browser.close()
 
 
 async def main():
@@ -106,8 +199,16 @@ async def main():
                         item["passed"] = item["http_status"] == 200 and item["overflow_px"] <= 1 and not errors
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
-                            if expected and item["film_present"]:
-                                raise RuntimeError("Retired film still visible on expected production revision")
+                            if expected:
+                                video = page.locator(".living-film video")
+                                if await video.count() != 1 or await video.get_attribute("src") != CURRENT_FILM:
+                                    raise RuntimeError("Expected current documentary is missing or incorrect")
+                                if not await video.evaluate("(v)=>v.paused && !v.autoplay && v.controls && v.playsInline"):
+                                    raise RuntimeError("Documentary playback controls are incorrect")
+                                for retired in RETIRED_FILMS:
+                                    probe = await page.request.get(ORIGIN + retired, headers={"Range": "bytes=0-31"}, timeout=15000)
+                                    if probe.headers.get("content-type", "").startswith("video/"):
+                                        raise RuntimeError("Retired video still served: " + retired)
                         if path in ("/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html"):
                             await page.get_by_role("button", name="Verify receipt").click()
                             await page.get_by_role("heading", name="VALID", exact=True).wait_for(timeout=10000)
@@ -159,6 +260,7 @@ async def main():
                     print("PUBLIC_BROWSER", json.dumps(item, ensure_ascii=True), flush=True)
                 await context.close()
             await browser.close()
+        await observe_chinese(p, revision_before, results)
         revision_after = await read_revision(p)
     report = {
         "evidence_mode": "exact_revision_acceptance" if expected else "live_observation_only",
@@ -170,7 +272,7 @@ async def main():
         "revision_stable": revision_before == revision_after,
         "origin": ORIGIN,
         "observed_at_utc": observed_at,
-        "scope": "Unauthenticated public production, first viewport captures, full home/about, cinematic retirement. External origins and non-read requests blocked. No physical device, authenticated workflow, audio judgment, or exhaustive audit.",
+        "scope": "Unauthenticated public production, first viewport captures, full home/about, documentary checks and Chinese iPhone 13 WebKit touch emulation. External origins and non-read requests blocked. Timings reflect the CI runner only. No physical device, WeChat, mainland carrier, authenticated workflow, audio judgment, or exhaustive audit.",
         "passed": sum(r["passed"] for r in results),
         "total": len(results),
         "results": results,
