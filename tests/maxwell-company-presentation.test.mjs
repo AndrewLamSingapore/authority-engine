@@ -7,7 +7,10 @@ const page = read('src/pages/MaxwellExcel.jsx');
 const clients = read('src/components/MaxwellClientsPartners.jsx');
 
 test('Maxwell company navigation exposes the services, clients and quotation pathways',()=>{
-  assert.match(page,/aria-label="Maxwell company navigation"/);
+  assert.match(page,/aria-label=\{t\("Maxwell company navigation"\)\}/);
+  assert.match(page,/"Maxwell company navigation": "Maxwell 公司导航"/);
+  assert.match(page,/to=\{contactUrl\('maxwell-excel'\)\}/);
+  assert.match(page,/const contactUrl = source => '\/contact\?source=' \+ source \+ \(zh \? '&lang=zh-CN' : ''\)/);
   for(const id of ['maxwell-home','maxwell-company','maxwell-services','maxwell-approach']){
     assert.ok(page.includes('href="#'+id+'"'));
     assert.ok(page.includes('id="'+id+'"'));

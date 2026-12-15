@@ -110,7 +110,7 @@ def build(output: Path, domain: str, public: Path = ROOT / "public") -> dict:
         page = page.replace(INTERNATIONAL + "/og-preview.png", domain + "/og-preview.png")
         # The standalone overview has no domestic product routes yet. Every
         # external product link remains explicitly labelled and optional.
-        page = re.sub(r'href="(/(?:orqevia|gateway-zh\.html|contact[^"]*|public-browser-evidence\.html)?)"',
+        page = re.sub(r'href="(/(?:(?:orqevia|portal|maxwell-excel)(?:\?lang=zh-CN)?|gateway-zh\.html|contact[^"]*|public-browser-evidence\.html)?)"',
                       lambda m: 'href="' + INTERNATIONAL + m[1] + '"', page)
         page = page.replace("中文概览；链接进入现有产品页面（以英文为主）。",
                             "中国发布候选：本页独立加载；现有产品链接指向国际站点，国内可达性及 Gitee 镜像尚待验证。")
