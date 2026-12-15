@@ -47,7 +47,7 @@ RETIRED_FILMS = (
 )
 
 
-async def observe_chinese(p, revision, results):
+async def observe_chinese(p, results):
     # Browser emulation is not physical iOS Safari, WeChat or mainland carrier evidence.
     browser = await p.webkit.launch()
     context = await browser.new_context(
@@ -96,9 +96,8 @@ async def observe_chinese(p, revision, results):
                 if path in ("/zh-CN.html", "/gateway-zh.html"):
                     links = await page.locator("main a").evaluate_all("(els) => els.map(a=>a.getAttribute('href'))")
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
-                    if path == "/gateway-zh.html" or revision == os.environ.get("CHECKOUT_REVISION"):
-                        if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
-                            raise RuntimeError("Missing Chinese product overview link")
+                    if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
+                        raise RuntimeError("Missing Chinese product overview link")
                 if path == "/orqevia?lang=zh-CN":
                     nav = page.get_by_role("navigation", name="ORQEVIA 产品导航")
                     await nav.get_by_role("link", name="创建", exact=True).wait_for(state="visible")
@@ -260,7 +259,7 @@ async def main():
                     print("PUBLIC_BROWSER", json.dumps(item, ensure_ascii=True), flush=True)
                 await context.close()
             await browser.close()
-        await observe_chinese(p, revision_before, results)
+        await observe_chinese(p, results)
         revision_after = await read_revision(p)
     report = {
         "evidence_mode": "exact_revision_acceptance" if expected else "live_observation_only",
