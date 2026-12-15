@@ -19,7 +19,7 @@ test('Maxwell company navigation exposes the services, clients and quotation pat
   assert.match(clients,/id="maxwell-clients-partners"/);
   assert.match(page,/<MaxwellClientsPartners \/>/);
   assert.ok(page.indexOf('<MaxwellClientsPartners />')<page.indexOf('<MaxwellToolkitDemo />'));
-  assert.match(clients,/to="\/contact\?source=maxwell-excel"/);
+  assert.ok(clients.includes("to={'/contact?source=maxwell-excel'+(zh?'&lang=zh-CN':'')}"));
   assert.match(clients,/href="tel:\+6594452260"/);
 });
 test('client references require permission and evidence is not customer endorsement',()=>{
