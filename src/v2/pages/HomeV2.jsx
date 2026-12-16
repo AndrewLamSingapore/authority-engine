@@ -14,18 +14,18 @@ const shortProjects = {
     "Generated hypotheses are not verified discoveries."
   ],
   "living-worlds": [
-    "Persistent story campaigns and browser-only tabletop practice.",
-    "Device-local practice is separate from authenticated hosted campaigns."
+    "Play a narrative preview or start a browser-only tabletop adventure.",
+    "Guest progress is device-local; hosted saved tabletop play is not established."
   ],
   "sky-tablet": [
-    "Ancient knowledge, cinematic education and reproducible mathematical experiments.",
+    "Explore ancient civilisations through historical research, artistic scenes and mathematical experiments.",
     "Research experiments are exploratory; numerical similarities do not establish ancient intent or scientific discovery."
   ]
 };
 
 const heroCopy = {
   en: {
-    kicker: 'Experience. Intelligence. Evidence.',
+    kicker: 'Logistics & supply chain · Singapore',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
     subtitle: 'I turn logistics and supply-chain records into clearer workload, performance and resource decisions. 20+ years of operations experience, with Python, SQL, Power BI and applied AI. Open to operations intelligence, analytics and cloud support roles in Singapore.',
@@ -41,7 +41,7 @@ const heroCopy = {
     inspectEvidence: 'Inspect the evidence',
   },
   zh: {
-    kicker: '经验。智能。证据。',
+    kicker: '物流与供应链 · 新加坡',
     h1a: '运营智能。',
     h1b: '应用 AI。',
     subtitle: '从物流与供应链运营记录出发，分析作业量、绩效与资源配置。拥有20余年运营经验，结合 Python、SQL、Power BI 与应用 AI，寻求新加坡的运营智能、数据分析及云支持职位。',
@@ -77,7 +77,7 @@ export default function HomeV2() {
           <p className="v2-impact-caption"><a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Work with me"}</a> · <a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
         </div>
       </section>
-      <section className="v2-impact-proof" aria-label="Experience and public operating evidence">
+      <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
         <div className="v2-wrap v2-impact-metrics">
           <div><strong>20+</strong><span>{hc.mYears}</span></div>
           <div><strong>391</strong><span>{hc.mJobs}</span></div>
@@ -88,20 +88,19 @@ export default function HomeV2() {
       </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <h2 id="home-building-title">{isZh ? "智能。创新。运营。" : "Intelligence. Innovation. Operations."}</h2>
+          <h2 id="home-building-title">{isZh ? "核心项目：从运营案例到 AI 应用" : "Selected projects and practical demonstrations"}</h2>
           <p className="v2-lede" style={{ marginTop: '16px' }}>
-            {isZh ? "三个核心项目展示实际价值，其他研究与创意项目提供支持。" : "Three flagship demonstrations of practical value, with research and creative work supporting the wider portfolio."}
+            {isZh ? "查看真实运营记录，或体验 AI 与水族软件原型。" : "Inspect operating records or try the AI and aquarium software prototypes."}
           </p>
-          <div className="v2-flagship-grid" aria-label="Three flagship demonstrations">
-            <article><p className="v2-kicker">{isZh ? "01 / 智能" : "01 / Intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务、分析决策、创建本地示例应用，并查看可追溯证据。" : "Plan a task, review a decision and build a local sample application with traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to={isZh ? "/orqevia?lang=zh-CN" : "/orqevia"}>{isZh ? "探索 ORQEVIA" : "Explore ORQEVIA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "02 / 创新" : "02 / Innovation"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质测试、查看照护历史，了解缺失读数对建议的影响。" : "Record water tests, review care history and understand how missing measurements affect guidance."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to={isZh ? "/velyqua?lang=zh-CN" : "/velyqua"}>{isZh ? "探索 VELYQUA" : "Explore VELYQUA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "03 / 运营" : "03 / Operations"}</p><h3>Maxwell</h3><p>{isZh ? "查看391条匿名集装箱作业记录，分析作业量、服务结构与人员配置。" : "Explore 391 anonymised container jobs and compare workload, service mix and staffing questions."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to={isZh ? "/maxwell-excel?lang=zh-CN" : "/maxwell-excel"}>{isZh ? "查看 Maxwell 运营案例" : "Inspect Maxwell operating case"}</Link></article>
+          <div className="v2-flagship-grid" aria-label={isZh ? "三个核心项目" : "Three flagship demonstrations"}>
+            <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI task orchestration"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务、分析决策、创建本地示例应用，并查看可追溯证据。" : "Plan a task, review a decision and build a local sample application with traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to={isZh ? "/orqevia?lang=zh-CN" : "/orqevia"}>{isZh ? "探索 ORQEVIA" : "Explore ORQEVIA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "水族记录" : "Aquarium records"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质测试、查看照护历史，了解缺失读数对建议的影响。" : "Record water tests, review care history and understand how missing measurements affect guidance."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to={isZh ? "/velyqua?lang=zh-CN" : "/velyqua"}>{isZh ? "探索 VELYQUA" : "Explore VELYQUA"}</Link></article>
+            <article><p className="v2-kicker">{isZh ? "物流运营" : "Logistics operations"}</p><h3>Maxwell</h3><p>{isZh ? "查看391条匿名集装箱作业记录，分析作业量、服务结构与人员配置。" : "Explore 391 anonymised container jobs and compare workload, service mix and staffing questions."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to={isZh ? "/maxwell-excel?lang=zh-CN" : "/maxwell-excel"}>{isZh ? "查看 Maxwell 运营案例" : "Inspect Maxwell operating case"}</Link></article>
           </div>
         </div>
       </section>
       <section id="audience" className="v2-section v2-impact-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
-          <p className="v2-kicker">{isZh ? "让经验发挥价值" : "Make experience useful"}</p>
           <h2 id="audience-title">{isZh ? "与我合作。" : "Work with me."}</h2>
           <div className="v2-impact-paths v2-value-paths">
             <article>
@@ -127,12 +126,12 @@ export default function HomeV2() {
               <p className="v2-note">{isZh ? "授权须确认权利、成熟度及条款；不承诺生产服务。" : "Licensing depends on rights, readiness and agreed terms; no production commitment."}</p>
             </article>
           </div>
-          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><Link className="v2-link" to="/cinematic">{isZh ? "观看纪录片预览（英文）" : "Watch Beyond Boundaries · 87 seconds"}</Link><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">Gitee · Chinese source distribution</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">AtomGit · Chinese source distribution</a></div><details className="v2-compact-more"><summary>{isZh ? "更多技术证据与源码（部分英文）" : "More: technical evidence and source"}</summary><div className="v2-value-trust"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><a className="v2-link" href="/ecosystem-architecture.html">Ecosystem architecture</a><Link className="v2-link" to="/about#verifiable-intelligence">Verifiable agentic intelligence</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive ecosystem presentation</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div></details>
+          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><Link className="v2-link" to="/cinematic">{isZh ? "观看纪录片预览（英文）" : "Watch Beyond Boundaries · 87 seconds"}</Link><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">{isZh ? "Gitee · 中国源码镜像" : "Gitee · Chinese source distribution"}</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">{isZh ? "AtomGit · 中国源码镜像" : "AtomGit · Chinese source distribution"}</a></div><details className="v2-compact-more"><summary>{isZh ? "更多技术证据与源码（英文）" : "More: technical evidence and source"}</summary><div className="v2-value-trust" lang="en"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><a className="v2-link" href="/ecosystem-architecture.html">Ecosystem architecture</a><Link className="v2-link" to="/about#verifiable-intelligence">Verifiable agentic intelligence</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive ecosystem presentation</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div></details>
         </div>
       </section>
       {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下详细工程证据和项目说明主要为英文。<a className="v2-link" href="/zh-CN.html">查看完整中文简介</a>。</p>}
       <section lang="en" className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a><p className="v2-note"><a href="/public-browser-evidence.html">Earlier production observation: 76/76 at fce8cba</a></p></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
-      <section className="v2-section" aria-label="Wider portfolio">
+      <section lang="en" className="v2-section" aria-label="Wider portfolio">
         <div className="v2-wrap">
           <h2 className="v2-portfolio-subheading">Explore the wider portfolio</h2>
           <div className="v2-project-grid v2-impact-projects">
@@ -167,13 +166,13 @@ export default function HomeV2() {
         </div>
       </section>
 
-      <details className="v2-wrap v2-compact-more"><summary>Product and career development</summary><VelyquaFeature /><ProfessionalDirection id="home-direction-title" /></details>
+      <details lang="en" className="v2-wrap v2-compact-more"><summary>Product and career development</summary><VelyquaFeature /><ProfessionalDirection id="home-direction-title" /></details>
 
-      <section className="v2-section v2-tint" aria-labelledby="home-framework-title">
+      <section lang="en" className="v2-section v2-tint" aria-labelledby="home-framework-title">
         <div className="v2-wrap">
           <p className="v2-kicker">How I approach a problem</p>
           <h2 id="home-framework-title">Practical decision frameworks.</h2>
-          <p className="v2-lede" style={{ marginTop: '20px' }}>Find the constraint. Test the assumption.</p>
+          <p className="v2-lede" style={{ marginTop: '20px' }}>Use a framework to assess a bottleneck, test an assumption or compare alternatives.</p>
           <div className="v2-framework-preview">
             {frameworks.slice(0, 3).map((item) => (
               <Link className="v2-framework-teaser" to={`/frameworks?model=${item.id}`} key={item.id}>
@@ -187,8 +186,8 @@ export default function HomeV2() {
         </div>
       </section>
 
-      <RepositoryDirectory compact />
-      <TalkSection />
+      <div lang="en"><RepositoryDirectory compact />
+      <TalkSection /></div>
     </>
   );
 }
