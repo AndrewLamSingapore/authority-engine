@@ -10,7 +10,7 @@ export default function DocumentaryPlayer(){
  const [quality,setQuality]=useState('480p'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [unavailable,setUnavailable]=useState(false),[localUrl,setLocalUrl]=useState('');
  const recovery=useRef({controller:null,url:null});
- const file=quality==='720p'?'film.mp4':'film-480p.mp4';
+ const file=quality==='720p'?'film.mp4':'film-mobile.mp4';
  useEffect(()=>{
   const r=recovery.current;
   return ()=>{r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
@@ -99,18 +99,18 @@ export default function DocumentaryPlayer(){
   return ()=>clearTimeout(deadline);
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
-  <button type="button" className="living-film-watch" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB':playing?'Pause film':'Play film'}</button>
+  <button type="button" className="living-film-watch" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
   <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
   </video>
   <p role="status" aria-live="polite">{message}</p>
-  <div className="living-film-direct"><a href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a></div>
+  <div className="living-film-direct"><a href={root+'film-mobile.mp4'}>▶ Watch directly · 3.7 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a></div>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
   <details><summary>Playback options</summary>
-  {!unavailable&&<button type="button" disabled={busy} onClick={recover}>{busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.8')+' MB'}</button>}
-  <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · lower bandwidth</option><option value="720p">720p · standard</option></select></label><a href={root+'film-480p.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
+  {!unavailable&&<button type="button" disabled={busy} onClick={recover}>{busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.7')+' MB'}</button>}
+  <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · mobile compatible</option><option value="720p">720p · standard</option></select></label><a href={root+'film-mobile.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
   </details>
-  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; independent viewer and physical-device acceptance remain outstanding.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a>{' · '}<a href={root+'captions.zh-CN.vtt'}>Simplified Chinese subtitle file</a></details>
+  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; independent viewer and physical-device acceptance remain outstanding.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a>{' · '}<a href={root+'mobile-receipt.json'}>Mobile encoding receipt</a>{' · '}<a href={root+'captions.zh-CN.vtt'}>Simplified Chinese subtitle file</a></details>
  </div>;
 }
