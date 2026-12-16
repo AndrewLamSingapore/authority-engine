@@ -80,16 +80,20 @@ export default function DocumentaryPlayer(){
   clearTimeout(stall.current);
   stall.current=setTimeout(()=>{
    const el=v.current;
-   if(el&&!el.ended)failed();
+   if(!el||el.ended)return;
+   if(document.hidden){watchProgress();return;}
+   failed();
   },15000);
  }
  function requestPlay(){
   const el=v.current;
   if(!el||busy||unavailable)return;
+  if(!el.paused){el.pause();return;}
   setMessage('');
   lastTime.current=el.currentTime;
   watchProgress();
   el.play().catch(error=>{
+   if(v.current!==el)return;
    clearTimeout(stall.current);
    if(error.name==='NotAllowedError')setMessage('Playback is blocked here. Use the video controls or open the MP4 directly.');
    else if(error.name!=='AbortError')failed();
@@ -105,6 +109,7 @@ export default function DocumentaryPlayer(){
   }
  }
  function onPause(){clearTimeout(stall.current);setPlaying(false);}
+ function onSeeked(){lastTime.current=v.current?.currentTime||0;if(v.current&&!v.current.paused)watchProgress();}
  // Bound requested quality changes and verified-copy metadata, not idle viewing.
  useEffect(()=>{
   if(!busy||!pending.current||recovery.current.controller)return;
@@ -115,13 +120,12 @@ export default function DocumentaryPlayer(){
   return ()=>clearTimeout(deadline);
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
-  {!unavailable&&!playing&&<button type="button" className="living-film-watch" onClick={requestPlay} disabled={busy}>Play film</button>}
-  <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onTimeUpdate={onProgress} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
+  <button type="button" className="living-film-watch" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB':playing?'Pause film':'Play film'}</button>
+  <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onTimeUpdate={onProgress} onSeeked={onSeeked} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
   </video>
   <p role="status" aria-live="polite">{message}</p>
-  {unavailable&&<button type="button" className="living-film-watch" disabled={busy} onClick={recover}>{busy?'Loading film…':'Retry playback · load '+(quality==='720p'?'7.5':'3.8')+' MB'}</button>}
   <div className="living-film-direct"><a href={root+'film-480p.mp4'}>▶ Watch directly · 3.8 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a></div>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
   <details><summary>Playback options</summary>
