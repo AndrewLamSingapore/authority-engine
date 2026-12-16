@@ -184,11 +184,14 @@ jobs:
               await page.get_by_text('Watch in this page',exact=True).click()
               play=page.get_by_role('button',name='Play film',exact=True)
               retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
+              # Deferred player must mount before exercising native failure recovery.
+              await expect(page.locator('.living-film video')).to_be_visible()
               # DOMContentLoaded can precede React mounting. Wait for the actual control.
               await expect(play.or_(retry)).to_be_visible(timeout=20000)
               if await play.is_visible():
                 try:
-                  await play.tap(timeout=5000)
+                  await expect(play.or_(retry)).to_be_enabled(timeout=10000)
+                  if await play.is_visible(): await play.tap(timeout=5000)
                 except Exception:
                   # A native media error can change the button label during the tap.
                   if not await retry.is_visible(): raise
