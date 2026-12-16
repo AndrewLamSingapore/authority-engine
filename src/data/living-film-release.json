@@ -23,12 +23,16 @@
     "poster.jpg": {
       "sha256": "bbfb607c39f964fb73b9fb633da6384a93bb564be77f85a8388039b19c9af6f5",
       "bytes": 68928
+    },
+    "film-mobile.mp4": {
+      "sha256": "c840ebcde704c399bf1b68fc03095e9229dc7ff90bf5d96d83e23064b98b594c",
+      "bytes": 3673010
     }
   },
   "timeline": [
     {
       "scene": "opening",
-      "start": 0.0,
+      "start": 0,
       "end": 6.791666666666667,
       "sentences": [
         "Every good decision starts with something we notice.",
@@ -37,19 +41,19 @@
       "source_shots": [
         {
           "id": "operations",
-          "offset": 2.0,
+          "offset": 2,
           "frames": 54,
           "sha256": "800f754deb2636ac9ffd08df28639f82701aacd9ac4d463dfa56513f56568ac6"
         },
         {
           "id": "living-water",
-          "offset": 3.0,
+          "offset": 3,
           "frames": 54,
           "sha256": "ebd797e27d61baf7b5a441d0cb07ea3e32106790211d82d8741d3b1ecd4988fb"
         },
         {
           "id": "accountable-intelligence",
-          "offset": 4.0,
+          "offset": 4,
           "frames": 55,
           "sha256": "dad08a60f43eaff7ac7b54982986a1b54f764c480f3d4300b17898bd023a46d3"
         }
@@ -182,19 +186,19 @@
       "source_shots": [
         {
           "id": "learning",
-          "offset": 5.0,
+          "offset": 5,
           "frames": 58,
           "sha256": "f69c50edaf77c67dac1f66120f9f8529d5b13054eb32723a641f0faa8bfd99ef"
         },
         {
           "id": "discovery",
-          "offset": 3.0,
+          "offset": 3,
           "frames": 58,
           "sha256": "a9c90ab3544138e88ba1ccdf82eea682e65ca91ac675595671a142a1c0b3a114"
         },
         {
           "id": "genesis",
-          "offset": 5.0,
+          "offset": 5,
           "frames": 60,
           "sha256": "ddd76310e935782d7ea3ed50befe4e6a09917db2cca02b560cfec959aa2b8cc8"
         }
@@ -210,19 +214,19 @@
       "source_shots": [
         {
           "id": "imagined-worlds",
-          "offset": 4.0,
+          "offset": 4,
           "frames": 48,
           "sha256": "27ca2e53132f60898a4bfd7d5db7a81000d7253e71284e217a7a9395e6449094"
         },
         {
           "id": "living-water",
-          "offset": 3.0,
+          "offset": 3,
           "frames": 48,
           "sha256": "ebd797e27d61baf7b5a441d0cb07ea3e32106790211d82d8741d3b1ecd4988fb"
         },
         {
           "id": "operations",
-          "offset": 6.0,
+          "offset": 6,
           "frames": 48,
           "sha256": "800f754deb2636ac9ffd08df28639f82701aacd9ac4d463dfa56513f56568ac6"
         }
