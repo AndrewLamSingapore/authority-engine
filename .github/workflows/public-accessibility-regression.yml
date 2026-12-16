@@ -182,7 +182,7 @@ jobs:
               page=await context.new_page()
               await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
               play=page.get_by_role('button',name='Play film',exact=True)
-              retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+              retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
               # DOMContentLoaded can precede React mounting. Wait for the actual control.
               await expect(play.or_(retry)).to_be_visible(timeout=20000)
               if await play.is_visible():
