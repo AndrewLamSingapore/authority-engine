@@ -89,10 +89,11 @@ jobs:
                await page.wait_for_function("(t)=>Math.abs(document.querySelector('.living-film video').currentTime-t)<.3&&!document.querySelector('.living-film video').seeking",arg=c['start'],timeout=15000)
               await page.locator('.living-film-chapters button').nth(3).click()
               t=release['timeline'][3]['start']
+              await page.get_by_text('Playback options',exact=True).click()
               await page.locator('.living-film select').select_option('720p')
               await page.wait_for_function("!document.querySelector('.living-film select').disabled && document.querySelector('.living-film video').readyState>=1")
               assert abs(await v.evaluate('(v)=>v.currentTime')-t)<.5
-              await v.evaluate('(v)=>v.play()')
+              await page.get_by_role('button',name='Play film',exact=True).click()
               await page.wait_for_function("!document.querySelector('.living-film video').paused")
               await v.evaluate('(v)=>v.pause()')
               assert await v.evaluate('(v)=>v.paused')

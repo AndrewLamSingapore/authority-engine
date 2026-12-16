@@ -167,7 +167,7 @@ jobs:
                 print('PASS',engine,'Chinese contact',width,flush=True)
                 await context.close()
           async def verify_recovery(browser,engine):
-              context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+              context=await browser.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
               async def broken_media(route):
                 r=route.request
                 if r.url.startswith('blob:'+ORIGIN+'/') and r.method in ('GET','HEAD'):
@@ -181,15 +181,23 @@ jobs:
               await context.route('**/*',broken_media)
               page=await context.new_page()
               await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
-              await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
+              play=page.get_by_role('button',name='Play film',exact=True)
               retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+              # DOMContentLoaded can precede React mounting. Wait for the actual control.
+              await expect(play.or_(retry)).to_be_visible(timeout=20000)
+              if await play.is_visible():
+                try:
+                  await play.tap(timeout=5000)
+                except Exception:
+                  # A native media error can change the button label during the tap.
+                  if not await retry.is_visible(): raise
               await expect(retry).to_be_visible(timeout=30000)
-              await expect(page.get_by_alt_text('Beyond Boundaries film poster')).to_be_visible()
-              await retry.click()
+              await expect(page.locator('.living-film video')).to_be_visible()
+              await retry.tap()
               video=page.locator('.living-film video')
               await expect(video).to_be_visible(timeout=60000)
               await page.wait_for_function("()=>{const v=document.querySelector('.living-film video');return v.currentSrc.startsWith('blob:')&&v.readyState>=1}",timeout=60000)
-              await video.evaluate('(v)=>v.play()')
+              await page.get_by_role('button',name='Play film',exact=True).tap()
               await page.wait_for_function("()=>document.querySelector('.living-film video').currentTime>0.5")
               await video.evaluate('(v)=>v.pause()')
               print('PASS',engine,'verified full-file playback recovery',flush=True)
@@ -483,12 +491,13 @@ jobs:
                       await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=20000)
                       assert await video.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
                       assert abs(await video.evaluate('(v)=>v.duration')-86.9583333333)<.2
-                      await video.evaluate('(v)=>v.play()')
+                      await page.get_by_role('button',name='Play film',exact=True).click()
                       await page.wait_for_function("document.querySelector('.living-film video').currentTime>0.1")
                       await video.evaluate('(v)=>v.pause()')
                       if width==390:
                         await video.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
                         await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)")
+                        await page.get_by_text('Playback options',exact=True).click()
                         await page.locator('.living-film select').select_option('720p')
                         await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
                         await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.mode==='showing'&&t.cues&&t.cues.length===16)")
