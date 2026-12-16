@@ -128,14 +128,19 @@ async def browser_run(p):
             page=await context.new_page()
             await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
             play=page.get_by_role('button',name='Play film',exact=True)
-            if await play.is_visible(): await play.tap()
-            elif not await play.count(): await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
             retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+            # Wait for the player to mount before interacting.
+            await expect(play.or_(retry)).to_be_visible(timeout=20000)
+            if await play.is_visible():
+                try:
+                    await play.tap(timeout=5000)
+                except Exception:
+                    if not await retry.is_visible(): raise
             await expect(retry).to_be_visible(timeout=30000)
             await retry.tap()
             v=page.locator('.living-film video')
             await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:')&&v.readyState>=1"),'verified local media',60)
-            await v.evaluate('(v)=>v.play()')
+            await play.tap()
             await until(lambda:v.evaluate('(v)=>v.currentTime>0.5&&!v.paused'),'recovered media advancement')
             await v.evaluate('(v)=>v.pause()')
             receipt.setdefault('recovery',[]).append({'engine':engine,'status':'passed','method':'verified full-file blob after native media failure'});save()
