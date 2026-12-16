@@ -181,6 +181,7 @@ jobs:
               await context.route('**/*',broken_media)
               page=await context.new_page()
               await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+              await page.get_by_text('Watch in this page',exact=True).click()
               play=page.get_by_role('button',name='Play film',exact=True)
               retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
               # DOMContentLoaded can precede React mounting. Wait for the actual control.
@@ -479,6 +480,8 @@ jobs:
                       await page.wait_for_function("()=>document.querySelector('video').currentTime>0.1")
                       await page.locator('video').evaluate('(v)=>v.pause()')
                     if path=='/cinematic':
+                      await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
+                      await page.get_by_text('Watch in this page',exact=True).click()
                       await expect(page.get_by_role('link',name='▶ Watch directly · 3.7 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await expect(page.get_by_role('link',name='Simple video page')).to_have_attribute('href','/watch-beyond-boundaries.html')
                       # New film is intentional; retired filenames remain forbidden.
