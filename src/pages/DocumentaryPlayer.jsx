@@ -99,9 +99,10 @@ export default function DocumentaryPlayer(){
   return ()=>clearTimeout(deadline);
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
-  <a className="living-film-watch" href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
+  <a className="living-film-watch" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:48,padding:'12px 16px',boxSizing:'border-box',background:'#ddc292',color:'#171717',borderRadius:8,fontWeight:700,textDecoration:'none',textAlign:'center'}} href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
   <details><summary>Watch in this page</summary>
-  <button type="button" className="living-film-watch" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
+  <p>If embedded playback is unavailable, use the direct film link above.</p>
+  <button type="button" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
   <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
