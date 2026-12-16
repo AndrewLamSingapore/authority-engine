@@ -32,7 +32,12 @@ def http():
         receipt['supplemental_subtitles']={'language':'zh-CN','bytes':len(zh),'sha256':hashlib.sha256(zh).hexdigest()};save()
     else:
         receipt['supplemental_subtitles']={'status':'not tested against pre-deployment production baseline'};save()
-    for name,meta in EXPECTED['files'].items():
+    files=dict(EXPECTED['files'])
+    if REQUIRE_TRANSLATION:
+        mobile=json.loads(Path('public'+ASSETS+'mobile-receipt.json').read_text())
+        assert json.loads(fetch(ASSETS+'mobile-receipt.json')[2])==mobile
+        files['film-mobile.mp4']=mobile
+    for name,meta in files.items():
         status,h,body=fetch(ASSETS+name)
         assert status==200 and len(body)==meta['bytes'] and hashlib.sha256(body).hexdigest()==meta['sha256'],name
         entry={'file':name,'status':status,'bytes':len(body),'sha256':meta['sha256'],'content_type':h.get('Content-Type')}
@@ -74,6 +79,7 @@ async def browser_run(p):
             v=page.locator('.living-film video')
             await expect(v).to_be_visible()
             await until(lambda:v.evaluate('(v)=>v.readyState>=1'),'initial media metadata')
+            if REQUIRE_TRANSLATION: assert await v.evaluate("v=>v.currentSrc.endsWith('/film-mobile.mp4')")
             assert await v.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
             assert abs(await v.evaluate('(v)=>v.duration')-EXPECTED['duration_seconds'])<.2
             assert await page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
@@ -132,7 +138,7 @@ async def browser_run(p):
             page=await context.new_page()
             await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
             play=page.get_by_role('button',name='Play film',exact=True)
-            retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+            retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
             # Wait for the player to mount before interacting.
             await expect(play.or_(retry)).to_be_visible(timeout=20000)
             if await play.is_visible():
@@ -179,7 +185,7 @@ async def main():
 
 try:
     save();http();asyncio.run(main())
-    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and sum(x['full_normal_speed_playback'] for x in receipt['browsers'])==2 and (not REQUIRE_TRANSLATION or len(receipt['recovery'])==2)
+    assert len(receipt['http'])==(5 if REQUIRE_TRANSLATION else 4) and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and sum(x['full_normal_speed_playback'] for x in receipt['browsers'])==2 and (not REQUIRE_TRANSLATION or len(receipt['recovery'])==2)
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
