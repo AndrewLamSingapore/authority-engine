@@ -81,12 +81,16 @@ async def browser_run(p):
             if REQUIRE_TRANSLATION:
                 await v.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
                 await until(lambda:v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)"),'Chinese subtitle cues')
+            options=page.get_by_text('Playback options',exact=True)
+            if await options.count(): await options.click()
             await page.locator('.living-film select').select_option('720p')
             await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
             await expect(page.locator('.living-film select')).to_have_value('720p')
             await until(lambda:v.evaluate('(v)=>v.readyState>=1 && !v.seeking'),'720p metadata and seek')
             assert abs(await v.evaluate('(v)=>v.currentTime')-EXPECTED['timeline'][3]['start'])<.5
-            await v.evaluate('(v)=>v.play()')
+            play=page.get_by_role('button',name='Play film',exact=True)
+            if await play.count(): await play.click()
+            else: await v.evaluate('(v)=>v.play()')
             await until(lambda:v.evaluate('(v)=>!v.paused'),'playback started')
             await until(lambda:v.evaluate('(v,t)=>v.currentTime>t+.25',EXPECTED['timeline'][3]['start']),'playback time advanced')
             if REQUIRE_TRANSLATION:
@@ -97,7 +101,9 @@ async def browser_run(p):
             if width==390:
                 await v.evaluate('(v)=>{v.currentTime=0;v.playbackRate=1}')
                 await until(lambda:v.evaluate('(v)=>!v.seeking&&v.currentTime<.3'),'rewind before full playback')
-                await v.evaluate('(v)=>v.play()')
+                play=page.get_by_role('button',name='Play film',exact=True)
+                if await play.count(): await play.click()
+                else: await v.evaluate('(v)=>v.play()')
                 await until(lambda:v.evaluate('(v)=>v.ended&&v.currentTime>=v.duration-.2'),'full normal-speed playback',120)
                 full_playback=True
             receipt['browsers'].append({'engine':engine,'width':width,'chapter_seeks':10,'chinese_subtitles':'passed' if REQUIRE_TRANSLATION else 'pre-deployment baseline','full_normal_speed_playback':full_playback,'status':'passed'});save()
@@ -107,7 +113,7 @@ async def browser_run(p):
             # Reproduce the mobile failure: native network media requests fail, but
             # a complete same-origin fetch remains available. Verify real advancement,
             # not merely metadata or a visible play button.
-            context=await browser.new_context(viewport={'width':390,'height':844},service_workers='block')
+            context=await browser.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
             async def broken_media(route):
                 r=route.request
                 if r.url.startswith('blob:'+ORIGIN+'/') and r.method in ('GET','HEAD'):
@@ -121,10 +127,12 @@ async def browser_run(p):
             await context.route('**/*',broken_media)
             page=await context.new_page()
             await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
-            await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
+            play=page.get_by_role('button',name='Play film',exact=True)
+            if await play.is_visible(): await play.tap()
+            elif not await play.count(): await page.locator('.living-film video').evaluate('(v)=>{v.load();v.play().catch(()=>{});}')
             retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
             await expect(retry).to_be_visible(timeout=30000)
-            await retry.click()
+            await retry.tap()
             v=page.locator('.living-film video')
             await until(lambda:v.evaluate("(v)=>v.currentSrc.startsWith('blob:')&&v.readyState>=1"),'verified local media',60)
             await v.evaluate('(v)=>v.play()')
