@@ -480,6 +480,7 @@ jobs:
                       await page.wait_for_function("()=>document.querySelector('video').currentTime>0.1")
                       await page.locator('video').evaluate('(v)=>v.pause()')
                     if path=='/cinematic':
+                      await expect(page.locator('.living-film video')).to_have_count(0)
                       await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await page.get_by_text('Watch in this page',exact=True).click()
                       await expect(page.get_by_role('link',name='▶ Watch directly · 3.7 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
