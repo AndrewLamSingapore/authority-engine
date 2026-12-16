@@ -1,0 +1,84 @@
+name: Mobile media qualification
+on:
+  push:
+    branches: [fix/mobile-media-qualification]
+    paths: ['.github/workflows/mobile-media-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect and transcode exact release media
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          node scripts/verify-frontier-media.mjs
+          mkdir -p mobile-evidence
+          src=public/cinematic-assets/living-frontier-20261210/film-480p.mp4
+          ffprobe -v error -show_streams -show_format -of json "$src" > mobile-evidence/original.json
+          ffmpeg -v error -i "$src" -map 0:v:0 -map 0:a:0 -c:v libx264 -profile:v baseline -level:v 3.1 -pix_fmt yuv420p -preset fast -crf 23 -maxrate 1500k -bufsize 3000k -c:a aac -profile:a aac_low -ac 2 -ar 44100 -b:a 96k -movflags +faststart mobile-evidence/film-mobile.mp4
+          ffprobe -v error -show_streams -show_format -of json mobile-evidence/film-mobile.mp4 > mobile-evidence/mobile.json
+          ffmpeg -v error -xerror -i mobile-evidence/film-mobile.mp4 -f null -
+          python - <<'PY'
+          import json, pathlib, hashlib, struct
+          p=pathlib.Path('mobile-evidence')
+          original=json.loads((p/'original.json').read_text())
+          mobile=json.loads((p/'mobile.json').read_text())
+          v,a=mobile['streams']
+          assert v['codec_name']=='h264' and v['profile']=='Constrained Baseline' and v['level']==31 and v['pix_fmt']=='yuv420p'
+          assert a['codec_name']=='aac' and a['profile']=='LC' and a['channels']==2
+          assert abs(float(original['format']['duration'])-float(mobile['format']['duration']))<0.2
+          b=(p/'film-mobile.mp4').read_bytes()
+          boxes=[]; i=0
+          while i<len(b):
+              n,t=struct.unpack_from('>I4s',b,i)
+              assert n>=8 and i+n<=len(b)
+              boxes.append(t); i+=n
+          assert i==len(b) and boxes.index(b'moov')<boxes.index(b'mdat')
+          (p/'receipt.json').write_text(json.dumps({'source_sha256':hashlib.sha256(pathlib.Path('public/cinematic-assets/living-frontier-20261210/film-480p.mp4').read_bytes()).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'scope':'encoding and full decode only; physical iPhone and regional delivery unverified'},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-media-evidence
+          path: mobile-evidence/
+          retention-days: 14
+
+  stage:
+    needs: media
+    if: github.ref_name == 'fix/mobile-media-qualification'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mobile-media-evidence
+          path: mobile-evidence
+      - name: Stage verified mobile rendition
+        run: |
+          python - <<'PY'
+          import pathlib,json,hashlib,shutil
+          p=pathlib.Path('mobile-evidence')
+          root=pathlib.Path('public/cinematic-assets/living-frontier-20261210')
+          r=json.loads((p/'receipt.json').read_text())
+          assert hashlib.sha256((root/'film-480p.mp4').read_bytes()).hexdigest()==r['source_sha256']
+          b=(p/'film-mobile.mp4').read_bytes()
+          assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256']
+          for name in ['film-mobile.mp4','receipt.json','original.json','mobile.json']:
+              shutil.copyfile(p/name,root/('mobile-'+name if name!='film-mobile.mp4' else name))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/cinematic-assets/living-frontier-20261210/
+          git commit -m 'Stage qualified mobile rendition and encoding evidence'
+          git push origin HEAD:refs/heads/fix/mobile-media-qualification

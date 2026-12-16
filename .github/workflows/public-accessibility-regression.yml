@@ -181,13 +181,17 @@ jobs:
               await context.route('**/*',broken_media)
               page=await context.new_page()
               await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+              await page.get_by_text('Watch in this page',exact=True).click()
               play=page.get_by_role('button',name='Play film',exact=True)
-              retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+              retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
+              # Deferred player must mount before exercising native failure recovery.
+              await expect(page.locator('.living-film video')).to_be_visible()
               # DOMContentLoaded can precede React mounting. Wait for the actual control.
               await expect(play.or_(retry)).to_be_visible(timeout=20000)
               if await play.is_visible():
                 try:
-                  await play.tap(timeout=5000)
+                  await expect(play.or_(retry)).to_be_enabled(timeout=10000)
+                  if await play.is_visible(): await play.tap(timeout=5000)
                 except Exception:
                   # A native media error can change the button label during the tap.
                   if not await retry.is_visible(): raise
@@ -471,7 +475,7 @@ jobs:
                       await expect(page.locator('#digest')).to_have_text('FAIL')
                     if path=='/watch-beyond-boundaries.html':
                       assert await page.locator('script').count() == 1, 'Only injected axe script allowed'
-                      await expect(page.get_by_role('link',name='Watch directly · 480p · 3.8 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(page.get_by_role('link',name='Watch directly · 480p · 3.7 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await expect(page.locator('video')).to_be_visible()
                       await page.wait_for_function("()=>document.querySelector('video').readyState>=1",timeout=20000)
                       assert await page.locator('video').evaluate('(v)=>v.paused && v.controls && v.playsInline')
@@ -479,13 +483,16 @@ jobs:
                       await page.wait_for_function("()=>document.querySelector('video').currentTime>0.1")
                       await page.locator('video').evaluate('(v)=>v.pause()')
                     if path=='/cinematic':
-                      await expect(page.get_by_role('link',name='▶ Watch directly · 3.8 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(page.locator('.living-film video')).to_have_count(0)
+                      await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
+                      await page.get_by_text('Watch in this page',exact=True).click()
+                      await expect(page.get_by_role('link',name='▶ Watch directly · 3.7 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await expect(page.get_by_role('link',name='Simple video page')).to_have_attribute('href','/watch-beyond-boundaries.html')
                       # New film is intentional; retired filenames remain forbidden.
                       video=page.locator('.living-film video')
                       await expect(page.locator('video')).to_have_count(1)
                       await expect(video).to_be_visible()
-                      await expect(video).to_have_attribute('src','/cinematic-assets/living-frontier-20261210/film-480p.mp4')
+                      await expect(video).to_have_attribute('src','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await expect(video.locator('track[kind="captions"][srclang="en"]')).to_have_count(1)
                       await expect(video.locator('track[kind="subtitles"][srclang="zh-CN"]')).to_have_count(1)
                       await page.wait_for_function("document.querySelector('.living-film video').readyState>=1",timeout=20000)

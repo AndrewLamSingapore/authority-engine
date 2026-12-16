@@ -32,7 +32,12 @@ def http():
         receipt['supplemental_subtitles']={'language':'zh-CN','bytes':len(zh),'sha256':hashlib.sha256(zh).hexdigest()};save()
     else:
         receipt['supplemental_subtitles']={'status':'not tested against pre-deployment production baseline'};save()
-    for name,meta in EXPECTED['files'].items():
+    files=dict(EXPECTED['files'])
+    if REQUIRE_TRANSLATION:
+        mobile=json.loads(Path('public'+ASSETS+'mobile-receipt.json').read_text())
+        assert json.loads(fetch(ASSETS+'mobile-receipt.json')[2])==mobile
+        files['film-mobile.mp4']=mobile
+    for name,meta in files.items():
         status,h,body=fetch(ASSETS+name)
         assert status==200 and len(body)==meta['bytes'] and hashlib.sha256(body).hexdigest()==meta['sha256'],name
         entry={'file':name,'status':status,'bytes':len(body),'sha256':meta['sha256'],'content_type':h.get('Content-Type')}
@@ -68,16 +73,24 @@ async def browser_run(p):
                 else:await route.abort()
             await context.route('**/*',safe)
             page=await context.new_page()
+            initial_media=[]
+            page.on('request',lambda req:initial_media.append(req.url) if req.url.startswith(ORIGIN+ASSETS) and req.url.endswith('.mp4') else None)
             await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
             await page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True).click()
             await page.wait_for_url(ORIGIN+'/cinematic')
+            if REQUIRE_TRANSLATION:
+                await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href',ASSETS+'film-mobile.mp4')
+                await expect(page.locator('.living-film video')).to_have_count(0)
+                assert not initial_media,initial_media
+                await page.get_by_text('Watch in this page',exact=True).click()
             v=page.locator('.living-film video')
             await expect(v).to_be_visible()
             await until(lambda:v.evaluate('(v)=>v.readyState>=1'),'initial media metadata')
+            if REQUIRE_TRANSLATION: assert await v.evaluate("v=>v.currentSrc.endsWith('/film-mobile.mp4')")
             assert await v.evaluate('(v)=>v.paused && !v.autoplay && v.controls && v.playsInline')
             assert abs(await v.evaluate('(v)=>v.duration')-EXPECTED['duration_seconds'])<.2
             assert await page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth+1')
-            await page.locator('.living-film summary').first.click()
+            await page.get_by_text('Chapters and transcript',exact=True).click()
             for i,s in enumerate(EXPECTED['timeline']):
                 await page.locator('.living-film-chapters button').nth(i).click()
                 await until(lambda:v.evaluate('(v,t)=>Math.abs(v.currentTime-t)<.3&&!v.seeking',s['start']),f"chapter {i+1}",20)
@@ -103,6 +116,10 @@ async def browser_run(p):
             assert await v.evaluate("(v)=>Array.from(v.textTracks).some(t=>t.kind==='captions')")
             full_playback=False
             if width==390:
+                if REQUIRE_TRANSLATION:
+                    await page.locator('.living-film select').select_option('480p')
+                    await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
+                    await until(lambda:v.evaluate("v=>v.readyState>=1 && v.currentSrc.endsWith('/film-mobile.mp4')"),'mobile default restored')
                 await v.evaluate('(v)=>{v.currentTime=0;v.playbackRate=1}')
                 await until(lambda:v.evaluate('(v)=>!v.seeking&&v.currentTime<.3'),'rewind before full playback')
                 play=page.get_by_role('button',name='Play film',exact=True)
@@ -132,7 +149,8 @@ async def browser_run(p):
             page=await context.new_page()
             await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
             play=page.get_by_role('button',name='Play film',exact=True)
-            retry=page.get_by_role('button',name='Retry playback · load 3.8 MB')
+            await page.get_by_text('Watch in this page',exact=True).click()
+            retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
             # Wait for the player to mount before interacting.
             await expect(play.or_(retry)).to_be_visible(timeout=20000)
             if await play.is_visible():
@@ -165,6 +183,7 @@ async def browser_run(p):
                     if profile!='normal':
                         await cdp.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':500000,'uploadThroughput':125000})
                     await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+                    if REQUIRE_TRANSLATION: await page.get_by_text('Watch in this page',exact=True).click()
                     v=page.locator('.living-film video');await expect(v).to_be_visible()
                     # Measure play request to first presented frame; cold browser context, metadata preload allowed.
                     ms=await v.evaluate("""async v=>{if(!v.requestVideoFrameCallback)throw new Error('Frame callback unsupported');let t=performance.now();let frame=new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(new Error('First frame timeout')),20000);v.requestVideoFrameCallback(()=>{clearTimeout(timer);resolve(performance.now()-t)})});await v.play();let ms=await frame;v.pause();return ms}""")
@@ -179,7 +198,7 @@ async def main():
 
 try:
     save();http();asyncio.run(main())
-    assert len(receipt['http'])==4 and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and sum(x['full_normal_speed_playback'] for x in receipt['browsers'])==2 and (not REQUIRE_TRANSLATION or len(receipt['recovery'])==2)
+    assert len(receipt['http'])==(5 if REQUIRE_TRANSLATION else 4) and len(receipt['browsers'])==8 and len(receipt['timings'])==2 and sum(x['full_normal_speed_playback'] for x in receipt['browsers'])==2 and (not REQUIRE_TRANSLATION or len(receipt['recovery'])==2)
     receipt['status']='passed' if all(t['passed'] for t in receipt['timings']) else 'performance-target-missed'
     assert receipt['status']=='passed',receipt['timings']
 except Exception as e:
