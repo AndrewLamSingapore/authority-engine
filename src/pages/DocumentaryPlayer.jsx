@@ -99,6 +99,8 @@ export default function DocumentaryPlayer(){
   return ()=>clearTimeout(deadline);
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
+  <a className="living-film-watch" href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
+  <details><summary>Watch in this page</summary>
   <button type="button" className="living-film-watch" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
   <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
@@ -106,6 +108,7 @@ export default function DocumentaryPlayer(){
   </video>
   <p role="status" aria-live="polite">{message}</p>
   <div className="living-film-direct"><a href={root+'film-mobile.mp4'}>▶ Watch directly · 3.7 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a></div>
+  </details>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
   <details><summary>Playback options</summary>
   {!unavailable&&<button type="button" disabled={busy} onClick={recover}>{busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.7')+' MB'}</button>}
