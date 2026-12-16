@@ -40,7 +40,11 @@ def http():
             assert h.get('Content-Type','').startswith('video/mp4')
             code,rh,part=fetch(ASSETS+name,{'Range':'bytes=0-1023'})
             assert code==206 and rh.get('Content-Range')==f"bytes 0-1023/{len(body)}" and part==body[:1024],(name,code,rh)
+            for start,end in [(0,1),(len(body)-2,len(body)-1)]:
+                code,rh,part=fetch(ASSETS+name,{'Range':f'bytes={start}-{end}'})
+                assert code==206 and rh.get('Content-Range')==f'bytes {start}-{end}/{len(body)}' and part==body[start:end+1],(name,code,rh)
             entry['range']=206
+            entry['two_byte_ranges']='passed'
         receipt['http'].append(entry);save()
 
 
