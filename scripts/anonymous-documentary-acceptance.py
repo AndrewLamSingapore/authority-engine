@@ -73,11 +73,15 @@ async def browser_run(p):
                 else:await route.abort()
             await context.route('**/*',safe)
             page=await context.new_page()
+            initial_media=[]
+            page.on('request',lambda req:initial_media.append(req.url) if req.url.startswith(ORIGIN+ASSETS) and req.url.endswith('.mp4') else None)
             await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
             await page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True).click()
             await page.wait_for_url(ORIGIN+'/cinematic')
             if REQUIRE_TRANSLATION:
                 await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href',ASSETS+'film-mobile.mp4')
+                await expect(page.locator('.living-film video')).to_have_count(0)
+                assert not initial_media,initial_media
                 await page.get_by_text('Watch in this page',exact=True).click()
             v=page.locator('.living-film video')
             await expect(v).to_be_visible()
