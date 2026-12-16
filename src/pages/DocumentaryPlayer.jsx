@@ -85,11 +85,12 @@ export default function DocumentaryPlayer(){
   if(!el||busy||unavailable)return;
   if(!el.paused){el.pause();return;}
   setMessage('');
-  el.play().catch(error=>{
+  const attempt=el.play();
+  attempt.catch(error=>{
    if(v.current!==el)return;
    
    if(error.name==='NotAllowedError')setMessage('Playback is blocked here. Use the video controls or open the MP4 directly.');
-   else if(error.name!=='AbortError')failed();
+   else if(error.name!=='AbortError'||el.error)failed();
   });
  }
  function onPlay(){setPlaying(true);}
@@ -107,7 +108,7 @@ export default function DocumentaryPlayer(){
   <a className="living-film-watch" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:48,padding:'12px 16px',boxSizing:'border-box',background:'#ddc292',color:'#171717',borderRadius:8,fontWeight:700,textDecoration:'none',textAlign:'center'}} href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
   <details ref={playerDetails} onToggle={e=>{if(e.currentTarget.open)setActivated(true);else v.current?.pause();}}><summary>Watch in this page</summary>
   <p>If embedded playback is unavailable, use the direct film link above.</p>
-  <button type="button" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
+  <button type="button" onClick={unavailable?recover:requestPlay} disabled={busy||!activated}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
   {activated&&<video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
