@@ -7,6 +7,9 @@ const selectedLanguage=el=>el?Array.from(el.textTracks).find(t=>['captions','sub
 export default function DocumentaryPlayer(){
  const v=useRef(null), pending=useRef(null);
  const [playing,setPlaying]=useState(false);
+ const [activated,setActivated]=useState(false);
+ const playerDetails=useRef(null);
+ function openPlayer(){if(playerDetails.current)playerDetails.current.open=true;setActivated(true);}
  const [quality,setQuality]=useState('480p'),[busy,setBusy]=useState(false),[message,setMessage]=useState('');
  const [unavailable,setUnavailable]=useState(false),[localUrl,setLocalUrl]=useState('');
  const recovery=useRef({controller:null,url:null});
@@ -63,7 +66,9 @@ export default function DocumentaryPlayer(){
   if(p.playing)el.play().catch(()=>setMessage('Press play to resume.'));
  }
  function seek(t){
-  const el=v.current;if(!el)return;
+  const el=v.current;
+  if(!el){pending.current={time:t,playing:false,previous:quality,captionLanguage:'en'};openPlayer();return;}
+  openPlayer();
   if(pending.current){pending.current.time=t;return;}
   if(unavailable){setMessage('Load the film using the recovery button before selecting a chapter.');return;}
   if(el.readyState>=1){el.currentTime=t;setMessage('');}
@@ -100,21 +105,21 @@ export default function DocumentaryPlayer(){
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
   <a className="living-film-watch" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:48,padding:'12px 16px',boxSizing:'border-box',background:'#ddc292',color:'#171717',borderRadius:8,fontWeight:700,textDecoration:'none',textAlign:'center'}} href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
-  <details><summary>Watch in this page</summary>
+  <details ref={playerDetails} onToggle={e=>{if(e.currentTarget.open)setActivated(true);else v.current?.pause();}}><summary>Watch in this page</summary>
   <p>If embedded playback is unavailable, use the direct film link above.</p>
   <button type="button" onClick={unavailable?recover:requestPlay} disabled={busy}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
-  <video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
+  {activated&&<video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
-  </video>
+  </video>}
   <p role="status" aria-live="polite">{message}</p>
   <div className="living-film-direct"><a href={root+'film-mobile.mp4'}>▶ Watch directly · 3.7 MB</a><a href="/watch-beyond-boundaries.html">Simple video page</a></div>
   </details>
   <details><summary>Chapters and transcript</summary><nav aria-label="Film chapters" className="living-film-chapters">{release.timeline.map((s,i)=><button key={s.scene} type="button" onClick={()=>seek(s.start)}>{Math.floor(s.start/60)}:{String(Math.floor(s.start%60)).padStart(2,'0')} · {titles[i]}</button>)}</nav>{release.timeline.map((s,i)=><section key={s.scene}><h3>{titles[i]}</h3><p>{s.sentences.join(' ')}</p></section>)}</details>
-  <details><summary>Playback options</summary>
+  <details onToggle={e=>{if(e.currentTarget.open)openPlayer();}}><summary>Playback options</summary>
   {!unavailable&&<button type="button" disabled={busy} onClick={recover}>{busy?'Loading film…':'Load verified local copy · '+(quality==='720p'?'7.5':'3.7')+' MB'}</button>}
   <div className="living-film-controls"><label>Video quality <select value={quality} onChange={switchQuality} disabled={busy}><option value="480p">480p · mobile compatible</option><option value="720p">720p · standard</option></select></label><a href={root+'film-mobile.mp4'} download>Download 480p</a><a href={root+'film.mp4'} download>Download 720p</a></div>
   </details>
-  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; independent viewer and physical-device acceptance remain outstanding.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a>{' · '}<a href={root+'mobile-receipt.json'}>Mobile encoding receipt</a>{' · '}<a href={root+'captions.zh-CN.vtt'}>Simplified Chinese subtitle file</a></details>
+  <details><summary>Footage credits and evidence boundaries</summary><p>Actual application demonstrations with invented or isolated test inputs. Third-party contextual footage is not Andrew's own operations or aquarium. Generic synthetic narration is not Andrew's voice. Original procedural soundtrack. Public preview; direct mobile playback has been tested on one physical iPhone. Embedded playback and independent audience acceptance remain unverified.</p>{release.credits.map(c=><p key={c.url}><a href={c.url}>{c.source}</a> — {c.author}. <a href={c.license}>Licence</a>. {c.changes}.</p>)}<a href={root+'receipt.json'}>Media provenance and hashes</a>{' · '}<a href={root+'mobile-receipt.json'}>Mobile encoding receipt</a>{' · '}<a href={root+'captions.zh-CN.vtt'}>Simplified Chinese subtitle file</a></details>
  </div>;
 }
