@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
+import { waitForProductionHealth } from './production-health.mjs';
 
 const base = String(process.env.AUTHORITY_PRODUCTION_URL || 'https://authority-engine-app.vercel.app').replace(/\/$/, '');
-const response = await fetch(`${base}/api/health`, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
-const body = await response.json();
-assert.equal(response.status, 200, JSON.stringify(body));
-assert.equal(body.ok, true);
-assert.equal(body.service, 'authority-engine');
-console.log(`Authority Engine production smoke passed at ${base}`);
+const body = await waitForProductionHealth({
+  base, expectedRevision: String(process.env.AUTHORITY_EXPECTED_REVISION || '').trim()
+});
+console.log(`Authority Engine production smoke passed at ${base}; revision=${body.revision || 'unreported'}`);
 
 // Read-only checks: no enquiry, model invocation or publication writes.
 for (const route of ['/', '/about', '/evidence', '/cinematic', '/maxwell-excel', '/contact', '/trust-fabric.html', '/ai-web3-briefing.html']) {
