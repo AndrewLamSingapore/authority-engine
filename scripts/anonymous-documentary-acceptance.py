@@ -78,11 +78,10 @@ async def browser_run(p):
             await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
             await page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True).click()
             await page.wait_for_url(ORIGIN+'/cinematic')
-            if REQUIRE_TRANSLATION:
-                await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href',ASSETS+'film-mobile.mp4')
-                await expect(page.locator('.living-film video')).to_have_count(0)
-                assert not initial_media,initial_media
-                await page.get_by_text('Watch in this page',exact=True).click()
+            await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href',ASSETS+'film-mobile.mp4')
+            await expect(page.locator('.living-film video')).to_have_count(0)
+            assert not initial_media,initial_media
+            await page.get_by_text('Watch in this page',exact=True).click()
             v=page.locator('.living-film video')
             await expect(v).to_be_visible()
             await until(lambda:v.evaluate('(v)=>v.readyState>=1'),'initial media metadata')
@@ -183,7 +182,7 @@ async def browser_run(p):
                     if profile!='normal':
                         await cdp.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':500000,'uploadThroughput':125000})
                     await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
-                    if REQUIRE_TRANSLATION: await page.get_by_text('Watch in this page',exact=True).click()
+                    await page.get_by_text('Watch in this page',exact=True).click()
                     v=page.locator('.living-film video');await expect(v).to_be_visible()
                     # Measure play request to first presented frame; cold browser context, metadata preload allowed.
                     ms=await v.evaluate("""async v=>{if(!v.requestVideoFrameCallback)throw new Error('Frame callback unsupported');let t=performance.now();let frame=new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(new Error('First frame timeout')),20000);v.requestVideoFrameCallback(()=>{clearTimeout(timer);resolve(performance.now()-t)})});await v.play();let ms=await frame;v.pause();return ms}""")
