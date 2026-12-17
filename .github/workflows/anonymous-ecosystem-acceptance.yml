@@ -76,30 +76,7 @@ jobs:
                           if not await page.locator('#builds a[href="'+target+'"]').count():
                               issues.append('Missing direct ecosystem destination: '+target)
                   else:
-                      links = page.get_by_role('link', name=re.compile(r'^Ecosystem\s*(↗)?
-                  result['closed_disclosures'] = await page.locator('main details:not([open]) > summary').all_text_contents()
-              except Exception as exc:
-                  issues.append(str(exc)[:350])
-              finally:
-                  await context.close()
-              result['issues'] = issues
-              print(json.dumps(result,ensure_ascii=False),flush=True)
-              return result
-          async def main():
-              results = []
-              async with async_playwright() as p:
-                  for engine in ('chromium','webkit'):
-                      browser = await getattr(p,engine).launch()
-                      for name,url in sites.items():
-                          for width in (390,1440):
-                              results.append(await inspect(browser,engine,name,url,width))
-                      await browser.close()
-              failed = [r for r in results if r['issues']]
-              print('Summary:',len(results),'cases;',len(failed),'with issues',flush=True)
-              if failed: raise SystemExit(1)
-          asyncio.run(main())
-          PY
-, re.I))
+                      links = page.get_by_role('link', name=re.compile(r'^Ecosystem\s*(↗)?$', re.I))
                       try:
                           await expect(links.and_(page.locator(':visible')).first).to_be_visible(timeout=15000)
                       except AssertionError:
