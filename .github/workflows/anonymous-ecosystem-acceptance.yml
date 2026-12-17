@@ -1,0 +1,99 @@
+name: Anonymous ecosystem production acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/anonymous-ecosystem-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.57.0-noble
+      options: --ipc=host
+    steps:
+      - name: Install matching browser bindings
+        run: python -m pip install --disable-pip-version-check --timeout 30 --retries 2 playwright==1.57.0
+      - name: Audit anonymous production entry points without accounts or writes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import asyncio, json
+          from urllib.parse import urlparse
+          from playwright.async_api import async_playwright
+          sites = {
+              'Authority Engine': 'https://authority-engine-app.vercel.app/',
+              'The Portal': 'https://the-portal-ten.vercel.app/',
+              'Living Worlds': 'https://living-worlds-andrew-lam-singapore.vercel.app/',
+              'VELYQUA website': 'https://velyqua-website.vercel.app/',
+              'VELYQUA app': 'https://velyqua.vercel.app/',
+              'Maxwell': 'https://maxwell-operations-toolkit.vercel.app/',
+              'Sky Tablet': 'https://sky-tablet.vercel.app/'
+          }
+          hosts = {urlparse(url).netloc for url in sites.values()} | {'authority-engine.vercel.app'}
+          async def guard(route):
+              r = route.request
+              if r.method in ('GET','HEAD','OPTIONS') and urlparse(r.url).netloc in hosts:
+                  await route.continue_()
+              else:
+                  await route.abort()
+          async def inspect(browser, engine, name, url, width):
+              context = await browser.new_context(viewport={'width':width,'height':900}, service_workers='block', reduced_motion='reduce')
+              await context.route('**/*', guard)
+              page = await context.new_page()
+              issues = []
+              result = dict(site=name, engine=engine, width=width, url=url)
+              try:
+                  response = await page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                  await page.wait_for_function("document.body && document.body.innerText.trim().length > 40",timeout=15000)
+                  await page.evaluate('document.fonts.ready')
+                  status = response.status if response else None
+                  result.update(status=status, final_url=page.url, title=await page.title())
+                  if status != 200 or urlparse(page.url).netloc != urlparse(url).netloc:
+                      issues.append('Unexpected HTTP status or redirect')
+                  if await page.evaluate("document.documentElement.scrollWidth > innerWidth+1"):
+                      issues.append('Horizontal document overflow')
+                  if name == 'Authority Engine':
+                      for selector in ('#builds','#repositories'):
+                          if not await page.locator(selector).is_visible():
+                              issues.append('Missing visible section: '+selector)
+                      if await page.locator('#builds article').count() != 6:
+                          issues.append('Expected six project cards')
+                      if await page.locator('#repositories .v2-repository-entry').count() != 10:
+                          issues.append('Expected ten repository profiles')
+                      if await page.locator('#builds details:not([open]), #repositories details:not([open])').count():
+                          issues.append('Substantive hub content remains collapsed')
+                      for target in sites.values():
+                          if target == url: continue
+                          if not await page.locator('#builds a[href="'+target+'"]').count():
+                              issues.append('Missing direct ecosystem destination: '+target)
+                  else:
+                      links = page.locator('a[href*="authority-engine-app.vercel.app/#builds"], [role="link"]').filter(has_text='Ecosystem')
+                      visible = any([await item.is_visible() for item in await links.all()])
+                      if not visible:
+                          issues.append('No visible ecosystem return link on entry page')
+                  result['closed_disclosures'] = await page.locator('main details:not([open]) > summary').all_text_contents()
+              except Exception as exc:
+                  issues.append(str(exc)[:350])
+              finally:
+                  await context.close()
+              result['issues'] = issues
+              print(json.dumps(result,ensure_ascii=False),flush=True)
+              return result
+          async def main():
+              results = []
+              async with async_playwright() as p:
+                  for engine in ('chromium','webkit'):
+                      browser = await getattr(p,engine).launch()
+                      for name,url in sites.items():
+                          for width in (390,1440):
+                              results.append(await inspect(browser,engine,name,url,width))
+                      await browser.close()
+              failed = [r for r in results if r['issues']]
+              print('Summary:',len(results),'cases;',len(failed),'with issues',flush=True)
+              if failed: raise SystemExit(1)
+          asyncio.run(main())
+          PY
