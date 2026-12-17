@@ -86,13 +86,38 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
+      <section className="v2-section v2-home-ecosystem" id="ecosystem" aria-labelledby="home-ecosystem-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">{isZh ? "ORQEVIA · 智能生态" : "ORQEVIA · The ecosystem"}</p>
+          <h2 id="home-ecosystem-title">{isZh ? "统一协调，独立系统，可查证的成果。" : "One coordinator. Independent systems. Inspectable evidence."}</h2>
+          <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务、模型与工具。各应用独立管理业务逻辑与数据；Authority Engine 展示公开成果与证据。" : "ORQEVIA coordinates authorised work across models and tools. Each application owns its domain logic and data; Authority Engine presents the public work and its evidence."}</p>
+          <ol className="v2-ecosystem-flow" aria-label={isZh ? "目标协作流程" : "Coordination model"}>
+            {(isZh ? [
+              ["人类授权", "明确任务目标与权限。"], ["ORQEVIA", "协调分析与授权任务。"],
+              ["独立应用", "保留各自的数据与业务逻辑。"], ["证据与评审", "查验成果、来源与局限。"]
+            ] : [
+              ["Human authority", "Sets the objective and permissions."], ["ORQEVIA", "Coordinates analysis and authorised tasks."],
+              ["Independent applications", "Keep their own data and domain logic."], ["Evidence and review", "Inspect outcomes, provenance and limits."]
+            ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><span>{detail}</span></li>)}
+          </ol>
+          <div className="v2-ecosystem-evidence">
+            <h3>{isZh ? "目前可查证的成果" : "What the evidence establishes"}</h3>
+            <p>{isZh ? "截至2026年12月17日，Living Worlds 与 THE PORTAL 的生产部署已核对源代码版本；三系统隔离测试通过了事件处理与回执核验。" : "On 17 December 2026, Living Worlds and The Portal had matching production deployment revisions; isolated three-system tests verified event processing and receipt readback."}</p>
+            <p>{isZh ? "与 ORQEVIA 的实时认证通信、可衡量的集体学习与持续自主改进尚未验证。" : "Live authenticated interoperability with ORQEVIA, measurable collective learning and continuous autonomous improvement remain unverified."}</p>
+            <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/issues/678#issuecomment-7806787800">{isZh ? "查阅当日工程记录（英文）" : "Inspect the dated engineering record"}</a>
+          </div>
+          <div className="v2-ecosystem-links">
+            <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解 ORQEVIA 与智能生态" : "How ORQEVIA and the ecosystem fit together"} →</a>
+            <a className="v2-link" href="/verification-centre.html">{isZh ? "查看公开验证（英文）" : "Explore public verification"}</a>
+          </div>
+        </div>
+      </section>
       <section className="v2-section" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <h2 id="home-building-title">{isZh ? "核心项目：从运营案例到 AI 应用" : "Selected projects and practical demonstrations"}</h2>
           <p className="v2-lede" style={{ marginTop: '16px' }}>
             {isZh ? "查看真实运营记录，或体验 AI 与水族软件原型。" : "Inspect operating records or try the AI and aquarium software prototypes."}
           </p>
-          <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务；各应用保持独立，Authority Engine 展示公开证据。" : "ORQEVIA coordinates authorised work; the applications remain independent, and Authority Engine makes the evidence accessible."} <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解 ORQEVIA 与智能生态" : "How ORQEVIA and the ecosystem fit together"} →</a></p>
           <div className="v2-flagship-grid" aria-label={isZh ? "三个核心项目" : "Three flagship demonstrations"}>
             <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI task orchestration"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务、分析决策、创建本地示例应用，并查看可追溯证据。" : "Plan a task, review a decision and build a local sample application with traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to={isZh ? "/orqevia?lang=zh-CN" : "/orqevia"}>{isZh ? "探索 ORQEVIA" : "Explore ORQEVIA"}</Link></article>
             <article><p className="v2-kicker">{isZh ? "水族记录" : "Aquarium records"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质测试、查看照护历史，了解缺失读数对建议的影响。" : "Record water tests, review care history and understand how missing measurements affect guidance."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to={isZh ? "/velyqua?lang=zh-CN" : "/velyqua"}>{isZh ? "探索 VELYQUA" : "Explore VELYQUA"}</Link></article>
