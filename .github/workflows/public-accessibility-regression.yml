@@ -501,6 +501,17 @@ jobs:
                       for slug in ['maxwell','velyqua','portal','genesis','living-worlds']:
                         await expect(page.locator('a[href="/'+slug+'-receipt.html"]').first).to_be_visible()
                     if path=='/':
+                      section=page.locator('#ecosystem')
+                      await expect(section.get_by_role('heading',name='One coordinator. Independent systems. Evidence you can inspect.')).to_be_visible()
+                      await expect(page.get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#ecosystem')
+                      assert await page.evaluate("() => Boolean(document.querySelector('.v2-impact-proof').compareDocumentPosition(document.querySelector('#ecosystem')) & Node.DOCUMENT_POSITION_FOLLOWING) && Boolean(document.querySelector('#ecosystem').compareDocumentPosition(document.querySelector('#builds')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+                      await expect(section.locator('ol li')).to_have_count(3)
+                      await expect(section.locator('.v2-ecosystem-evidence')).to_contain_text('Live interoperability and collective learning remain unverified')
+                      await expect(section.get_by_role('link',name='Inspect the test evidence')).to_have_attribute('href','https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657')
+                      reading=await section.locator('.v2-lede').evaluate("el=>{const s=getComputedStyle(el);return [parseFloat(s.fontSize),parseFloat(s.lineHeight)]}")
+                      assert reading[0]>=17 and reading[1]/reading[0]>=1.65,(engine,width,theme,reading)
+                      columns=await section.locator('ol').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                      assert columns==(1 if width<=800 else 3),(engine,width,theme,columns)
                       await expect(page.get_by_role('link',name='How ORQEVIA and the ecosystem fit together →')).to_have_attribute('href','/ecosystem-architecture.html')
                     if path=='/ecosystem-architecture.html':
                       await expect(page.locator('main h1')).to_have_text('One coordinator. Independent systems. Evidence you can inspect.')
