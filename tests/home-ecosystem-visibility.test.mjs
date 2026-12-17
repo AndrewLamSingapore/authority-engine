@@ -30,3 +30,16 @@ test('ORQEVIA public reasoning and MCP proof remain openly visible',()=>{
  assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(architecture));
  for(const term of ['id="mcp-example"','id="mcp-example-zh"','50049406100','12 batches','40 units']) assert.ok(architecture.includes(term),term);
 });
+
+test('Maxwell outcome evidence is openly visible in both languages with exact source and boundaries',()=>{
+ for(const [id,next] of [['maxwell-mcp-evidence','<p class="boundary">'],['maxwell-mcp-evidence-zh','<p>当前可体验']]){
+  const start=architecture.indexOf('id="'+id+'"');
+  assert.ok(start>=0,id);
+  const end=architecture.indexOf(next,start);
+  assert.ok(end>start,id);
+  const section=architecture.slice(start,end);
+  for(const term of ['17.75','4.5','18','800','20','50080154989','/pull/987']) assert.ok(section.includes(term),id+': '+term);
+  assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(section));
+  for(const term of id.endsWith('-zh')?['未签名的部分验证','不是商业报价']:['partial unsigned verification','not a commercial quote']) assert.ok(section.includes(term),term);
+ }
+});
