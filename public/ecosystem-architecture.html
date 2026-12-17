@@ -48,6 +48,13 @@
     <p>The proposed Results as a Service (RaaS) model begins with an agreed outcome and acceptance criteria, then verifies delivery rather than charging for model calls. Commercial operation is not established.</p>
     <p><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md">Read the strategic mission and evidence boundaries</a>.</p>
   </section>
+  <section aria-labelledby="mcp-example-title" id="mcp-example">
+    <h2 id="mcp-example-title">See MCP execution in action</h2>
+    <p><strong>A simple example:</strong> plan batches for 800 units, with 70 units per batch. In an isolated test, ORQEVIA received the request through MCP and returned <strong>12 batches with 40 units of unused capacity</strong>. The client checked the receipt and rejected a modified receipt, invalid input and unknown tools.</p>
+    <p><strong>A governed mission:</strong> a second test used real MCP stdio to submit a bounded text objective to ORQEVIA’s canonical mission interface. It produced one deterministic SHA-256 artifact with zero model calls. Independent result and artifact checks passed; replay after an MCP subprocess restart returned the same task. Modified requests, foreign access and revoked credentials were denied.</p>
+    <p class="boundary">These are observed, disposable off-host tests dated 17 December 2026. The batch receipt is unsigned and partial. This is not a live public MCP service, production authentication or evidence of commercial acceptance.</p>
+    <p><a href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/50049406100">Inspect the passing test results</a> · <a href="https://github.com/AndrewLamSingapore/orqevia/blob/0fa3957d3b882078ff669794d77c738547c5f5ca/docs/audits/2026-12-10/qualify_mcp_mission.py">Inspect the exact mission test source</a></p>
+  </section>
   <section aria-labelledby="systems-title">
     <p class="eyebrow">02 / Explore the systems</p>
     <h2 id="systems-title">Choose a real problem to explore</h2>
@@ -88,6 +95,9 @@
     <h2 id="chinese-title">ORQEVIA 奥启维亚与智能生态</h2>
     <p>ORQEVIA 负责协调授权任务、模型与工具，并保留可追溯的执行证据。各应用独立管理领域逻辑、数据与发布权限；Authority Engine 是公开作品集与证据中心，而非私有执行平台。</p>
     <p>模型上下文协议（MCP）与命令行接口（CLI）支持受控工具连接与工程任务。生态包含 ORQEVIA Core、21 个已登记智能体身份、36 个 Fabric 契约、Academy、Library、God’s Eye、Trust Fabric、DOT 与 ORQEVIA Studio。成果即服务（RaaS）是拟议商业方向，尚未建立商业运营。</p>
+    <h3 id="mcp-example-zh">MCP 执行示例</h3>
+    <p>2026 年 12 月 17 日的隔离测试通过真实 MCP 工具调用，将 800 个单位按每批 70 个计算为 12 批，剩余容量 40 个单位。客户端验证回执并拒绝篡改。另一项测试通过 MCP 提交确定性 SHA-256 任务，生成一个产物且不调用模型；独立验证通过，重复请求返回同一任务，越权访问及已撤销凭据被拒绝。</p>
+    <p>这些是隔离环境的测试，并非公开运行的 MCP 服务；批次回执未签名，验证状态为部分验证。<a href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/50049406100">查看通过的测试记录</a>。</p>
     <p>当前可体验独立应用及合成验证示例。实时跨系统互操作、可衡量的集体学习与持续自主改进仍需验证。目标是以可复核的成果检验协作价值，而非宣称所有系统已合并为统一运行平台。</p>
     <p><a href="/orqevia?lang=zh-CN">体验 ORQEVIA</a> · <a href="/verification-centre.html">查看验证证据（英文）</a> · <a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/README.zh-CN.md">中文项目目录</a></p>
   </section>
