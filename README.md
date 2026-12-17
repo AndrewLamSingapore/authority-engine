@@ -95,7 +95,9 @@ This is a planning-only source capability: product, revision, channel and locale
 
 ## ORQEVIA and the ecosystem
 
-ORQEVIA coordinates authorised work across AI models and tools; the independent applications own their decisions and data. Authority Engine is the public portfolio and evidence hub. Maxwell explores operations, VELYQUA aquatic care, The Portal discovery, Living Worlds simulation and Sky Tablet scientific research.
+**Beyond agentic AI: building an interconnected intelligence ecosystem.** ORQEVIA coordinates authorised work across AI models and tools, with governed Model Context Protocol (MCP) and command-line interface (CLI) capabilities under qualification. Its architecture identifies 21 registered agent identities, 36 Fabric contracts, Academy, Library, God’s Eye, Trust Fabric, DOT and ORQEVIA Studio. The proposed Results as a Service (RaaS) model focuses on agreed and accepted outcomes rather than model calls; commercial operation is not established.
+
+Independent applications own their decisions and data. Authority Engine is the public portfolio and evidence hub. Maxwell explores operations, VELYQUA aquatic care, The Portal discovery, Living Worlds simulation and Sky Tablet scientific research. [Strategic mission](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md) · [MCP and CLI qualification](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md).
 
 [See how the ecosystem fits together](https://authority-engine-app.vercel.app/ecosystem-architecture.html) · [Try ORQEVIA](https://authority-engine-app.vercel.app/orqevia) · [Inspect synthetic verification](https://authority-engine-app.vercel.app/verification-centre.html).
 
