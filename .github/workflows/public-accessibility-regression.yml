@@ -51,7 +51,24 @@ jobs:
           PY
       - name: Validate public routes, new documentary playback and retired media locally
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >/tmp/impact-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/impact-server.log' EXIT
+          python - <<'READY'
+          import time
+          from urllib.request import urlopen
+          for attempt in range(60):
+              try:
+                  with urlopen('http://127.0.0.1:4173/', timeout=2) as response:
+                      if response.status == 200 and b'<html' in response.read():
+                          print('Preview HTTP ready', flush=True)
+                          break
+              except OSError:
+                  pass
+              time.sleep(0.5)
+          else:
+              raise SystemExit('Preview server did not become ready')
+          READY
           python - <<'PY'
           import asyncio, json
           from pathlib import Path
