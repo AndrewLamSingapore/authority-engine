@@ -54,8 +54,9 @@ const zhCopy = {
   "Proposed": "建议",
   "Simulate an unavailable source": "模拟证据来源不可用",
   "no action authorized": "未授权执行",
-  "Hide the reasoning": "收起分析",
-  "See how to approach it": "查看分析思路",
+  "How to approach it": "分析思路",
+  "Verified MCP execution examples": "已验证的 MCP 执行示例",
+  "Inspect the isolated execution results and their limits": "查看隔离执行结果及验证范围",
   "01 · Check the evidence": "01 · 核查证据",
   "02 · Name what is missing": "02 · 明确缺失信息",
   "03 · Define a next step": "03 · 确定下一步",
@@ -211,6 +212,7 @@ function GatewayStudio({ zh }) {
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.")}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">{t("Plan a project")}</a></div>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-300"><strong className="text-white">{t("Verified MCP execution examples")}</strong> · <a className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={zh ? "/ecosystem-architecture.html#mcp-example-zh" : "/ecosystem-architecture.html#mcp-example"}>{t("Inspect the isolated execution results and their limits")}</a></p>
           <p className="mt-4 text-sm text-neutral-300">{t("Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.")}</p>
         </div>
         <div id="project-planning" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-3xl border border-white/25 bg-[#0b0b0b] p-4 shadow-none sm:p-7">
@@ -261,7 +263,6 @@ export default function OrqeviaControl() {
   const zh = lang === 'zh';
   const t = value => translate(zh,value);
   const [selected, setSelected] = useState('operations');
-  const [showReasoning, setShowReasoning] = useState(false);
   const [evidenceMissing, setEvidenceMissing] = useState(false);
   const [systemSignal, setSystemSignal] = useState(null);
   const scenario = scenarios.find(item => item.id === selected);
@@ -296,7 +297,7 @@ export default function OrqeviaControl() {
             <div className="flex justify-between gap-3 items-center"><span className="text-sm font-bold tracking-[.15em] text-white">{t("QUESTION → EVIDENCE → NEXT STEP")}</span><BrainCircuit className="w-7 h-7 shrink-0 text-white" /></div>
             <p className="mt-4 text-sm leading-relaxed text-neutral-300">{t("Illustrative walkthrough · Curated examples, not live AI output.")}</p>
             <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label={t("Choose a decision example")}>
-              {scenarios.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setShowReasoning(false); setEvidenceMissing(false); }} className={`rounded-full border px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${selected === item.id ? 'bg-white text-black border-white' : 'border-white/15 text-neutral-300 hover:border-white/60'}`}>{t(item.label)}</button>)}
+              {scenarios.map(item => <button type="button" key={item.id} aria-pressed={selected === item.id} onClick={() => { setSelected(item.id); setEvidenceMissing(false); }} className={`rounded-full border px-3 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${selected === item.id ? 'bg-white text-black border-white' : 'border-white/15 text-neutral-300 hover:border-white/60'}`}>{t(item.label)}</button>)}
             </div>
             <div className="mt-7" aria-live="polite" aria-atomic="true">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{t(scenario.question)}</h2>
@@ -307,15 +308,15 @@ export default function OrqeviaControl() {
               <div className="relative mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2" aria-label={t("Decision pathway")}>
                 {[["01", "Question", "Objective"], ["02", "Evidence", evidenceMissing ? "Unavailable" : "Example source"], ["03", "Next step", evidenceMissing ? "Review required" : "Proposed"]].map(([number, label, detail]) => <div key={number} className="rounded-xl border border-white/20 bg-[#0b0b0b] p-3"><span aria-hidden="true" className="text-xs font-mono text-white">{number}</span><p className="mt-2 font-bold text-white">{t(label)}</p><p className="mt-1 text-xs text-neutral-300">{t(detail)}</p></div>)}
               </div>
-              <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-neutral-300"><input type="checkbox" checked={evidenceMissing} onChange={event => { setEvidenceMissing(event.target.checked); setShowReasoning(true); }} className="h-5 w-5 shrink-0 accent-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" /> {t("Simulate an unavailable source")}</label>
+              <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-neutral-300"><input type="checkbox" checked={evidenceMissing} onChange={event => setEvidenceMissing(event.target.checked)} className="h-5 w-5 shrink-0 accent-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" /> {t("Simulate an unavailable source")}</label>
               <p role="status" className="mt-2 text-sm font-semibold text-white">{t(receipt.state)} · {t('no action authorized')}</p>
             </div>
-            <button type="button" aria-expanded={showReasoning} aria-controls="decision-reasoning" onClick={() => setShowReasoning(!showReasoning)} className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white py-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">{t(showReasoning ? 'Hide the reasoning' : 'See how to approach it')} <ArrowRight className={`w-4 h-4 transition-transform ${showReasoning ? 'rotate-90' : ''}`} /></button>
-            <div id="decision-reasoning" hidden={!showReasoning} className="mt-3 space-y-4 border-t border-white/10 pt-5">
-              {[["01 · Check the evidence", receipt.evidence], ["02 · Name what is missing", receipt.gap], ["03 · Define a next step", receipt.next]].map(([label, text]) => <div key={label}><h3 className="text-sm uppercase tracking-wide font-bold text-white">{t(label)}</h3><p className="mt-2 text-sm leading-relaxed text-neutral-300">{t(text)}</p></div>)}
+            <section id="decision-reasoning" aria-labelledby="decision-reasoning-title" className="mt-6 space-y-4 border-t border-white/10 pt-5">
+              <h3 id="decision-reasoning-title" className="text-xl font-bold text-white">{t("How to approach it")}</h3>
+              {[["01 · Check the evidence", receipt.evidence], ["02 · Name what is missing", receipt.gap], ["03 · Define a next step", receipt.next]].map(([label, text]) => <div key={label}><h4 className="text-base font-bold text-white">{t(label)}</h4><p className="mt-2 text-base leading-relaxed text-neutral-300">{t(text)}</p></div>)}
               <Link to={contactUrl(zh)} state={{ inquiryType: 'ORQEVIA / Governed AI Conversation', message: t(scenario.message) }} className="inline-flex gap-2 items-center rounded-xl bg-white px-4 py-3 text-sm font-bold text-black">{t("Explore a challenge like this with Andrew")} <ArrowUpRight className="w-4 h-4" /></Link>
               <p className="text-xs leading-relaxed text-neutral-300">{t("Illustrative decision record only. No task is dispatched, no private record is read or written, and no permission is granted.")}</p>
-            </div>
+            </section>
           </section>
         </div>
       </section>

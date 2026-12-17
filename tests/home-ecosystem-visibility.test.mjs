@@ -18,3 +18,15 @@ test('all six external Vercel projects are directly reachable from the homepage 
  assert.ok(shell.includes('/#builds'));
  assert.ok(!home.includes('aria-label="Wider portfolio"'));
 });
+
+test('ORQEVIA public reasoning and MCP proof remain openly visible',()=>{
+ const walkthrough=read('src/pages/OrqeviaControl.jsx');
+ const reasoning=walkthrough.slice(walkthrough.indexOf('id="decision-reasoning"'),walkthrough.indexOf('Illustrative decision record only.',walkthrough.indexOf('id="decision-reasoning"')));
+ assert.ok(reasoning.includes('decision-reasoning-title'));
+ assert.ok(!/<details\b|aria-expanded=|\bhidden=|showReasoning|setShowReasoning/.test(reasoning));
+ assert.ok(!/showReasoning|setShowReasoning/.test(walkthrough));
+ assert.ok(walkthrough.includes('/ecosystem-architecture.html#mcp-example'));
+ assert.ok(walkthrough.includes('/ecosystem-architecture.html#mcp-example-zh'));
+ assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(architecture));
+ for(const term of ['id="mcp-example"','id="mcp-example-zh"','50049406100','12 batches','40 units']) assert.ok(architecture.includes(term),term);
+});
