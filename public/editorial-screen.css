@@ -1,0 +1,13 @@
+/* Screen-only black editorial documents; original white print rules are retained. */
+@media screen {
+ :root {color-scheme:dark;background:#000}
+ body {background:#000;color:#fff}
+ main,header,section {background:#000;border-color:#404040}
+ a {color:#fff;text-decoration-color:currentColor}
+ a:focus-visible,button:focus-visible {outline:3px solid #fff;outline-offset:3px}
+ h1,h2,h3,.metrics strong {color:#fff}
+ .eyebrow,.note,.kicker,.metrics span {color:#ccc}
+ .panel,.boundary,th {background:#080808;border-color:#777;color:#fff}
+ .metrics div,th,td,footer {border-color:#777}
+ button {background:#fff;color:#000;min-height:44px}
+}

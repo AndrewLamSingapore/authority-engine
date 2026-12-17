@@ -45,3 +45,9 @@
 /* Direct browser-native playback remains visible before the embedded player. */
 .living-film-direct{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}.living-film-direct a{display:inline-flex;align-items:center;min-height:44px;color:#f0d29b;font-weight:700;text-decoration:underline;text-underline-offset:3px}.living-film button.living-film-watch{display:block;width:100%;margin:0 0 12px;border-radius:9px;padding:12px 18px;background:#e5c38c;color:#17140f;font-weight:700;font-size:1rem;min-height:48px;cursor:pointer}.living-film button.living-film-watch:disabled{cursor:wait;opacity:.75}.living-film-direct a:focus-visible{outline:3px solid #92e4cd;outline-offset:4px}
 
+
+/* Film imagery and native video controls keep their own visual semantics. */
+.v2-root .cine-showcase,.cine-premiere,.cine-premiere-stage,.cine-premiere-video,.cine-premiere-strip{background-color:#000;color:#fff}
+.v2-root .cine-showcase .cine-hero::after{background:linear-gradient(0deg,#000 0%,#000d 35%,#0007 100%)}
+.v2-root .cine-showcase .cine-watch{background:#fff;color:#000;border-color:#fff;box-shadow:none}
+.v2-root .cine-intent-grid article{background:#000;border-color:#404040}

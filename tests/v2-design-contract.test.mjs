@@ -160,45 +160,13 @@ test('the container yard keeps the specified geometry and accessible links', () 
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
-test('V2 design tokens match the supplied light, dark and bookend palettes', () => {
-  const values = [
-    '--bg: #FFFFFF',
-    '--surface: #F7F7F7',
-    '--ink: #141414',
-    '--ink2: #525252',
-    '--line: #D4D4D4',
-    '--real: #2C5877',
-    '--on-real: #FFFFFF',
-    '--synth: #9DB8C9',
-    '--on-synth: #10202B',
-    '--concept: #43565F',
-    '--accent: #141414',
-    '--on-accent: #FFFFFF',
-    '--band: #0B0B0B',
-    '--on-band: #FFFFFF',
-    '--band-line: #303030',
-    '--band-muted: #B3B3B3',
-    '--bg: #000000',
-    '--surface: #0B0B0B',
-    '--ink: #FFFFFF',
-    '--ink2: #B3B3B3',
-    '--line: #303030',
-    '--real: #4A86AD',
-    '--on-real: #06131A',
-    '--synth: #2A4557',
-    '--on-synth: #E7EEF1',
-    '--concept: #A7B7BF',
-    '--accent: #FFFFFF',
-    '--on-accent: #000000',
-    '--band: #0B0B0B',
-    '--on-band: #FFFFFF',
-    '--band-line: #303030',
-    '--band-muted: #B3B3B3',
-    '--bk-bg: #000000',
-    '--bk-real: #4A86AD',
-    '--bk-synth: #9DB8C9',
-  ];
-  for (const value of values) assert.ok(css.includes(value), `v2.css defines ${value}`);
+test('V2 design tokens preserve optional light and use the owner-approved black default palette', () => {
+  const light=css.slice(css.indexOf("html[data-shell='v2'] {"),css.indexOf("html[data-shell='v2'][data-theme='dark']"));
+  const dark=css.slice(css.indexOf("html[data-shell='v2'][data-theme='dark']"),css.indexOf("body[data-shell='v2']"));
+  const expectedLight=['--bg: #FFFFFF','--surface: #F7F7F7','--ink: #141414','--ink2: #525252','--line: #D4D4D4','--real: #2C5877','--on-real: #FFFFFF','--synth: #9DB8C9','--on-synth: #10202B','--concept: #43565F','--accent: #141414','--on-accent: #FFFFFF','--band: #0B0B0B','--on-band: #FFFFFF','--band-line: #303030','--band-muted: #B3B3B3','--bk-bg: #000000','--bk-real: #4A86AD','--bk-synth: #9DB8C9'];
+  const expectedDark=['--bg: #000000','--surface: #000000','--ink: #FFFFFF','--ink2: #CCCCCC','--line: #404040','--control-line: #777777','--real: #4A86AD','--on-real: #06131A','--synth: #2A4557','--on-synth: #E7EEF1','--concept: #A7B7BF','--accent: #FFFFFF','--on-accent: #000000','--band: #000000','--on-band: #FFFFFF','--band-line: #404040','--band-muted: #CCCCCC','color-scheme: dark'];
+  for(const value of expectedLight) assert.ok(light.includes(value+';'), 'light defines '+value);
+  for(const value of expectedDark) assert.ok(dark.includes(value+';'), 'dark defines '+value);
 });
 
 test('the V2 layer stays flat, graded and scope-isolated', () => {

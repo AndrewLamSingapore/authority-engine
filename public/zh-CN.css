@@ -54,3 +54,5 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:380px){.actions a{flex:1 1 100%}.nav nav a{font-size:1rem}}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1a25;--panel:#132a35;--ink:#e8f5f4;--muted:#bed1d2;--line:#617e85;--accent:#8fe1d0;--on:#10282b;--focus:#ffd290}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+@media screen{:root{color-scheme:dark;--bg:#000;--panel:#000;--ink:#fff;--muted:#ccc;--line:#777;--accent:#fff;--on:#000;--focus:#fff}}

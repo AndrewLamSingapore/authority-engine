@@ -530,3 +530,15 @@ html[lang="zh-CN"] .v2-root .ae-home-vision :is(p,h3){font-family:"PingFang SC",
 .v2-root.ae-home-shell .v2-impact-proof {border-color:var(--line)}
 .v2-root.ae-home-shell #v2-main :is(.v2-note,.v2-kicker,.v2-lede,.ae-home-vision-copy,.ae-home-readable){color:var(--ink2)}
 .v2-root.ae-home-shell #v2-main .v2-link{color:var(--ink);text-decoration-color:currentColor}
+
+/* Unified screen presentation for portfolio-owned routes. Preserve intentional
+   product artwork, evidence grades, charts and interactive status semantics. */
+html[data-shell='v2'][data-theme='dark'] .v2-root:not(.ae-home-shell) :is(#v2-main,.v2-section,.v2-section-tight,.v2-band,.v2-impact-editorial,.v2-tint,.v2-repository-entry,.v2-field-photo,.v2-experiment){background-color:#000}
+.portfolio-root,.portfolio-root .portfolio-experience,.portfolio-root .portfolio-experience>div,.portfolio-root .ecosystem-section{background-color:#000}
+.portfolio-root .authority-motion-layer{display:none}
+.portfolio-root .system-card,.portfolio-root .signal-card{background:rgba(255,255,255,.025);border-color:#404040;box-shadow:none}
+.portfolio-root .system-card:hover{background:rgba(255,255,255,.05);border-color:#777;box-shadow:none}
+.portfolio-root .text-gradient{background:none;color:#fff;-webkit-text-fill-color:currentColor}
+.portfolio-root .premium-button{background:#fff;color:#000;box-shadow:none}
+.portfolio-root .premium-button::after{display:none}
+.portfolio-root .ghost-button{border-color:#999;color:#fff;background:transparent}
