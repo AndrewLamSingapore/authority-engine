@@ -475,3 +475,13 @@ html[lang="zh-CN"] .v2-root .ae-home-vision :is(p,h3){font-family:"PingFang SC",
 .v2-root .ae-about-reference-list a{display:inline-flex;min-height:44px;align-items:center;color:var(--ink);text-decoration:underline;text-underline-offset:.2em}
 .v2-root .ae-home-ecosystem :is(p,dd,li){overflow-wrap:anywhere}
 @media(max-width:720px){.v2-root .ae-home-projects,.v2-root .ae-home-evidence .v2-flagship-grid,.v2-root .ae-home-roadmap,.v2-root .ae-about-reference-list{grid-template-columns:minmax(0,1fr)}.v2-root :is(.ae-home-projects,.ae-home-evidence .v2-flagship-grid)>article{padding-inline:0}.v2-root .ae-home-hero .v2-hero-actions{align-items:flex-start}}
+
+/* Instructor-ready capstone: visible, readable, distinct from the wider ecosystem. */
+.v2-root .ae-home-capstone{border-block:1px solid var(--line);padding-block:clamp(28px,4vw,48px);margin-block:clamp(24px,4vw,48px);scroll-margin-top:160px}
+.v2-root .ae-home-capstone h3{font-size:clamp(1.65rem,2.7vw,2.35rem);font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:12px 0 18px;max-width:32ch}
+.v2-root .ae-home-capstone h4{font-size:1.125rem;font-weight:600;margin:24px 0 10px}
+.v2-root .ae-capstone-contributions,.v2-root .ae-capstone-flow{max-width:64ch;font-size:1.125rem;line-height:1.75;padding-inline-start:1.4rem;margin:12px 0 20px}
+.v2-root .ae-capstone-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+.v2-root .ae-capstone-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:24px 0 16px}
+.v2-root .ae-capstone-actions a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:720px){.v2-root .ae-capstone-flow{grid-template-columns:minmax(0,1fr)}}

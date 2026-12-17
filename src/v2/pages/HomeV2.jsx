@@ -52,7 +52,7 @@ export default function HomeV2() {
           <p className="ae-home-founder">{hc.subtitle}</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
-            <Link className="v2-btn v2-impact-primary" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
+            <a className="v2-btn v2-impact-primary" href="#capstone">{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
           </div>
         </div>
@@ -66,6 +66,28 @@ export default function HomeV2() {
             <h3 id="home-vision-title">{isZh ? "未来愿景" : "The Greater Vision"}</h3>
             <p className="ae-home-vision-copy">{isZh ? "ORQEVIA 的愿景是让人工智能突破孤立应用的局限，形成能够推理、行动、记忆、协作并验证成果的互联智能生态。" : "ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes."}</p>
             <p className="ae-home-vision-closing"><span>{isZh ? "超越对话。" : "Beyond conversation."}</span><span>{isZh ? "超越孤立的智能体。" : "Beyond isolated agents."}</span><span>{isZh ? "迈向互联、可问责的智能。" : "Towards interconnected, accountable intelligence."}</span></p>
+          </section>
+          <section className="ae-home-capstone" id="capstone" aria-labelledby="home-capstone-title">
+            <p className="v2-kicker">{isZh ? "课程项目 · 团队协作" : "Cloud Support & DevOps · Team capstone"}</p>
+            <h3 id="home-capstone-title">{isZh ? "SilverCare SG：让技术更易使用" : "SilverCare SG: making technology easier to use"}</h3>
+            <p className="ae-home-readable">{isZh ? "SilverCare SG 是团队课程项目。我关注的是让面向长者的网页更易使用，同时加强应用的安全性。它展示了课堂学习如何转化为具体的软件改进。" : "SilverCare SG is our team course project. My focus is making a senior-facing web application easier to use while strengthening its security. It is a practical example of turning course learning into software improvements."}</p>
+            <h4>{isZh ? "我的贡献" : "My individual contribution"}</h4>
+            <ul className="ae-capstone-contributions">
+              <li>{isZh ? "HTTP 安全响应头。" : "HTTP security headers."}</li>
+              <li>{isZh ? "保存语言、文字大小与高对比度偏好。" : "Persistent language, text-size and high-contrast preferences."}</li>
+              <li>{isZh ? "键盘焦点、屏幕阅读器支持和无障碍求助界面。" : "Keyboard focus, screen-reader accessibility and an accessible Get Help interface."}</li>
+            </ul>
+            <h4>{isZh ? "从代码到交付" : "From code to delivery"}</h4>
+            <ol className="ae-capstone-flow">
+              {(isZh ? ["独立功能分支","Pull Request 12","自动测试与计划","Azure 部署"] : ["Feature branch","Pull request 12","Automated tests and plan","Azure deployment"]).map(step => <li key={step}>{step}</li>)}
+            </ol>
+            <p className="v2-note">{isZh ? "2026年12月13日的项目记录：23/23 项 Python 测试通过；PR 12 已报告合并，流水线 20261213.2 的检查和计划通过。当时部署仍在进行；当前线上版本尚未独立核验。这不是独立的无障碍认证，也不是医疗成效证明。" : "Project record, 13 December 2026: 23/23 Python tests reported passing; PR 12 reported merged; pipeline 20261213.2 checks and plan reported passing. Deployment was still in progress in that record; the current live revision has not been independently verified. This is neither an independent accessibility certification nor evidence of clinical outcomes."}</p>
+            <div className="ae-capstone-actions">
+              <a className="v2-btn v2-btn-accent" href="https://app-silvercare-6u6bnx.azurewebsites.net">{isZh ? "打开团队应用" : "Open the team application"}</a>
+              <a className="v2-link" href="https://dev.azure.com/ZulhardyR/gen-capstone/_git/gen-capstone">{isZh ? "查看团队源码" : "Review team source"}</a>
+              <a className="v2-link" href="https://dev.azure.com/ZulhardyR/gen-capstone/_build">{isZh ? "查看交付流水线" : "Inspect delivery pipelines"}</a>
+            </div>
+            <p className="v2-note">{isZh ? "源码与流水线可能需要课程项目权限。展示时请使用测试资料，不使用个人或医疗数据。ORQEVIA 是独立的个人工程案例，并非 SilverCare SG 的组成部分。" : "Source and pipeline access may require course-project permissions. Demonstrate with test data, not personal or medical records. ORQEVIA is a separate personal engineering case study, not a component of SilverCare SG."}</p>
           </section>
           <h3 className="ae-home-subhead">{isZh ? "从目标到可查验的成果" : "From a human objective to an inspectable result"}</h3>
           <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
@@ -127,6 +149,7 @@ export default function HomeV2() {
             <article><h3>{isZh ? "10 个仓库" : "10 repositories"}</h3><p>{isZh ? "已审查公开仓库基线；23 项记录的主分支工作流通过。" : "Public repository baselines reviewed; 23 recorded main-branch workflows passed."}</p><a className="v2-link" href="/verification-centre.html#repository-evidence">{isZh ? "查验仓库与工作流" : "Inspect every repository and workflow"}</a></article>
           </div>
           <p className="v2-note">{isZh ? "合成证据不代表商业成果或实时 ORQEVIA 执行。生产签名暂缓。这些是有日期的观察记录，并非持续健康保证。" : "Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees."}</p>
+          <p className="v2-prose"><a className="v2-link" href="/public-browser-evidence.html">{isZh ? "历史生产观察：76/76，版本 fce8cba" : "Historical production observation: 76/76 at fce8cba"}</a> · <Link className="v2-link" to="/about#trust">{isZh ? "公开信任中心" : "Public Trust Centre"}</Link> · <a className="v2-link" href="/trust-fabric.html">{isZh ? "独立回执验证实验" : "Independent receipt verification lab"}</a></p>
         </div>
       </section>
       <section className="v2-section ae-home-evolution" aria-labelledby="home-evolution-title">
