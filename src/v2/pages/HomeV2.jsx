@@ -73,9 +73,9 @@ export default function HomeV2() {
       </section>
       <section className="v2-section v2-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <p className="v2-kicker">{isZh ? "智能生态" : "Ecosystem architecture"}</p>
-          <h2 id="home-building-title">{isZh ? "统一协调。独立系统。可复核的证据。" : "One coordinator. Independent systems. Evidence you can inspect."}</h2>
-          <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务、模型与工具。各应用独立管理决策与记录，Authority Engine 公开展示证据。" : "ORQEVIA coordinates authorised work across AI models and tools. Each application owns its decisions and records. Authority Engine is the public evidence hub."}</p>
+          <p className="v2-kicker">{isZh ? "ORQEVIA · 奥启维亚" : "ORQEVIA · Ecosystem architecture"}</p>
+          <h2 id="home-building-title">{isZh ? "超越 AI 智能体：构建互联智能生态" : "Beyond agentic AI: building an interconnected intelligence ecosystem"}</h2>
+          <p className="v2-lede">{isZh ? "让智能落实到行动，让成果可以验证。ORQEVIA 的设计目标是将人的需求转化为可核验的成果：协调 AI 模型、获授权的工具与独立应用，并保留执行证据。" : "Intelligence that acts. Results you can verify. ORQEVIA is designed to turn a human objective into an accountable result by coordinating AI models, authorised tools and independent applications, with evidence of the work."}</p>
           <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
           <ol aria-label={isZh ? "目标协作流程" : "Coordination model"} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 220px),1fr))',gap:'12px 24px',paddingInlineStart:'1.5rem',marginBlock:'24px',color:'var(--ink)',fontSize:'1.0625rem',lineHeight:1.6}}>
             {(isZh ? [
@@ -86,6 +86,17 @@ export default function HomeV2() {
               ["Independent applications", "Keep their own data and domain logic."], ["Evidence and review", "Inspect outcomes, provenance and limits."]
             ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><span style={{display:'block'}}>{detail}</span></li>)}
           </ol>
+          <h3 style={{fontSize:'clamp(1.25rem, 1.1rem + .5vw, 1.5rem)',lineHeight:1.4,marginBlock:'1.75rem .75rem'}}>{isZh ? "各项能力如何协作" : "What makes the system work?"}</h3>
+          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "模型上下文协议（MCP）让 AI 通过标准接口连接获准的工具和资源；命令行接口（CLI）支持执行明确的软件工程任务。两者均受权限和验证规则约束。" : "Model Context Protocol (MCP) provides a standard way for AI to connect to approved tools and resources. Command-line interfaces (CLI) support explicit engineering tasks. Neither grants permission by itself."}</p>
+          <dl style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 235px),1fr))',gap:'1rem 1.5rem',marginBlock:'1.25rem',fontSize:'1.0625rem',lineHeight:1.65}}>
+            {(isZh ? [
+              ["ORQEVIA Core", "统一协调目标与授权任务。"], ["21 个智能体身份", "已登记的专业能力角色。"], ["36 个 Fabric 契约", "模块化工程能力的契约。"], ["MCP 与 CLI", "工具连接与受控执行；生产互操作仍需验证。"], ["Academy", "经过评审的学习与能力发展。"], ["Library", "保留可追溯的知识与经验。"], ["God’s Eye", "了解运行状态与异常。"], ["Trust Fabric", "验证成果完整性与执行证据。"], ["DOT", "在获授权范围内提供监督。"], ["ORQEVIA Studio", "面向软件设计、构建和维护的生产方向。"]
+            ] : [
+              ["ORQEVIA Core", "Coordinates objectives and authorised work."], ["21 agent identities", "Registered specialist capability roles."], ["36 Fabric contracts", "Documented modular engineering capabilities."], ["MCP & CLI", "Tool connectivity and bounded execution; production interoperability needs qualification."], ["Academy", "Reviewed learning and capability development."], ["Library", "Retains traceable knowledge and lessons."], ["God’s Eye", "Operational observations and exceptions."], ["Trust Fabric", "Integrity checks and execution evidence."], ["DOT", "Supervision within authorised access."], ["ORQEVIA Studio", "Software design, delivery and maintenance direction."]
+            ]).map(([title, detail]) => <div key={title}><dt style={{fontWeight:650}}>{title}</dt><dd style={{marginInlineStart:0,marginBlockStart:'.25rem'}}>{detail}</dd></div>)}
+          </dl>
+          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "成果即服务（RaaS）是拟议商业方向：先约定成果和验收标准，再验证交付，而不是按模型调用次数计费。尚未建立商业运营。" : "The proposed business model, Results as a Service (RaaS), starts with an agreed outcome and acceptance criteria, then verifies delivery rather than charging for model calls. Commercial operation is not established."}</p>
+          <p className="v2-prose"><a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md">{isZh ? "架构与发展方向" : "Architecture and strategic direction"}</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">{isZh ? "MCP 与 CLI 验证范围" : "MCP and CLI qualification evidence"}</a></p>
           <p className="v2-prose">{isZh ? "2026年12月17日：Living Worlds、The Portal 与 ORQEVIA 的隔离合成测试验证了关联回执与重复读取。" : "17 December 2026: isolated synthetic Living Worlds–Portal–ORQEVIA tests exercised correlated receipts and repeat retrieval."} <a className="v2-link" href="https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657">{isZh ? "查阅测试记录" : "Inspect the test evidence"}</a></p>
           <div className="v2-ecosystem-actions">
             <Link className="v2-btn v2-btn-accent" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link>
