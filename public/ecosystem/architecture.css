@@ -1,1 +1,24 @@
-figure{margin:16px 0}figure img{display:block;width:100%;height:auto;border-radius:10px}figcaption{margin-top:12px;color:var(--muted);font-size:.95rem;line-height:1.6}header .actions a{font-weight:700}section h2{margin-top:0}
+/* Visitor-first ecosystem explanation, using the existing trust palette. */
+main{max-width:1120px}
+header,section{border-radius:14px}
+.intro{max-width:70ch;font-size:clamp(1rem,2vw,1.25rem)}
+.boundary{padding:14px 16px;border-inline-start:3px solid var(--accent);background:var(--field)}
+.actions{align-items:center}
+.actions a{font-weight:700;padding:8px 10px}
+.actions .primary-action{background:var(--accent);color:var(--panel);border-radius:6px;padding-inline:16px}
+.architecture-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;padding:0;counter-reset:step}
+.architecture-flow li{counter-increment:step;border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.architecture-flow li::before{content:counter(step,decimal-leading-zero);display:block;font-size:.85rem;font-weight:700;color:var(--accent);margin-bottom:8px}
+.architecture-flow strong,.architecture-flow span{display:block}
+.architecture-flow span{margin-top:6px;color:var(--muted)}
+.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.system-grid article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border:1px solid var(--line);border-radius:8px;padding:16px}
+.system-grid h3{font-size:1.1rem;line-height:1.3;margin:0}
+.system-grid p{flex:1}
+.system-grid a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+section h2{margin-top:0}
+section li{margin-block:8px}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:9px}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:800px){.architecture-flow,.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.architecture-flow,.system-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.actions a{justify-content:center}.system-grid article{padding:14px}}
