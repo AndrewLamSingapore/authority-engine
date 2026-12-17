@@ -428,20 +428,28 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 .v2-root #v2-main :is(.v2-feature-status,.v2-defs){background-color:var(--bg);color:var(--ink);}
 .v2-root #v2-main .v2-open-resources{margin-block-start:24px;}
 
-/* Public navigation: every destination stays exposed, without overlays. */
-.v2-visible-header { position: relative; inset: auto; }
-.v2-visible-header .v2-header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; min-height: 0; padding-block: 12px; }
-.v2-visible-header .v2-brand { min-width: 0; order: 0; }
-.v2-visible-header .v2-brand-detail { display: block; font-size: .875rem; max-width: none; overflow-wrap: anywhere; }
-.v2-visible-header .v2-header-actions { order: 0; margin: 0; }
-.v2-visible-header .v2-nav { display: block; grid-column: 1 / -1; order: 0; padding: 4px 0; border-top: 1px solid var(--bk-line); min-width: 0; }
-.v2-visible-header .v2-nav ul { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: stretch; gap: 2px 12px; }
-.v2-visible-header .v2-nav li { min-width: 0; }
-.v2-visible-header .v2-nav a { display: flex; align-items: center; min-height: 44px; padding: 6px 8px; white-space: normal; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.4; }
-@media(max-width:600px) {
-  .v2-visible-header .v2-header-inner { grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; }
-  .v2-visible-header .v2-nav ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 8px; }
-  .v2-visible-header .v2-nav a { padding-inline: 4px; }
+/* Compact public navigation: six visible destinations; project links stay in the content and footer. */
+.v2-visible-header { position: relative; inset: auto; background:#000; color:#fff; }
+.v2-visible-header .v2-header-inner { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 16px; min-height:0; padding-block:8px; }
+.v2-visible-header .v2-brand { min-width:0; min-height:44px; order:0; }
+.v2-visible-header .v2-brand-name { font-size:clamp(1.25rem,2.1vw,1.5rem); line-height:1.25; font-weight:650; color:#fff; }
+.v2-visible-header .v2-header-actions { order:0; margin:0; gap:8px; }
+.v2-visible-header .v2-header-actions>button { min-width:44px; min-height:44px; border-color:#777; color:#fff; }
+.v2-visible-header .v2-nav { display:block; grid-column:1 / -1; order:0; padding:0; border-top:1px solid #444; min-width:0; }
+.v2-visible-header .v2-nav ul { display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:stretch; gap:0 16px; margin:0; padding:0; }
+.v2-visible-header .v2-nav li { min-width:0; }
+.v2-visible-header .v2-nav a { display:flex; align-items:center; min-height:44px; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; font-size:1rem; line-height:1.4; color:#ccc; }
+.v2-visible-header .v2-nav a:hover,.v2-visible-header .v2-nav a[aria-current='page']{color:#fff;border-bottom-color:#fff}
+@media(min-width:1050px){
+ .v2-visible-header .v2-header-inner {grid-template-columns:minmax(0,1fr) auto auto;gap:16px;min-height:72px}
+ .v2-visible-header .v2-nav{grid-column:2;grid-row:1;border:0}
+ .v2-visible-header .v2-header-actions{grid-column:3;grid-row:1}
+ .v2-visible-header .v2-nav ul{gap:0 8px}
+}
+@media(max-width:600px){
+ .v2-visible-header .v2-header-inner {gap:4px 8px}
+ .v2-visible-header .v2-nav ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
+ .v2-visible-header .v2-nav a {justify-content:center;text-align:center;padding-inline:2px}
 }
 
 /* Evidence-led editorial home: monochrome surfaces, no ornamental imagery. */
