@@ -38,6 +38,17 @@ test('professional positioning connects operational judgment, AI and evidence ac
   assert.match(brief, /Employment is my first priority/);
 });
 
+test('public professional typography keeps readable body text and evidence notes', () => {
+  const refresh = read('src/v2/refresh.css');
+  const brief = read('public/professional-brief.html');
+  assert.match(refresh, /\.v2-root \{ font-size: 1\.125rem; line-height: 1\.7; \}/);
+  assert.match(refresh, /\.v2-root \.v2-note,\.v2-root \.v2-project-meta \.v2-note\{font-size:1rem;line-height:1\.65\}/);
+  assert.match(refresh, /max-width:52ch;line-height:1\.65/);
+  assert.match(brief, /font:1\.0625rem\/1\.7 system-ui/);
+  assert.match(brief, /\.note\{font-size:1rem;line-height:1\.6/);
+  assert.match(css, /font-stretch: 100%;\s*font-weight: 680;/);
+});
+
 test('the home evidence band states the recorded figures and its own limit', () => {
   assert.equal(homeEvidence.h2, 'Start with the operational evidence.');
   assert.deepEqual(homeEvidence.figures, [
