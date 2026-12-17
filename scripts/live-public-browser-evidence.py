@@ -300,10 +300,39 @@ async def main():
                                 await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
                             item["verification_centre_links"] = 5
                         if path == "/ecosystem-architecture.html":
-                            diagrams = page.locator("figure img")
-                            if await diagrams.count() != 3 or not await diagrams.evaluate_all("(imgs) => imgs.every(i => i.complete && i.naturalWidth > 0)"):
-                                raise RuntimeError("Architecture diagrams missing or failed to load")
-                            item["architecture_diagrams_observed"] = 3
+                            await page.get_by_role("heading", name="One coordinator. Independent systems. Evidence you can inspect.", exact=True).wait_for(timeout=10000)
+                            if await page.locator(".architecture-flow li").count() != 4 or await page.locator(".system-grid article").count() != 6:
+                                raise RuntimeError("Ecosystem flow or domain cards missing")
+                            intro = await page.locator("header .intro").evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
+                            if intro["size"] < 18 or intro["line"] / intro["size"] < 1.6 or "system-ui" not in intro["family"]:
+                                raise RuntimeError("Ecosystem introductory typography below reading standard")
+                            columns = await page.locator(".system-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                            if columns != (1 if width <= 540 else 3):
+                                raise RuntimeError("Ecosystem domain grid does not match viewport")
+                            if "remain unverified" not in await page.locator("header .boundary").inner_text():
+                                raise RuntimeError("Ecosystem evidence boundary missing")
+                            if await page.get_by_role("link", name="Try the ORQEVIA walkthrough").get_attribute("href") != "/orqevia":
+                                raise RuntimeError("ORQEVIA walkthrough link missing")
+                            await page.get_by_role("link", name="中文简介").click()
+                            await page.locator("#chinese").wait_for(state="visible", timeout=10000)
+                            if not await page.locator("#chinese").evaluate("el=>el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0"):
+                                raise RuntimeError("Chinese introduction anchor did not navigate")
+                            disclosure = page.get_by_text("Technical architecture and historical materials", exact=True)
+                            await disclosure.click()
+                            for diagram in ("public-positioning", "target-technical", "master-architecture"):
+                                href = "/ecosystem/" + diagram + ".svg"
+                                await page.locator('a[href="' + href + '"]').wait_for(state="visible", timeout=10000)
+                                response = await page.request.get(ORIGIN + href, timeout=15000)
+                                if not response.ok or "<svg" not in await response.text():
+                                    raise RuntimeError("Archived architecture asset unavailable: " + diagram)
+                            await disclosure.click()
+                            await page.evaluate("window.scrollTo(0, 0)")
+                            item["architecture_flow_steps"] = 4
+                            item["architecture_domain_cards"] = 6
+                            item["architecture_archived_diagrams_available"] = 3
+                            item["architecture_typography"] = intro
+                            item["architecture_grid_columns"] = columns
+                            item["architecture_chinese_navigation"] = True
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
                             await page.get_by_role('heading', name='VALID', exact=True).wait_for(timeout=10000)
