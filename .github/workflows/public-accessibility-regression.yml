@@ -505,16 +505,19 @@ jobs:
                     if path=='/':
                       await expect(page.get_by_role('link',name='See how the systems fit',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                     if path=='/ecosystem-architecture.html':
-                      await expect(page.locator('main h1')).to_have_text('One coordinator. Independent systems. Evidence you can inspect.')
+                      await expect(page.locator('main h1')).to_have_text('Beyond agentic AI: building an interconnected intelligence ecosystem')
                       await expect(page.locator('.architecture-flow li')).to_have_count(4)
-                      await expect(page.locator('.system-grid article')).to_have_count(6)
+                      await expect(page.locator('section[aria-labelledby="systems-title"] .system-grid article')).to_have_count(6)
+                      await expect(page.locator('section[aria-labelledby="capability-title"] article')).to_have_count(10)
+                      for card in await page.locator('section[aria-labelledby="capability-title"] article').all():
+                        await expect(card).to_be_visible()
                       await expect(page.get_by_role('link',name='Try the ORQEVIA walkthrough')).to_have_attribute('href','/orqevia')
                       await expect(page.locator('header .boundary')).to_contain_text('remain unverified')
                       typography=await page.locator('header .intro').evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
                       assert typography['size']>=18 and typography['line']/typography['size']>=1.6,(engine,path,width,theme,typography)
                       assert 'system-ui' in typography['family'],(engine,path,typography)
                       if width<=540:
-                        assert await page.locator('.system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
+                        assert await page.locator('section[aria-labelledby="systems-title"] .system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
                       await page.get_by_role('link',name='中文简介').click()
                       await expect(page.locator('#chinese')).to_be_in_viewport()
 
