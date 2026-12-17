@@ -17,12 +17,8 @@ const navItems = [
 
 const shellCopy = {
   en: {
-    projects: 'Projects',
-    publicAudit: 'Public audit',
-    contactAndrew: 'Contact Andrew',
     skip: 'Skip to main content',
     loading: 'Loading page…',
-    brandDetail: 'Experience · Intelligence · Exploration',
     footerKicker: 'Start a useful conversation',
     footerH2: 'What would you like to make possible?',
     connect: 'Connect with Andrew',
@@ -40,12 +36,8 @@ const shellCopy = {
     copyright: 'Operations Intelligence and Applied AI.',
   },
   zh: {
-    projects: '项目',
-    publicAudit: '公开审计',
-    contactAndrew: '联系 Andrew',
     skip: '跳至主要内容',
     loading: '正在加载页面…',
-    brandDetail: '经验 · 智能 · 探索',
     footerKicker: '开启一次有用的对话',
     footerH2: '你想让什么成为可能？',
     connect: '与 Andrew 联系',
@@ -77,15 +69,6 @@ function readLang() {
   } catch {
     return 'en';
   }
-}
-
-function ContainerEndMark() {
-  return (
-    <svg className="v2-endmark" width="30" height="30" viewBox="0 0 30 30" role="img" aria-label="Container end mark">
-      <rect x="2.5" y="5.5" width="25" height="19" rx="3" fill="none" stroke="var(--bk-real)" strokeWidth="2" />
-      <path d="M10 7.5v15M15 7.5v15M20 7.5v15" stroke="var(--bk-concept)" strokeWidth="1.5" />
-    </svg>
-  );
 }
 
 function ThemeToggle({ theme, onToggle }) {
@@ -128,7 +111,7 @@ function LangToggle({ lang, onToggle, monochrome = false }) {
   );
 }
 
-function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
+function V2Header({ theme, onToggle, legacy, lang, toggleLang }) {
   const location = useLocation();
   const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(`${to}/`));
 
@@ -136,8 +119,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
     <header className="v2-header v2-visible-header">
       <div className="v2-wrap v2-header-inner">
         <Link className="v2-brand" to="/">
-          <ContainerEndMark />
-          <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">{copy.brandDetail}</span></span>
+          <span className="v2-brand-name">Andrew Lam</span>
         </Link>
         <div className="v2-header-actions">
           {legacy ? <SoundControl /> : <ThemeToggle theme={theme} onToggle={onToggle} />}
@@ -145,23 +127,12 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
         </div>
         <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
           <ul>
-            {navItems.map(({ en, zh, to }) => (
-              <li key={to}>
-                <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} aria-current={isCurrent(to) ? 'page' : undefined}>
-                  {lang === 'zh' ? zh : en}
-                </Link>
-              </li>
-            ))}
+            <li><Link to="/" aria-current={isCurrent('/') && !location.hash ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</Link></li>
+            <li><a href={lang === "zh" ? "/?lang=zh-CN#capstone" : "/#capstone"}>{lang === "zh" ? "结业项目" : "Capstone"}</a></li>
             <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
-            <li><a href="/public-browser-evidence.html">{copy.publicAudit}</a></li>
-            <li><Link to="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>{copy.contactAndrew}</Link></li>
-          </ul>
-        </nav>
-        <nav className="v2-nav v2-project-navigation" aria-label={copy.projects}>
-          <ul>
-            {products.map(({ name, to }) => (
-              <li key={to}><Link to={to} aria-current={isCurrent(to) ? 'page' : undefined}>{name}</Link></li>
-            ))}
+            <li><Link to="/evidence" aria-current={isCurrent('/evidence') ? 'page' : undefined}>{lang === 'zh' ? '证据' : 'Evidence'}</Link></li>
+            <li><Link to="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>{lang === 'zh' ? '关于' : 'About'}</Link></li>
+            <li><Link to="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>{lang === 'zh' ? '联系' : 'Contact'}</Link></li>
           </ul>
         </nav>
       </div>
@@ -304,7 +275,7 @@ export default function V2Shell({ legacy = false }) {
       <a className="v2-skip" href="#v2-main">
         {copy.skip}
       </a>
-      {isOrqevia ? <OrqeviaProductHeader lang={lang} toggleLang={toggleLang} /> : <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} copy={copy} />}
+      {isOrqevia ? <OrqeviaProductHeader lang={lang} toggleLang={toggleLang} /> : <V2Header theme={theme} onToggle={onToggle} legacy={legacy} lang={lang} toggleLang={toggleLang} />}
       <main id="v2-main" className={legacy ? 'portfolio-experience' : undefined} tabIndex={-1}>
         <Suspense fallback={<div className="v2-wrap v2-section" role="status">{copy.loading}</div>}>
           <Outlet context={{ theme, lang }} />

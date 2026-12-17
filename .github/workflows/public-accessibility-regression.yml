@@ -99,17 +99,27 @@ jobs:
                   await page.evaluate('() => document.fonts.ready')
                   header=page.locator('.v2-visible-header')
                   await expect(header.locator('.v2-brand-name')).to_be_visible()
-                  await expect(header.locator('.v2-brand-detail')).to_be_visible()
+                  await expect(header.locator('.v2-brand-detail, .v2-project-navigation')).to_have_count(0)
+                  await expect(header.locator('nav')).to_have_count(1)
+                  await expect(header.locator('nav a')).to_have_count(6)
+                  bounds=await header.bounding_box()
+                  assert bounds and bounds['height'] <= (180 if width<=600 else 150),(engine,width,bounds)
                   await expect(header.locator('details, .v2-menu-toggle')).to_have_count(0)
-                  expected=['/','/cinematic','/evidence','/about','/public-browser-evidence.html','/contact','/portal','/orqevia','/velyqua','/living-worlds','/sky-tablet','/maxwell-excel']
+                  expected=['/','/evidence','/about','/contact']
                   for href in expected:
                       link=header.locator(f'nav a[href="{href}"]')
                       await expect(link).to_have_count(1)
                       await expect(link).to_be_visible()
                       rect=await link.bounding_box()
                       assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1,(engine,href,width,rect)
-                  ecosystem=header.locator('nav a[href$="#builds"]')
-                  await expect(ecosystem).to_be_visible()
+                  for anchor in ['#capstone','#builds']:
+                      link=header.locator(f'nav a[href$="{anchor}"]')
+                      await expect(link).to_have_count(1)
+                      await expect(link).to_be_visible()
+                      rect=await link.bounding_box()
+                      assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1,(engine,anchor,width,rect)
+                  for href in ['/cinematic','/public-browser-evidence.html','/portal','/orqevia','/velyqua','/living-worlds','/sky-tablet','/maxwell-excel']:
+                      await expect(header.locator(f'nav a[href="{href}"]')).to_have_count(0)
                   for control in await header.locator('.v2-header-actions button').all():
                       await expect(control).to_be_visible()
                       rect=await control.bounding_box()
@@ -119,7 +129,11 @@ jobs:
               for width in [320,390,768,1100,1440]:
                   await page.set_viewport_size({'width':width,'height':844})
                   await verify_visible_header(width)
-              await page.locator('.v2-project-navigation a[href="/orqevia"]').focus()
+              await page.locator('.v2-visible-header nav a[href$="#capstone"]').focus()
+              await page.keyboard.press('Enter')
+              await expect(page).to_have_url(ORIGIN+'/#capstone')
+              await expect(page.locator('#capstone')).to_be_visible()
+              await page.locator('#builds .v2-flagship-grid a[href="/orqevia"]').focus()
               await page.keyboard.press('Enter')
               await expect(page).to_have_url(ORIGIN+'/orqevia')
               await page.go_back(wait_until='domcontentloaded')
