@@ -97,7 +97,11 @@ const zhCopy = {
   "The intended architecture routes bounded work through deterministic, qualified local and cloud paths.": "拟议架构通过确定性流程及经过验证的本地和云端路径处理范围明确的工作。",
   "Actions with accountability": "行动与责任相连",
   "Keep permissions, task results and review evidence connected. Consequential actions retain specific controls.": "关联权限、任务结果和复核证据；对有实际后果的操作保留明确控制。",
-  "One connected body of work": "相关技术项目",
+  "The Greater Vision": "未来愿景",
+  "ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.": "ORQEVIA 的愿景是让人工智能突破孤立应用的局限，形成能够推理、行动、记忆、协作并验证成果的互联智能生态。",
+  "Beyond conversation.": "超越对话。",
+  "Beyond isolated agents.": "超越孤立的智能体。",
+  "Towards interconnected, accountable intelligence.": "迈向互联、可问责的智能。",
   "Related projects": "探索相关项目",
   "Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.": "各项目具有独立数据与发布边界。通过 ORQEVIA 协调是研发目标，并非已验证的集成。",
   "Discuss a collaboration": "讨论合作",
@@ -279,12 +283,10 @@ export default function OrqeviaControl() {
   }, []);
   return <>
     <SEO title={zh?'ORQEVIA — 受控 AI 任务协调':'ORQEVIA — Governed AI orchestration'} description={zh?'探索受控 AI 任务协调、执行证据及公开模板原型。成果即服务仍是拟议商业模式。':'Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed.'} favicon="/brands/identity-candidates/orqevia.svg" />
-    <div className="orqevia-public overflow-hidden">
+    <div className="orqevia-public overflow-hidden" lang={zh ? "zh-CN" : "en"}>
       <GatewayStudio zh={zh} />
       <OrqeviaCreationStudio />
       <section className="orqevia-hero relative py-12 sm:py-16">
-        <div className="orqevia-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className="orqevia-orb orqevia-orb-one" aria-hidden="true" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid xl:grid-cols-[.9fr_1.1fr] gap-12 xl:gap-16 items-center">
           <div>
             <div className="eyebrow">{t("Evidence walkthrough · By Andrew Lam")}</div>
@@ -326,9 +328,21 @@ export default function OrqeviaControl() {
         <div className="mt-10 grid md:grid-cols-3 gap-4">{principles.map(([Icon, title, text]) => <article key={title} className="system-card rounded-3xl p-7"><Icon className="w-7 h-7 text-white" /><h3 className="mt-8 text-xl font-bold text-white">{t(title)}</h3><p className="mt-3 text-sm leading-relaxed text-neutral-300">{t(text)}</p></article>)}</div>
       </section>
 
+      <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
+          <p className="oq-vision-copy mt-5">{t("ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.")}</p>
+          <p className="oq-vision-closing mt-8 space-y-2 text-white">
+            <span className="block">{t("Beyond conversation.")}</span>
+            <span className="block">{t("Beyond isolated agents.")}</span>
+            <span className="block">{t("Towards interconnected, accountable intelligence.")}</span>
+          </p>
+        </div>
+      </section>
+
       <section className="border-y border-white/10 bg-white/[.02]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-2 gap-12">
-          <div><div className="eyebrow">{t("One connected body of work")}</div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">{t("Related projects")}</h2><p className="mt-5 text-lg leading-relaxed text-neutral-300">{t("Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.")}</p><Link to={contactUrl(zh)} className="mt-7 inline-flex items-center gap-2 font-bold text-white">{t("Discuss a collaboration")} <ArrowRight className="w-4 h-4" /></Link></div>
+          <div><h2 className="mt-4 text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">{t("Related projects")}</h2><p className="mt-5 text-lg leading-relaxed text-neutral-300">{t("Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.")}</p><Link to={contactUrl(zh)} className="mt-7 inline-flex items-center gap-2 font-bold text-white">{t("Discuss a collaboration")} <ArrowRight className="w-4 h-4" /></Link></div>
           <nav aria-label={t("Explore Andrew’s connected work")} className="divide-y divide-white/10">{projects.map(([name, text, to]) => <Link key={name} to={zh ? (to === '/' ? '/?lang=zh-CN' : to+'?lang=zh-CN') : to} className="group flex justify-between gap-5 py-5 first:pt-0"><div><h3 className="font-bold text-xl text-white group-hover:text-white">{name}</h3><p className="mt-1 text-sm text-neutral-300">{t(text)}</p></div><ArrowUpRight className="w-5 h-5 shrink-0 text-white" /></Link>)}</nav>
         </div>
       </section>

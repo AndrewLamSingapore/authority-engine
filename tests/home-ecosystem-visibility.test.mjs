@@ -9,7 +9,13 @@ const domains=['velyqua-website.vercel.app','velyqua.vercel.app','maxwell-operat
 test('all six external Vercel projects are directly reachable from the homepage ecosystem',()=>{
  const section=home.slice(home.indexOf('id="builds"'), home.indexOf('id="audience"'));
  for(const domain of domains){assert.ok(section.includes('https://'+domain+'/'),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
- assert.ok(section.includes('Beyond agentic AI: building an interconnected intelligence ecosystem'));
+ assert.ok(section.includes('Towards interconnected, accountable intelligence'));
+ assert.ok(section.includes('迈向互联、可问责的智能'));
+ assert.ok(architecture.includes('Beyond agentic AI: building an interconnected intelligence ecosystem'));
+ assert.ok(section.includes('/orqevia#greater-vision')&&section.includes('/orqevia?lang=zh-CN#greater-vision'));
+ assert.ok(section.includes('Live interoperability, collective learning and autonomous improvement remain unverified.'));
+ const vision=read('src/pages/OrqeviaControl.jsx');
+ assert.ok(vision.includes('id="greater-vision"'), 'the homepage vision link has a destination');
  for(const term of ['ORQEVIA Core','21 agent identities','36 Fabric contracts','MCP & CLI','Academy','Library','God’s Eye','Trust Fabric','DOT','ORQEVIA Studio','Results as a Service']) assert.ok(section.includes(term),term);
  assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(section));
  assert.ok(section.includes('to="/orqevia"'));

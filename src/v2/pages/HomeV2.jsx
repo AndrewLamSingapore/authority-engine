@@ -74,7 +74,7 @@ export default function HomeV2() {
       <section className="v2-section v2-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <p className="v2-kicker">{isZh ? "ORQEVIA · 奥启维亚" : "ORQEVIA · Ecosystem architecture"}</p>
-          <h2 id="home-building-title">{isZh ? "超越 AI 智能体：构建互联智能生态" : "Beyond agentic AI: building an interconnected intelligence ecosystem"}</h2>
+          <h2 id="home-building-title">{isZh ? "迈向互联、可问责的智能" : "Towards interconnected, accountable intelligence"}</h2>
           <p className="v2-lede">{isZh ? "让智能落实到行动，让成果可以验证。ORQEVIA 的设计目标是将人的需求转化为可核验的成果：协调 AI 模型、获授权的工具与独立应用，并保留执行证据。" : "Intelligence that acts. Results you can verify. ORQEVIA is designed to turn a human objective into an accountable result by coordinating AI models, authorised tools and independent applications, with evidence of the work."}</p>
           <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
           <ol aria-label={isZh ? "目标协作流程" : "Coordination model"} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 220px),1fr))',gap:'12px 24px',paddingInlineStart:'1.5rem',marginBlock:'24px',color:'var(--ink)',fontSize:'1.0625rem',lineHeight:1.6}}>
@@ -101,6 +101,7 @@ export default function HomeV2() {
           <p className="v2-prose">{isZh ? "2026年12月17日：Living Worlds、The Portal 与 ORQEVIA 的隔离合成测试验证了关联回执与重复读取。" : "17 December 2026: isolated synthetic Living Worlds–Portal–ORQEVIA tests exercised correlated receipts and repeat retrieval."} <a className="v2-link" href="https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657">{isZh ? "查阅测试记录" : "Inspect the test evidence"}</a></p>
           <div className="v2-ecosystem-actions">
             <Link className="v2-btn v2-btn-accent" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link>
+            <a className="v2-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{isZh ? "未来愿景" : "The greater vision"}</a>
             <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解系统如何协作" : "See how the systems fit"}</a>
             <a className="v2-link" href="/verification-centre.html">{isZh ? "查看验证证据" : "Inspect evidence"}</a>
           </div>
