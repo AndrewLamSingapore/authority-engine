@@ -93,9 +93,13 @@ This is a planning-only source capability: product, revision, channel and locale
 
 [Browse the project and source directory](https://github.com/AndrewLamSingapore/AndrewLamSingapore#selected-projects) · [About Andrew](https://authority-engine-app.vercel.app/about)
 
-## Connected work
+## ORQEVIA and the ecosystem
 
-[ORQEVIA walkthrough](https://authority-engine-app.vercel.app/orqevia) · [About Andrew](https://authority-engine-app.vercel.app/about) · [Collaboration enquiries](https://authority-engine-app.vercel.app/contact?source=authority-engine&intent=collaboration). Each project retains its own accounts, data and runtime authority.
+ORQEVIA coordinates authorised work across AI models and tools; the independent applications own their decisions and data. Authority Engine is the public portfolio and evidence hub. Maxwell explores operations, VELYQUA aquatic care, The Portal discovery, Living Worlds simulation and Sky Tablet scientific research.
+
+[See how the ecosystem fits together](https://authority-engine-app.vercel.app/ecosystem-architecture.html) · [Try ORQEVIA](https://authority-engine-app.vercel.app/orqevia) · [Inspect synthetic verification](https://authority-engine-app.vercel.app/verification-centre.html).
+
+Live interoperability, measurable collective learning and autonomous improvement remain unverified. Each product retains its own accounts, data and runtime authority.
 
 ## Operations experience. An emerging Industrial AI focus.
 

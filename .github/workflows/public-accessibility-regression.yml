@@ -51,7 +51,24 @@ jobs:
           PY
       - name: Validate public routes, new documentary playback and retired media locally
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 >/tmp/impact-server.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort >/tmp/impact-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/impact-server.log' EXIT
+          python - <<'READY'
+          import time
+          from urllib.request import urlopen
+          for attempt in range(60):
+              try:
+                  with urlopen('http://127.0.0.1:4173/', timeout=2) as response:
+                      if response.status == 200 and b'<html' in response.read():
+                          print('Preview HTTP ready', flush=True)
+                          break
+              except OSError:
+                  pass
+              time.sleep(0.5)
+          else:
+              raise SystemExit('Preview server did not become ready')
+          READY
           python - <<'PY'
           import asyncio, json
           from pathlib import Path
@@ -483,13 +500,27 @@ jobs:
                       await expect(page.get_by_role('heading',name='Ecosystem Intelligence & Verification Centre',exact=True)).to_be_visible()
                       for slug in ['maxwell','velyqua','portal','genesis','living-worlds']:
                         await expect(page.locator('a[href="/'+slug+'-receipt.html"]').first).to_be_visible()
+                    if path=='/':
+                      await expect(page.get_by_role('link',name='How ORQEVIA and the ecosystem fit together →')).to_have_attribute('href','/ecosystem-architecture.html')
                     if path=='/ecosystem-architecture.html':
-                      await expect(page.locator('main h1')).to_have_text('Human-directed. AI-powered. Evidence-driven.')
-                      assert await page.locator('figure img').count()==3
-                      for diagram in await page.locator('figure img').all():
-                        await diagram.scroll_into_view_if_needed()
-                        await expect(diagram).to_be_visible()
-                        assert await diagram.evaluate('(img)=>img.complete && img.naturalWidth>0')
+                      await expect(page.locator('main h1')).to_have_text('One coordinator. Independent systems. Evidence you can inspect.')
+                      await expect(page.locator('.architecture-flow li')).to_have_count(4)
+                      await expect(page.locator('.system-grid article')).to_have_count(6)
+                      await expect(page.get_by_role('link',name='Try the ORQEVIA walkthrough')).to_have_attribute('href','/orqevia')
+                      await expect(page.locator('header .boundary')).to_contain_text('remain unverified')
+                      typography=await page.locator('header .intro').evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
+                      assert typography['size']>=18 and typography['line']/typography['size']>=1.6,(engine,path,width,theme,typography)
+                      assert 'system-ui' in typography['family'],(engine,path,typography)
+                      if width<=540:
+                        assert await page.locator('.system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
+                      await page.get_by_role('link',name='中文简介').click()
+                      await expect(page.locator('#chinese')).to_be_in_viewport()
+                      await page.get_by_text('Technical architecture and historical materials',exact=True).click()
+                      for diagram in ['public-positioning','target-technical','master-architecture']:
+                        link=page.locator('a[href="/ecosystem/'+diagram+'.svg"]')
+                        await expect(link).to_be_visible()
+                        assert (await page.request.get(ORIGIN+'/ecosystem/'+diagram+'.svg')).ok
+                      await page.get_by_text('Technical architecture and historical materials',exact=True).click()
                     if path=='/professional-brief.html':
                       await expect(page.locator('h1')).to_have_text('Andrew Lam')
                       await expect(page.get_by_role('link',name='Read the case study (PDF)')).to_have_attribute('href','/live-container-operations-case-study.pdf')
