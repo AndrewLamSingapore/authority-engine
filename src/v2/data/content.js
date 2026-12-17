@@ -66,25 +66,25 @@ export const professionalDirection = {
 
 export const about = {
   h1: 'Operations Intelligence & Applied AI.',
-  lede: "I'm Lam Teck Sing Andrew, an operations professional and lifelong learner living between Singapore and China. I bring more than 20 years in logistics and supply-chain operations to Power BI, SQL, Python and applied AI. My focus is turning operational experience into intelligent, verifiable systems, with Singapore as my professional base and Industrial AI as my developing direction.",
+  lede: "I'm Lam Teck Sing Andrew, an operations professional living between Singapore and China. I bring more than 20 years in logistics and supply-chain operations to Power BI, SQL, Python and applied AI. I use that experience to spot patterns, weigh risks and test decisions against operating records. Singapore is my professional base; Industrial AI is my developing focus.",
   pillars: [
     {
       word: 'Think',
-      text: 'Ideas and operating perspective, shared as I go.',
+      text: 'Use operating experience to identify problems and weigh risks.',
       linkLabel: 'Read on LinkedIn',
       href: profile.linkedin,
       external: true,
     },
     {
       word: 'Prove',
-      text: 'Evidence, case studies and analytical demonstrations, graded by how real they are.',
+      text: 'Check assumptions against records. Keep real evidence separate from simulations.',
       linkLabel: 'This site',
       href: '/evidence',
       external: false,
     },
     {
       word: 'Build',
-      text: 'Code, products and experiments, each labelled at its true stage.',
+      text: 'Build and test tools with AI assistance. Show what works and what still needs testing.',
       linkLabel: 'GitHub',
       href: profile.github,
       external: true,

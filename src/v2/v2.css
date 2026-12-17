@@ -139,16 +139,16 @@ body[data-shell='v2'] {
 .v2-root h3,
 .v2-root h4 {
   font-family: var(--font-display);
-  font-stretch: 82%;
+  font-stretch: 100%;
   font-weight: 680;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   margin: 0;
   text-wrap: balance;
 }
 
-.v2-root h1 { font-size: clamp(2.4rem, 6.6vw, 4.5rem); line-height: 1.02; }
-.v2-root h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.06; }
+.v2-root h1 { font-size: clamp(2.4rem, 6.6vw, 4.5rem); line-height: 1.15; }
+.v2-root h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.2; }
 .v2-root h3 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.02em; }
 .v2-root p { margin: 0; }
 .v2-lede {

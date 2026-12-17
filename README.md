@@ -2,7 +2,7 @@
 
 # Authority Engine — Andrew Lam's Operations Intelligence & Applied AI Portfolio
 
-> **Employment first:** Andrew Lam brings 20+ years of logistics and supply-chain experience to operations intelligence, analytics and applied AI. [Discuss a role](https://authority-engine-app.vercel.app/contact?source=github&intent=role) · [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html) · [Live portfolio](https://authority-engine-app.vercel.app/)
+> **Employment first:** Andrew Lam draws on 20+ years in logistics and supply chain to identify operating risks, using analytics and applied AI to support decisions and test solutions. [Discuss a role](https://authority-engine-app.vercel.app/contact?source=github&intent=role) · [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html) · [Live portfolio](https://authority-engine-app.vercel.app/)
 
 > **Secondary pathway:** [modular software technology enquiries](https://authority-engine-app.vercel.app/contact?source=authority-engine&intent=technology) for scoped evaluations, integration and potential licensing, subject to rights, technical readiness and agreed terms. This portfolio is not a unified production runtime.
 
@@ -126,7 +126,7 @@ Anonymised operational evidence and synthetic demonstrations are deliberately la
 
 ## Operating thesis
 
-Use operating records to identify a question, test an intervention and measure the outcome.
+Use experience to identify the problem. Test an intervention with data and AI, then measure the outcome. People remain accountable for decisions.
 
 ## Public projects and source
 

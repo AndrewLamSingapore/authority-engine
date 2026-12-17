@@ -25,6 +25,30 @@ test('V2 home copy reflects the current professional profile', () => {
   assert.equal(home.secondaryAction, 'Explore VELYQUA');
 });
 
+test('professional positioning connects operational judgment, AI and evidence across public entry points', () => {
+  const homepage = read('src/v2/pages/HomeV2.jsx');
+  const brief = read('public/professional-brief.html');
+  const chinese = read('public/zh-CN.html');
+  assert.match(homepage, /spot patterns and risks, using data and AI/);
+  assert.match(homepage, /识别规律与风险/);
+  assert.match(about.lede, /spot patterns, weigh risks and test decisions against operating records/);
+  assert.match(brief, /operational experience, analytics and AI/);
+  assert.match(chinese, /识别运营规律与风险/);
+  assert.match(homepage, /Open to operations intelligence, analytics and cloud support roles in Singapore/);
+  assert.match(brief, /Employment is my first priority/);
+});
+
+test('public professional typography keeps readable body text and evidence notes', () => {
+  const refresh = read('src/v2/refresh.css');
+  const brief = read('public/professional-brief.html');
+  assert.match(refresh, /\.v2-root \{ font-size: 1\.125rem; line-height: 1\.7; \}/);
+  assert.match(refresh, /\.v2-root \.v2-note,\.v2-root \.v2-project-meta \.v2-note\{font-size:1rem;line-height:1\.65\}/);
+  assert.match(refresh, /max-width:52ch;line-height:1\.65/);
+  assert.match(brief, /font:1\.0625rem\/1\.7 system-ui/);
+  assert.match(brief, /\.note\{font-size:1rem;line-height:1\.6/);
+  assert.match(css, /font-stretch: 100%;\s*font-weight: 680;/);
+});
+
 test('the home evidence band states the recorded figures and its own limit', () => {
   assert.equal(homeEvidence.h2, 'Start with the operational evidence.');
   assert.deepEqual(homeEvidence.figures, [
@@ -57,7 +81,7 @@ test('about copy matches the supplied brief and only links LinkedIn when configu
   assert.match(about.lede, /20 years.*Power BI, SQL, Python and applied AI/);
   assert.ok(about.lede.startsWith("I'm Lam Teck Sing Andrew,"));
   assert.match(about.lede, /living between Singapore and China/);
-  assert.match(about.lede, /Singapore as my professional base/);
+  assert.match(about.lede, /Singapore (?:as|is) my professional base/);
   assert.deepEqual(about.pillars.map((pillar) => pillar.word), ['Think', 'Prove', 'Build']);
   const linkedin = about.pillars.find((pillar) => pillar.linkLabel === 'Read on LinkedIn');
   assert.ok(linkedin, 'the Think row offers the LinkedIn link when configured');
