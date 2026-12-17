@@ -1,11 +1,8 @@
 import React from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import TalkSection from '../components/TalkSection';
-import ProfessionalDirection from '../components/ProfessionalDirection';
-import VelyquaFeature from '../components/VelyquaFeature';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 import PortfolioMark from '../components/PortfolioMark';
-import { frameworks } from '../data/frameworks';
 
 const heroCopy = {
   en: {
@@ -48,18 +45,68 @@ export default function HomeV2() {
 
   return (
     <>
-      <section className="v2-impact-hero" aria-labelledby="home-title">
-        <img className="v2-impact-hero-art" src="/cinematic-assets/portal.webp" alt="" width="1600" height="900" fetchPriority="high" />
+      <section className="v2-impact-hero ae-home-hero" aria-labelledby="home-title">
         <div className="v2-wrap v2-impact-hero-copy">
           <p className="v2-kicker v2-hero-identity"><strong>Andrew Lam</strong><span>{hc.kicker}</span></p>
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
-          <p className="v2-impact-subtitle">{hc.subtitle}</p>
+          <p className="v2-impact-subtitle">{isZh ? "工作中的每一个决定，都应该有据可查。我们从真实运营问题出发，构建能够协助人们理解情况、采取行动并验证成果的软件。" : "Good decisions start with evidence. Authority Engine brings operational experience and applied AI together to build systems that help people understand a situation, act on it and verify the result."}</p>
+          <p className="ae-home-founder">{hc.subtitle}</p>
           <div className="v2-hero-actions">
+            <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <Link className="v2-btn v2-impact-primary" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
-            <a className="v2-btn v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
           </div>
-          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">{isZh ? "观看纪录片 · 87秒" : "Watch Beyond Boundaries · 87 seconds"}</Link> · <a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Work with me"}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
+        </div>
+      </section>
+      <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">{isZh ? "ORQEVIA · 奥启维亚" : "ORQEVIA"}</p>
+          <h2 id="home-building-title">{isZh ? "超越智能体 AI：构建互联智能生态" : "Beyond agentic AI: building an interconnected intelligence ecosystem"}</h2>
+          <p className="v2-lede">{isZh ? "ORQEVIA 的设计目标是协调 AI 模型、获授权的工具与独立应用，将人的需求转化为可核验的成果。" : "ORQEVIA is designed to coordinate AI models, authorised tools and independent applications, turning human objectives into results that can be inspected."}</p>
+          <section className="ae-home-vision" id="greater-vision" aria-labelledby="home-vision-title">
+            <h3 id="home-vision-title">{isZh ? "未来愿景" : "The Greater Vision"}</h3>
+            <p className="ae-home-vision-copy">{isZh ? "ORQEVIA 的愿景是让人工智能突破孤立应用的局限，形成能够推理、行动、记忆、协作并验证成果的互联智能生态。" : "ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes."}</p>
+            <p className="ae-home-vision-closing"><span>{isZh ? "超越对话。" : "Beyond conversation."}</span><span>{isZh ? "超越孤立的智能体。" : "Beyond isolated agents."}</span><span>{isZh ? "迈向互联、可问责的智能。" : "Towards interconnected, accountable intelligence."}</span></p>
+          </section>
+          <h3 className="ae-home-subhead">{isZh ? "从目标到可查验的成果" : "From a human objective to an inspectable result"}</h3>
+          <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
+          <ol aria-label={isZh ? "目标协作流程" : "Coordination model"} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 220px),1fr))',gap:'12px 24px',paddingInlineStart:'1.5rem',marginBlock:'24px',color:'var(--ink)',fontSize:'1.0625rem',lineHeight:1.6}}>
+            {(isZh ? [
+              ["人类授权", "明确任务目标与权限。"], ["ORQEVIA", "协调分析与授权任务。"],
+              ["独立应用", "保留各自的数据与业务逻辑。"], ["证据与评审", "查验成果、来源与局限。"]
+            ] : [
+              ["Human authority", "Sets the objective and permissions."], ["ORQEVIA", "Coordinates analysis and authorised tasks."],
+              ["Independent applications", "Keep their own data and domain logic."], ["Evidence and review", "Inspect outcomes, provenance and limits."]
+            ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><span style={{display:'block'}}>{detail}</span></li>)}
+          </ol>
+          <h3 style={{fontSize:'clamp(1.25rem, 1.1rem + .5vw, 1.5rem)',lineHeight:1.4,marginBlock:'1.75rem .75rem'}}>{isZh ? "各项能力如何协作" : "The capabilities behind ORQEVIA"}</h3>
+          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "模型上下文协议（MCP）让 AI 通过标准接口连接获准的工具和资源；命令行接口（CLI）支持执行明确的软件工程任务。两者均受权限和验证规则约束。" : "Model Context Protocol (MCP) provides a standard way for AI to connect to approved tools and resources. Command-line interfaces (CLI) support explicit engineering tasks. Neither grants permission by itself."}</p>
+          <dl style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 235px),1fr))',gap:'1rem 1.5rem',marginBlock:'1.25rem',fontSize:'1.0625rem',lineHeight:1.65}}>
+            {(isZh ? [
+              ["ORQEVIA Core", "统一协调目标与授权任务。"], ["21 个智能体身份", "已登记的专业能力角色。"], ["36 个 Fabric 契约", "模块化工程能力的契约。"], ["MCP 与 CLI", "工具连接与受控执行；生产互操作仍需验证。"], ["Academy", "经过评审的学习与能力发展。"], ["Library", "保留可追溯的知识与经验。"], ["God’s Eye", "了解运行状态与异常。"], ["Trust Fabric", "验证成果完整性与执行证据。"], ["DOT", "在获授权范围内提供监督。"], ["ORQEVIA Studio", "面向软件设计、构建和维护的生产方向。"]
+            ] : [
+              ["ORQEVIA Core", "Coordinates objectives and authorised work."], ["21 agent identities", "Registered specialist capability roles."], ["36 Fabric contracts", "Documented modular engineering capabilities."], ["MCP & CLI", "Tool connectivity and bounded execution; production interoperability needs qualification."], ["Academy", "Reviewed learning and capability development."], ["Library", "Retains traceable knowledge and lessons."], ["God’s Eye", "Operational observations and exceptions."], ["Trust Fabric", "Integrity checks and execution evidence."], ["DOT", "Supervision within authorised access."], ["ORQEVIA Studio", "Software design, delivery and maintenance direction."]
+            ]).map(([title, detail]) => <div key={title}><dt style={{fontWeight:650}}>{title}</dt><dd style={{marginInlineStart:0,marginBlockStart:'.25rem'}}>{detail}</dd></div>)}
+          </dl>
+          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "成果即服务（RaaS）是拟议商业方向：先约定成果和验收标准，再验证交付，而不是按模型调用次数计费。尚未建立商业运营。" : "The proposed business model, Results as a Service (RaaS), starts with an agreed outcome and acceptance criteria, then verifies delivery rather than charging for model calls. Commercial operation is not established."}</p>
+          <h3 className="ae-home-subhead">{isZh ? "已取得的进展" : "What has been demonstrated"}</h3>
+          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}><strong>{isZh ? "MCP 执行示例：" : "MCP in action: "}</strong>{isZh ? "隔离测试将 800 个单位按每批 70 个计算为 12 批，并独立验证回执。另一项确定性任务生成一个产物，模型调用为零。非公开生产服务。" : "An isolated test calculated 12 batches for 800 units at 70 per batch and independently checked the receipt. A second deterministic mission produced one artifact with zero model calls. Neither is a public production service."} <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#mcp-example-zh" : "/ecosystem-architecture.html#mcp-example"}>{isZh ? "查看结果与验证范围" : "See results and verification boundaries"}</a></p>
+          <p className="v2-prose">{isZh ? "2026年12月17日：Living Worlds、The Portal 与 ORQEVIA 的隔离合成测试验证了关联回执与重复读取。" : "17 December 2026: isolated synthetic Living Worlds–Portal–ORQEVIA tests exercised correlated receipts and repeat retrieval."} <a className="v2-link" href="https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657">{isZh ? "查阅测试记录" : "Inspect the test evidence"}</a></p>
+          <div className="v2-ecosystem-actions">
+            <a className="v2-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{isZh ? "阅读 ORQEVIA 详情" : "Read the ORQEVIA vision in context"}</a>
+            <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解系统如何协作" : "See how the systems fit"}</a>
+            <a className="v2-link" href="/verification-centre.html">{isZh ? "查看验证证据" : "Inspect evidence"}</a>
+          </div>
+          <h3 className="ae-home-subhead">{isZh ? "独立应用，共同探索" : "An ecosystem of independent applications"}</h3>
+          <p className="v2-prose ae-home-readable">{isZh ? "每个应用解决不同领域的问题，并保留自己的数据、权限和发布边界。我们的目标是在明确授权和可核验的证据下，让它们逐步协作。" : "Each application addresses a different problem and retains its own data, permissions and release boundaries. We are working towards cooperation through explicit authority and verifiable evidence."}</p>
+          <div className="v2-flagship-grid ae-home-projects" aria-label={isZh ? "生态应用" : "Ecosystem applications"}>
+            <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI coordination"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务并查看决策证据。" : "Plan tasks and inspect decision evidence."}</p><p className="v2-note">{isZh ? "公开演示；非私有执行。" : "Public walkthrough; not private execution."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "水族智能" : "Aquatic intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质与照护历史。" : "Record water tests and review care history."}</p><p className="v2-note">{isZh ? "实体传感与成效尚未验证。" : "Physical sensing and outcomes remain unvalidated."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://velyqua-website.vercel.app/">{isZh ? "产品网站" : "Product website"}</a><a className="v2-link" href="https://velyqua.vercel.app/">{isZh ? "打开水族应用" : "Open aquarium app"}</a><Link className="v2-link" to="/velyqua">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "物流运营" : "Logistics operations"}</p><h3 className="v2-identity-heading"><span>Maxwell</span></h3><p>{isZh ? "查看运营记录与作业量规划。" : "Inspect operating records and explore workload planning."}</p><p className="v2-note">{isZh ? "记录收入并非利润或节省。" : "Recorded revenue is not profit or savings."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/maxwell-excel">{isZh ? "运营证据" : "Operating evidence"}</Link><a className="v2-link" href="https://maxwell-operations-toolkit.vercel.app/">{isZh ? "打开工具" : "Open toolkit"}</a></div></article>
+            <article><p className="v2-kicker">{isZh ? "研究与探索" : "Research and discovery"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="portal" /><span>The Portal</span></h3><p>{isZh ? "提出问题、比较假设并设计实验。" : "Develop questions, compare hypotheses and propose experiments."}</p><p className="v2-note">{isZh ? "假设并非已证实发现。" : "Hypotheses are not verified discoveries."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://the-portal-ten.vercel.app/">{isZh ? "打开探索平台" : "Open The Portal"}</a><Link className="v2-link" to="/portal">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "互动叙事" : "Interactive storytelling"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="living-worlds" /><span>Living Worlds</span></h3><p>{isZh ? "体验互动故事或桌游练习。" : "Play a narrative preview or tabletop practice adventure."}</p><p className="v2-note">{isZh ? "访客进度限于浏览器；桌游存档尚未建立。" : "Guest continuity is browser-bound; tabletop saves are not established."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://living-worlds-andrew-lam-singapore.vercel.app/">{isZh ? "体验游戏" : "Play Living Worlds"}</a><Link className="v2-link" to="/living-worlds">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "文明与研究" : "Civilisation and research"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="sky-tablet" /><span>Sky Tablet · Project Genesis</span></h3><p>{isZh ? "探索历史、艺术场景与数值实验。" : "Explore history, cinematic interpretation and numerical experiments."}</p><p className="v2-note">{isZh ? "探索性研究；非已证实科学发现。" : "Exploratory research; not verified scientific discovery."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://sky-tablet.vercel.app/">{isZh ? "探索 Sky Tablet" : "Explore Sky Tablet"}</a><Link className="v2-link" to="/sky-tablet">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+          </div>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
@@ -71,51 +118,30 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
-      <section className="v2-section v2-ecosystem" id="builds" aria-labelledby="home-building-title">
+      <section lang="en" className="v2-section ae-home-evidence" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a><p className="v2-note"><a href="/public-browser-evidence.html">Earlier production observation: 76/76 at fce8cba</a></p></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
+      <section className="v2-section ae-home-evolution" aria-labelledby="home-evolution-title">
         <div className="v2-wrap">
-          <p className="v2-kicker">{isZh ? "ORQEVIA · 奥启维亚" : "ORQEVIA · Ecosystem architecture"}</p>
-          <h2 id="home-building-title">{isZh ? "迈向互联、可问责的智能" : "Towards interconnected, accountable intelligence"}</h2>
-          <p className="v2-lede">{isZh ? "让智能落实到行动，让成果可以验证。ORQEVIA 的设计目标是将人的需求转化为可核验的成果：协调 AI 模型、获授权的工具与独立应用，并保留执行证据。" : "Intelligence that acts. Results you can verify. ORQEVIA is designed to turn a human objective into an accountable result by coordinating AI models, authorised tools and independent applications, with evidence of the work."}</p>
-          <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
-          <ol aria-label={isZh ? "目标协作流程" : "Coordination model"} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 220px),1fr))',gap:'12px 24px',paddingInlineStart:'1.5rem',marginBlock:'24px',color:'var(--ink)',fontSize:'1.0625rem',lineHeight:1.6}}>
+          <p className="v2-kicker">{isZh ? "发展方向" : "How we evolve"}</p>
+          <h2 id="home-evolution-title">{isZh ? "以验证推动下一步" : "Progress through verification"}</h2>
+          <p className="v2-lede">{isZh ? "每次扩展都应解决一个实际问题，并留下能够独立审查的证据。" : "Every extension should solve a real problem and leave evidence that others can inspect."}</p>
+          <ol className="ae-home-roadmap">
             {(isZh ? [
-              ["人类授权", "明确任务目标与权限。"], ["ORQEVIA", "协调分析与授权任务。"],
-              ["独立应用", "保留各自的数据与业务逻辑。"], ["证据与评审", "查验成果、来源与局限。"]
+              ["连接", "在各应用的权限边界内，逐步验证互操作。"],
+              ["记忆与恢复", "验证任务、知识和证据在重启后能否可靠保存与恢复。"],
+              ["可信验证", "加强独立校验、授权、撤销及防止重复执行的测试。"],
+              ["成果即服务", "通过获授权的实际试点，衡量成果是否符合事先约定的验收标准。"]
             ] : [
-              ["Human authority", "Sets the objective and permissions."], ["ORQEVIA", "Coordinates analysis and authorised tasks."],
-              ["Independent applications", "Keep their own data and domain logic."], ["Evidence and review", "Inspect outcomes, provenance and limits."]
-            ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><span style={{display:'block'}}>{detail}</span></li>)}
+              ["Connect", "Qualify interoperability while respecting each application's authority boundary."],
+              ["Remember and recover", "Test whether tasks, knowledge and evidence survive interruption and restart."],
+              ["Verify independently", "Strengthen independent verification, authorisation, revocation and replay protection."],
+              ["Deliver outcomes", "Qualify Results as a Service through authorised pilots with agreed acceptance criteria."]
+            ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><p>{detail}</p></li>)}
           </ol>
-          <h3 style={{fontSize:'clamp(1.25rem, 1.1rem + .5vw, 1.5rem)',lineHeight:1.4,marginBlock:'1.75rem .75rem'}}>{isZh ? "各项能力如何协作" : "What makes the system work?"}</h3>
-          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "模型上下文协议（MCP）让 AI 通过标准接口连接获准的工具和资源；命令行接口（CLI）支持执行明确的软件工程任务。两者均受权限和验证规则约束。" : "Model Context Protocol (MCP) provides a standard way for AI to connect to approved tools and resources. Command-line interfaces (CLI) support explicit engineering tasks. Neither grants permission by itself."}</p>
-          <dl style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 235px),1fr))',gap:'1rem 1.5rem',marginBlock:'1.25rem',fontSize:'1.0625rem',lineHeight:1.65}}>
-            {(isZh ? [
-              ["ORQEVIA Core", "统一协调目标与授权任务。"], ["21 个智能体身份", "已登记的专业能力角色。"], ["36 个 Fabric 契约", "模块化工程能力的契约。"], ["MCP 与 CLI", "工具连接与受控执行；生产互操作仍需验证。"], ["Academy", "经过评审的学习与能力发展。"], ["Library", "保留可追溯的知识与经验。"], ["God’s Eye", "了解运行状态与异常。"], ["Trust Fabric", "验证成果完整性与执行证据。"], ["DOT", "在获授权范围内提供监督。"], ["ORQEVIA Studio", "面向软件设计、构建和维护的生产方向。"]
-            ] : [
-              ["ORQEVIA Core", "Coordinates objectives and authorised work."], ["21 agent identities", "Registered specialist capability roles."], ["36 Fabric contracts", "Documented modular engineering capabilities."], ["MCP & CLI", "Tool connectivity and bounded execution; production interoperability needs qualification."], ["Academy", "Reviewed learning and capability development."], ["Library", "Retains traceable knowledge and lessons."], ["God’s Eye", "Operational observations and exceptions."], ["Trust Fabric", "Integrity checks and execution evidence."], ["DOT", "Supervision within authorised access."], ["ORQEVIA Studio", "Software design, delivery and maintenance direction."]
-            ]).map(([title, detail]) => <div key={title}><dt style={{fontWeight:650}}>{title}</dt><dd style={{marginInlineStart:0,marginBlockStart:'.25rem'}}>{detail}</dd></div>)}
-          </dl>
-          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}>{isZh ? "成果即服务（RaaS）是拟议商业方向：先约定成果和验收标准，再验证交付，而不是按模型调用次数计费。尚未建立商业运营。" : "The proposed business model, Results as a Service (RaaS), starts with an agreed outcome and acceptance criteria, then verifies delivery rather than charging for model calls. Commercial operation is not established."}</p>
-          <p className="v2-prose"><a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md">{isZh ? "架构与发展方向" : "Architecture and strategic direction"}</a> · <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">{isZh ? "MCP 与 CLI 验证范围" : "MCP and CLI qualification evidence"}</a></p>
-          <p className="v2-prose" style={{fontSize:'1.0625rem',lineHeight:1.75,maxWidth:'68ch'}}><strong>{isZh ? "MCP 执行示例：" : "MCP in action: "}</strong>{isZh ? "隔离测试将 800 个单位按每批 70 个计算为 12 批，并独立验证回执。另一项确定性任务生成一个产物，模型调用为零。非公开生产服务。" : "An isolated test calculated 12 batches for 800 units at 70 per batch and independently checked the receipt. A second deterministic mission produced one artifact with zero model calls. Neither is a public production service."} <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#mcp-example-zh" : "/ecosystem-architecture.html#mcp-example"}>{isZh ? "查看结果与验证范围" : "See results and verification boundaries"}</a></p>
-          <p className="v2-prose">{isZh ? "2026年12月17日：Living Worlds、The Portal 与 ORQEVIA 的隔离合成测试验证了关联回执与重复读取。" : "17 December 2026: isolated synthetic Living Worlds–Portal–ORQEVIA tests exercised correlated receipts and repeat retrieval."} <a className="v2-link" href="https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657">{isZh ? "查阅测试记录" : "Inspect the test evidence"}</a></p>
-          <div className="v2-ecosystem-actions">
-            <Link className="v2-btn v2-btn-accent" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link>
-            <a className="v2-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{isZh ? "未来愿景" : "The greater vision"}</a>
-            <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解系统如何协作" : "See how the systems fit"}</a>
-            <a className="v2-link" href="/verification-centre.html">{isZh ? "查看验证证据" : "Inspect evidence"}</a>
-          </div>
-          <div className="v2-flagship-grid" aria-label={isZh ? "生态应用" : "Ecosystem applications"}>
-            <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI coordination"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务并查看决策证据。" : "Plan tasks and inspect decision evidence."}</p><p className="v2-note">{isZh ? "公开演示；非私有执行。" : "Public walkthrough; not private execution."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try ORQEVIA"}</Link></div></article>
-            <article><p className="v2-kicker">{isZh ? "水族智能" : "Aquatic intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质与照护历史。" : "Record water tests and review care history."}</p><p className="v2-note">{isZh ? "实体传感与成效尚未验证。" : "Physical sensing and outcomes remain unvalidated."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://velyqua-website.vercel.app/">{isZh ? "产品网站" : "Product website"}</a><a className="v2-link" href="https://velyqua.vercel.app/">{isZh ? "打开水族应用" : "Open aquarium app"}</a><Link className="v2-link" to="/velyqua">{isZh ? "项目详情" : "Project details"}</Link></div></article>
-            <article><p className="v2-kicker">{isZh ? "物流运营" : "Logistics operations"}</p><h3 className="v2-identity-heading"><span>Maxwell</span></h3><p>{isZh ? "查看运营记录与作业量规划。" : "Inspect operating records and explore workload planning."}</p><p className="v2-note">{isZh ? "记录收入并非利润或节省。" : "Recorded revenue is not profit or savings."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/maxwell-excel">{isZh ? "运营证据" : "Operating evidence"}</Link><a className="v2-link" href="https://maxwell-operations-toolkit.vercel.app/">{isZh ? "打开工具" : "Open toolkit"}</a></div></article>
-            <article><p className="v2-kicker">{isZh ? "研究与探索" : "Research and discovery"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="portal" /><span>The Portal</span></h3><p>{isZh ? "提出问题、比较假设并设计实验。" : "Develop questions, compare hypotheses and propose experiments."}</p><p className="v2-note">{isZh ? "假设并非已证实发现。" : "Hypotheses are not verified discoveries."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://the-portal-ten.vercel.app/">{isZh ? "打开探索平台" : "Open The Portal"}</a><Link className="v2-link" to="/portal">{isZh ? "项目详情" : "Project details"}</Link></div></article>
-            <article><p className="v2-kicker">{isZh ? "互动叙事" : "Interactive storytelling"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="living-worlds" /><span>Living Worlds</span></h3><p>{isZh ? "体验互动故事或桌游练习。" : "Play a narrative preview or tabletop practice adventure."}</p><p className="v2-note">{isZh ? "访客进度限于浏览器；桌游存档尚未建立。" : "Guest continuity is browser-bound; tabletop saves are not established."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://living-worlds-andrew-lam-singapore.vercel.app/">{isZh ? "体验游戏" : "Play Living Worlds"}</a><Link className="v2-link" to="/living-worlds">{isZh ? "项目详情" : "Project details"}</Link></div></article>
-            <article><p className="v2-kicker">{isZh ? "文明与研究" : "Civilisation and research"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="sky-tablet" /><span>Sky Tablet · Project Genesis</span></h3><p>{isZh ? "探索历史、艺术场景与数值实验。" : "Explore history, cinematic interpretation and numerical experiments."}</p><p className="v2-note">{isZh ? "探索性研究；非已证实科学发现。" : "Exploratory research; not verified scientific discovery."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://sky-tablet.vercel.app/">{isZh ? "探索 Sky Tablet" : "Explore Sky Tablet"}</a><Link className="v2-link" to="/sky-tablet">{isZh ? "项目详情" : "Project details"}</Link></div></article>
-          </div>
+          <p className="v2-note">{isZh ? "这是发展计划，并非已交付的生产能力或商业承诺。" : "These are development priorities, not claims of shipped production capability or commercial commitments."}</p>
+          <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md">{isZh ? "阅读发展方向与工程计划" : "Read the engineering direction"}</a>
         </div>
       </section>
-      <section id="audience" className="v2-section v2-impact-audience" aria-labelledby="audience-title">
+      <section id="audience" className="v2-section v2-impact-audience ae-home-audience" aria-labelledby="audience-title">
         <div className="v2-wrap">
           <h2 id="audience-title">{isZh ? "与我合作。" : "Work with me."}</h2>
           <div className="v2-impact-paths v2-value-paths">
@@ -123,14 +149,12 @@ export default function HomeV2() {
               <h3>{isZh ? "招聘与职业机会" : "Employers & recruiters"}</h3>
               <p>{isZh ? "运营经验、Python、SQL、Power BI、应用 AI，以及正在进行的云技术培训。" : "Operations experience, Python, SQL, Power BI, applied AI and ongoing cloud training."}</p>
               <Link className="v2-link v2-audience-primary" to="/contact?source=authority-engine&intent=role">{isZh ? "探讨职业机会 →" : "Discuss a role →"}</Link>
-              <a className="v2-link" href="/professional-brief.html">{isZh ? "查看职业简介（英文）" : "Read the career brief"}</a>
               <Link className="v2-link" to="/about#credentials">{isZh ? "查看资质（英文）" : "View credentials"}</Link>
             </article>
             <article>
               <h3>{isZh ? "企业与运营团队" : "Businesses & operations teams"}</h3>
               <p>{isZh ? "从真实运营记录出发，探讨分析、流程改进及物流服务。" : "Explore analytics, process improvement and logistics services grounded in real operating records."}</p>
               <Link className="v2-link v2-audience-primary" to="/contact?source=authority-engine&intent=collaboration">{isZh ? "探讨实际挑战 →" : "Discuss an operations challenge →"}</Link>
-              <Link className="v2-link" to="/evidence?grade=real">{isZh ? "查看运营证据（英文）" : "Inspect operating evidence"}</Link>
               <Link className="v2-link" to="/contact?source=maxwell-excel">{isZh ? "咨询集装箱服务报价" : "Request a container service quotation"}</Link>
             </article>
             <article id="modular-technology">
@@ -142,30 +166,10 @@ export default function HomeV2() {
               <p className="v2-note">{isZh ? "授权须确认权利、成熟度及条款；不承诺生产服务。" : "Licensing depends on rights, readiness and agreed terms; no production commitment."}</p>
             </article>
           </div>
-          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">{isZh ? "Gitee · 中国源码镜像" : "Gitee · Chinese source distribution"}</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">{isZh ? "AtomGit · 中国源码镜像" : "AtomGit · Chinese source distribution"}</a></div><section className="v2-open-resources" aria-labelledby="home-technical-title"><h3 id="home-technical-title">{isZh ? "技术证据与源码（英文）" : "Technical evidence and source"}</h3><div className="v2-value-trust" lang="en"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><Link className="v2-link" to="/about#verifiable-intelligence">Verifiable agentic intelligence</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive ecosystem presentation</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#credentials">Verify credentials</Link><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><Link className="v2-link" to="/about#repositories">Inspect all repositories</Link></div></section>
+          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">{isZh ? "Gitee · 中国源码镜像" : "Gitee · Chinese source distribution"}</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">{isZh ? "AtomGit · 中国源码镜像" : "AtomGit · Chinese source distribution"}</a></div><section className="v2-open-resources" aria-labelledby="home-technical-title"><h3 id="home-technical-title">{isZh ? "技术证据与源码（英文）" : "Technical evidence and source"}</h3><div className="v2-value-trust" lang="en"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><Link className="v2-link" to="/about#verifiable-intelligence">Verifiable agentic intelligence</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive ecosystem presentation</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><a className="v2-link" href="#repositories">All repository profiles</a><Link className="v2-link" to="/frameworks">Decision frameworks</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">MCP and CLI qualification evidence</a></div></section>
         </div>
       </section>
       {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下详细工程证据和项目说明主要为英文。<a className="v2-link" href="/zh-CN.html">查看完整中文简介</a>。</p>}
-      <section lang="en" className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a><p className="v2-note"><a href="/public-browser-evidence.html">Earlier production observation: 76/76 at fce8cba</a></p></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
-      <div lang="en"><VelyquaFeature /><ProfessionalDirection id="home-direction-title" /></div>
-
-      <section lang="en" className="v2-section v2-tint" aria-labelledby="home-framework-title">
-        <div className="v2-wrap">
-          <p className="v2-kicker">How I approach a problem</p>
-          <h2 id="home-framework-title">Practical decision frameworks.</h2>
-          <p className="v2-lede" style={{ marginTop: '20px' }}>Use a framework to assess a bottleneck, test an assumption or compare alternatives.</p>
-          <div className="v2-framework-preview">
-            {frameworks.slice(0, 3).map((item) => (
-              <Link className="v2-framework-teaser" to={`/frameworks?model=${item.id}`} key={item.id}>
-                <span className="v2-kicker">{item.model}</span>
-                <h3>{item.name}</h3>
-                <p>{item.insight}</p>
-                <span className="v2-link">Try this framework </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <div lang="en"><RepositoryDirectory />
       <TalkSection /></div>

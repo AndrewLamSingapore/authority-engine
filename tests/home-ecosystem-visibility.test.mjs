@@ -61,3 +61,14 @@ test('variable Maxwell planning evidence and measurement limits are visible in b
   assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(section));
  }
 });
+
+ test('homepage presents the complete bilingual vision before the engineering inventory',()=>{
+ const start=home.indexOf('id="greater-vision"');
+ assert.ok(start>home.indexOf('id="builds"')&&start<home.indexOf('ORQEVIA Core'));
+ const vision=home.slice(start,home.indexOf('</section>',start));
+ for(const phrase of ['The Greater Vision','未来愿景','capable of reasoning, acting, remembering, collaborating and verifying outcomes','Beyond conversation.','Beyond isolated agents.','Towards interconnected, accountable intelligence.','超越对话。','超越孤立的智能体。','迈向互联、可问责的智能。'])assert.ok(vision.includes(phrase),phrase);
+ assert.ok(!/<details\\b|aria-expanded=|\\bhidden=/.test(vision));
+ assert.ok(home.indexOf('public-evidence-title')<home.indexOf('home-evolution-title'));
+ assert.ok(!home.includes('v2-impact-hero-art'));
+ assert.ok(home.includes('development priorities, not claims of shipped production capability'));
+});
