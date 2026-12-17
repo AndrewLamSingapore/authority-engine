@@ -19,6 +19,12 @@
 
 > 仓库标识：`authority-engine`
 
+## ORQEVIA 奥启维亚与智能生态
+
+ORQEVIA 协调授权任务、模型与工具；各应用独立管理领域逻辑与数据，Authority Engine 展示公开作品和证据。实时跨系统互操作、集体学习和自主改进尚需验证。
+
+[了解生态架构](https://authority-engine-app.vercel.app/ecosystem-architecture.html#chinese) · [体验 ORQEVIA](https://authority-engine-app.vercel.app/orqevia?lang=zh-CN) · [查看验证证据（英文）](https://authority-engine-app.vercel.app/verification-centre.html)。
+
 ## 从一个业务问题开始
 
 三个专业旗舰将运营经验与应用 AI 及可测量的研究连接起来。
