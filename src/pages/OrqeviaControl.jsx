@@ -283,7 +283,7 @@ export default function OrqeviaControl() {
   }, []);
   return <>
     <SEO title={zh?'ORQEVIA — 受控 AI 任务协调':'ORQEVIA — Governed AI orchestration'} description={zh?'探索受控 AI 任务协调、执行证据及公开模板原型。成果即服务仍是拟议商业模式。':'Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed.'} favicon="/brands/identity-candidates/orqevia.svg" />
-    <div className="orqevia-public overflow-hidden">
+    <div className="orqevia-public overflow-hidden" lang={zh ? "zh-CN" : "en"}>
       <GatewayStudio zh={zh} />
       <OrqeviaCreationStudio />
       <section className="orqevia-hero relative py-12 sm:py-16">
@@ -331,8 +331,8 @@ export default function OrqeviaControl() {
       <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
-          <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-neutral-200 sm:text-xl">{t("ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.")}</p>
-          <p className="mt-8 space-y-2 text-xl font-semibold leading-relaxed text-white sm:text-2xl">
+          <p className="oq-vision-copy mt-5">{t("ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.")}</p>
+          <p className="oq-vision-closing mt-8 space-y-2 text-white">
             <span className="block">{t("Beyond conversation.")}</span>
             <span className="block">{t("Beyond isolated agents.")}</span>
             <span className="block">{t("Towards interconnected, accountable intelligence.")}</span>
