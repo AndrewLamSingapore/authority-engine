@@ -418,3 +418,12 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 .v2-ecosystem-links { margin-top: auto; align-items: flex-start; }
 .v2-root .v2-ecosystem .v2-ecosystem-links .v2-link, .v2-root .v2-ecosystem .v2-ecosystem-actions .v2-link { min-height: 44px; display: inline-flex; align-items: center; margin: 0; font-size: 1rem; }
 @media (min-width: 801px) and (max-width: 1050px) { .v2-root .v2-ecosystem .v2-flagship-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Newly visible development sections: opaque theme-aware foregrounds and readable controls. */
+.v2-root #v2-main :is(.v2-feature,.v2-direction) :is(dt,dd,.v2-prose,.v2-link){color:var(--ink);}
+.v2-root #v2-main :is(.v2-feature,.v2-direction) .v2-link{font-size:1rem;line-height:1.5;min-height:44px;display:inline-flex;align-items:center;text-decoration-color:currentColor;}
+.v2-root #v2-main .v2-feature-status :is(dt,dd){font-size:1.0625rem;line-height:1.65;}
+.v2-root #v2-main .v2-direction .v2-defs dt{line-height:1.3;}
+.v2-root #v2-main .v2-direction .v2-defs dd .v2-prose{font-size:1.0625rem;line-height:1.65;}
+.v2-root #v2-main :is(.v2-feature-status,.v2-defs){background-color:var(--bg);color:var(--ink);}
+.v2-root #v2-main .v2-open-resources{margin-block-start:24px;}
