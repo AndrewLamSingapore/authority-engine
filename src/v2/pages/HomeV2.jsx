@@ -77,6 +77,16 @@ export default function HomeV2() {
           <h2 id="home-building-title">{isZh ? "统一协调。独立系统。可复核的证据。" : "One coordinator. Independent systems. Evidence you can inspect."}</h2>
           <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务、模型与工具。各应用独立管理决策与记录，Authority Engine 公开展示证据。" : "ORQEVIA coordinates authorised work across AI models and tools. Each application owns its decisions and records. Authority Engine is the public evidence hub."}</p>
           <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
+          <ol aria-label={isZh ? "目标协作流程" : "Coordination model"} style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%, 220px),1fr))',gap:'12px 24px',paddingInlineStart:'1.5rem',marginBlock:'24px',color:'var(--ink)',fontSize:'1.0625rem',lineHeight:1.6}}>
+            {(isZh ? [
+              ["人类授权", "明确任务目标与权限。"], ["ORQEVIA", "协调分析与授权任务。"],
+              ["独立应用", "保留各自的数据与业务逻辑。"], ["证据与评审", "查验成果、来源与局限。"]
+            ] : [
+              ["Human authority", "Sets the objective and permissions."], ["ORQEVIA", "Coordinates analysis and authorised tasks."],
+              ["Independent applications", "Keep their own data and domain logic."], ["Evidence and review", "Inspect outcomes, provenance and limits."]
+            ]).map(([title, detail]) => <li key={title}><strong>{title}</strong><span style={{display:'block'}}>{detail}</span></li>)}
+          </ol>
+          <p className="v2-prose">{isZh ? "2026年12月17日：Living Worlds、The Portal 与 ORQEVIA 的隔离合成测试验证了关联回执与重复读取。" : "17 December 2026: isolated synthetic Living Worlds–Portal–ORQEVIA tests exercised correlated receipts and repeat retrieval."} <a className="v2-link" href="https://github.com/AndrewLamSingapore/the-portal/actions/runs/50058106657">{isZh ? "查阅测试记录" : "Inspect the test evidence"}</a></p>
           <div className="v2-ecosystem-actions">
             <Link className="v2-btn v2-btn-accent" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link>
             <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解系统如何协作" : "See how the systems fit"}</a>
