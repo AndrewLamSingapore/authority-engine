@@ -66,6 +66,7 @@ jobs:
                 await verify_navigation(browser,engine)
                 await verify_contact(browser,engine)
                 await verify_recovery(browser,engine)
+                await verify_pending_play(browser,engine)
                 await verify_chinese_projects(browser,engine)
                 await verify_chinese_core_products(browser,engine)
                 await verify_chinese_tools(browser,engine)
@@ -206,6 +207,25 @@ jobs:
               await video.evaluate('(v)=>v.pause()')
               print('PASS',engine,'verified full-file playback recovery',flush=True)
               await context.close()
+          async def verify_pending_play(browser,engine):
+              context=await browser.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
+              async def safe(route):
+                req=route.request
+                if req.url.startswith(ORIGIN+'/') and req.method in ('GET','HEAD','OPTIONS') and '/api/' not in req.url: await route.continue_()
+                else: await route.abort()
+              await context.route('**/*',safe)
+              page=await context.new_page()
+              await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
+              await page.get_by_text('Watch in this page',exact=True).click()
+              video=page.locator('.living-film video')
+              await expect(video).to_be_visible()
+              await page.wait_for_function("()=>document.querySelector('.living-film video').readyState>=1")
+              await video.evaluate("(v)=>{v.play=()=>new Promise(()=>{});}")
+              await page.get_by_role('button',name='Play film',exact=True).tap()
+              await expect(page.get_by_role('button',name='Retry playback · load 3.7 MB')).to_be_visible(timeout=25000)
+              await expect(page.locator('.living-film').get_by_role('status')).to_contain_text('Playback could not continue')
+              await context.close()
+              print('PASS',engine,'bounded pending playback startup',flush=True)
           async def verify_chinese_projects(browser,engine):
               for width in [320,390,1440]:
                 context=await browser.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce')

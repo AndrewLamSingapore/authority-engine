@@ -5,7 +5,10 @@ const root='/cinematic-assets/living-frontier-20261210/';
 const titles=['Opening','Maxwell','Learning','VELYQUA','ORQEVIA','The Portal','Living Worlds','Sky Tablet','Authority Engine','Closing'];
 const selectedLanguage=el=>el?Array.from(el.textTracks).find(t=>['captions','subtitles'].includes(t.kind)&&t.mode==='showing')?.language??null:'en';
 export default function DocumentaryPlayer(){
- const v=useRef(null), pending=useRef(null);
+ const v=useRef(null), pending=useRef(null), playStart=useRef(null);
+ function clearPlayStart(){
+  if(playStart.current){clearTimeout(playStart.current.timer);playStart.current=null;}
+ }
  const [playing,setPlaying]=useState(false);
  const [activated,setActivated]=useState(false);
  const playerDetails=useRef(null);
@@ -16,7 +19,7 @@ export default function DocumentaryPlayer(){
  const file=quality==='720p'?'film.mp4':'film-mobile.mp4';
  useEffect(()=>{
   const r=recovery.current;
-  return ()=>{r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
+  return ()=>{clearPlayStart();r.controller?.abort();if(r.url)URL.revokeObjectURL(r.url);};
  },[]);
  function releaseLocal(){
   const r=recovery.current;
@@ -25,6 +28,7 @@ export default function DocumentaryPlayer(){
  }
  async function recover(){
   if(recovery.current.controller)return;
+  clearPlayStart();
   const r=recovery.current, controller=new AbortController();
   r.controller=controller;
   const timer=setTimeout(()=>controller.abort(),45000);
@@ -56,6 +60,7 @@ export default function DocumentaryPlayer(){
  function switchQuality(e){
   const q=e.target.value;if(q===quality||busy||!v.current)return;
   const el=v.current;
+  clearPlayStart();
   pending.current={time:el.currentTime,playing:!el.paused,previous:quality,captionLanguage:selectedLanguage(el)};
   el.pause();releaseLocal();setUnavailable(false);setBusy(true);setQuality(q);setMessage('Changing video quality…');
  }
@@ -75,6 +80,7 @@ export default function DocumentaryPlayer(){
   else{pending.current={time:t,playing:false,previous:quality,captionLanguage:selectedLanguage(el)};el.load();}
  }
  function failed(){
+  clearPlayStart();
   if(recovery.current.controller)return;
   v.current?.pause();setPlaying(false);
   const p=pending.current;if(p&&p.previous!==quality){releaseLocal();setQuality(p.previous);pending.current={...p,previous:p.previous};setMessage('Quality unavailable; restoring the previous version.');return;}
@@ -83,18 +89,26 @@ export default function DocumentaryPlayer(){
  function requestPlay(){
   const el=v.current;
   if(!el||busy||unavailable)return;
-  if(!el.paused){el.pause();return;}
+  if(!el.paused){clearPlayStart();el.pause();return;}
+  clearPlayStart();
   setMessage('');
+  const start={timer:null};
+  playStart.current=start;
+  start.timer=setTimeout(()=>{
+   if(playStart.current===start&&v.current===el)failed();
+  },15000);
   const attempt=el.play();
-  attempt.catch(error=>{
-   if(v.current!==el)return;
-   
+  attempt.then(()=>{
+   if(playStart.current===start)clearPlayStart();
+  },error=>{
+   if(playStart.current!==start||v.current!==el)return;
+   clearPlayStart();
    if(error.name==='NotAllowedError')setMessage('Playback is blocked here. Use the video controls or open the MP4 directly.');
    else if(error.name!=='AbortError'||el.error)failed();
   });
  }
  function onPlay(){setPlaying(true);}
- function onPause(){setPlaying(false);}
+ function onPause(){clearPlayStart();setPlaying(false);}
  // Bound requested quality changes and verified-copy metadata, not idle viewing.
  useEffect(()=>{
   if(!busy||!pending.current||recovery.current.controller)return;
@@ -106,10 +120,10 @@ export default function DocumentaryPlayer(){
  },[file,localUrl,busy]); // eslint-disable-line react-hooks/exhaustive-deps
  return <div className="living-film" aria-label="Beyond Boundaries documentary">
   <a className="living-film-watch" style={{display:'flex',alignItems:'center',justifyContent:'center',minHeight:48,padding:'12px 16px',boxSizing:'border-box',background:'#ddc292',color:'#171717',borderRadius:8,fontWeight:700,textDecoration:'none',textAlign:'center'}} href={root+'film-mobile.mp4'}>Watch film directly · 3.7 MB</a>
-  <details ref={playerDetails} onToggle={e=>{if(e.currentTarget.open)setActivated(true);else v.current?.pause();}}><summary>Watch in this page</summary>
+  <details ref={playerDetails} onToggle={e=>{if(e.currentTarget.open)setActivated(true);else {clearPlayStart();v.current?.pause();}}}><summary>Watch in this page</summary>
   <p>If embedded playback is unavailable, use the direct film link above.</p>
   <button type="button" onClick={unavailable?recover:requestPlay} disabled={busy||!activated}>{busy?'Loading film…':unavailable?'Retry playback · load '+(quality==='720p'?'7.5':'3.7')+' MB':playing?'Pause film':'Play film'}</button>
-  {activated&&<video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>setMessage('')} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
+  {activated&&<video ref={v} key={localUrl||file} controls playsInline preload="metadata" poster={root+'poster.jpg'} width="1280" height="720" src={localUrl||root+file} onLoadedMetadata={loaded} onPlay={onPlay} onPause={onPause} onEnded={onPause} onWaiting={()=>setMessage('Buffering film…')} onPlaying={()=>{clearPlayStart();setMessage('');}} onError={failed} aria-label="Beyond Boundaries — The Living Intelligence Frontier">
    <track kind="captions" srcLang="en" label="English" src={root+'captions.vtt'} default />
    <track kind="subtitles" srcLang="zh-CN" label="简体中文" src={root+'captions.zh-CN.vtt'} />
   </video>}
