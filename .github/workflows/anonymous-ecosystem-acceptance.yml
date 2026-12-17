@@ -21,9 +21,9 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
-          import asyncio, json
+          import asyncio, json, re
           from urllib.parse import urlparse
-          from playwright.async_api import async_playwright
+          from playwright.async_api import async_playwright, expect
           sites = {
               'Authority Engine': 'https://authority-engine-app.vercel.app/',
               'The Portal': 'https://the-portal-ten.vercel.app/',
@@ -48,19 +48,24 @@ jobs:
               result = dict(site=name, engine=engine, width=width, url=url)
               try:
                   response = await page.goto(url,wait_until='domcontentloaded',timeout=30000)
-                  await page.wait_for_function("document.body && document.body.innerText.trim().length > 40",timeout=15000)
-                  await page.evaluate('document.fonts.ready')
+                  # Wait for the actual rendered contract, not initial SEO fallback text.
+                  # Locator assertions avoid WebKit CSP string-evaluation restrictions.
+                  await expect(page.locator("body")).to_contain_text(re.compile(r"\S.{39}", re.S), timeout=20000)
+                  if name == "Authority Engine":
+                      await expect(page.locator("#builds")).to_be_visible(timeout=20000)
+                      await expect(page.locator("#repositories")).to_be_visible(timeout=20000)
+                  await page.evaluate("() => document.fonts.ready")
                   status = response.status if response else None
                   result.update(status=status, final_url=page.url, title=await page.title())
                   if status != 200 or urlparse(page.url).netloc != urlparse(url).netloc:
                       issues.append('Unexpected HTTP status or redirect')
-                  if await page.evaluate("document.documentElement.scrollWidth > innerWidth+1"):
+                  if await page.evaluate("() => document.documentElement.scrollWidth > innerWidth+1"):
                       issues.append('Horizontal document overflow')
                   if name == 'Authority Engine':
                       for selector in ('#builds','#repositories'):
                           if not await page.locator(selector).is_visible():
                               issues.append('Missing visible section: '+selector)
-                      if await page.locator('#builds article').count() != 6:
+                      if await page.locator('#builds .v2-flagship-grid > article').count() != 6:
                           issues.append('Expected six project cards')
                       if await page.locator('#repositories .v2-repository-entry').count() != 10:
                           issues.append('Expected ten repository profiles')
@@ -71,10 +76,38 @@ jobs:
                           if not await page.locator('#builds a[href="'+target+'"]').count():
                               issues.append('Missing direct ecosystem destination: '+target)
                   else:
-                      links = page.locator('a[href*="authority-engine-app.vercel.app/#builds"], [role="link"]').filter(has_text='Ecosystem')
-                      visible = any([await item.is_visible() for item in await links.all()])
-                      if not visible:
+                      links = page.get_by_role('link', name=re.compile(r'^Ecosystem\s*(↗)?
+                  result['closed_disclosures'] = await page.locator('main details:not([open]) > summary').all_text_contents()
+              except Exception as exc:
+                  issues.append(str(exc)[:350])
+              finally:
+                  await context.close()
+              result['issues'] = issues
+              print(json.dumps(result,ensure_ascii=False),flush=True)
+              return result
+          async def main():
+              results = []
+              async with async_playwright() as p:
+                  for engine in ('chromium','webkit'):
+                      browser = await getattr(p,engine).launch()
+                      for name,url in sites.items():
+                          for width in (390,1440):
+                              results.append(await inspect(browser,engine,name,url,width))
+                      await browser.close()
+              failed = [r for r in results if r['issues']]
+              print('Summary:',len(results),'cases;',len(failed),'with issues',flush=True)
+              if failed: raise SystemExit(1)
+          asyncio.run(main())
+          PY
+, re.I))
+                      try:
+                          await expect(links.and_(page.locator(':visible')).first).to_be_visible(timeout=15000)
+                      except AssertionError:
                           issues.append('No visible ecosystem return link on entry page')
+                      if name == 'The Portal' and await page.locator('details#researchWorkspace:not([open])').count():
+                          issues.append('Research workspace is collapsed')
+                      if name == 'Living Worlds' and await page.locator('details.systems:not([open])').count():
+                          issues.append('World details are collapsed')
                   result['closed_disclosures'] = await page.locator('main details:not([open]) > summary').all_text_contents()
               except Exception as exc:
                   issues.append(str(exc)[:350])
