@@ -163,6 +163,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
                 </Link>
               </li>
             ))}
+            <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"} onClick={closeMenu}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
             <li>
               <details className="v2-project-menu" onKeyDown={(event) => {
                 if (event.key === 'Escape' && event.currentTarget.open) {
@@ -206,6 +207,7 @@ function OrqeviaProductHeader({lang, toggleLang}) {
         <Link to={zh ? "/orqevia?lang=zh-CN" : "/orqevia"} className="oq-product-wordmark" aria-label={zh ? "ORQEVIA 首页" : "ORQEVIA home"} style={{color:'#fff', fontSize:'1.15rem', fontWeight:600, letterSpacing:'.18em', lineHeight:1.4, textDecoration:'none', display:'inline-flex', alignItems:'center', minHeight:44}}>ORQEVIA</Link>
         <nav aria-label={zh ? "ORQEVIA 产品导航" : "ORQEVIA product navigation"} style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.25rem 1rem', maxWidth:'100%'}}>
           {zh ? <a href="/zh-CN.html" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>作品集首页</a> : <Link to="/" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>Portfolio home</Link>}
+          <a href={zh ? "/?lang=zh-CN#builds" : "/#builds"} style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>{zh ? "生态" : "Ecosystem"}</a>
           <a href="#creation-engine" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '创建' : 'Create'}</a>
           <a href="#project-planning" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '规划' : 'Plan'}</a>
           <a href="#try-orqevia" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '证据' : 'Evidence'}</a>

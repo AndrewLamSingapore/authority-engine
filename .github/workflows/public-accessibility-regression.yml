@@ -439,17 +439,17 @@ jobs:
                       assert notes>=15, notes
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
-                      assert await page.locator('#builds .v2-flagship-grid article').count()==3
-                      await expect(page.get_by_role('link',name='Explore flagship work',exact=True)).to_have_attribute('href','#builds')
+                      assert await page.locator('#builds .v2-flagship-grid article').count()==6
+                      await expect(page.get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#builds')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
                       await expect(page.locator('main a[href="https://atomgit.com/AndrewLamSingapore"]')).to_be_visible()
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
-                      for destination in ['/orqevia','/velyqua','/maxwell-excel']:
+                      for destination in ['/orqevia','/velyqua','/maxwell-excel','/portal','/living-worlds','/sky-tablet','https://velyqua-website.vercel.app/','https://velyqua.vercel.app/','https://maxwell-operations-toolkit.vercel.app/','https://the-portal-ten.vercel.app/','https://living-worlds-andrew-lam-singapore.vercel.app/','https://sky-tablet.vercel.app/']:
                         await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==0
-                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(2)
-                      await expect(page.locator('.v2-impact-projects .v2-portfolio-mark')).to_have_count(3)
+                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(5)
+                      await expect(page.locator('.v2-impact-projects')).to_have_count(0)
                       for slug in ['orqevia','velyqua','the-portal','living-worlds','sky-tablet']:
                         await expect(page.locator('main img.v2-portfolio-mark[src="/brands/identity-candidates/'+slug+'.svg"]').first).to_be_visible()
                       assert await page.locator('.v2-value-paths article').count()==3
@@ -460,9 +460,11 @@ jobs:
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=collaboration"]')).to_be_visible()
-                      await expect(page.locator('#repositories > div > details')).not_to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
+                      await expect(page.locator('#repositories .v2-repository-entry').first).to_be_visible()
+                      await expect(page.locator('main details')).to_have_count(0)
                       await page.locator('#modular-technology a[href="#repositories"]').click()
-                      await expect(page.locator('#repositories > div > details')).to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry').first).to_be_visible()
                       await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
                       marks=page.locator('#repositories .v2-repository-entry img.v2-portfolio-mark')
                       await expect(marks).to_have_count(10)
@@ -501,7 +503,7 @@ jobs:
                       for slug in ['maxwell','velyqua','portal','genesis','living-worlds']:
                         await expect(page.locator('a[href="/'+slug+'-receipt.html"]').first).to_be_visible()
                     if path=='/':
-                      await expect(page.get_by_role('link',name='How ORQEVIA and the ecosystem fit together →')).to_have_attribute('href','/ecosystem-architecture.html')
+                      await expect(page.get_by_role('link',name='See how the systems fit',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                     if path=='/ecosystem-architecture.html':
                       await expect(page.locator('main h1')).to_have_text('One coordinator. Independent systems. Evidence you can inspect.')
                       await expect(page.locator('.architecture-flow li')).to_have_count(4)
@@ -515,12 +517,13 @@ jobs:
                         assert await page.locator('.system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
                       await page.get_by_role('link',name='中文简介').click()
                       await expect(page.locator('#chinese')).to_be_in_viewport()
-                      await page.get_by_text('Technical architecture and historical materials',exact=True).click()
+
                       for diagram in ['public-positioning','target-technical','master-architecture']:
                         link=page.locator('a[href="/ecosystem/'+diagram+'.svg"]')
                         await expect(link).to_be_visible()
                         assert (await page.request.get(ORIGIN+'/ecosystem/'+diagram+'.svg')).ok
-                      await page.get_by_text('Technical architecture and historical materials',exact=True).click()
+                      await expect(page.get_by_role('heading',name='Technical architecture and historical materials')).to_be_visible()
+                      await expect(page.locator('main details')).to_have_count(0)
                     if path=='/professional-brief.html':
                       await expect(page.locator('h1')).to_have_text('Andrew Lam')
                       await expect(page.get_by_role('link',name='Read the case study (PDF)')).to_have_attribute('href','/live-container-operations-case-study.pdf')
