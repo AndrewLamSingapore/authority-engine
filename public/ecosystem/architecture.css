@@ -22,3 +22,17 @@ summary{cursor:pointer;font-weight:700;min-height:44px;padding-block:9px}
 summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:800px){.architecture-flow,.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.architecture-flow,.system-grid{grid-template-columns:1fr}.actions{align-items:stretch;flex-direction:column}.actions a{justify-content:center}.system-grid article{padding:14px}}
+/* Comfortable reading at native zoom, without external font downloads. */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(1.0625rem,1rem + .25vw,1.125rem);line-height:1.7;font-weight:400}
+h1,h2,h3{font-weight:650;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(1.875rem,1.25rem + 2.5vw,3.25rem);line-height:1.18;max-width:22ch}
+h2{font-size:clamp(1.375rem,1.15rem + .8vw,1.875rem);line-height:1.3}
+.intro{font-size:clamp(1.125rem,1.0625rem + .4vw,1.25rem);line-height:1.65}
+header>p:not(.eyebrow),section>p,section>ul,details>p,footer>p{max-width:68ch}
+.eyebrow{font-size:.875rem;line-height:1.5;letter-spacing:.035em}
+.system-grid h3{font-size:1.1875rem}
+.architecture-flow li::before{font-size:1rem;line-height:1.4}
+.system-grid p,.architecture-flow span{line-height:1.65}
+[lang="zh-CN"]{line-height:1.85;letter-spacing:normal}
+[lang="zh-CN"] h2{letter-spacing:normal}
+@media(max-width:540px){h1{max-width:none}nav{gap:6px 14px}}
