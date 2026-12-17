@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import TalkSection from '../components/TalkSection';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 import PortfolioMark from '../components/PortfolioMark';
 
@@ -118,7 +117,18 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
-      <section lang="en" className="v2-section ae-home-evidence" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a><p className="v2-note"><a href="/public-browser-evidence.html">Earlier production observation: 76/76 at fce8cba</a></p></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
+      <section className="v2-section ae-home-evidence" aria-labelledby="public-evidence-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker">{isZh ? "公开工程证据 · 2026年12月15日" : "Public engineering evidence · 15 December 2026"}</p>
+          <h2 id="public-evidence-title">{isZh ? "让成果接受查验" : "Inspect the work. Challenge the claims."}</h2>
+          <div className="v2-flagship-grid">
+            <article><h3>70/70</h3><p>{isZh ? "五项合成回执演示通过原始独立实现测试。" : "Five synthetic receipt demonstrations passed their original independent implementation tests."}</p><a className="v2-link" href="/verification-centre.html">{isZh ? "查验回执" : "Verify the actual receipts"}</a></article>
+            <article><h3>160/160</h3><p>{isZh ? "公开渲染观察；48/48 项选定交互流程及 120/120 项限定范围的自动无障碍检查通过。" : "Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed."}</p><p className="v2-note">{isZh ? "该日审计不含 Flask；人工无障碍检查与完整任务覆盖仍需验证。" : "15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate."}</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">{isZh ? "查阅当日审计" : "Inspect the dated audit"}</a></article>
+            <article><h3>{isZh ? "10 个仓库" : "10 repositories"}</h3><p>{isZh ? "已审查公开仓库基线；23 项记录的主分支工作流通过。" : "Public repository baselines reviewed; 23 recorded main-branch workflows passed."}</p><a className="v2-link" href="/verification-centre.html#repository-evidence">{isZh ? "查验仓库与工作流" : "Inspect every repository and workflow"}</a></article>
+          </div>
+          <p className="v2-note">{isZh ? "合成证据不代表商业成果或实时 ORQEVIA 执行。生产签名暂缓。这些是有日期的观察记录，并非持续健康保证。" : "Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees."}</p>
+        </div>
+      </section>
       <section className="v2-section ae-home-evolution" aria-labelledby="home-evolution-title">
         <div className="v2-wrap">
           <p className="v2-kicker">{isZh ? "发展方向" : "How we evolve"}</p>
@@ -166,13 +176,12 @@ export default function HomeV2() {
               <p className="v2-note">{isZh ? "授权须确认权利、成熟度及条款；不承诺生产服务。" : "Licensing depends on rights, readiness and agreed terms; no production commitment."}</p>
             </article>
           </div>
-          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">{isZh ? "Gitee · 中国源码镜像" : "Gitee · Chinese source distribution"}</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">{isZh ? "AtomGit · 中国源码镜像" : "AtomGit · Chinese source distribution"}</a></div><section className="v2-open-resources" aria-labelledby="home-technical-title"><h3 id="home-technical-title">{isZh ? "技术证据与源码（英文）" : "Technical evidence and source"}</h3><div className="v2-value-trust" lang="en"><a className="v2-link" href="/public-browser-evidence.html">Public browser audit</a><Link className="v2-link" to="/about#verifiable-intelligence">Verifiable agentic intelligence</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">Executive ecosystem presentation</a><a className="v2-link" href="/trust-fabric.html">Original fixed-vector lab</a><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">Original 10-slide PowerPoint</a><Link className="v2-link" to="/about#trust">Public Trust Centre</Link><a className="v2-link" href="/operations-evidence-method.html">Evidence methods</a><a className="v2-link" href="#repositories">All repository profiles</a><Link className="v2-link" to="/frameworks">Decision frameworks</Link><a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">MCP and CLI qualification evidence</a></div></section>
+          <div className="v2-value-trust"><a className="v2-link" href={isZh ? '/gateway-zh.html' : '/gateway.html'}>{hc.gateway}</a><a className="v2-link" href="/verification-centre.html">{isZh ? '查看公开验证' : 'Inspect public verification'}</a><a className="v2-link" href="https://gitee.com/AndrewLamSingapore">{isZh ? "Gitee · 中国源码镜像" : "Gitee · Chinese source distribution"}</a><a className="v2-link" href="https://atomgit.com/AndrewLamSingapore">{isZh ? "AtomGit · 中国源码镜像" : "AtomGit · Chinese source distribution"}</a></div><section className="v2-open-resources" aria-labelledby="home-technical-title"><h3 id="home-technical-title">{isZh ? "继续探索" : "Further reading"}</h3><div className="v2-value-trust"><Link className="v2-link" to="/about#about-reference-title">{isZh ? "技术证据、演示文稿与资质" : "Technical evidence, presentations and credentials"}</Link><Link className="v2-link" to="/frameworks">{isZh ? "决策框架" : "Decision frameworks"}</Link><Link className="v2-link" to="/cinematic">{isZh ? "观看纪录片 · 87秒" : "Watch Beyond Boundaries · 87 seconds"}</Link><a className="v2-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文</a></div></section>
         </div>
       </section>
-      {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下详细工程证据和项目说明主要为英文。<a className="v2-link" href="/zh-CN.html">查看完整中文简介</a>。</p>}
+      {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下仓库目录及部分原始证据主要为英文。</p>}
 
-      <div lang="en"><RepositoryDirectory />
-      <TalkSection /></div>
+      <div lang="en"><RepositoryDirectory /></div>
     </>
   );
 }

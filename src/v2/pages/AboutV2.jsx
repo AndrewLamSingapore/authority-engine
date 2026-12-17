@@ -185,6 +185,14 @@ export default function AboutV2() {
             <li><a href="/verification-centre.html">{isZh ? "公开验证" : "Inspect public verification"}</a></li>
             <li><a href="/public-browser-evidence.html">{isZh ? "浏览器审计证据" : "Browser audit evidence"}</a></li>
             <li><Link to="/cinematic">{isZh ? "探索发展历程" : "Explore the journey"}</Link></li>
+            <li><Link to="/about#verifiable-intelligence">{isZh ? "可验证的智能体智能" : "Verifiable agentic intelligence"}</Link></li>
+            <li><a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">{isZh ? "生态战略演示文稿" : "Executive ecosystem presentation"}</a></li>
+            <li><a href="/trust-fabric.html">{isZh ? "原始固定向量验证实验" : "Original fixed-vector lab"}</a></li>
+            <li><a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">{isZh ? "ORQEVIA 原始十页演示文稿" : "Original 10-slide PowerPoint"}</a></li>
+            <li><a href="#trust">{isZh ? "公开信任中心" : "Public Trust Centre"}</a></li>
+            <li><a href="/operations-evidence-method.html">{isZh ? "证据方法" : "Evidence methods"}</a></li>
+            <li><a href="#repositories">{isZh ? "全部仓库" : "All repository profiles"}</a></li>
+            <li><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">{isZh ? "MCP 与 CLI 验证证据" : "MCP and CLI qualification evidence"}</a></li>
           </ul>
         </div>
       </section>
