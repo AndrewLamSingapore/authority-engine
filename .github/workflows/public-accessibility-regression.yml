@@ -187,6 +187,14 @@ jobs:
               retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
               # Deferred player must mount before exercising native failure recovery.
               await expect(page.locator('.living-film video')).to_be_visible()
+              # WebKit's native media transport may bypass Playwright HTTP routing.
+              # Force a real decoder failure using invalid local media, not a synthetic DOM event.
+              # Chromium retains the HTTP 503 fault injection; recovery still fetches the actual film.
+              if engine=='webkit' and not await retry.is_visible():
+                  video=page.locator('.living-film video')
+                  invalid=await video.evaluate("(v)=>{const u=URL.createObjectURL(new Blob([new Uint8Array([0,1,2,3])],{type:'video/mp4'}));v.src=u;v.load();return u;}")
+                  await page.wait_for_function("()=>document.querySelector('.living-film video').error!==null",timeout=30000)
+                  await page.evaluate('(u)=>URL.revokeObjectURL(u)',invalid)
               # DOMContentLoaded can precede React mounting. Wait for the actual control.
               await expect(play.or_(retry)).to_be_visible(timeout=20000)
               if await play.is_visible():
@@ -205,7 +213,7 @@ jobs:
               await page.get_by_role('button',name='Play film',exact=True).tap()
               await page.wait_for_function("()=>document.querySelector('.living-film video').currentTime>0.5")
               await video.evaluate('(v)=>v.pause()')
-              print('PASS',engine,'verified full-file playback recovery',flush=True)
+              print('PASS',engine,'verified full-file playback recovery', 'native decoder error' if engine=='webkit' else 'HTTP 503 injection',flush=True)
               await context.close()
           async def verify_pending_play(browser,engine):
               context=await browser.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
