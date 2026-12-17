@@ -82,3 +82,11 @@ test('capstone is directly discoverable and distinguishes individual work from t
  for(const term of ['SilverCare SG','My individual contribution','HTTP security headers','23/23','20261213.2','current live revision has not been independently verified','separate personal engineering case study','https://app-silvercare-6u6bnx.azurewebsites.net','https://dev.azure.com/ZulhardyR/gen-capstone/_git/gen-capstone','https://dev.azure.com/ZulhardyR/gen-capstone/_build'])assert.ok(capstone.includes(term),term);
  assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(capstone));
 });
+
+test('homepage is consistently black independently of the stored theme, without disabling theme controls elsewhere',()=>{
+ const css=read('src/v2/refresh.css');
+ assert.ok(shell.includes("pathname === '/' ? ' ae-home-shell'"));
+ assert.ok(shell.includes("location.pathname !== '/' && <ThemeToggle"));
+ const palette=css.slice(css.indexOf('/* Owner-directed continuous black homepage'));
+ for(const token of ['--bg:#000000','--surface:#000000','--ink:#FFFFFF','--ink2:#CCCCCC','--accent:#FFFFFF','--on-accent:#000000','#v2-main > section','#repositories','.v2-footer','background-color:#000'])assert.ok(palette.includes(token),token);
+});

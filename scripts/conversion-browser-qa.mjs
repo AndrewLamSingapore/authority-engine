@@ -98,9 +98,16 @@ try {
   for (const theme of ['light', 'dark']) {
     for (const path of ['/', '/frameworks', '/evidence']) {
       await open(path);
-      const current = await page.locator('html').getAttribute('data-theme');
-      if (current !== theme) await page.getByRole('button', { name: `Switch to ${theme} theme` }).click();
-      await page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
+      if (path === '/') {
+        // The homepage intentionally remains black in either saved preference.
+        await page.evaluate(value => localStorage.setItem('authority-engine-theme', value), theme);
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => getComputedStyle(document.querySelector('.ae-home-shell')).backgroundColor === 'rgb(0, 0, 0)');
+      } else {
+        const current = await page.locator('html').getAttribute('data-theme');
+        if (current !== theme) await page.getByRole('button', { name: `Switch to ${theme} theme` }).click();
+        await page.waitForFunction(value => document.documentElement.dataset.theme === value, theme);
+      }
       await page.evaluate(async () => { await document.fonts.ready; await Promise.all(document.getAnimations().map(animation => animation.finished.catch(() => {}))); });
       await page.addScriptTag({ url: axeFixtureUrl });
       const violations = await page.evaluate(async () => (await window.axe.run()).violations.filter(item => ['serious', 'critical'].includes(item.impact)).map(item => ({ id: item.id, nodes: item.nodes.map(node => node.target) })));
