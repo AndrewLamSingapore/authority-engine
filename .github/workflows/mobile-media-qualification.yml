@@ -1,8 +1,5 @@
 name: Mobile media qualification
 on:
-  push:
-    branches: [fix/mobile-media-qualification]
-    paths: ['.github/workflows/mobile-media-qualification.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,7 +8,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           persist-credentials: false
       - name: Inspect and transcode exact release media
@@ -43,42 +40,9 @@ jobs:
           assert i==len(b) and boxes.index(b'moov')<boxes.index(b'mdat')
           (p/'receipt.json').write_text(json.dumps({'source_sha256':hashlib.sha256(pathlib.Path('public/cinematic-assets/living-frontier-20261210/film-480p.mp4').read_bytes()).hexdigest(),'sha256':hashlib.sha256(b).hexdigest(),'bytes':len(b),'scope':'encoding and full decode only; physical iPhone and regional delivery unverified'},indent=2))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: always()
         with:
           name: mobile-media-evidence
           path: mobile-evidence/
           retention-days: 14
-
-  stage:
-    needs: media
-    if: github.ref_name == 'fix/mobile-media-qualification'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/download-artifact@v4
-        with:
-          name: mobile-media-evidence
-          path: mobile-evidence
-      - name: Stage verified mobile rendition
-        run: |
-          python - <<'PY'
-          import pathlib,json,hashlib,shutil
-          p=pathlib.Path('mobile-evidence')
-          root=pathlib.Path('public/cinematic-assets/living-frontier-20261210')
-          r=json.loads((p/'receipt.json').read_text())
-          assert hashlib.sha256((root/'film-480p.mp4').read_bytes()).hexdigest()==r['source_sha256']
-          b=(p/'film-mobile.mp4').read_bytes()
-          assert len(b)==r['bytes'] and hashlib.sha256(b).hexdigest()==r['sha256']
-          for name in ['film-mobile.mp4','receipt.json','original.json','mobile.json']:
-              shutil.copyfile(p/name,root/('mobile-'+name if name!='film-mobile.mp4' else name))
-          PY
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/cinematic-assets/living-frontier-20261210/
-          git commit -m 'Stage qualified mobile rendition and encoding evidence'
-          git push origin HEAD:refs/heads/fix/mobile-media-qualification
