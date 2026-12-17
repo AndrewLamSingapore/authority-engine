@@ -122,7 +122,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang }) {
           <span className="v2-brand-name">Andrew Lam</span>
         </Link>
         <div className="v2-header-actions">
-          {legacy ? <SoundControl /> : <ThemeToggle theme={theme} onToggle={onToggle} />}
+          {legacy ? <SoundControl /> : location.pathname !== '/' && <ThemeToggle theme={theme} onToggle={onToggle} />}
           <LangToggle lang={lang} onToggle={toggleLang} />
         </div>
         <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
@@ -270,7 +270,7 @@ export default function V2Shell({ legacy = false }) {
   }, [lang, location, navigate]);
 
   return (
-    <div className={(legacy ? 'portfolio-root' : 'v2-root') + (isOrqevia ? ' oq-product-shell' : '')}>
+    <div className={(legacy ? 'portfolio-root' : 'v2-root') + (isOrqevia ? ' oq-product-shell' : '') + (!legacy && pathname === '/' ? ' ae-home-shell' : '')}>
       {legacy && !isOrqevia && <AuthorityMotion />}
       <a className="v2-skip" href="#v2-main">
         {copy.skip}

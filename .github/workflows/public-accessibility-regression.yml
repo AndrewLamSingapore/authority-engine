@@ -414,6 +414,8 @@ jobs:
                       assert not violations, (path,width,theme,violations)
                     if path in ['/','/about']:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
+                    if path=='/about':
+                      await expect(page.locator('.v2-theme-toggle')).to_be_visible()
                     if path in ['/zh-CN.html','/gateway-zh.html']:
                       typography=await page.locator('.hero .lede').evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
                       assert typography['size']>=17 and typography['line']/typography['size']>=1.7, (engine,path,width,theme,typography)
@@ -464,6 +466,16 @@ jobs:
                       await expect(page.get_by_role('link',name='Watch Beyond Boundaries · 87 seconds',exact=True)).to_be_visible()
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await expect(page.locator('.v2-hero-identity strong')).to_have_text('Andrew Lam')
+                      async def verify_black_home():
+                        palette=await page.evaluate("""() => {
+                          const selectors=['.v2-root','#v2-main','.v2-header','.v2-footer','.ae-home-hero','#builds','#greater-vision','#capstone','.v2-impact-proof','.ae-home-evidence','.ae-home-evolution','#audience','#repositories','.ae-home-projects>article','.v2-repository-entry','.v2-value-paths>article'];
+                          return selectors.map(selector=>{const el=document.querySelector(selector);return {selector,bg:el?getComputedStyle(el).backgroundColor:null,fg:el?getComputedStyle(el).color:null};});
+                        }""")
+                        assert all(x['bg']=='rgb(0, 0, 0)' for x in palette),(engine,width,theme,palette)
+                        assert all(x['fg'] in ['rgb(255, 255, 255)','rgb(204, 204, 204)'] for x in palette),(engine,width,theme,palette)
+                        await expect(page.locator('.v2-theme-toggle')).to_have_count(0)
+                        await expect(page.locator('.v2-lang-toggle')).to_be_visible()
+                      await verify_black_home()
                       vision=page.locator('#builds #greater-vision')
                       await expect(vision.get_by_role('heading',name='The Greater Vision',exact=True)).to_be_visible()
                       await expect(vision.locator('.ae-home-vision-closing span')).to_have_text(['Beyond conversation.','Beyond isolated agents.','Towards interconnected, accountable intelligence.'])
@@ -528,6 +540,7 @@ jobs:
                         assert await mark.evaluate('(img)=>{const r=img.getBoundingClientRect();return r.width>=32 && r.height>=32 && r.left>=0 && r.right<=window.innerWidth}'), 'Identity mark clipped or too small'
                       await page.goto(ORIGIN+'/?lang=zh-CN',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
+                      await verify_black_home()
                       zhvision=page.locator('#builds #greater-vision')
                       await expect(zhvision.get_by_role('heading',name='未来愿景',exact=True)).to_be_visible()
                       await expect(zhvision.locator('.ae-home-vision-closing span')).to_have_text(['超越对话。','超越孤立的智能体。','迈向互联、可问责的智能。'])

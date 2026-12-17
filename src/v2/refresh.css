@@ -493,3 +493,40 @@ html[lang="zh-CN"] .v2-root .ae-home-vision :is(p,h3){font-family:"PingFang SC",
 .v2-root .ae-capstone-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:24px 0 16px}
 .v2-root .ae-capstone-actions a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:720px){.v2-root .ae-capstone-flow{grid-template-columns:minmax(0,1fr)}}
+
+/* Owner-directed continuous black homepage, independent of OS or saved theme.
+   Scope to this route; retain light/dark controls on other portfolio pages. */
+.v2-root.ae-home-shell {
+  --bg:#000000;
+  --surface:#000000;
+  --ink:#FFFFFF;
+  --ink2:#CCCCCC;
+  --line:#404040;
+  --control-line:#999999;
+  --accent:#FFFFFF;
+  --on-accent:#000000;
+  --band:#000000;
+  --on-band:#FFFFFF;
+  --band-line:#404040;
+  --band-muted:#CCCCCC;
+  --real:#4A86AD;
+  --on-real:#06131A;
+  --synth:#2A4557;
+  --on-synth:#E7EEF1;
+  --concept:#CCCCCC;
+  color-scheme:dark;
+  background:#000;
+  color:var(--ink);
+}
+.v2-root.ae-home-shell #v2-main,
+.v2-root.ae-home-shell #v2-main > section,
+.v2-root.ae-home-shell #v2-main #repositories,
+.v2-root.ae-home-shell #v2-main :is(.ae-home-vision,.ae-home-capstone,.v2-open-resources,.v2-flagship-grid>article,.v2-value-paths>article,.v2-repository-entry),
+.v2-root.ae-home-shell .v2-footer {
+  background-color:#000;
+  background-image:none;
+  color:var(--ink);
+}
+.v2-root.ae-home-shell .v2-impact-proof {border-color:var(--line)}
+.v2-root.ae-home-shell #v2-main :is(.v2-note,.v2-kicker,.v2-lede,.ae-home-vision-copy,.ae-home-readable){color:var(--ink2)}
+.v2-root.ae-home-shell #v2-main .v2-link{color:var(--ink);text-decoration-color:currentColor}
