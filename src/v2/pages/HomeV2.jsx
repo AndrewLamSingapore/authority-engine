@@ -56,9 +56,10 @@ export default function HomeV2() {
           <p className="v2-impact-subtitle">{hc.subtitle}</p>
           <div className="v2-hero-actions">
             <Link className="v2-btn v2-impact-primary" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
-            <a className="v2-btn v2-impact-secondary" href="/professional-brief.html">{hc.professionalBrief}</a>
+            <a className="v2-btn v2-impact-secondary" href="#builds">{hc.explore}</a>
+            <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
           </div>
-          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">{isZh ? "观看纪录片 · 87秒" : "Watch Beyond Boundaries · 87 seconds"}</Link> · <a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Work with me"}</a> · <a className="v2-value-brief-link" href="#builds">{hc.explore}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
+          <p className="v2-impact-caption"><Link className="v2-value-brief-link" to="/cinematic">{isZh ? "观看纪录片 · 87秒" : "Watch Beyond Boundaries · 87 seconds"}</Link> · <a className="v2-value-brief-link" href="#audience">{isZh ? "选择合作方向" : "Work with me"}</a> · <a className="v2-value-brief-link" href="/zh-CN.html" lang="zh-CN" hrefLang="zh-CN">简体中文 · 人工智能合作</a></p>
         </div>
       </section>
       <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
