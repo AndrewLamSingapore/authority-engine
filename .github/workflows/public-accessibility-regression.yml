@@ -460,9 +460,11 @@ jobs:
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=velyqua"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=collaboration"]')).to_be_visible()
-                      await expect(page.locator('#repositories > div > details')).not_to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
+                      await expect(page.locator('#repositories .v2-repository-entry').first).to_be_visible()
+                      await expect(page.locator('main details')).to_have_count(0)
                       await page.locator('#modular-technology a[href="#repositories"]').click()
-                      await expect(page.locator('#repositories > div > details')).to_have_attribute('open','')
+                      await expect(page.locator('#repositories .v2-repository-entry').first).to_be_visible()
                       await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
                       marks=page.locator('#repositories .v2-repository-entry img.v2-portfolio-mark')
                       await expect(marks).to_have_count(10)
@@ -515,7 +517,7 @@ jobs:
                         assert await page.locator('.system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")==1
                       await page.get_by_role('link',name='中文简介').click()
                       await expect(page.locator('#chinese')).to_be_in_viewport()
-                      await page.get_by_text('Technical architecture and historical materials',exact=True).click()
+
                       for diagram in ['public-positioning','target-technical','master-architecture']:
                         link=page.locator('a[href="/ecosystem/'+diagram+'.svg"]')
                         await expect(link).to_be_visible()
