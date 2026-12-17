@@ -1,14 +1,15 @@
-const STORAGE_KEY = 'authority-engine-theme';
+// New presentation baseline; only an explicit choice in the new palette is retained.
+const STORAGE_KEY = 'authority-engine-theme-v2';
 
 export function preferredTheme() {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    /* storage can be unavailable; fall through to the system preference */
+    /* storage can be unavailable; keep the black presentation default */
   }
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'dark';
 }
 
 export function applyTheme(theme) {

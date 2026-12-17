@@ -100,7 +100,7 @@ try {
       await open(path);
       if (path === '/') {
         // The homepage intentionally remains black in either saved preference.
-        await page.evaluate(value => localStorage.setItem('authority-engine-theme', value), theme);
+        await page.evaluate(value => localStorage.setItem('authority-engine-theme-v2', value), theme);
         await page.reload({ waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => getComputedStyle(document.querySelector('.ae-home-shell')).backgroundColor === 'rgb(0, 0, 0)');
       } else {

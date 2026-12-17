@@ -54,10 +54,10 @@ html[data-shell='v2'] {
 
 html[data-shell='v2'][data-theme='dark'] {
   --bg: #000000;
-  --surface: #0B0B0B;
+  --surface: #000000;
   --ink: #FFFFFF;
-  --ink2: #B3B3B3;
-  --line: #303030;
+  --ink2: #CCCCCC;
+  --line: #404040;
   --control-line: #777777;
   --real: #4A86AD;
   --on-real: #06131A;
@@ -66,10 +66,10 @@ html[data-shell='v2'][data-theme='dark'] {
   --concept: #A7B7BF;
   --accent: #FFFFFF;
   --on-accent: #000000;
-  --band: #0B0B0B;
+  --band: #000000;
   --on-band: #FFFFFF;
-  --band-line: #303030;
-  --band-muted: #B3B3B3;
+  --band-line: #404040;
+  --band-muted: #CCCCCC;
 
   color-scheme: dark;
 }

@@ -19,3 +19,5 @@ html[lang="zh-CN"] .lede{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.
 html[lang="zh-CN"] h3{font-size:1.25rem;line-height:1.45;font-weight:650}
 html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .product,html[lang="zh-CN"] .tile-top,html[lang="zh-CN"] .status{font-size:.9375rem;font-weight:650}
 html[lang="zh-CN"] .links a,html[lang="zh-CN"] .boundary,html[lang="zh-CN"] .note{font-size:1rem;line-height:1.65}
+
+@media screen{:root{--bg:#000;--surface:#000;--panel:#000;--line:#404040;--ink:#fff;--muted:#ccc;--accent:#fff}.hero:before{background:none}.diagram,.node,.boundary,.secondary{background:#000;border-color:#777}.primary{color:#000}.connector{background:#999}.num,.status{color:#ccc}.button:hover{box-shadow:0 0 0 2px #999}a:focus-visible{outline-color:#fff}}

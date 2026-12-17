@@ -30,7 +30,7 @@ export default function Velyqua() {
   const zh=lang==='zh';
   const t=(en,cn)=>zh?cn:en;
   return (
-    <div className="min-h-screen bg-[#050807] pt-28 pb-24 text-white">
+    <div className="min-h-screen bg-black pt-28 pb-24 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <section className="grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-16 items-center">
           <div>
