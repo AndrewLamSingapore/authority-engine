@@ -56,7 +56,7 @@ export default function AboutV2() {
             <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">{ac.viewBrief}</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">{ac.discussRole}</Link><Link className="v2-link" to="/evidence?grade=real">{ac.inspectWork}</Link><a className="v2-link" href="#credentials">Verify credentials</a><a className="v2-link" href="/ecosystem-architecture.html">My ecosystem architecture</a><a className="v2-link" href="/verification-centre.html">Inspect public verification</a><a className="v2-link" href="/public-browser-evidence.html">Browser audit evidence</a><Link className="v2-link" to="/cinematic">Explore the journey</Link></div>
           </div>
           <figure className="v2-about-portrait">
-            <img src="/andrew-lam-profile.png" alt="Andrew Lam’s GitHub profile mark: a cream and teal L" width="460" height="460" />
+            <img src="/andrew-lam-profile.png?v=75644966" alt="Andrew Lam’s GitHub profile mark: a black angular A on white" width="460" height="460" />
             <figcaption>Personal brand mark · Singapore professional base</figcaption>
           </figure>
         </div>
