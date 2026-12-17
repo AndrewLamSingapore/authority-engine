@@ -28,7 +28,7 @@ const heroCopy = {
     kicker: 'Logistics & supply chain · Singapore',
     h1a: 'Operations intelligence.',
     h1b: 'Applied AI.',
-    subtitle: 'I bring 20+ years of logistics and supply-chain experience to AI-assisted analysis: recognising patterns, weighing risk and making clearer workload and resource decisions. Open to operations intelligence, analytics and cloud support roles in Singapore.',
+    subtitle: 'I draw on 20+ years in logistics and supply chain to spot patterns and risks, using data and AI to inform staffing and workload decisions. Open to operations intelligence, analytics and cloud support roles in Singapore.',
     professionalBrief: 'View professional brief',
     contact: 'Discuss a role',
     explore: 'Explore flagship work',
@@ -44,7 +44,7 @@ const heroCopy = {
     kicker: '物流与供应链 · 新加坡',
     h1a: '运营智能。',
     h1b: '应用 AI。',
-    subtitle: '结合20余年物流与供应链运营经验及 AI 辅助分析，识别规律、评估风险，为作业量与资源配置提供更清晰的决策依据。寻求新加坡的运营智能、数据分析及云支持职位。',
+    subtitle: '凭借20余年物流与供应链运营经验，识别规律与风险，运用数据和 AI 辅助人员配置及作业量规划。寻求新加坡的运营智能、数据分析及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
     contact: '探讨职业机会',
     explore: '探索核心项目',
@@ -105,7 +105,7 @@ export default function HomeV2() {
           <div className="v2-impact-paths v2-value-paths">
             <article>
               <h3>{isZh ? "招聘与职业机会" : "Employers & recruiters"}</h3>
-              <p>{isZh ? "20余年运营经验形成的判断力，结合数据分析、应用 AI 与持续发展的云技术能力。" : "Operational judgment from 20+ years of experience, supported by analytics, applied AI and developing cloud skills."}</p>
+              <p>{isZh ? "运营经验、Python、SQL、Power BI、应用 AI，以及正在进行的云技术培训。" : "Operations experience, Python, SQL, Power BI, applied AI and ongoing cloud training."}</p>
               <Link className="v2-link v2-audience-primary" to="/contact?source=authority-engine&intent=role">{isZh ? "探讨职业机会 →" : "Discuss a role →"}</Link>
               <a className="v2-link" href="/professional-brief.html">{isZh ? "查看职业简介（英文）" : "Read the career brief"}</a>
               <Link className="v2-link" to="/about#credentials">{isZh ? "查看资质（英文）" : "View credentials"}</Link>
