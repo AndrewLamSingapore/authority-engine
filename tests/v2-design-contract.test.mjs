@@ -29,11 +29,11 @@ test('professional positioning connects operational judgment, AI and evidence ac
   const homepage = read('src/v2/pages/HomeV2.jsx');
   const brief = read('public/professional-brief.html');
   const chinese = read('public/zh-CN.html');
-  assert.match(homepage, /recognising patterns, weighing risk/);
-  assert.match(homepage, /识别规律、评估风险/);
-  assert.match(about.lede, /operational judgment to recognise patterns, weigh trade-offs and test AI-assisted solutions against evidence/);
-  assert.match(brief, /operational judgment with analytics, applied AI/);
-  assert.match(chinese, /识别运营规律、评估风险/);
+  assert.match(homepage, /spot patterns and risks, using data and AI/);
+  assert.match(homepage, /识别规律与风险/);
+  assert.match(about.lede, /spot patterns, weigh risks and test decisions against operating records/);
+  assert.match(brief, /operational experience, analytics and AI/);
+  assert.match(chinese, /识别运营规律与风险/);
   assert.match(homepage, /Open to operations intelligence, analytics and cloud support roles in Singapore/);
   assert.match(brief, /Employment is my first priority/);
 });
@@ -70,7 +70,7 @@ test('about copy matches the supplied brief and only links LinkedIn when configu
   assert.match(about.lede, /20 years.*Power BI, SQL, Python and applied AI/);
   assert.ok(about.lede.startsWith("I'm Lam Teck Sing Andrew,"));
   assert.match(about.lede, /living between Singapore and China/);
-  assert.match(about.lede, /Singapore as my professional base/);
+  assert.match(about.lede, /Singapore (?:as|is) my professional base/);
   assert.deepEqual(about.pillars.map((pillar) => pillar.word), ['Think', 'Prove', 'Build']);
   const linkedin = about.pillars.find((pillar) => pillar.linkLabel === 'Read on LinkedIn');
   assert.ok(linkedin, 'the Think row offers the LinkedIn link when configured');
