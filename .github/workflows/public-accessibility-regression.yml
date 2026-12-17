@@ -416,6 +416,18 @@ jobs:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
                     if path=='/about':
                       await expect(page.locator('.v2-theme-toggle')).to_be_visible()
+                    if path in ['/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ecosystem-architecture.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
+                      # Default is black even on a light OS. User-selected light mode remains available on non-home portfolio pages.
+                      if path in ['/about','/evidence','/frameworks']:
+                        await expect(page.locator('html')).to_have_attribute('data-theme','dark')
+                        target=page.locator('.v2-root')
+                      else:
+                        target=page.locator('body')
+                      assert await target.evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(0, 0, 0)',(engine,path,width,theme)
+                    if path=='/professional-brief.html':
+                      await page.emulate_media(media='print')
+                      assert await page.locator('body').evaluate("(el)=>getComputedStyle(el).backgroundColor")=='rgb(255, 255, 255)'
+                      await page.emulate_media(media='screen')
                     if path in ['/zh-CN.html','/gateway-zh.html']:
                       typography=await page.locator('.hero .lede').evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
                       assert typography['size']>=17 and typography['line']/typography['size']>=1.7, (engine,path,width,theme,typography)
