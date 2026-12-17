@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { applyShell, applyTheme, preferredTheme } from '../theme';
 import { products, profile } from '../data/content';
@@ -20,7 +20,6 @@ const shellCopy = {
     projects: 'Projects',
     publicAudit: 'Public audit',
     contactAndrew: 'Contact Andrew',
-    letsTalk: "Let's talk",
     skip: 'Skip to main content',
     loading: 'Loading page…',
     brandDetail: 'Experience · Intelligence · Exploration',
@@ -39,14 +38,11 @@ const shellCopy = {
     insightsCaseStudies: 'Insights and case studies',
     footerNote: 'Operating records, demonstrations and prototypes are labelled at their actual stage. Anonymised evidence stays anonymised.',
     copyright: 'Operations Intelligence and Applied AI.',
-    menuOpen: 'Open navigation',
-    menuClose: 'Close navigation',
   },
   zh: {
     projects: '项目',
     publicAudit: '公开审计',
     contactAndrew: '联系 Andrew',
-    letsTalk: '与我联系',
     skip: '跳至主要内容',
     loading: '正在加载页面…',
     brandDetail: '经验 · 智能 · 探索',
@@ -65,8 +61,6 @@ const shellCopy = {
     insightsCaseStudies: '洞察与案例研究',
     footerNote: '运营记录、演示与原型均标注其实际阶段。匿名证据保持匿名。',
     copyright: '运营智能与应用 AI。',
-    menuOpen: '打开导航',
-    menuClose: '关闭导航',
   },
 };
 
@@ -136,63 +130,40 @@ function LangToggle({ lang, onToggle, monochrome = false }) {
 
 function V2Header({ theme, onToggle, legacy, lang, toggleLang, copy }) {
   const location = useLocation();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuToggle = useRef(null);
   const isCurrent = (to) => (to === '/' ? location.pathname === '/' : location.pathname === to || location.pathname.startsWith(`${to}/`));
-  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="v2-header">
+    <header className="v2-header v2-visible-header">
       <div className="v2-wrap v2-header-inner">
-        <Link className="v2-brand" to="/" onClick={closeMenu}>
+        <Link className="v2-brand" to="/">
           <ContainerEndMark />
           <span><span className="v2-brand-name">Andrew Lam</span><span className="v2-brand-detail">{copy.brandDetail}</span></span>
         </Link>
-        <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'} data-open={menuOpen} onKeyDown={(event) => {
-          if (event.key === 'Escape' && menuOpen) {
-            event.preventDefault();
-            closeMenu();
-            menuToggle.current?.focus();
-          }
-        }}>
+        <div className="v2-header-actions">
+          {legacy ? <SoundControl /> : <ThemeToggle theme={theme} onToggle={onToggle} />}
+          <LangToggle lang={lang} onToggle={toggleLang} />
+        </div>
+        <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
           <ul>
             {navItems.map(({ en, zh, to }) => (
               <li key={to}>
-                <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} onClick={closeMenu} aria-current={isCurrent(to) ? 'page' : undefined}>
+                <Link to={to} className={to === '/cinematic' ? 'v2-nav-cinematic' : undefined} aria-current={isCurrent(to) ? 'page' : undefined}>
                   {lang === 'zh' ? zh : en}
                 </Link>
               </li>
             ))}
-            <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"} onClick={closeMenu}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
-            <li>
-              <details className="v2-project-menu" onKeyDown={(event) => {
-                if (event.key === 'Escape' && event.currentTarget.open) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  event.currentTarget.open = false;
-                  event.currentTarget.querySelector('summary')?.focus();
-                }
-              }}>
-                <summary>{copy.projects} <span aria-hidden="true">⌄</span></summary>
-                <div className="v2-project-menu-panel">
-                  {products.map(({ name, to }) => <Link key={to} to={to} onClick={(event) => { event.currentTarget.closest('details').removeAttribute('open'); closeMenu(); }}>{name}</Link>)}
-                </div>
-              </details>
-            </li>
-            <li><a href="/public-browser-evidence.html" onClick={closeMenu}>{copy.publicAudit}</a></li>
-            <li className="v2-mobile-contact"><Link to="/contact" onClick={closeMenu}>{copy.contactAndrew}</Link></li>
+            <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
+            <li><a href="/public-browser-evidence.html">{copy.publicAudit}</a></li>
+            <li><Link to="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>{copy.contactAndrew}</Link></li>
           </ul>
         </nav>
-        <div className="v2-header-actions">
-          {legacy ? <SoundControl /> : <ThemeToggle theme={theme} onToggle={onToggle} />}
-          <LangToggle lang={lang} onToggle={toggleLang} />
-          <Link to="/contact" className="v2-btn v2-btn-accent" onClick={closeMenu}>
-            {copy.letsTalk}
-          </Link>
-          <button ref={menuToggle} type="button" className="v2-menu-toggle" aria-expanded={menuOpen} aria-controls="site-navigation" aria-label={menuOpen ? copy.menuClose : copy.menuOpen} onClick={() => setMenuOpen((open) => !open)}>
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d={menuOpen ? 'M5 5l10 10M15 5 5 15' : 'M3 5h14M3 10h14M3 15h14'} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
-          </button>
-        </div>
+        <nav className="v2-nav v2-project-navigation" aria-label={copy.projects}>
+          <ul>
+            {products.map(({ name, to }) => (
+              <li key={to}><Link to={to} aria-current={isCurrent(to) ? 'page' : undefined}>{name}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </header>
   );
