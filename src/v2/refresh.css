@@ -431,7 +431,7 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 /* Public navigation: every destination stays exposed, without overlays. */
 .v2-visible-header { position: relative; inset: auto; }
 .v2-visible-header .v2-header-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; min-height: 0; padding-block: 12px; }
-.v2-visible-header .v2-brand { min-width: 0; }
+.v2-visible-header .v2-brand { min-width: 0; order: 0; }
 .v2-visible-header .v2-brand-detail { display: block; font-size: .875rem; max-width: none; overflow-wrap: anywhere; }
 .v2-visible-header .v2-header-actions { order: 0; margin: 0; }
 .v2-visible-header .v2-nav { display: block; grid-column: 1 / -1; order: 0; padding: 4px 0; border-top: 1px solid var(--bk-line); min-width: 0; }
