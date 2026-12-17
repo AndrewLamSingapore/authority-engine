@@ -38,9 +38,9 @@ jobs:
       - name: Verify PostgreSQL storage contract with synthetic records
         run: |
           set -euo pipefail
-          docker pull postgres:17
-          docker image inspect postgres:17 --format '{{json .RepoDigests}}'
-          docker run --rm -d --name authority-content-fixture --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17
+          docker pull postgres@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49
+          docker image inspect postgres@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49 --format '{{json .RepoDigests}}'
+          docker run --rm -d --name authority-content-fixture --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49
           trap 'docker rm -f authority-content-fixture >/dev/null 2>&1 || true' EXIT
           for attempt in $(seq 1 30); do
             if docker exec authority-content-fixture pg_isready -h 127.0.0.1 -U postgres; then break; fi
