@@ -25,6 +25,19 @@ test('V2 home copy reflects the current professional profile', () => {
   assert.equal(home.secondaryAction, 'Explore VELYQUA');
 });
 
+test('professional positioning connects operational judgment, AI and evidence across public entry points', () => {
+  const homepage = read('src/v2/pages/HomeV2.jsx');
+  const brief = read('public/professional-brief.html');
+  const chinese = read('public/zh-CN.html');
+  assert.match(homepage, /recognising patterns, weighing risk/);
+  assert.match(homepage, /识别规律、评估风险/);
+  assert.match(about.lede, /operational judgment to recognise patterns, weigh trade-offs and test AI-assisted solutions against evidence/);
+  assert.match(brief, /operational judgment with analytics, applied AI/);
+  assert.match(chinese, /识别运营规律、评估风险/);
+  assert.match(homepage, /Open to operations intelligence, analytics and cloud support roles in Singapore/);
+  assert.match(brief, /Employment is my first priority/);
+});
+
 test('the home evidence band states the recorded figures and its own limit', () => {
   assert.equal(homeEvidence.h2, 'Start with the operational evidence.');
   assert.deepEqual(homeEvidence.figures, [
