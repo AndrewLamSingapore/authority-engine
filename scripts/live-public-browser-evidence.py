@@ -47,6 +47,59 @@ RETIRED_FILMS = (
 )
 
 
+async def observe_greater_vision(page, item, filename, chinese=False):
+    """Inspect the public vision itself, not just the first viewport."""
+    section = page.locator("#greater-vision")
+    await section.wait_for(state="visible", timeout=10000)
+    heading = "未来愿景" if chinese else "The Greater Vision"
+    await section.get_by_role("heading", name=heading, exact=True).wait_for(state="visible")
+    expected = (
+        ["超越对话。", "超越孤立的智能体。", "迈向互联、可问责的智能。"]
+        if chinese else
+        ["Beyond conversation.", "Beyond isolated agents.", "Towards interconnected, accountable intelligence."]
+    )
+    copy = section.locator(".oq-vision-copy")
+    closing = section.locator(".oq-vision-closing > span")
+    await copy.wait_for(state="visible")
+    if await closing.all_inner_texts() != expected:
+        raise RuntimeError("Greater Vision closing statement missing or out of order")
+    if not all([await line.is_visible() for line in await closing.all()]):
+        raise RuntimeError("Greater Vision closing statement is not fully visible")
+    metrics = await section.evaluate("""el => {
+        const p = el.querySelector('.oq-vision-copy');
+        const c = el.querySelector('.oq-vision-closing');
+        const s = getComputedStyle(p);
+        const cs = getComputedStyle(c);
+        const r = p.getBoundingClientRect();
+        const concealed = [el, p, c, ...c.children].some(node => {
+          for (let n = node; n; n = n.parentElement) {
+            const style = getComputedStyle(n);
+            if (n.hidden || n.getAttribute('aria-hidden') === 'true' ||
+                style.display === 'none' || style.visibility !== 'visible' ||
+                Number(style.opacity) === 0 || (n.tagName === 'DETAILS' && !n.open)) return true;
+          }
+          return false;
+        });
+        return {size: parseFloat(s.fontSize), line: parseFloat(s.lineHeight),
+                family: s.fontFamily, weight: s.fontWeight,
+                closing_size: parseFloat(cs.fontSize), closing_line: parseFloat(cs.lineHeight),
+                width: r.width, language: el.closest('[lang]')?.lang,
+                overflow: Math.max(0, p.scrollWidth-p.clientWidth, c.scrollWidth-c.clientWidth),
+                concealed, fits_viewport: r.left >= -1 && r.right <= innerWidth + 1};
+    }""")
+    if not (18 <= metrics["size"] <= 20.1 and metrics["line"] / metrics["size"] >= 1.7
+            and metrics["closing_size"] >= 20 and metrics["closing_line"] / metrics["closing_size"] >= 1.5
+            and metrics["overflow"] <= 1 and metrics["fits_viewport"] and not metrics["concealed"]
+            and metrics["language"] == ("zh-CN" if chinese else "en")):
+        raise RuntimeError("Greater Vision readability or visibility regression: " + json.dumps(metrics))
+    if not any(font in metrics["family"] for font in ("system-ui", "PingFang SC", "Microsoft YaHei")):
+        raise RuntimeError("Greater Vision native font stack missing")
+    await section.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
+    item["greater_vision"] = metrics
+    item["greater_vision_screenshot"] = filename
+    item["greater_vision_sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
+
+
 async def observe_chinese(p, results):
     # Browser emulation is not physical iOS Safari, WeChat or mainland carrier evidence.
     browser = await p.webkit.launch()
@@ -100,6 +153,7 @@ async def observe_chinese(p, results):
                     if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
                         raise RuntimeError("Missing Chinese product overview link")
                 if path == "/orqevia?lang=zh-CN":
+                    await observe_greater_vision(page, item, "webkit-iphone13-zh-greater-vision.png", chinese=True)
                     nav = page.get_by_role("navigation", name="ORQEVIA 产品导航")
                     await nav.get_by_role("link", name="创建", exact=True).wait_for(state="visible")
                     await nav.get_by_role("button", name="Switch to English", exact=True).tap()
@@ -262,6 +316,12 @@ async def main():
                         item["screenshot"] = filename
                         item["sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
                         item["passed"] = item["http_status"] == 200 and item["overflow_px"] <= 1 and not errors
+                        if path == "/orqevia":
+                            await observe_greater_vision(page, item, f"{name}-{width}-greater-vision.png")
+                        if path == "/":
+                            vision_link = page.locator('a[href="/orqevia#greater-vision"]')
+                            await vision_link.wait_for(state="visible", timeout=10000)
+                            item["greater_vision_link_visible"] = True
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
                             if expected:
