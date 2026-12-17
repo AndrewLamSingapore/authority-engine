@@ -24,3 +24,24 @@ test('legacy demonstration route is informational and noindex, not a client-side
  assert.doesNotMatch(page,/<form|<input|isFormLocked|technicalArchitectureData/);
  assert.equal(JSON.parse(read('src/data/public-pages.json'))['/locked-demo'].noindex,true);
 });
+
+test('professional discovery aligns public metadata, identity and crawler entry points',()=>{
+ const pages=JSON.parse(read('src/data/public-pages.json'));
+ const html=read('index.html');
+ const profile=read('llms.txt');
+ const seo=read('src/components/SEO.jsx');
+ assert.match(pages['/'].description,/20\+ years in logistics and supply chain/);
+ assert.ok(html.includes(pages['/'].description));
+ assert.ok(seo.includes(pages['/'].description));
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
+ const person=schema['@graph'].find(item=>item['@type']==='Person');
+ assert.equal(person.alternateName,'Andrew Lam');
+ assert.equal(person.image,undefined,'brand mark is not a personal portrait');
+ for(const route of ['/professional-brief.html','/operations-evidence-method.html','/industrial-ai-validation.html','/velyqua-pilot-protocol.html']){
+  assert.ok(profile.includes('https://authority-engine-app.vercel.app'+route),route);
+ }
+ assert.match(profile,/no measured staffing improvement/);
+ assert.match(profile,/not production activation/);
+ assert.match(profile,/not validated sensing or welfare outcomes/);
+ assert.match(read('scripts/generate-public-pages.mjs'),/href="\/professional-brief\.html"/);
+});

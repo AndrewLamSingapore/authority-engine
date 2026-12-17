@@ -1,13 +1,24 @@
 # Andrew Lam · Authority Engine
 
-> Operations intelligence, supply-chain analytics and applied AI, grounded in more than 20 years of operating experience in Singapore.
+> Andrew Lam (Lam Teck Sing Andrew) draws on 20+ years in logistics and supply chain to spot patterns and risks, using data and AI to inform staffing and workload decisions. Open to operations intelligence, supply-chain analytics and cloud support roles in Singapore.
 
 Canonical: https://authority-engine-app.vercel.app/
-Public profile source review: 2 December 2026.
+Professional positioning reviewed: 17 December 2026. Product descriptions are scope summaries, not live health assertions.
+
+## Professional identity
+- [GitHub profile](https://github.com/AndrewLamSingapore)
+- [LinkedIn profile](https://www.linkedin.com/in/lam-teck-sing-andrew-79886719)
+- [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html)
+- [Experience and issuer-linked credentials](https://authority-engine-app.vercel.app/about#credentials): Applied AI and Data Analytics, RISE by BCG U (October 2026), Capstone Top 2, Python Expert, Machine Learning Expert. Cloud Support & DevOps training is ongoing.
+
+## Decision examples
+- [Maxwell: crew allocation](https://authority-engine-app.vercel.app/operations-evidence-method.html) — proposed analysis using operating records; no measured staffing improvement.
+- [ORQEVIA: AI admission decisions](https://authority-engine-app.vercel.app/industrial-ai-validation.html) — dated bounded synthetic evaluation, not production activation.
+- [VELYQUA: missing measurements](https://authority-engine-app.vercel.app/velyqua-pilot-protocol.html) — fictional walkthrough and proposed pilot, not validated sensing or welfare outcomes.
 
 ## Core pages
 - / — Operating evidence, project introductions and all ten public repository profiles at #repositories.
-- /cinematic — Nine chapters connecting operations experience, completed applied AI study, applied analytics, ongoing cloud learning and five flagship projects.
+- /cinematic — 87-second documentary preview with application demonstrations and credited contextual footage.
 - /about — Background, completed credentials, ongoing cloud training and repository directory.
 - /evidence — Anonymised operating records, synthetic demonstrations and concepts with separate evidence labels.
 - /portal — THE PORTAL: guided solo discovery, collective discussion rooms, hybrid retrieval and the Open Intelligence Observatory.
