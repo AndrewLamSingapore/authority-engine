@@ -15,7 +15,7 @@ const zhCopy = {
   "Pay for outcomes.": "以成果为导向，",
   "Not effort.": "而非单纯按投入计费。",
   "Results as a Service · Proposed commercial model": "成果即服务 · 拟议商业模式",
-  "ORQEVIA is a Python framework and authenticated workspace for coordinating authorized work across AI models and tools, recording decisions and producing verifiable execution receipts. Its proposed business model is payment for accepted outcomes; commercial operation and independent cloud acceptance are not established.": "ORQEVIA 是一个 Python 框架及需要认证的工作空间，用于协调 AI 模型与工具之间的授权任务、记录决策并生成可验证的执行凭证。按验收成果付费是拟议商业模式；商业运营及独立云端验收尚未确立。",
+  "ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.": "ORQEVIA 协调 AI 模型与工具之间的授权任务，包括受控模型上下文协议（MCP）与命令行接口（CLI）的工程方向，并记录决策及生成可验证凭证。按验收成果付费是拟议商业模式；完整生产 MCP 互操作、商业运营及独立云端验收尚未确立。",
   "Create a working app": "创建应用原型",
   "Plan a project": "规划项目",
   "Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.": "公开浏览器原型支持三种模板应用，无需账号或 AI 密钥。不提供实时 AI 生成、私有任务执行或托管。",
@@ -209,7 +209,7 @@ function GatewayStudio({ zh }) {
             <p className="oq-manifesto-action">{t("Pay for outcomes.")}<br />{t("Not effort.")}</p>
             <p className="mt-3 text-sm text-neutral-300">{t("Results as a Service · Proposed commercial model")}</p>
           </div>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA is a Python framework and authenticated workspace for coordinating authorized work across AI models and tools, recording decisions and producing verifiable execution receipts. Its proposed business model is payment for accepted outcomes; commercial operation and independent cloud acceptance are not established.")}</p>
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.")}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">{t("Plan a project")}</a></div>
           <p className="mt-4 text-sm text-neutral-300">{t("Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.")}</p>
         </div>
