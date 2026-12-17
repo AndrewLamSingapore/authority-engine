@@ -8,7 +8,7 @@ export default function SEO({ title, description, image, favicon, canonical, noi
   const cleanPath = location.pathname === '/' ? '' : location.pathname.replace(/\/$/, '');
   const currentUrl = canonical || `${baseUrl}${cleanPath || '/'}`;
   const defaultTitle = 'Andrew Lam | Operations Intelligence & Applied AI';
-  const defaultDescription = 'Andrew Lam in Singapore: operations experience, analytics, cloud training and applied AI. Explore career evidence, verified credentials and VELYQUA.';
+  const defaultDescription = 'Andrew Lam in Singapore brings 20+ years in logistics and supply chain to staffing, workload and risk decisions using analytics and applied AI. Inspect operating evidence and credentials.';
   const defaultImage = `${baseUrl}/og-preview.png`;
   const page = publicPages[cleanPath || '/'];
   const pageTitle = overridePage ? title : page?.title || title;
