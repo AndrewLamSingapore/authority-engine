@@ -53,7 +53,7 @@ export default function AboutV2() {
               {about.lede}
             </p>
             <p className="v2-about-credential">{ac.credential}</p>
-            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">{ac.viewBrief}</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">{ac.discussRole}</Link><Link className="v2-link" to="/evidence?grade=real">{ac.inspectWork}</Link><a className="v2-link" href="#credentials">Verify credentials</a><a className="v2-link" href="/ecosystem-architecture.html">My ecosystem architecture</a><a className="v2-link" href="/verification-centre.html">Inspect public verification</a><a className="v2-link" href="/public-browser-evidence.html">Browser audit evidence</a><Link className="v2-link" to="/cinematic">Explore the journey</Link></div>
+            <div className="v2-about-actions"><a className="v2-btn v2-btn-accent" href="/professional-brief.html">{ac.viewBrief}</a><Link className="v2-btn v2-btn-ghost" to="/contact?intent=role&amp;source=authority-engine">{ac.discussRole}</Link></div>
           </div>
           <figure className="v2-about-portrait">
             <img src="/andrew-lam-profile.png?v=75644966" alt="Andrew Lam’s GitHub profile mark: a black angular A on white" width="460" height="460" />
@@ -174,6 +174,28 @@ export default function AboutV2() {
         </div>
       </section>
 
+      <section className="v2-section ae-about-reference" aria-labelledby="about-reference-title">
+        <div className="v2-wrap">
+          <h2 id="about-reference-title">{isZh ? "进一步了解与查验" : "Explore the work and evidence"}</h2>
+          <p className="v2-prose">{isZh ? "所有资料均可直接查阅。" : "Choose the original evidence or explore the work in more detail."}</p>
+          <ul className="ae-about-reference-list">
+            <li><Link to="/evidence?grade=real">{ac.inspectWork}</Link></li>
+            <li><a href="#credentials">{isZh ? "查验资质" : "Verify credentials"}</a></li>
+            <li><a href="/ecosystem-architecture.html">{isZh ? "生态架构" : "My ecosystem architecture"}</a></li>
+            <li><a href="/verification-centre.html">{isZh ? "公开验证" : "Inspect public verification"}</a></li>
+            <li><a href="/public-browser-evidence.html">{isZh ? "浏览器审计证据" : "Browser audit evidence"}</a></li>
+            <li><Link to="/cinematic">{isZh ? "探索发展历程" : "Explore the journey"}</Link></li>
+            <li><Link to="/about#verifiable-intelligence">{isZh ? "可验证的智能体智能" : "Verifiable agentic intelligence"}</Link></li>
+            <li><a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/Andrew_Lam_Unified_Ecosystem_Strategy.pptx">{isZh ? "生态战略演示文稿" : "Executive ecosystem presentation"}</a></li>
+            <li><a href="/trust-fabric.html">{isZh ? "原始固定向量验证实验" : "Original fixed-vector lab"}</a></li>
+            <li><a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">{isZh ? "ORQEVIA 原始十页演示文稿" : "Original 10-slide PowerPoint"}</a></li>
+            <li><a href="#trust">{isZh ? "公开信任中心" : "Public Trust Centre"}</a></li>
+            <li><a href="/operations-evidence-method.html">{isZh ? "证据方法" : "Evidence methods"}</a></li>
+            <li><a href="#repositories">{isZh ? "全部仓库" : "All repository profiles"}</a></li>
+            <li><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">{isZh ? "MCP 与 CLI 验证证据" : "MCP and CLI qualification evidence"}</a></li>
+          </ul>
+        </div>
+      </section>
       <VerifiableIntelligence personal />
       <PublicTrustCentre />
       <RepositoryDirectory />
