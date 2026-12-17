@@ -5,23 +5,7 @@ import ProfessionalDirection from '../components/ProfessionalDirection';
 import VelyquaFeature from '../components/VelyquaFeature';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 import PortfolioMark from '../components/PortfolioMark';
-import { buildItems } from '../data/content';
 import { frameworks } from '../data/frameworks';
-
-const shortProjects = {
-  "portal": [
-    "Guided discovery, shared discussions and an open research Observatory.",
-    "Generated hypotheses are not verified discoveries."
-  ],
-  "living-worlds": [
-    "Play a narrative preview or start a browser-only tabletop adventure.",
-    "Guest progress is device-local; hosted saved tabletop play is not established."
-  ],
-  "sky-tablet": [
-    "Explore ancient civilisations through historical research, artistic scenes and mathematical experiments.",
-    "Research experiments are exploratory; numerical similarities do not establish ancient intent or scientific discovery."
-  ]
-};
 
 const heroCopy = {
   en: {
@@ -31,7 +15,7 @@ const heroCopy = {
     subtitle: 'I draw on 20+ years in logistics and supply chain to spot patterns and risks, using data and AI to inform staffing and workload decisions. Open to operations intelligence, analytics and cloud support roles in Singapore.',
     professionalBrief: 'View professional brief',
     contact: 'Discuss a role',
-    explore: 'Explore flagship work',
+    explore: 'Explore the ecosystem',
     gateway: 'Enter the intelligence gateway',
     mYears: 'Years in operations',
     mJobs: 'Anonymised container jobs',
@@ -47,7 +31,7 @@ const heroCopy = {
     subtitle: '凭借20余年物流与供应链运营经验，识别规律与风险，运用数据和 AI 辅助人员配置及作业量规划。寻求新加坡的运营智能、数据分析及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
     contact: '探讨职业机会',
-    explore: '探索核心项目',
+    explore: '探索智能生态',
     gateway: '进入自主智能网关',
     mYears: '年运营经验',
     mJobs: '匿名集装箱作业',
@@ -86,17 +70,24 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
-      <section className="v2-section" id="builds" aria-labelledby="home-building-title">
+      <section className="v2-section v2-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
-          <h2 id="home-building-title">{isZh ? "核心项目：从运营案例到 AI 应用" : "Selected projects and practical demonstrations"}</h2>
-          <p className="v2-lede" style={{ marginTop: '16px' }}>
-            {isZh ? "查看真实运营记录，或体验 AI 与水族软件原型。" : "Inspect operating records or try the AI and aquarium software prototypes."}
-          </p>
-          <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务；各应用保持独立，Authority Engine 展示公开证据。" : "ORQEVIA coordinates authorised work; the applications remain independent, and Authority Engine makes the evidence accessible."} <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解 ORQEVIA 与智能生态" : "How ORQEVIA and the ecosystem fit together"} →</a></p>
-          <div className="v2-flagship-grid" aria-label={isZh ? "三个核心项目" : "Three flagship demonstrations"}>
-            <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI task orchestration"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务、分析决策、创建本地示例应用，并查看可追溯证据。" : "Plan a task, review a decision and build a local sample application with traceable evidence."}</p><p className="v2-note">{isZh ? "公开演示与合成证据验证；不开放私有执行。" : "Public walkthrough and synthetic verification; no private execution access."}</p><Link className="v2-link" to={isZh ? "/orqevia?lang=zh-CN" : "/orqevia"}>{isZh ? "探索 ORQEVIA" : "Explore ORQEVIA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "水族记录" : "Aquarium records"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质测试、查看照护历史，了解缺失读数对建议的影响。" : "Record water tests, review care history and understand how missing measurements affect guidance."}</p><p className="v2-note">{isZh ? "水族记录；实体传感与商业成效尚未验证。" : "Aquarium records; physical sensing and commercial outcomes remain unvalidated."}</p><Link className="v2-link" to={isZh ? "/velyqua?lang=zh-CN" : "/velyqua"}>{isZh ? "探索 VELYQUA" : "Explore VELYQUA"}</Link></article>
-            <article><p className="v2-kicker">{isZh ? "物流运营" : "Logistics operations"}</p><h3>Maxwell</h3><p>{isZh ? "查看391条匿名集装箱作业记录，分析作业量、服务结构与人员配置。" : "Explore 391 anonymised container jobs and compare workload, service mix and staffing questions."}</p><p className="v2-note">{isZh ? "记录收入与独立学习工具；不代表已验证的节省或利润。" : "Recorded revenue and separate learning toolkit; no verified savings or profit."}</p><Link className="v2-link" to={isZh ? "/maxwell-excel?lang=zh-CN" : "/maxwell-excel"}>{isZh ? "查看 Maxwell 运营案例" : "Inspect Maxwell operating case"}</Link></article>
+          <p className="v2-kicker">{isZh ? "智能生态" : "Ecosystem architecture"}</p>
+          <h2 id="home-building-title">{isZh ? "统一协调。独立系统。可复核的证据。" : "One coordinator. Independent systems. Evidence you can inspect."}</h2>
+          <p className="v2-lede">{isZh ? "ORQEVIA 协调授权任务、模型与工具。各应用独立管理决策与记录，Authority Engine 公开展示证据。" : "ORQEVIA coordinates authorised work across AI models and tools. Each application owns its decisions and records. Authority Engine is the public evidence hub."}</p>
+          <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>
+          <div className="v2-ecosystem-actions">
+            <Link className="v2-btn v2-btn-accent" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try the ORQEVIA walkthrough"}</Link>
+            <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "了解系统如何协作" : "See how the systems fit"}</a>
+            <a className="v2-link" href="/verification-centre.html">{isZh ? "查看验证证据" : "Inspect evidence"}</a>
+          </div>
+          <div className="v2-flagship-grid" aria-label={isZh ? "生态应用" : "Ecosystem applications"}>
+            <article><p className="v2-kicker">{isZh ? "AI 任务编排" : "AI coordination"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="orqevia" /><span>ORQEVIA</span></h3><p>{isZh ? "规划任务并查看决策证据。" : "Plan tasks and inspect decision evidence."}</p><p className="v2-note">{isZh ? "公开演示；非私有执行。" : "Public walkthrough; not private execution."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/orqevia">{isZh ? "体验 ORQEVIA" : "Try ORQEVIA"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "水族智能" : "Aquatic intelligence"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="velyqua" /><span>VELYQUA</span></h3><p>{isZh ? "记录水质与照护历史。" : "Record water tests and review care history."}</p><p className="v2-note">{isZh ? "实体传感与成效尚未验证。" : "Physical sensing and outcomes remain unvalidated."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://velyqua-website.vercel.app/">{isZh ? "产品网站" : "Product website"}</a><a className="v2-link" href="https://velyqua.vercel.app/">{isZh ? "打开水族应用" : "Open aquarium app"}</a><Link className="v2-link" to="/velyqua">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "物流运营" : "Logistics operations"}</p><h3 className="v2-identity-heading"><span>Maxwell</span></h3><p>{isZh ? "查看运营记录与作业量规划。" : "Inspect operating records and explore workload planning."}</p><p className="v2-note">{isZh ? "记录收入并非利润或节省。" : "Recorded revenue is not profit or savings."}</p><div className="v2-ecosystem-links"><Link className="v2-link" to="/maxwell-excel">{isZh ? "运营证据" : "Operating evidence"}</Link><a className="v2-link" href="https://maxwell-operations-toolkit.vercel.app/">{isZh ? "打开工具" : "Open toolkit"}</a></div></article>
+            <article><p className="v2-kicker">{isZh ? "研究与探索" : "Research and discovery"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="portal" /><span>The Portal</span></h3><p>{isZh ? "提出问题、比较假设并设计实验。" : "Develop questions, compare hypotheses and propose experiments."}</p><p className="v2-note">{isZh ? "假设并非已证实发现。" : "Hypotheses are not verified discoveries."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://the-portal-ten.vercel.app/">{isZh ? "打开探索平台" : "Open The Portal"}</a><Link className="v2-link" to="/portal">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "互动叙事" : "Interactive storytelling"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="living-worlds" /><span>Living Worlds</span></h3><p>{isZh ? "体验互动故事或桌游练习。" : "Play a narrative preview or tabletop practice adventure."}</p><p className="v2-note">{isZh ? "访客进度限于浏览器；桌游存档尚未建立。" : "Guest continuity is browser-bound; tabletop saves are not established."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://living-worlds-andrew-lam-singapore.vercel.app/">{isZh ? "体验游戏" : "Play Living Worlds"}</a><Link className="v2-link" to="/living-worlds">{isZh ? "项目详情" : "Project details"}</Link></div></article>
+            <article><p className="v2-kicker">{isZh ? "文明与研究" : "Civilisation and research"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="sky-tablet" /><span>Sky Tablet · Project Genesis</span></h3><p>{isZh ? "探索历史、艺术场景与数值实验。" : "Explore history, cinematic interpretation and numerical experiments."}</p><p className="v2-note">{isZh ? "探索性研究；非已证实科学发现。" : "Exploratory research; not verified scientific discovery."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://sky-tablet.vercel.app/">{isZh ? "探索 Sky Tablet" : "Explore Sky Tablet"}</a><Link className="v2-link" to="/sky-tablet">{isZh ? "项目详情" : "Project details"}</Link></div></article>
           </div>
         </div>
       </section>
@@ -132,41 +123,6 @@ export default function HomeV2() {
       </section>
       {isZh && <p className="v2-wrap v2-note" lang="zh-CN">以下详细工程证据和项目说明主要为英文。<a className="v2-link" href="/zh-CN.html">查看完整中文简介</a>。</p>}
       <section lang="en" className="v2-section v2-tint" aria-labelledby="public-evidence-title"><div className="v2-wrap"><p className="v2-kicker">Dated public engineering evidence · 15 December 2026</p><h2 id="public-evidence-title">Inspect the work. Challenge the claims.</h2><div className="v2-flagship-grid"><article><h3>70/70</h3><p>Five synthetic receipt demonstrations passed their original independent implementation tests.</p><a className="v2-link" href="/verification-centre.html">Verify the actual receipts</a></article><article><h3>160/160</h3><p>Public rendering observations; 48/48 selected interactive journeys and 120/120 scoped automated accessibility checks passed.</p><p className="v2-note">15 December audit excludes Flask. Manual accessibility and complete task coverage remain separate.</p><a className="v2-link" href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/actions/runs/49477253568">Inspect the dated audit</a><p className="v2-note"><a href="/public-browser-evidence.html">Earlier production observation: 76/76 at fce8cba</a></p></article><article><h3>10 repositories</h3><p>Public repository baselines reviewed; 23 recorded main-branch workflows passed.</p><a className="v2-link" href="/verification-centre.html#repository-evidence">Inspect every repository and workflow</a></article></div><p className="v2-note">Synthetic evidence is not a commercial outcome or proof of live ORQEVIA execution. Production signing is parked. These are dated observations, not continuous health guarantees.</p></div></section>
-      <section lang="en" className="v2-section" aria-label="Wider portfolio">
-        <div className="v2-wrap">
-          <h2 className="v2-portfolio-subheading">Explore the wider portfolio</h2>
-          <div className="v2-project-grid v2-impact-projects">
-            {buildItems.filter((item) => item.id !== 'orqevia' && item.id !== 'velyqua').map((item) => (
-              <article className={`v2-project-card v2-project-${item.id}`} key={item.id}>
-                <div className="v2-project-heading"><p className="v2-kicker">{item.category}</p></div>
-                <h3 className="v2-identity-heading"><PortfolioMark slug={item.id} /><Link to={item.path}>{item.name}</Link></h3>
-                <p className="v2-prose">{shortProjects[item.id]?.[0] || item.description}</p>
-                <div className="v2-project-meta">
-                  <p className="v2-row-status">
-                    {item.status}
-                  </p>
-                  <p className="v2-note v2-build-boundary">{shortProjects[item.id]?.[1] || item.boundary}</p>
-                </div>
-                <div className="v2-project-links">
-                  <p>
-                    {item.external ? (
-                      <a className="v2-link" href={item.href} target="_blank" rel="noreferrer">
-                        {item.linkLabel}
-                      </a>
-                    ) : (
-                      <Link className="v2-link" to={item.href}>
-                        {item.linkLabel}
-                      </Link>
-                    )}
-                  </p>
-                  {item.external && <p><Link className="v2-link" to={item.path}>Project details</Link></p>}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <details lang="en" className="v2-wrap v2-compact-more"><summary>Product and career development</summary><VelyquaFeature /><ProfessionalDirection id="home-direction-title" /></details>
 
       <section lang="en" className="v2-section v2-tint" aria-labelledby="home-framework-title">
