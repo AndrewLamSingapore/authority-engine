@@ -49,3 +49,15 @@ test('Maxwell outcome evidence is openly visible in both languages with exact so
   for(const term of id.endsWith('-zh')?['未签名的部分验证','不是商业报价']:['partial unsigned verification','not a commercial quote']) assert.ok(section.includes(term),term);
  }
 });
+
+test('variable Maxwell planning evidence and measurement limits are visible in both languages',()=>{
+ for(const [id,next,limit] of [['maxwell-variable-evidence','<p class="boundary">','No real operational dataset has been evaluated'],['maxwell-variable-evidence-zh','<p>当前可体验','尚未评估真实作业数据']]){
+  const start=architecture.indexOf('id="'+id+'"');
+  assert.ok(start>=0,id);
+  const end=architecture.indexOf(next,start);
+  assert.ok(end>start,id);
+  const section=architecture.slice(start,end);
+  for(const term of ['735','14','16','50085389494','OPERATIONAL-MEASUREMENT.md',limit]) assert.ok(section.includes(term),id+': '+term);
+  assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(section));
+ }
+});
