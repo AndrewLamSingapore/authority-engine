@@ -9,7 +9,9 @@ const domains=['velyqua-website.vercel.app','velyqua.vercel.app','maxwell-operat
 test('all six external Vercel projects are directly reachable from the homepage ecosystem',()=>{
  const section=home.slice(home.indexOf('id="builds"'), home.indexOf('id="audience"'));
  for(const domain of domains){assert.ok(section.includes('https://'+domain+'/'),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
- assert.ok(section.includes('One coordinator. Independent systems. Evidence you can inspect.'));
+ assert.ok(section.includes('Beyond agentic AI: building an interconnected intelligence ecosystem'));
+ for(const term of ['ORQEVIA Core','21 agent identities','36 Fabric contracts','MCP & CLI','Academy','Library','God’s Eye','Trust Fabric','DOT','ORQEVIA Studio','Results as a Service']) assert.ok(section.includes(term),term);
+ assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(section));
  assert.ok(section.includes('to="/orqevia"'));
  assert.ok(section.includes('/verification-centre.html'));
  assert.ok(home.indexOf('href="#builds"')<home.indexOf('id="builds"'));
