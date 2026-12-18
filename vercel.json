@@ -1,5 +1,6 @@
 {
   "git": { "deploymentEnabled": { "main": true, "*": false } },
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -217,10 +218,6 @@
     {
       "source": "/cinematic",
       "destination": "/cinematic.html"
-    },
-    {
-      "source": "/((?!api/.*).*)",
-      "destination": "/index.html"
     }
   ]
 }
