@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, copyFile, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+test('generated public pages retain canonical identity and evidence without JavaScript', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'authority-pages-'));
+  try {
+    for (const folder of ['dist', 'src/data', 'public']) await mkdir(join(dir, folder), { recursive: true });
+    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
+    execFileSync(process.execPath, [resolve('scripts/generate-public-pages.mjs')], { cwd: dir });
+    const pages = JSON.parse(await readFile(join(dir,'src/data/public-pages.json'),'utf8'));
+    const origin = 'https://authority-engine-app.vercel.app';
+    for (const [route,page] of Object.entries(pages)) {
+      const html = await readFile(join(dir, route === '/' ? 'dist/index.html' : 'dist'+route+'.html'),'utf8');
+      const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+      const ids = graph.map(node => node['@id']);
+      assert.equal(new Set(ids).size, ids.length, route);
+      const node = graph.find(node => node['@id'] === origin+route+'#webpage');
+      assert.equal(node.url, origin+route);
+      assert.equal(node['@type'], route === '/' || route === '/about' ? 'ProfilePage' : 'WebPage');
+      assert.equal(node.isPartOf['@id'], origin+'/#website');
+      assert.equal(graph.filter(node => node['@type'] === 'Person').length, 1);
+      assert.ok(html.includes('rel="canonical" href="'+origin+route+'"'));
+      assert.ok(html.includes('name="robots" content="'+(page.noindex?'noindex,nofollow':'index,follow,max-image-preview:large')+'"'));
+      if (route === '/' || route === '/evidence') assert.ok(html.includes('<section aria-labelledby="proof">'));
+      if (route === '/' || route === '/about') assert.ok(html.includes('<section aria-labelledby="skills">'));
+    }
+  } finally { await rm(dir,{recursive:true,force:true}); }
+});
