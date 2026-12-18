@@ -10,7 +10,17 @@ let posts = [];
 try {
   const result = await fetchPublishedContent(`*[${publishedPostFilter} && defined(slug.current)]{"slug":slug.current,_updatedAt}`, {}, { useCdn: false });
   if (!Array.isArray(result)) throw new Error('Invalid article list');
-  posts = result.filter((post) => post && validInsightSlug(post.slug));
+  const unique = new Map();
+  for (const post of result) {
+    if (!post || !validInsightSlug(post.slug) || post.slug === '.' || post.slug === '..') continue;
+    const previous = unique.get(post.slug);
+    const updated = Date.parse(post._updatedAt);
+    const previousUpdated = Date.parse(previous?._updatedAt);
+    if (!previous || (Number.isFinite(updated) && (!Number.isFinite(previousUpdated) || updated > previousUpdated))) {
+      unique.set(post.slug, post);
+    }
+  }
+  posts = [...unique.values()].sort((a, b) => a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0);
 } catch (error) {
   console.warn(`Sitemap content service unavailable (${error.message}); generating all public static routes.`);
 }
