@@ -54,8 +54,18 @@ export default function HomeV2() {
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-btn v2-impact-primary" href="#capstone">{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
+            <Link className="v2-value-brief-link" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
           </div>
         </div>
+      </section>
+      <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
+        <div className="v2-wrap v2-impact-metrics">
+          <div><strong>20+</strong><span>{hc.mYears}</span></div>
+          <div><strong>391</strong><span>{hc.mJobs}</span></div>
+          <div><strong>S$75,720</strong><span>{hc.mRevenue}</span></div>
+          <div><strong>10</strong><span>{hc.mRepos}</span></div>
+        </div>
+        <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
       <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
@@ -130,15 +140,6 @@ export default function HomeV2() {
             <article><p className="v2-kicker">{isZh ? "文明与研究" : "Civilisation and research"}</p><h3 className="v2-identity-heading"><PortfolioMark slug="sky-tablet" /><span>Sky Tablet · Project Genesis</span></h3><p>{isZh ? "探索历史、艺术场景与数值实验。" : "Explore history, cinematic interpretation and numerical experiments."}</p><p className="v2-note">{isZh ? "探索性研究；非已证实科学发现。" : "Exploratory research; not verified scientific discovery."}</p><div className="v2-ecosystem-links"><a className="v2-link" href="https://sky-tablet.vercel.app/">{isZh ? "探索 Sky Tablet" : "Explore Sky Tablet"}</a><Link className="v2-link" to="/sky-tablet">{isZh ? "项目详情" : "Project details"}</Link></div></article>
           </div>
         </div>
-      </section>
-      <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
-        <div className="v2-wrap v2-impact-metrics">
-          <div><strong>20+</strong><span>{hc.mYears}</span></div>
-          <div><strong>391</strong><span>{hc.mJobs}</span></div>
-          <div><strong>S$75,720</strong><span>{hc.mRevenue}</span></div>
-          <div><strong>10</strong><span>{hc.mRepos}</span></div>
-        </div>
-        <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
       <section className="v2-section ae-home-evidence" aria-labelledby="public-evidence-title">
         <div className="v2-wrap">
