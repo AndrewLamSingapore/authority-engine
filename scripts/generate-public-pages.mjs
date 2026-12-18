@@ -37,6 +37,24 @@ for (const [route, page] of Object.entries(pages)) {
   ]) html = meta(html, attribute, key, value);
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, () => `<link rel="canonical" href="${url}">`);
   html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${fallbackEvidence.get(route) ?? ''}<nav aria-label="Explore the portfolio"><a href="/professional-brief.html">Professional brief</a> · <a href="/about">Experience and credentials</a> · <a href="/evidence">Operating evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
+  // Describe the current page without duplicating the canonical Person identity.
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (tag, json) => {
+    const schema = JSON.parse(json);
+    if (!Array.isArray(schema['@graph'])) throw new Error('Missing canonical identity graph');
+    const person = origin + '/#andrew-lam';
+    const website = origin + '/#website';
+    const node = {
+      '@type': route === '/' || route === '/about' ? 'ProfilePage' : 'WebPage',
+      '@id': url + '#webpage',
+      url,
+      name: title,
+      description: page.description,
+      isPartOf: { '@id': website },
+      ...(route === '/' || route === '/about' ? { mainEntity: { '@id': person } } : {}),
+    };
+    schema['@graph'].push(node);
+    return '<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>';
+  });
   const file = route === '/' ? 'dist/index.html' : path.join('dist', `${route.slice(1)}.html`);
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html);
