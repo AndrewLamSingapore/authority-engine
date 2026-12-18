@@ -54,7 +54,6 @@ export default function HomeV2() {
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-btn v2-impact-primary" href="#capstone">{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
-            <Link className="v2-value-brief-link" to="/contact?source=authority-engine&intent=role">{hc.contact}</Link>
           </div>
         </div>
       </section>
