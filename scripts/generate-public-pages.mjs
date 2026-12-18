@@ -11,6 +11,18 @@ function meta(html, attribute, key, content) {
   const match = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${key}["'])[^>]*>`, 'gi');
   return match.test(html) ? html.replace(match, () => tag) : html.replace('</head>', `${tag}</head>`);
 }
+// Reuse the published professional brief rather than maintain a second biography.
+const brief = await fs.readFile('public/professional-brief.html', 'utf8');
+const sections = ['proof', 'skills', 'projects'].map(id => {
+  const match = brief.match(new RegExp('<section aria-labelledby="' + id + '">[\\s\\S]*?</section>'));
+  if (!match) throw new Error('Missing professional brief section: ' + id);
+  return match[0];
+});
+const fallbackEvidence = new Map([
+  ['/', sections.join('')],
+  ['/about', sections[1]],
+  ['/evidence', sections[0]],
+]);
 for (const [route, page] of Object.entries(pages)) {
   const title = `${page.title} | Andrew Lam`;
   const url = `${origin}${route}`;
@@ -24,7 +36,7 @@ for (const [route, page] of Object.entries(pages)) {
     ['name', 'twitter:title', title], ['name', 'twitter:description', page.description],
   ]) html = meta(html, attribute, key, value);
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, () => `<link rel="canonical" href="${url}">`);
-  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p><nav aria-label="Explore the portfolio"><a href="/professional-brief.html">Professional brief</a> · <a href="/about">Experience and credentials</a> · <a href="/evidence">Operating evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${fallbackEvidence.get(route) ?? ''}<nav aria-label="Explore the portfolio"><a href="/professional-brief.html">Professional brief</a> · <a href="/about">Experience and credentials</a> · <a href="/evidence">Operating evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
   const file = route === '/' ? 'dist/index.html' : path.join('dist', `${route.slice(1)}.html`);
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, html);
