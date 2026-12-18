@@ -501,7 +501,10 @@ jobs:
                       assert await page.evaluate("() => Boolean(document.querySelector('#greater-vision').compareDocumentPosition(document.querySelector('#builds dl')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
-                      assert await page.locator('.v2-hero-actions a').count()==3
+                      assert await page.locator('.v2-hero-actions a').count()==4
+                      await expect(page.locator('.v2-hero-actions a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
+                      await expect(page.locator('.v2-hero-actions a[href="/contact?source=authority-engine&intent=role"]')).to_have_text('Discuss a role')
+                      assert await page.evaluate("() => Boolean(document.querySelector('.v2-impact-proof').compareDocumentPosition(document.querySelector('#builds')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       reading=await page.locator('#audience article p').first.evaluate("el=>{const s=getComputedStyle(el);return {family:s.fontFamily,size:parseFloat(s.fontSize),spacing:parseFloat(s.lineHeight)/parseFloat(s.fontSize)}}")
                       assert 'system-ui' in reading['family'] and reading['size']>=17 and reading['spacing']>=1.65, reading
                       notes=await page.locator('#builds .v2-note').first.evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")
