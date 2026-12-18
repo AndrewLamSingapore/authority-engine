@@ -94,7 +94,8 @@ test('homepage is consistently black independently of the stored theme, without 
 test('first-time visitors see operating evidence before the technical ecosystem and can contact Andrew directly',()=>{
  assert.ok(home.indexOf('className="v2-impact-proof"')<home.indexOf('id="builds"'));
  assert.ok(home.indexOf('id="home-title"')<home.indexOf('className="v2-impact-proof"'));
- for(const term of ['391','S$75,720','Operating records across seven reporting periods; not claimed savings or profit.','/contact?source=authority-engine&intent=role','{hc.contact}']) assert.ok(home.includes(term),term);
+ assert.equal(home.split('/contact?source=authority-engine&intent=role').length-1,1,'Retain one dedicated employment action');
+ for(const term of ['391','S$75,720','Operating records across seven reporting periods; not claimed savings or profit.','/contact?source=authority-engine&intent=role','Discuss a role →']) assert.ok(home.includes(term),term);
 });
 test('all public standalone documents are discoverable and private enquiries stay excluded',()=>{
  const generator=read('scripts/generate-sitemap.js');
