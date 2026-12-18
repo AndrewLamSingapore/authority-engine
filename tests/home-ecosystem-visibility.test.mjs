@@ -90,3 +90,18 @@ test('homepage is consistently black independently of the stored theme, without 
  const palette=css.slice(css.indexOf('/* Owner-directed continuous black homepage'));
  for(const token of ['--bg:#000000','--surface:#000000','--ink:#FFFFFF','--ink2:#CCCCCC','--accent:#FFFFFF','--on-accent:#000000','#v2-main > section','#repositories','.v2-footer','background-color:#000'])assert.ok(palette.includes(token),token);
 });
+
+test('first-time visitors see operating evidence before the technical ecosystem and can contact Andrew directly',()=>{
+ assert.ok(home.indexOf('className="v2-impact-proof"')<home.indexOf('id="builds"'));
+ assert.ok(home.indexOf('id="home-title"')<home.indexOf('className="v2-impact-proof"'));
+ assert.equal(home.split('/contact?source=authority-engine&intent=role').length-1,1,'Retain one dedicated employment action');
+ for(const term of ['391','S$75,720','Operating records across seven reporting periods; not claimed savings or profit.','/contact?source=authority-engine&intent=role','Discuss a role →']) assert.ok(home.includes(term),term);
+});
+test('all public standalone documents are discoverable and private enquiries stay excluded',()=>{
+ const generator=read('scripts/generate-sitemap.js');
+ for(const name of ['evidence-boundary-lab.html','independence-lab.html','watch-beyond-boundaries.html']) {
+  assert.ok(generator.includes("'/"+name+"'"),name);
+  assert.ok(read('public/'+name).includes('rel="canonical" href="https://authority-engine-app.vercel.app/'+name+'"'),name);
+ }
+ assert.ok(!generator.includes("'/locked-demo'"));
+});
