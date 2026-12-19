@@ -180,8 +180,8 @@ test('the V2 layer stays flat, graded and scope-isolated', () => {
 test('evidence filters are URL-driven, accessible and never scroll the page to the top', () => {
   assert.match(evidencePageSource, /useSearchParams/);
   assert.match(evidencePageSource, /aria-pressed=/);
-  assert.match(evidencePageSource, /<details/);
-  assert.match(evidencePageSource, /<summary>/);
+  assert.doesNotMatch(evidencePageSource, /<details/);
+  assert.doesNotMatch(evidencePageSource, /<summary>/);
   assert.match(evidencePageSource, /preventScrollReset: true/);
   assert.ok(!/scrollTo\(/.test(evidencePageSource), 'changing a filter must not jump to the top');
 });

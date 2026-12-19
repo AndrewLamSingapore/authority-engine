@@ -214,7 +214,7 @@ jobs:
               await context.route('**/*',broken_media)
               page=await context.new_page()
               await page.goto(ORIGIN+'/cinematic',wait_until='domcontentloaded')
-              await page.get_by_text('Watch in this page',exact=True).click()
+              await expect(page.get_by_text('Watch in this page',exact=True)).to_be_visible()
               play=page.get_by_role('button',name='Play film',exact=True)
               retry=page.get_by_role('button',name='Retry playback · load 3.7 MB')
               # Deferred player must mount before exercising native failure recovery.
@@ -642,7 +642,8 @@ jobs:
                       await page.wait_for_function("()=>document.querySelector('video').currentTime>0.1")
                       await page.locator('video').evaluate('(v)=>v.pause()')
                     if path=='/cinematic':
-                      await expect(page.locator('.living-film video')).to_have_count(0)
+                      await expect(page.locator('.living-film video')).to_have_count(1)
+                      await expect(page.locator('.living-film details')).to_have_count(0)
                       await expect(page.get_by_role('link',name='Watch film directly · 3.7 MB',exact=True)).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
                       await page.get_by_text('Watch in this page',exact=True).click()
                       await expect(page.get_by_role('link',name='▶ Watch directly · 3.7 MB')).to_have_attribute('href','/cinematic-assets/living-frontier-20261210/film-mobile.mp4')
@@ -663,7 +664,7 @@ jobs:
                       if width==390:
                         await video.evaluate("(v)=>{for(const t of v.textTracks)t.mode=t.language==='zh-CN'?'showing':'disabled'}")
                         await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.cues&&t.cues.length===16)")
-                        await page.get_by_text('Playback options',exact=True).click()
+                        await expect(page.get_by_text('Playback options',exact=True)).to_be_visible()
                         await page.locator('.living-film select').select_option('720p')
                         await expect(page.locator('.living-film select')).to_be_enabled(timeout=30000)
                         await page.wait_for_function("()=>Array.from(document.querySelector('.living-film video').textTracks).some(t=>t.language==='zh-CN'&&t.mode==='showing'&&t.cues&&t.cues.length===16)")

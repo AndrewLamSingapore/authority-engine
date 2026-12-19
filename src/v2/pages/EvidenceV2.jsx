@@ -123,8 +123,8 @@ export default function EvidenceV2() {
         <div className="v2-wrap">
           <div className="v2-evidence-list">
             {visible.map((item) => (
-              <details className="v2-evidence-row" key={item.id}>
-                <summary>
+              <section className="v2-evidence-row" key={item.id}>
+                <div>
                   <span className={`v2-swatch v2-swatch-${item.grade}`} aria-hidden="true" />
                   <span className="v2-evidence-headline">
                     <span className="v2-evidence-grade">{item.gradeLabel}</span>
@@ -132,7 +132,7 @@ export default function EvidenceV2() {
                     <span className="v2-evidence-line">{item.summary}</span>
                   </span>
                   <Chevron />
-                </summary>
+                </div>
                 <div className={`v2-evidence-body${item.figuresDetailed.length > 0 ? '' : ' v2-evidence-body-single'}`}>
                   {item.figuresDetailed.length > 0 && (
                     <div>
@@ -157,7 +157,7 @@ export default function EvidenceV2() {
                     </div>
                   </div>
                 </div>
-              </details>
+              </section>
             ))}
           </div>
         </div>
