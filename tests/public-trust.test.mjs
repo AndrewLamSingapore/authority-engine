@@ -23,7 +23,7 @@ test('public trust centre exposes dated revision-specific evidence rather than l
   assert.match(component,/id="trust"/);
   assert.match(component,/actions\/runs\//);
   assert.match(component,/private workspaces/);
-  assert.match(component,/<details>/);
+  assert.doesNotMatch(component,/<details>/);
   assert.doesNotMatch(component,/fetch\(|localStorage|sessionStorage/);
   assert.match(read('src/v2/pages/AboutV2.jsx'),/<PublicTrustCentre \/>/);
   for(const path of ['src/v2/pages/HomeV2.jsx','src/pages/CinematicShowcase.jsx'])assert.match(read(path),/\/about#trust/);
