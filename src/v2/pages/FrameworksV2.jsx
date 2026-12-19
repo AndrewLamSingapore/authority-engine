@@ -73,13 +73,13 @@ export default function FrameworksV2() {
               ))}
             </fieldset>
             <div className="v2-experiment"><h3>A small first experiment</h3><p>{active.experiment}</p></div>
-            <details className="v2-worked-example"><summary>A worked example and its limits</summary><p>{active.example}</p><p className="v2-note">{active.limit}</p><Link className="v2-link" to={active.related}>{active.relatedLabel}</Link></details>
+            <section className="v2-worked-example"><div>A worked example and its limits</div><p>{active.example}</p><p className="v2-note">{active.limit}</p><Link className="v2-link" to={active.related}>{active.relatedLabel}</Link></section>
             <div className="v2-panel-actions">
               <Link className="v2-btn v2-btn-accent" to="/contact?source=authority-engine&intent=collaboration" state={{ inquiryType: 'Supply Chain or Analytics Collaboration', message: `I'd like to work through this decision with you.\n\n${brief}` }}>Discuss this decision</Link>
               <button className="v2-btn v2-btn-ghost" type="button" onClick={copyBrief}>Copy decision brief</button>
             </div>
             <p className="v2-note" role="status">{copied}</p>
-            <details className="v2-worked-example"><summary>Read your decision brief</summary><pre className="v2-brief">{brief}</pre></details>
+            <section className="v2-worked-example"><div>Read your decision brief</div><pre className="v2-brief">{brief}</pre></section>
           </article>
         </div>
       </section>
