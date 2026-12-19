@@ -428,7 +428,7 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 .v2-root #v2-main :is(.v2-feature-status,.v2-defs){background-color:var(--bg);color:var(--ink);}
 .v2-root #v2-main .v2-open-resources{margin-block-start:24px;}
 
-/* Compact public navigation: six visible destinations; project links stay in the content and footer. */
+/* Compact public navigation: seven visible destinations; project links stay in the content and footer. */
 .v2-visible-header { position: relative; inset: auto; background:#000; color:#fff; }
 .v2-visible-header .v2-header-inner { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 16px; min-height:0; padding-block:8px; }
 .v2-visible-header .v2-brand { min-width:0; min-height:44px; order:0; }

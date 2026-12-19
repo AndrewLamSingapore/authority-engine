@@ -247,10 +247,11 @@ test('ORQEVIA monochrome control boundaries and reading text meet source contras
   assert.ok(css.includes('--control-line: #767676'));
 });
 
-test('shared header has only six visible navigation links and leaves projects in content and footer',()=>{
+test('shared header has seven visible navigation links including Insights; projects remain in content and footer',()=>{
  const header=shellSource.slice(shellSource.indexOf('function V2Header('),shellSource.indexOf('function OrqeviaProductHeader('));
  assert.equal((header.match(/<nav\b/g)||[]).length,1);
- assert.equal((header.match(/<li>/g)||[]).length,6);
+ assert.equal((header.match(/<li>/g)||[]).length,7);
+ assert.ok(header.includes('to="/insights"'),'Insights is directly discoverable');
  assert.ok(header.includes('/#capstone')&&header.includes('/#builds'));
  assert.doesNotMatch(header,/v2-project-navigation|v2-brand-detail|ContainerEndMark|<details|products\.map|\/cinematic|\/public-browser-evidence\.html/);
  const footer=shellSource.slice(shellSource.indexOf('function V2Footer('));
