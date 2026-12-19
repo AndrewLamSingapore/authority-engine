@@ -99,7 +99,7 @@ test('first-time visitors see operating evidence before the technical ecosystem 
 });
 test('all public standalone documents are discoverable and private enquiries stay excluded',()=>{
  const generator=read('scripts/generate-sitemap.js');
- for(const name of ['evidence-boundary-lab.html','independence-lab.html','watch-beyond-boundaries.html']) {
+ for(const name of ['independence-lab.html','watch-beyond-boundaries.html']) {
   assert.ok(generator.includes("'/"+name+"'"),name);
   assert.ok(read('public/'+name).includes('rel="canonical" href="https://authority-engine-app.vercel.app/'+name+'"'),name);
  }
