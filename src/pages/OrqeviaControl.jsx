@@ -98,10 +98,10 @@ const zhCopy = {
   "Actions with accountability": "行动与责任相连",
   "Keep permissions, task results and review evidence connected. Consequential actions retain specific controls.": "关联权限、任务结果和复核证据；对有实际后果的操作保留明确控制。",
   "The Greater Vision": "未来愿景",
-  "ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.": "ORQEVIA 的愿景是让人工智能突破孤立应用的局限，形成能够推理、行动、记忆、协作并验证成果的互联智能生态。",
-  "Beyond conversation.": "超越对话。",
-  "Beyond isolated agents.": "超越孤立的智能体。",
-  "Towards interconnected, accountable intelligence.": "迈向互联、可问责的智能。",
+  "Intelligence in Service of Humanity.": "让智能服务于人类。",
+  "Maximise human benefit.": "最大化人类福祉。",
+  "Minimise human cost.": "最小化人类所承担的代价。",
+  "Our aim: useful, independently verified results.": "我们的目标：实用且经过独立验证的成果。",
   "Related projects": "探索相关项目",
   "Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.": "各项目具有独立数据与发布边界。通过 ORQEVIA 协调是研发目标，并非已验证的集成。",
   "Discuss a collaboration": "讨论合作",
@@ -331,11 +331,11 @@ export default function OrqeviaControl() {
       <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
-          <p className="oq-vision-copy mt-5">{t("ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes.")}</p>
+          <p className="oq-vision-copy mt-5">{t("Intelligence in Service of Humanity.")}</p>
           <p className="oq-vision-closing mt-8 space-y-2 text-white">
-            <span className="block">{t("Beyond conversation.")}</span>
-            <span className="block">{t("Beyond isolated agents.")}</span>
-            <span className="block">{t("Towards interconnected, accountable intelligence.")}</span>
+            <span className="block">{t("Maximise human benefit.")}</span>
+            <span className="block">{t("Minimise human cost.")}</span>
+            <span className="block">{t("Our aim: useful, independently verified results.")}</span>
           </p>
         </div>
       </section>
