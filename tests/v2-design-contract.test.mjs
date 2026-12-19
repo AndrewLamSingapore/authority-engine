@@ -252,7 +252,7 @@ test('shared header has seven visible navigation links including Insights; proje
  assert.equal((header.match(/<nav\b/g)||[]).length,1);
  assert.equal((header.match(/<li>/g)||[]).length,7);
  assert.ok(header.includes('to="/insights"'),'Insights is directly discoverable');
- assert.ok(header.includes('/#capstone')&&header.includes('/#builds'));
+ assert.ok(header.includes('/capstone')&&header.includes('/#builds'));
  assert.doesNotMatch(header,/v2-project-navigation|v2-brand-detail|ContainerEndMark|<details|products\.map|\/cinematic|\/public-browser-evidence\.html/);
  const footer=shellSource.slice(shellSource.indexOf('function V2Footer('));
  assert.ok(footer.includes('products.slice(0, 3)')&&footer.includes('products.slice(3)'));

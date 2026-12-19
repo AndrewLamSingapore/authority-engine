@@ -52,7 +52,7 @@ export default function HomeV2() {
           <p className="ae-home-founder">{hc.subtitle}</p>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
-            <a className="v2-btn v2-impact-primary" href="#capstone">{isZh ? "查看结业项目" : "Explore my capstone"}</a>
+            <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
             <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
           </div>
@@ -67,6 +67,9 @@ export default function HomeV2() {
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
       </section>
+      <section id="capstone" className="v2-section ae-capstone-teaser" aria-labelledby="home-capstone-title">
+        <div className="v2-wrap"><h2 id="home-capstone-title">SilverCare SG</h2><p className="ae-home-readable">{isZh ? "团队结业项目：改善长者使用网页应用的体验。" : "Team capstone: improving the web experience for older adults."}</p><Link className="v2-link" to={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "View the capstone"}</Link></div>
+      </section>
       <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <p className="v2-kicker">{isZh ? "ORQEVIA · 奥启维亚" : "ORQEVIA"}</p>
@@ -76,29 +79,6 @@ export default function HomeV2() {
             <h3 id="home-vision-title">{isZh ? "未来愿景" : "The Greater Vision"}</h3>
             <p className="ae-home-vision-copy">{isZh ? "让智能服务于人类。" : "Intelligence in Service of Humanity."}</p>
             <p className="ae-home-vision-closing"><span>{isZh ? "最大化人类福祉。" : "Maximise human benefit."}</span><span>{isZh ? "最小化人类代价。" : "Minimise human cost."}</span></p>
-          </section>
-          <section className="ae-home-capstone" id="capstone" aria-labelledby="home-capstone-title">
-            <p className="v2-kicker">{isZh ? "课程项目 · 团队协作" : "Cloud Support & DevOps · Team capstone"}</p>
-            <h3 id="home-capstone-title">{isZh ? "SilverCare SG：让技术更易使用" : "SilverCare SG: making technology easier to use"}</h3>
-            <p className="ae-home-readable">{isZh ? "SilverCare SG 是团队课程项目。我关注的是让面向长者的网页更易使用，同时加强应用的安全性。它展示了课堂学习如何转化为具体的软件改进。" : "SilverCare SG is our team course project. My focus is making a senior-facing web application easier to use while strengthening its security. It is a practical example of turning course learning into software improvements."}</p>
-            <h4>{isZh ? "我的贡献" : "My individual contribution"}</h4>
-            <ul className="ae-capstone-contributions">
-              <li>{isZh ? "HTTP 安全响应头。" : "HTTP security headers."}</li>
-              <li>{isZh ? "保存语言、文字大小与高对比度偏好。" : "Persistent language, text-size and high-contrast preferences."}</li>
-              <li>{isZh ? "键盘焦点、屏幕阅读器支持和无障碍求助界面。" : "Keyboard focus, screen-reader accessibility and an accessible Get Help interface."}</li>
-            </ul>
-            <h4>{isZh ? "从代码到交付" : "From code to delivery"}</h4>
-            <ol className="ae-capstone-flow">
-              {(isZh ? ["独立功能分支","Pull Request 12","自动测试与计划","Azure 部署"] : ["Feature branch","Pull request 12","Automated tests and plan","Azure deployment"]).map(step => <li key={step}>{step}</li>)}
-            </ol>
-            <p className="v2-note">{isZh ? "2026年12月13日的项目记录：23/23 项 Python 测试通过；PR 12 已报告合并，流水线 20261213.2 的检查和计划通过。当时部署仍在进行；当前线上版本尚未独立核验。这不是独立的无障碍认证，也不是医疗成效证明。" : "Project record, 13 December 2026: 23/23 Python tests reported passing; PR 12 reported merged; pipeline 20261213.2 checks and plan reported passing. Deployment was still in progress in that record; the current live revision has not been independently verified. This is neither an independent accessibility certification nor evidence of clinical outcomes."}</p>
-            <p className="v2-note">{isZh ? "2026年12月18日独立公开端点观察：HTTP 200，确认五项安全响应头存在。此结果证明当时可公开访问，但不代表响应头配置效果、当前部署版本或无障碍效果已获核验。" : "Independent public endpoint observation, 18 December 2026 (Singapore time): HTTP 200 and five security response headers present. This confirms public availability at the time of observation, not header effectiveness, the deployed revision or accessibility outcomes."}{" "}<a className="v2-link" href="https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50149859218">{isZh ? "查看独立观察记录" : "Inspect the independent observation"}</a>.</p>
-            <div className="ae-capstone-actions">
-              <a className="v2-btn v2-btn-accent" href="https://app-silvercare-6u6bnx.azurewebsites.net">{isZh ? "打开团队应用" : "Open the team application"}</a>
-              <a className="v2-link" href="https://dev.azure.com/ZulhardyR/gen-capstone/_git/gen-capstone">{isZh ? "查看团队源码" : "Review team source"}</a>
-              <a className="v2-link" href="https://dev.azure.com/ZulhardyR/gen-capstone/_build">{isZh ? "查看交付流水线" : "Inspect delivery pipelines"}</a>
-            </div>
-            <p className="v2-note">{isZh ? "源码与流水线可能需要课程项目权限。展示时请使用测试资料，不使用个人或医疗数据。ORQEVIA 是独立的个人工程案例，并非 SilverCare SG 的组成部分。" : "Source and pipeline access may require course-project permissions. Demonstrate with test data, not personal or medical records. ORQEVIA is a separate personal engineering case study, not a component of SilverCare SG."}</p>
           </section>
           <h3 className="ae-home-subhead">{isZh ? "从目标到可查验的成果" : "From a human objective to an inspectable result"}</h3>
           <p className="v2-note">{isZh ? "当前：独立应用、公开演示及合成验证。实时互操作、集体学习与自主改进仍需验证。" : "Today: independent applications, public demonstrations and bounded synthetic verification. Live interoperability, collective learning and autonomous improvement remain unverified."}</p>

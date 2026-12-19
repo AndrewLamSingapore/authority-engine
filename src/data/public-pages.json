@@ -63,5 +63,9 @@
   "/cinematic": {
     "title": "Beyond Boundaries — The Living Intelligence Frontier",
     "description": "Watch the 87-second evidence-led documentary preview, with actual application demonstrations, credited contextual footage, English captions and a low-bandwidth playback option."
+  },
+  "/capstone": {
+    "title": "SilverCare SG — Team capstone",
+    "description": "A Cloud Support & DevOps team project for older adults, with Andrew Lam’s individual accessibility and security contributions and dated evidence."
   }
 }

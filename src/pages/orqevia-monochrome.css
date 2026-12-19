@@ -123,3 +123,17 @@
 .oq-product-shell .v2-footer h4,
 .oq-product-shell .v2-footer-invitation h2 { color: #fff; }
 .oq-product-shell :focus-visible { outline-color: #fff; }
+
+/* ORQEVIA's own landing composition: quiet light, clear mission, direct actions. */
+.orqevia-public .oq-landing .oq-manifesto {
+  border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 100%, #172639 0%, #080e16 36%, #000 70%);
+  padding: clamp(2rem,8vw,6rem) clamp(1rem,4vw,3.5rem);
+}
+.orqevia-public .oq-landing .oq-manifesto-statement {
+  font-size: clamp(2rem, 6.5vw, 4.75rem); line-height: 1.12; font-weight: 700;
+  max-inline-size: 18ch; margin-inline: auto; text-wrap: balance;
+}
+.orqevia-public:lang(zh) .oq-landing .oq-manifesto-statement { max-inline-size: 12em; line-height: 1.3; }
+.orqevia-public .oq-landing-value { font-size: clamp(1.1rem,2.2vw,1.4rem); line-height: 1.6; color: #dedede; margin-top: 1.25rem; }
+.orqevia-public .oq-landing-actions a { border-radius: 999px; max-width: 100%; }
+@media (max-width: 480px) { .orqevia-public .oq-landing-actions { flex-direction: column; } .orqevia-public .oq-landing-actions a { width: min(100%, 19rem); } }

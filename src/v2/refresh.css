@@ -484,15 +484,15 @@ html[lang="zh-CN"] .v2-root .ae-home-vision :is(p,h3){font-family:"PingFang SC",
 .v2-root .ae-home-ecosystem :is(p,dd,li){overflow-wrap:anywhere}
 @media(max-width:720px){.v2-root .ae-home-projects,.v2-root .ae-home-evidence .v2-flagship-grid,.v2-root .ae-home-roadmap,.v2-root .ae-about-reference-list{grid-template-columns:minmax(0,1fr)}.v2-root :is(.ae-home-projects,.ae-home-evidence .v2-flagship-grid)>article{padding-inline:0}.v2-root .ae-home-hero .v2-hero-actions{align-items:flex-start}}
 
-/* Instructor-ready capstone: visible, readable, distinct from the wider ecosystem. */
-.v2-root .ae-home-capstone{border-block:1px solid var(--line);padding-block:clamp(28px,4vw,48px);margin-block:clamp(24px,4vw,48px);scroll-margin-top:160px}
-.v2-root .ae-home-capstone h3{font-size:clamp(1.65rem,2.7vw,2.35rem);font-weight:600;line-height:1.3;letter-spacing:-.02em;margin:12px 0 18px;max-width:32ch}
-.v2-root .ae-home-capstone h4{font-size:1.125rem;font-weight:600;margin:24px 0 10px}
-.v2-root .ae-capstone-contributions,.v2-root .ae-capstone-flow{max-width:64ch;font-size:1.125rem;line-height:1.75;padding-inline-start:1.4rem;margin:12px 0 20px}
-.v2-root .ae-capstone-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px}
+/* SilverCare is an independent team capstone, not part of the ecosystem. */
+ .v2-root .ae-capstone-page .v2-wrap{max-width:920px}
+.v2-root .ae-capstone-page h1{font-size:clamp(2.8rem,7vw,5rem);line-height:1.15;margin-block:16px}
+.v2-root .ae-capstone-page h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-block:36px 12px}
+.v2-root .ae-capstone-teaser{scroll-margin-top:24px;padding-block:clamp(30px,4vw,48px)}
+.v2-root .ae-capstone-teaser .v2-link{display:inline-flex;min-height:44px;align-items:center}
+.v2-root .ae-capstone-contributions{max-width:64ch;font-size:1.125rem;line-height:1.75;padding-inline-start:1.4rem;margin:12px 0 20px}
 .v2-root .ae-capstone-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:24px 0 16px}
 .v2-root .ae-capstone-actions a{min-height:44px;display:inline-flex;align-items:center}
-@media(max-width:720px){.v2-root .ae-capstone-flow{grid-template-columns:minmax(0,1fr)}}
 
 /* Owner-directed continuous black homepage, independent of OS or saved theme.
    Scope to this route; retain light/dark controls on other portfolio pages. */
@@ -521,7 +521,7 @@ html[lang="zh-CN"] .v2-root .ae-home-vision :is(p,h3){font-family:"PingFang SC",
 .v2-root.ae-home-shell #v2-main,
 .v2-root.ae-home-shell #v2-main > section,
 .v2-root.ae-home-shell #v2-main #repositories,
-.v2-root.ae-home-shell #v2-main :is(.ae-home-vision,.ae-home-capstone,.v2-open-resources,.v2-flagship-grid>article,.v2-value-paths>article,.v2-repository-entry),
+.v2-root.ae-home-shell #v2-main :is(.ae-home-vision,.ae-capstone-teaser,.v2-open-resources,.v2-flagship-grid>article,.v2-value-paths>article,.v2-repository-entry),
 .v2-root.ae-home-shell .v2-footer {
   background-color:#000;
   background-image:none;

@@ -160,6 +160,10 @@
       "destination": "/api/insights?slug=:slug"
     },
     {
+      "source": "/capstone",
+      "destination": "/capstone.html"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },

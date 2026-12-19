@@ -148,6 +148,7 @@ CHINESE_ROUTES = (
     "/maxwell-excel?lang=zh-CN", "/velyqua?lang=zh-CN",
     "/living-worlds?lang=zh-CN", "/sky-tablet?lang=zh-CN",
     "/contact?source=orqevia&intent=collaboration&lang=zh-CN",
+    "/capstone?lang=zh-CN",
 )
 CHINESE_PRODUCTS = CHINESE_ROUTES[2:8]
 CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-mobile.mp4"
@@ -243,6 +244,9 @@ async def observe_chinese(p, results):
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
                     if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
                         raise RuntimeError("Missing Chinese product overview link")
+                if path == "/capstone?lang=zh-CN":
+                    await page.get_by_role("heading", name="我的贡献", exact=True).wait_for(state="visible")
+                    await page.get_by_role("link", name="打开团队应用", exact=True).wait_for(state="visible")
                 if path == "/orqevia?lang=zh-CN":
                     await observe_greater_vision(page, item, "webkit-iphone13-zh-greater-vision.png", chinese=True)
                     nav = page.get_by_role("navigation", name="ORQEVIA 产品导航")
@@ -390,6 +394,11 @@ async def main():
                             raise RuntimeError("Wrong canonical destination: " + str(canonical))
                         if await page.locator('meta[name="robots"][content*="noindex"]').count():
                             raise RuntimeError("Public sitemap route is noindexed")
+                        if path == "/capstone":
+                            await page.get_by_role("heading", name="My individual contribution", exact=True).wait_for(state="visible")
+                            await page.get_by_role("link", name="Open the team application", exact=True).wait_for(state="visible")
+                            if await page.locator("main #builds").count():
+                                raise RuntimeError("Capstone mixed with ecosystem")
                         if path in ("/about", "/contact"):
                             if path == "/about":
                                 await page.locator(".v2-about-portrait figcaption").wait_for(state="visible")

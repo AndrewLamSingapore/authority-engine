@@ -128,7 +128,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang }) {
         <nav id="site-navigation" className="v2-nav" aria-label={lang === 'zh' ? '主导航' : 'Primary'}>
           <ul>
             <li><Link to="/" aria-current={isCurrent('/') && !location.hash ? 'page' : undefined}>{lang === 'zh' ? '首页' : 'Home'}</Link></li>
-            <li><a href={lang === "zh" ? "/?lang=zh-CN#capstone" : "/#capstone"}>{lang === "zh" ? "结业项目" : "Capstone"}</a></li>
+            <li><Link to={lang === "zh" ? "/capstone?lang=zh-CN" : "/capstone"} aria-current={isCurrent('/capstone') ? 'page' : undefined}>{lang === "zh" ? "结业项目" : "Capstone"}</Link></li>
             <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
             <li><Link to="/evidence" aria-current={isCurrent('/evidence') ? 'page' : undefined}>{lang === 'zh' ? '证据' : 'Evidence'}</Link></li>
             <li><Link to="/insights" aria-current={isCurrent('/insights') ? 'page' : undefined}>{lang === 'zh' ? '洞察' : 'Insights'}</Link></li>
