@@ -7,6 +7,7 @@ import V2Shell from './v2/components/V2Shell';
 
 const CinematicShowcase = lazy(() => import('./pages/CinematicShowcase'));
 const HomeV2 = lazy(() => import('./v2/pages/HomeV2'));
+const CapstoneV2 = lazy(() => import('./v2/pages/CapstoneV2'));
 const AboutV2 = lazy(() => import('./v2/pages/AboutV2'));
 const EvidenceV2 = lazy(() => import('./v2/pages/EvidenceV2'));
 const FrameworksV2 = lazy(() => import('./v2/pages/FrameworksV2'));
@@ -58,6 +59,7 @@ export default function App() {
       }} />
       <Routes>
         <Route element={<V2Shell />}>
+          <Route path="capstone" element={<CapstoneV2 />} />
           <Route path="cinematic" element={<><SEO title="From experience to possibility — Authority Engine" description="Follow Andrew Lam from operational evidence through applied AI, intelligent products, Project Genesis and cloud engineering. Find a role, pilot or collaboration pathway." /><CinematicShowcase /></>} />
           <Route path="frameworks" element={<><SEO title="Decision frameworks that turn signals into action" description="Explore practical frameworks, mental models and unconventional strategies for finding bottlenecks, testing assumptions and making better operational decisions." /><FrameworksV2 /></>} />
           <Route

@@ -112,8 +112,8 @@ jobs:
                       await expect(link).to_be_visible()
                       rect=await link.bounding_box()
                       assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1,(engine,href,width,rect)
-                  for anchor in ['#capstone','#builds']:
-                      link=header.locator(f'nav a[href$="{anchor}"]')
+                  for anchor, selector in [('capstone','a[href^="/capstone"]'), ('builds','a[href$="#builds"]')]:
+                      link=header.locator('nav '+selector)
                       await expect(link).to_have_count(1)
                       await expect(link).to_be_visible()
                       rect=await link.bounding_box()
@@ -129,9 +129,11 @@ jobs:
               for width in [320,390,768,1100,1440]:
                   await page.set_viewport_size({'width':width,'height':844})
                   await verify_visible_header(width)
-              await page.locator('.v2-visible-header nav a[href$="#capstone"]').focus()
+              await page.locator('.v2-visible-header nav a[href^="/capstone"]').focus()
               await page.keyboard.press('Enter')
-              await expect(page).to_have_url(ORIGIN+'/#capstone')
+              await expect(page).to_have_url(ORIGIN+'/capstone')
+              await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
+              await page.goto(ORIGIN+'/#capstone',wait_until='domcontentloaded')
               await expect(page.locator('#capstone')).to_be_visible()
               await page.locator('#builds .v2-flagship-grid a[href="/orqevia"]').focus()
               await page.keyboard.press('Enter')
@@ -398,7 +400,7 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/orqevia-publication-20261219.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                  for path in ['/','/capstone','/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/orqevia-publication-20261219.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
@@ -408,7 +410,7 @@ jobs:
                     # Inspect the uninstrumented page before injecting the test-only axe script.
                     if path in ['/gateway.html','/gateway-zh.html']:
                       assert await page.locator('script,iframe,form').count()==0, (path,width,theme,'unexpected active content')
-                    if path in ['/', '/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                    if path in ['/', '/capstone', '/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -527,15 +529,11 @@ jobs:
                         await expect(page.locator('main img.v2-portfolio-mark[src="/brands/identity-candidates/'+slug+'.svg"]').first).to_be_visible()
                       assert await page.locator('.v2-value-paths article').count()==3
                       assert await page.locator('.v2-value-paths .v2-audience-primary').count()==3
-                      await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','#capstone')
+                      await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/capstone')
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
-                      capstone=page.locator('#capstone')
-                      await expect(capstone.get_by_role('heading',name='SilverCare SG: making technology easier to use')).to_be_visible()
-                      await expect(capstone.get_by_text('My individual contribution',exact=True)).to_be_visible()
-                      await expect(capstone.get_by_role('link',name='Open the team application')).to_have_attribute('href','https://app-silvercare-6u6bnx.azurewebsites.net')
-                      await expect(capstone.get_by_text('current live revision has not been independently verified',exact=False)).to_be_visible()
-                      await page.locator('.v2-hero-actions .v2-impact-primary').click()
-                      assert page.url.endswith('#capstone')
+                      await expect(page.locator('#capstone #home-capstone-title')).to_have_text('SilverCare SG')
+                      await expect(page.locator('#builds #capstone')).to_have_count(0)
+                      await expect(page.locator('#capstone a[href="/capstone"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths article').nth(2)).to_have_attribute('id','modular-technology')
                       await expect(page.locator('#modular-technology a[href="/contact?source=authority-engine&intent=technology"]')).to_be_visible()
                       await expect(page.locator('.v2-value-paths a[href="/contact?source=maxwell-excel"]')).to_be_visible()
@@ -568,6 +566,18 @@ jobs:
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','en')
+                    if path=='/capstone':
+                      await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
+                      await expect(page.get_by_text('My individual contribution',exact=True)).to_be_visible()
+                      await expect(page.get_by_role('link',name='Open the team application')).to_have_attribute('href','https://app-silvercare-6u6bnx.azurewebsites.net')
+                      await expect(page.locator('main details, main [hidden], main [aria-expanded]')).to_have_count(0)
+                      await expect(page.locator('main #builds')).to_have_count(0)
+                      await page.goto(ORIGIN+'/capstone?lang=zh-CN',wait_until='domcontentloaded')
+                      await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
+                      await expect(page.get_by_text('我的贡献',exact=True)).to_be_visible()
+                      assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
+                      await page.goto(ORIGIN+'/capstone?lang=en',wait_until='domcontentloaded')
+                      await expect(page.get_by_text('My individual contribution',exact=True)).to_be_visible()
                     if path in ['/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       await page.get_by_role('button',name='Verify receipt').click()
                       await expect(page.locator('#verdict')).to_have_text('VALID')

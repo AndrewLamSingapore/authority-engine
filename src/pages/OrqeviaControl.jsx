@@ -202,19 +202,21 @@ function GatewayStudio({ zh }) {
   const [brief, setBrief] = useState(null);
   const active = gatewayModes[mode];
   return (
-    <section aria-labelledby="gateway-title" className="relative isolate overflow-hidden border-b border-white/10 bg-black pt-8 pb-16 sm:pt-12 sm:pb-20">
+    <section aria-labelledby="gateway-title" className="oq-landing relative isolate overflow-hidden border-b border-white/10 bg-black pt-8 pb-16 sm:pt-12 sm:pb-20">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-8">
         <div className="mx-auto max-w-4xl text-center">
           <div className="oq-manifesto">
             <h1 id="gateway-title" className="text-4xl font-medium tracking-[.19em] text-white sm:text-6xl lg:text-7xl">ORQEVIA</h1>
             <p className="oq-manifesto-statement mt-5">{t("Intelligence in Service of Humanity.")}</p>
             <p className="mt-4 text-base text-neutral-300 sm:text-lg">{t("Maximise human benefit.")} {t("Minimise human cost.")}</p>
-            <p className="mt-4 text-base text-white">{t("Our aim: useful, independently verified results.")}</p>
+            <p className="oq-landing-value">{zh ? "从人的目标出发，让成果可以查验。" : "From human intent to verifiable outcomes."}</p>
+            <div className="oq-landing-actions mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">{t("Plan a project")}</a></div>
+            <p className="mt-4 text-sm text-neutral-300">{t("Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.")}</p>
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.")}</p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">{t("Plan a project")}</a></div>
+
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-300"><strong className="text-white">{t("Verified MCP execution examples")}</strong> · <a className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={zh ? "/ecosystem-architecture.html#mcp-example-zh" : "/ecosystem-architecture.html#mcp-example"}>{t("Inspect the isolated execution results and their limits")}</a></p>
-          <p className="mt-4 text-sm text-neutral-300">{t("Public browser prototype: three template-based application types, no account or AI key required. No live AI generation, private task execution or hosting.")}</p>
+
         </div>
         <div id="project-planning" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-3xl border border-white/25 bg-[#0b0b0b] p-4 shadow-none sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3">

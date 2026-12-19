@@ -73,14 +73,19 @@ test('variable Maxwell planning evidence and measurement limits are visible in b
  assert.ok(home.includes('development priorities, not claims of shipped production capability'));
 });
 
-test('capstone is directly discoverable and distinguishes individual work from team and current deployment',()=>{
+test('capstone has its own bilingual page and a compatible home anchor outside ORQEVIA',()=>{
  const start=home.indexOf('id="capstone"');
- const end=home.indexOf('</section>',start);
- assert.ok(start>home.indexOf('id="greater-vision"')&&start<home.indexOf('ORQEVIA Core'));
- assert.ok(home.includes('href="#capstone"'));
- const capstone=home.slice(start,end);
- for(const term of ['SilverCare SG','My individual contribution','HTTP security headers','23/23','20261213.2','current live revision has not been independently verified','separate personal engineering case study','https://app-silvercare-6u6bnx.azurewebsites.net','https://dev.azure.com/ZulhardyR/gen-capstone/_git/gen-capstone','https://dev.azure.com/ZulhardyR/gen-capstone/_build'])assert.ok(capstone.includes(term),term);
- assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(capstone));
+ assert.ok(start>=0 && start<home.indexOf('id="builds"'));
+ assert.ok(home.includes('/capstone?lang=zh-CN') && shell.includes('/capstone?lang=zh-CN'));
+ const capstone=read('src/v2/pages/CapstoneV2.jsx');
+ const record=read('docs/SILVERCARE-CAPSTONE.md');
+ assert.ok(read('src/App.jsx').includes('path="capstone"'));
+ assert.ok(JSON.parse(read('src/data/public-pages.json'))['/capstone']);
+ assert.ok(read('public/zh-CN.html').includes('/capstone?lang=zh-CN'));
+ assert.ok(read('scripts/generate-sitemap.js').includes("'/capstone'"));
+ for(const term of ['SilverCare SG','My individual contribution','HTTP security headers','23/23','current live revision has not been independently verified','https://app-silvercare-6u6bnx.azurewebsites.net','50149859218'])assert.ok(capstone.includes(term),term);
+ for(const term of ['20261213.2','PR 12','separate from ORQEVIA','https://dev.azure.com/ZulhardyR/gen-capstone/_git/gen-capstone','https://dev.azure.com/ZulhardyR/gen-capstone/_build'])assert.ok(record.includes(term),term);
+ assert.doesNotMatch(capstone, /<details\b|aria-expanded=|\bhidden=|ORQEVIA Core|Fabric contracts/);
 });
 
 test('homepage is consistently black independently of the stored theme, without disabling theme controls elsewhere',()=>{

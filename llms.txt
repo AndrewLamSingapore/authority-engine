@@ -12,7 +12,7 @@ Professional positioning reviewed: 17 December 2026. Product descriptions are sc
 - [Experience and issuer-linked credentials](https://authority-engine-app.vercel.app/about#credentials): Applied AI and Data Analytics, RISE by BCG U (October 2026), Capstone Top 2, Python Expert, Machine Learning Expert. Cloud Support & DevOps training is ongoing.
 
 ## SilverCare SG — team capstone
-- [Individual contribution and delivery evidence](https://authority-engine-app.vercel.app/#capstone): HTTP security headers, persistent accessibility preferences, keyboard and screen-reader support, and Get Help interface. Separate course team project, not an ORQEVIA component.
+- [Individual contribution and delivery evidence](https://authority-engine-app.vercel.app/capstone): HTTP security headers, persistent accessibility preferences, keyboard and screen-reader support, and Get Help interface. Separate course team project, not an ORQEVIA component.
 - [Independent public endpoint observation](https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50149859218): HTTP 200 and five security headers present on 18 December 2026 (Singapore time). Exact deployed revision and accessibility effectiveness remain unverified.
 
 ## Decision examples
