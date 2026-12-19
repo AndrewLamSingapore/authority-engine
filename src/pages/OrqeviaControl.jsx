@@ -100,7 +100,7 @@ const zhCopy = {
   "The Greater Vision": "未来愿景",
   "Intelligence in Service of Humanity.": "让智能服务于人类。",
   "Maximise human benefit.": "最大化人类福祉。",
-  "Minimise human cost.": "最小化人类所承担的代价。",
+  "Minimise human cost.": "最小化人类代价。",
   "Our aim: useful, independently verified results.": "我们的目标：实用且经过独立验证的成果。",
   "Related projects": "探索相关项目",
   "Each project has its own data and release boundaries. Coordination through ORQEVIA is a goal, not a verified integration.": "各项目具有独立数据与发布边界。通过 ORQEVIA 协调是研发目标，并非已验证的集成。",

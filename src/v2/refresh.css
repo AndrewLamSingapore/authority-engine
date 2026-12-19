@@ -448,8 +448,8 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 }
 @media(max-width:600px){
  .v2-visible-header .v2-header-inner {gap:4px 8px}
- .v2-visible-header .v2-nav ul {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 4px}
- .v2-visible-header .v2-nav a {justify-content:center;text-align:center;padding-inline:2px}
+ .v2-visible-header .v2-nav ul {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 4px}
+ .v2-visible-header .v2-nav a {justify-content:center;text-align:center;padding-inline:2px;font-size:.9rem}
 }
 
 /* Evidence-led editorial home: monochrome surfaces, no ornamental imagery. */
@@ -542,3 +542,5 @@ html[data-shell='v2'][data-theme='dark'] .v2-root:not(.ae-home-shell) :is(#v2-ma
 .portfolio-root .premium-button{background:#fff;color:#000;box-shadow:none}
 .portfolio-root .premium-button::after{display:none}
 .portfolio-root .ghost-button{border-color:#999;color:#fff;background:transparent}
+
+@media(max-width:360px){.v2-visible-header .v2-nav ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
