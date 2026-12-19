@@ -21,9 +21,18 @@ concurrency:
   group: live-public-browser-evidence-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  capture:
+  validate-audit:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - run: python -m py_compile scripts/live-public-browser-evidence.py
+  capture:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     container:
       image: mcr.microsoft.com/playwright/python:v1.57.0-noble
       options: --ipc=host
@@ -52,8 +61,8 @@ jobs:
           PY
       - name: Observe live public website
         env:
-          EXPECTED_PRODUCTION_REVISION: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_revision || '' }}
-          RELEASE_ACCEPTANCE_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
+          EXPECTED_PRODUCTION_REVISION: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_revision || github.sha }}
+          RELEASE_ACCEPTANCE_REQUESTED: 'true'
           CHECKOUT_REVISION: ${{ github.sha }}
         run: python scripts/live-public-browser-evidence.py
       - name: Preserve screenshots and report
