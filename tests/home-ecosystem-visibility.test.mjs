@@ -9,8 +9,8 @@ const domains=['velyqua-website.vercel.app','velyqua.vercel.app','maxwell-operat
 test('all six external Vercel projects are directly reachable from the homepage ecosystem',()=>{
  const section=home.slice(home.indexOf('id="builds"'), home.indexOf('id="audience"'));
  for(const domain of domains){assert.ok(section.includes('https://'+domain+'/'),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
- assert.ok(section.includes('Towards interconnected, accountable intelligence'));
- assert.ok(section.includes('迈向互联、可问责的智能'));
+ assert.ok(section.includes('Intelligence in Service of Humanity.'));
+ assert.ok(section.includes('让智能服务于人类。'));
  assert.ok(architecture.includes('Beyond agentic AI: building an interconnected intelligence ecosystem'));
  assert.ok(section.includes('/orqevia#greater-vision')&&section.includes('/orqevia?lang=zh-CN#greater-vision'));
  assert.ok(section.includes('Live interoperability, collective learning and autonomous improvement remain unverified.'));
@@ -66,7 +66,7 @@ test('variable Maxwell planning evidence and measurement limits are visible in b
  const start=home.indexOf('id="greater-vision"');
  assert.ok(start>home.indexOf('id="builds"')&&start<home.indexOf('ORQEVIA Core'));
  const vision=home.slice(start,home.indexOf('</section>',start));
- for(const phrase of ['The Greater Vision','未来愿景','capable of reasoning, acting, remembering, collaborating and verifying outcomes','Beyond conversation.','Beyond isolated agents.','Towards interconnected, accountable intelligence.','超越对话。','超越孤立的智能体。','迈向互联、可问责的智能。'])assert.ok(vision.includes(phrase),phrase);
+ for(const phrase of ['The Greater Vision','未来愿景','Intelligence in Service of Humanity.','Maximise human benefit.','Minimise human cost.','让智能服务于人类。','最大化人类福祉。','最小化人类代价。'])assert.ok(vision.includes(phrase),phrase);
  assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(vision));
  assert.ok(home.indexOf('public-evidence-title')<home.indexOf('home-evolution-title'));
  assert.ok(!home.includes('v2-impact-hero-art'));

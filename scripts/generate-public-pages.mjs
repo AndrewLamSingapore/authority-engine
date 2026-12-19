@@ -18,8 +18,11 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
   if (!match) throw new Error('Missing professional brief section: ' + id);
   return match[0];
 });
+const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
 const fallbackEvidence = new Map([
-  ['/', sections.join('')],
+  ['/', publicationLink + sections.join('')],
+  ['/insights', publicationLink],
+  ['/orqevia', publicationLink],
   ['/about', sections[1]],
   ['/evidence', sections[0]],
 ]);

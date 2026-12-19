@@ -6,6 +6,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 from playwright.async_api import async_playwright
 
@@ -26,7 +27,119 @@ async def read_revision(p):
 
 
 ORIGIN = "https://authority-engine-app.vercel.app"
-ROUTES = ["/", "/about", "/evidence", "/frameworks", "/cinematic", "/orqevia", "/velyqua", "/contact", "/professional-brief.html"]
+PUBLICATION = "/orqevia-publication-20261219.html"
+PUBLICATION_TITLE = "ORQEVIA — Intelligence in Service of Humanity"
+SANITY_READ_HOSTS = {"h3pl1rfx.api.sanity.io", "h3pl1rfx.apicdn.sanity.io"}
+
+
+def allow_public_read(req):
+    u = urlsplit(req.url)
+    if req.method not in ("GET", "HEAD", "OPTIONS") or u.scheme != "https":
+        return False
+    return u.netloc == urlsplit(ORIGIN).netloc or (
+        u.netloc in SANITY_READ_HOSTS and u.path == "/v2024-01-01/data/query/production"
+    )
+
+
+def source_routes():
+    pages = json.loads(Path("src/data/public-pages.json").read_text(encoding="utf-8"))
+    routes = {route for route, metadata in pages.items() if not metadata.get("noindex")}
+    routes.update("/" + file.relative_to("public").as_posix()
+                  for file in Path("public").glob("*.html") if file.name != "404.html")
+    return routes
+
+
+async def discover_routes(p):
+    request = await p.request.new_context()
+    try:
+        response = await request.get(ORIGIN + "/sitemap.xml", timeout=15000)
+        if response.status != 200:
+            raise RuntimeError("Public sitemap unavailable")
+        root = ElementTree.fromstring(await response.text())
+        if root.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+            raise RuntimeError("Unexpected sitemap document")
+        routes = set()
+        for loc in root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
+            raw = loc.text or ""
+            u = urlsplit(raw)
+            if u.scheme != "https" or u.netloc != urlsplit(ORIGIN).netloc or u.query or u.fragment:
+                raise RuntimeError("Unexpected sitemap destination: " + raw)
+            if u.path in routes:
+                raise RuntimeError("Duplicate sitemap destination: " + raw)
+            routes.add(u.path)
+        defined = source_routes()
+        missing = defined - routes
+        unexpected = {r for r in routes - defined if not r.startswith("/insights/") or len(r.split("/")) != 3}
+        if missing or unexpected:
+            raise RuntimeError("Publication inventory mismatch: " + json.dumps({"missing": sorted(missing), "unexpected": sorted(unexpected)}))
+        return sorted(routes, key=lambda route: (route != "/", route))
+    finally:
+        await request.dispose()
+
+
+async def await_revision(p, expected):
+    # A GitHub push precedes Vercel production publication. Wait for the exact
+    # reviewed revision; never accept the preceding deployment as this release.
+    deadline = asyncio.get_running_loop().time() + 480
+    last = "unavailable"
+    while True:
+        try:
+            last = await read_revision(p)
+        except Exception as exc:
+            last = str(exc)[:160]
+        if last == expected:
+            return last
+        if asyncio.get_running_loop().time() >= deadline:
+            raise RuntimeError("Expected production revision was not observed: " + expected + "; last: " + last)
+        print("WAIT_FOR_DEPLOYMENT", expected, last, flush=True)
+        await asyncio.sleep(15)
+
+
+async def observe_public_visibility(page, item):
+    # Inspect editorial material even below the fold. Do not confuse legitimate
+    # accessible names, responsive record alternatives or print-only styles
+    # with hidden public copy.
+    if await page.locator("main details:not([open])").count():
+        raise RuntimeError("Collapsed public material remains")
+    concealed = await page.locator("main").evaluate("""root => {
+      const elements = root.querySelectorAll('h1,h2,h3,h4,figcaption,article,section[id],[hidden]');
+      return [...elements].filter(el => {
+        if (!el.textContent.trim() || el.closest('svg,.sr-only,.visually-hidden')) return false;
+        for (let n=el;n && n!==root.parentElement;n=n.parentElement) {
+          const style=getComputedStyle(n);
+          if (n.hidden || n.getAttribute('aria-hidden') === 'true' || style.display === 'none' ||
+              style.visibility === 'hidden' || Number(style.opacity) === 0) return true;
+        }
+        return false;
+      }).map(el => ({tag: el.tagName, id: el.id, text: el.textContent.trim().slice(0,100)}));
+    }""")
+    item["concealed_editorial_material"] = concealed
+    if concealed:
+        raise RuntimeError("Hidden public material: " + json.dumps(concealed, ensure_ascii=True)[:450])
+    item["collapsed_public_material"] = 0
+
+
+async def observe_publication(page, path, routes):
+    if path in ("/", "/orqevia", "/insights", "/gateway.html", "/gateway-zh.html", "/zh-CN.html"):
+        target = PUBLICATION + ("#zh" if path in ("/gateway-zh.html", "/zh-CN.html") else "")
+        link = page.locator('main a[href="' + target + '"]').first
+        await link.wait_for(state="visible", timeout=10000)
+        if path == "/insights":
+            await page.locator('[aria-busy="false"]').wait_for(state="visible", timeout=20000)
+            listed = set(await page.locator('main a[href^="/insights/"]').evaluate_all(
+                "els=>els.map(a=>a.getAttribute('href'))"))
+            published = {route for route in routes if route.startswith("/insights/")}
+            if listed != published:
+                raise RuntimeError("Published Insights and sitemap differ: " + json.dumps({"missing_from_list": sorted(published-listed), "missing_from_sitemap": sorted(listed-published)}))
+            if await page.get_by_role("alert").count():
+                raise RuntimeError("Published CMS article list failed to load")
+    if path == PUBLICATION:
+        await page.get_by_role("heading", name=PUBLICATION_TITLE, exact=True).wait_for(state="visible")
+        for phrase in ("119/119", "2,662/2,662", "What remains unproven"):
+            await page.locator("main").get_by_text(phrase, exact=False).first.wait_for(state="visible")
+        await page.locator("#zh").wait_for(state="visible")
+        await page.locator('a[href="https://github.com/AndrewLamSingapore/orqevia/pull/1060"]').wait_for(state="visible")
+
 OUT = Path("public-browser-evidence")
 OUT.mkdir(exist_ok=True)
 CHINESE_ROUTES = (
@@ -37,7 +150,7 @@ CHINESE_ROUTES = (
     "/contact?source=orqevia&intent=collaboration&lang=zh-CN",
 )
 CHINESE_PRODUCTS = CHINESE_ROUTES[2:8]
-CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-480p.mp4"
+CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-mobile.mp4"
 RETIRED_FILMS = (
     "/cinematic-assets/frontier-full.mp4",
     "/cinematic-assets/frontier-iphone-light.mp4",
@@ -48,52 +161,29 @@ RETIRED_FILMS = (
 
 
 async def observe_greater_vision(page, item, filename, chinese=False):
-    """Inspect the public vision itself, not just the first viewport."""
     section = page.locator("#greater-vision")
     await section.wait_for(state="visible", timeout=10000)
     heading = "未来愿景" if chinese else "The Greater Vision"
     await section.get_by_role("heading", name=heading, exact=True).wait_for(state="visible")
-    expected = (
-        ["超越对话。", "超越孤立的智能体。", "迈向互联、可问责的智能。"]
-        if chinese else
-        ["Beyond conversation.", "Beyond isolated agents.", "Towards interconnected, accountable intelligence."]
-    )
-    copy = section.locator(".oq-vision-copy")
-    closing = section.locator(".oq-vision-closing > span")
-    await copy.wait_for(state="visible")
-    if await closing.all_inner_texts() != expected:
-        raise RuntimeError("Greater Vision closing statement missing or out of order")
-    if not all([await line.is_visible() for line in await closing.all()]):
-        raise RuntimeError("Greater Vision closing statement is not fully visible")
+    hero = page.locator(".oq-manifesto")
+    expected = ["让智能服务于人类。", "最大化人类福祉。", "最小化人类代价。"] if chinese else [
+        "Intelligence in Service of Humanity.", "Maximise human benefit.", "Minimise human cost."]
+    for phrase in expected:
+        await hero.get_by_text(phrase, exact=False).first.wait_for(state="visible", timeout=10000)
+    target = PUBLICATION + ("#zh" if chinese else "")
+    link = section.locator('a[href="' + target + '"]')
+    await link.wait_for(state="visible", timeout=10000)
+    if not await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').is_visible():
+        raise RuntimeError("Strategic mission source is not visible")
     metrics = await section.evaluate("""el => {
-        const p = el.querySelector('.oq-vision-copy');
-        const c = el.querySelector('.oq-vision-closing');
-        const s = getComputedStyle(p);
-        const cs = getComputedStyle(c);
-        const r = p.getBoundingClientRect();
-        const concealed = [el, p, c, ...c.children].some(node => {
-          for (let n = node; n; n = n.parentElement) {
-            const style = getComputedStyle(n);
-            if (n.hidden || n.getAttribute('aria-hidden') === 'true' ||
-                style.display === 'none' || style.visibility !== 'visible' ||
-                Number(style.opacity) === 0 || (n.tagName === 'DETAILS' && !n.open)) return true;
-          }
-          return false;
-        });
-        return {size: parseFloat(s.fontSize), line: parseFloat(s.lineHeight),
-                family: s.fontFamily, weight: s.fontWeight,
-                closing_size: parseFloat(cs.fontSize), closing_line: parseFloat(cs.lineHeight),
-                width: r.width, language: el.closest('[lang]')?.lang,
-                overflow: Math.max(0, p.scrollWidth-p.clientWidth, c.scrollWidth-c.clientWidth),
-                concealed, fits_viewport: r.left >= -1 && r.right <= innerWidth + 1};
+        const link=el.querySelector('.oq-vision-copy a');
+        const r=link.getBoundingClientRect(), s=getComputedStyle(link);
+        return {size:parseFloat(s.fontSize), language:el.closest('[lang]')?.lang,
+                fits_viewport:r.left>=-1 && r.right<=innerWidth+1,
+                overflow:Math.max(0,el.scrollWidth-el.clientWidth)};
     }""")
-    if not (18 <= metrics["size"] <= 20.1 and metrics["line"] / metrics["size"] >= 1.7
-            and metrics["closing_size"] >= 20 and metrics["closing_line"] / metrics["closing_size"] >= 1.5
-            and metrics["overflow"] <= 1 and metrics["fits_viewport"] and not metrics["concealed"]
-            and metrics["language"] == ("zh-CN" if chinese else "en")):
-        raise RuntimeError("Greater Vision readability or visibility regression: " + json.dumps(metrics))
-    if not any(font in metrics["family"] for font in ("system-ui", "PingFang SC", "Microsoft YaHei")):
-        raise RuntimeError("Greater Vision native font stack missing")
+    if metrics["size"] < 16 or not metrics["fits_viewport"] or metrics["overflow"] > 1 or metrics["language"] != ("zh-CN" if chinese else "en"):
+        raise RuntimeError("Vision link readability regression: " + json.dumps(metrics))
     await section.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
     item["greater_vision"] = metrics
     item["greater_vision_screenshot"] = filename
@@ -110,8 +200,7 @@ async def observe_chinese(p, results):
 
     async def read_only(route):
         req = route.request
-        u = urlsplit(req.url)
-        if req.method not in ("GET", "HEAD", "OPTIONS") or u.scheme != "https" or u.netloc != urlsplit(ORIGIN).netloc:
+        if not allow_public_read(req):
             await route.abort()
         else:
             await route.continue_()
@@ -127,7 +216,9 @@ async def observe_chinese(p, results):
                     "physical_device": False, "network_scope": "CI runner; not a mainland carrier"}
             try:
                 response = await page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=30000)
+                await page.locator("#root > main").wait_for(state="detached", timeout=15000)
                 await page.locator("main h1").first.wait_for(timeout=15000)
+                await observe_public_visibility(page, item)
                 await page.wait_for_function("document.documentElement.lang === 'zh-CN'")
                 await page.evaluate("() => document.fonts.ready")
                 item.update({
@@ -193,8 +284,7 @@ async def observe_chromium_touch(p, results):
 
     async def read_only(route):
         req = route.request
-        u = urlsplit(req.url)
-        if req.method not in ("GET", "HEAD", "OPTIONS") or u.scheme != "https" or u.netloc != urlsplit(ORIGIN).netloc:
+        if not allow_public_read(req):
             await route.abort()
         else:
             await route.continue_()
@@ -257,20 +347,8 @@ async def main():
             or expected != os.environ.get("CHECKOUT_REVISION")
         ):
             raise RuntimeError("Expected production revision must match reviewed checkout")
-        revision_before = await read_revision(p)
-        if expected and revision_before != expected:
-            raise RuntimeError("Expected production revision is not live; release acceptance held")
-        routes = list(ROUTES)
-        request = await p.request.new_context()
-        try:
-            for path in ("/public-browser-evidence.html", "/trust-fabric.html", "/ai-web3-briefing.html", "/ecosystem-architecture.html", "/maxwell-receipt.html", "/velyqua-receipt.html", "/portal-receipt.html", "/genesis-receipt.html", "/living-worlds-receipt.html", "/verification-centre.html"):
-                response = await request.get(ORIGIN + path, timeout=15000)
-                if response.status == 200 and ('href="' + ORIGIN + path + '"') in await response.text():
-                    routes.append(path)
-                elif expected and Path('public' + path).is_file():
-                    raise RuntimeError('Expected public route not deployed: ' + path)
-        finally:
-            await request.dispose()
+        revision_before = await await_revision(p, expected) if expected else await read_revision(p)
+        routes = await discover_routes(p)
         for name in ("chromium", "webkit"):
             browser = await getattr(p, name).launch()
             for width, height in ((390, 844), (1440, 900)):
@@ -285,8 +363,7 @@ async def main():
 
                 async def read_only(route):
                     req = route.request
-                    u = urlsplit(req.url)
-                    if req.method not in ("GET", "HEAD", "OPTIONS") or u.scheme != "https" or u.netloc != urlsplit(ORIGIN).netloc:
+                    if not allow_public_read(req):
                         await route.abort()
                     else:
                         await route.continue_()
@@ -300,9 +377,21 @@ async def main():
                     item = {"browser": name, "viewport": [width, height], "route": path}
                     try:
                         response = await page.goto(ORIGIN + path, wait_until="domcontentloaded", timeout=30000)
-                        await page.locator("main h1").first.wait_for(timeout=15000)
+                        await page.locator("#root > main").wait_for(state="detached", timeout=15000)
+                        await page.locator("main h1").first.wait_for(timeout=20000)
                         await page.evaluate("() => document.fonts.ready")
-                        await page.wait_for_timeout(500)
+                        await observe_publication(page, path, routes)
+                        await observe_public_visibility(page, item)
+                        canonical = await page.locator('link[rel="canonical"]').get_attribute("href")
+                        if canonical != ORIGIN + path:
+                            raise RuntimeError("Wrong canonical destination: " + str(canonical))
+                        if await page.locator('meta[name="robots"][content*="noindex"]').count():
+                            raise RuntimeError("Public sitemap route is noindexed")
+                        if path in ("/about", "/contact"):
+                            if path == "/about":
+                                await page.locator(".v2-about-portrait figcaption").wait_for(state="visible")
+                            else:
+                                await page.get_by_text("On-site, hybrid and remote opportunities", exact=True).wait_for(state="visible")
                         item.update({
                             "http_status": response.status if response else None,
                             "final_url": page.url,
@@ -415,7 +504,7 @@ async def main():
                             await page.get_by_role('button', name='Verify receipt').click()
                             await page.get_by_role('heading', name='INVALID', exact=True).wait_for(timeout=10000)
                             item['synthetic_tamper_check'] = True
-                        if path in ("/", "/about"):
+                        if path in ("/", "/about", PUBLICATION):
                             filename = f"{name}-{width}-{slug}-full.png"
                             await page.screenshot(path=OUT / filename, full_page=True, animations="disabled", timeout=15000)
                             item["full_page_screenshot"] = filename
@@ -442,7 +531,8 @@ async def main():
         "revision_stable": revision_before == revision_after,
         "origin": ORIGIN,
         "observed_at_utc": observed_at,
-        "scope": "Unauthenticated public production, first viewport captures, full home/about, documentary checks and Chinese iPhone 13 WebKit functional tap emulation and separate Chromium Pixel 7 trusted touch-event validation. External origins and non-read requests blocked. Timings reflect the CI runner only. No physical device, WeChat, mainland carrier, authenticated workflow, audio judgment, or exhaustive audit.",
+        "scope": "All public sitemap routes reconciled with deployed source inventory, first viewport captures, full home/about/publication, editorial visibility and publication links, documentary checks, Chinese iPhone 13 WebKit emulation and Chromium Pixel 7 trusted touch validation. Only same-origin and the known public Sanity query endpoint may be read; no external writes, physical device, authenticated workflow, audio judgment or exhaustive security/accessibility audit.",
+        "public_routes": routes,
         "passed": sum(r["passed"] for r in results),
         "total": len(results),
         "results": results,

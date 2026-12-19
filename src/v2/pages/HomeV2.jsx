@@ -54,6 +54,7 @@ export default function HomeV2() {
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-btn v2-impact-primary" href="#capstone">{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
+            <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
           </div>
         </div>
       </section>
@@ -73,8 +74,8 @@ export default function HomeV2() {
           <p className="v2-lede">{isZh ? "ORQEVIA 的设计目标是协调 AI 模型、获授权的工具与独立应用，将人的需求转化为可核验的成果。" : "ORQEVIA is designed to coordinate AI models, authorised tools and independent applications, turning human objectives into results that can be inspected."}</p>
           <section className="ae-home-vision" id="greater-vision" aria-labelledby="home-vision-title">
             <h3 id="home-vision-title">{isZh ? "未来愿景" : "The Greater Vision"}</h3>
-            <p className="ae-home-vision-copy">{isZh ? "ORQEVIA 的愿景是让人工智能突破孤立应用的局限，形成能够推理、行动、记忆、协作并验证成果的互联智能生态。" : "ORQEVIA's ambition is to move artificial intelligence beyond isolated applications into an interconnected ecosystem capable of reasoning, acting, remembering, collaborating and verifying outcomes."}</p>
-            <p className="ae-home-vision-closing"><span>{isZh ? "超越对话。" : "Beyond conversation."}</span><span>{isZh ? "超越孤立的智能体。" : "Beyond isolated agents."}</span><span>{isZh ? "迈向互联、可问责的智能。" : "Towards interconnected, accountable intelligence."}</span></p>
+            <p className="ae-home-vision-copy">{isZh ? "让智能服务于人类。" : "Intelligence in Service of Humanity."}</p>
+            <p className="ae-home-vision-closing"><span>{isZh ? "最大化人类福祉。" : "Maximise human benefit."}</span><span>{isZh ? "最小化人类代价。" : "Minimise human cost."}</span></p>
           </section>
           <section className="ae-home-capstone" id="capstone" aria-labelledby="home-capstone-title">
             <p className="v2-kicker">{isZh ? "课程项目 · 团队协作" : "Cloud Support & DevOps · Team capstone"}</p>
