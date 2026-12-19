@@ -168,7 +168,7 @@ function GeneratedApp({spec,rows,setRows,zh}) {
       </article>)}
       {!rows.length&&<p className="text-sm text-neutral-300">{tr("No records yet. Add a record or load sample data.")}</p>}{rows.length>0&&!visibleRows.length&&<p className="text-sm text-neutral-300">{tr("No matching records. Try another search.")}</p>}
     </div>
-    <details className="mt-5 rounded-xl border border-white/10 p-3"><summary className="cursor-pointer font-semibold text-white">{tr("Inspect generated application specification")}</summary><pre className="mt-3 max-h-64 overflow-auto text-xs text-neutral-300">{JSON.stringify(spec,null,2)}</pre></details>
+    <section className="mt-5 rounded-xl border border-white/10 p-3"><div className="font-semibold text-white">{tr("Inspect generated application specification")}</div><pre className="mt-3 max-h-64 overflow-auto text-xs text-neutral-300">{JSON.stringify(spec,null,2)}</pre></section>
   </div>;
 }
 
