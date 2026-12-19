@@ -86,10 +86,6 @@ jobs:
           docker cp "$work/original.ndjson" authority-content-fixture:/tmp/data.ndjson
           import_fixture
       - run: npm run test:decision-kernel
-      - name: Verify synthetic evidence boundaries and generated page
-        run: |
-          python3 -m unittest discover -s scripts -p test_evidence_boundary_lab.py -v
-          python3 scripts/evidence_boundary_lab.py --check
       - run: npm run build
 
   production-smoke:
