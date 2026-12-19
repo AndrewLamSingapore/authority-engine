@@ -207,12 +207,9 @@ function GatewayStudio({ zh }) {
         <div className="mx-auto max-w-4xl text-center">
           <div className="oq-manifesto">
             <h1 id="gateway-title" className="text-4xl font-medium tracking-[.19em] text-white sm:text-6xl lg:text-7xl">ORQEVIA</h1>
-            <p className="oq-manifesto-subtitle">{t("Singaporean Innovation · Global Ambition")}</p>
-            <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-statement">{t("Intelligence that acts.")}<br />{t("Results you can verify.")}</p>
-            <div className="oq-manifesto-rule" aria-hidden="true" />
-            <p className="oq-manifesto-action">{t("Pay for outcomes.")}<br />{t("Not effort.")}</p>
-            <p className="mt-3 text-sm text-neutral-300">{t("Results as a Service · Proposed commercial model")}</p>
+            <p className="oq-manifesto-statement mt-5">{t("Intelligence in Service of Humanity.")}</p>
+            <p className="mt-4 text-base text-neutral-300 sm:text-lg">{t("Maximise human benefit.")} {t("Minimise human cost.")}</p>
+            <p className="mt-4 text-base text-white">{t("Our aim: useful, independently verified results.")}</p>
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.")}</p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3"><a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" /></a><a href="#project-planning" className="ghost-button inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold">{t("Plan a project")}</a></div>
@@ -331,12 +328,8 @@ export default function OrqeviaControl() {
       <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
-          <p className="oq-vision-copy mt-5">{t("Intelligence in Service of Humanity.")}</p>
-          <p className="oq-vision-closing mt-8 space-y-2 text-white">
-            <span className="block">{t("Maximise human benefit.")}</span>
-            <span className="block">{t("Minimise human cost.")}</span>
-            <span className="block">{t("Our aim: useful, independently verified results.")}</span>
-          </p>
+          <p className="oq-vision-copy mt-5"><a className="underline underline-offset-4" href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md">{t("The Greater Vision")}</a></p>
+
         </div>
       </section>
 
