@@ -382,7 +382,10 @@ async def main():
                         await page.evaluate("() => document.fonts.ready")
                         await observe_publication(page, path, routes)
                         await observe_public_visibility(page, item)
-                        canonical = await page.locator('link[rel="canonical"]').get_attribute("href")
+                        canonical_links = page.locator('link[rel="canonical"]')
+                        if await canonical_links.count() != 1:
+                            raise RuntimeError("Expected exactly one canonical link on the public route")
+                        canonical = await canonical_links.get_attribute("href")
                         if canonical != ORIGIN + path:
                             raise RuntimeError("Wrong canonical destination: " + str(canonical))
                         if await page.locator('meta[name="robots"][content*="noindex"]').count():
