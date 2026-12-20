@@ -17,7 +17,7 @@ export default function CapstoneV2() {
         <h1 id="capstone-title">SilverCare SG</h1>
         <p className="v2-lede">{zh ? '让长者更轻松地使用科技。我们团队的课程项目旨在改善网页应用的无障碍体验与安全性。' : 'Making technology easier for older adults. Our team course project focuses on web accessibility and security.'}</p>
         <p className="ae-capstone-actions"><a className="v2-btn v2-btn-accent" href={app}>{zh ? '打开团队应用' : 'Open the team application'}</a></p>
-        <figure className="ae-capstone-illustration">
+        <figure className="ae-editorial-illustration ae-capstone-illustration">
           <svg viewBox="0 0 480 180" role="img" aria-labelledby="silvercare-art-title silvercare-art-desc">
             <title id="silvercare-art-title">{zh ? '以人为本的无障碍设计' : 'Human-centred accessibility'}</title>
             <desc id="silvercare-art-desc">{zh ? '一只手托起带有大字和清晰焦点框的页面，旁边是盾牌。概念插图，并非实际应用界面。' : 'A hand supports a page with large lettering and a clear focus outline, beside a shield. Concept illustration, not an application screenshot.'}</desc>
