@@ -19,8 +19,10 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
   return match[0];
 });
 const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
+const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
+const latestHtml = '<section id="latest-engineering" aria-labelledby="latest-engineering-title"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel.en) + '</time></p><h2 id="latest-engineering-title">' + escape(latest.title.en) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title.en) + '</h3><p>' + escape(result.description.en) + '</p><p>' + escape(result.limitation.en) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel.en) + '</a></p></article>').join('') + '</section>';
 const fallbackEvidence = new Map([
-  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + publicationLink + sections.join('')],
+  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + publicationLink + sections.join('')],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
   ['/orqevia', publicationLink],
