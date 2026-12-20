@@ -423,6 +423,17 @@ async def main():
                             vision_link = page.locator('a[href="/orqevia#greater-vision"]')
                             await vision_link.wait_for(state="visible", timeout=10000)
                             item["greater_vision_link_visible"] = True
+                            artwork = page.locator("main figure.ae-home-illustration")
+                            if await artwork.count() != 1:
+                                raise RuntimeError("Expected exactly one homepage editorial illustration")
+                            await artwork.get_by_role("img", name="From operations to evidence", exact=True).wait_for(state="visible")
+                            await artwork.get_by_text("From operations to analysis and evidence. Concept illustration; no measured data.", exact=True).wait_for(state="visible")
+                            if await artwork.locator("[style]").count() or await page.locator("main .ae-visitor-paths").count():
+                                raise RuntimeError("Redundant visitor navigation or inline artwork styling")
+                            bounds = await artwork.bounding_box()
+                            if not bounds or bounds["width"] <= 0 or bounds["height"] <= 0 or bounds["x"] + bounds["width"] > width + 1:
+                                raise RuntimeError("Homepage illustration is clipped or has no rendered area")
+                            item["editorial_artwork_visible"] = True
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
                             if expected:
