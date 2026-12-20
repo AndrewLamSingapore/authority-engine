@@ -51,7 +51,7 @@ export default function HomeV2() {
           <p className="ae-home-founder">{hc.subtitle}</p>
           <p className="v2-lede">{isZh ? "我的志向不止于人工智能技术本身，更在于让智能成为推动人类进步的力量。" : "My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress."}</p>
           <figure className="ae-home-illustration">
-            <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title ae-art-desc">
+            <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title" aria-describedby="ae-art-desc">
               <title id="ae-art-title">{isZh ? '从运营到证据' : 'From operations to evidence'}</title>
               <desc id="ae-art-desc">{isZh ? '集装箱、放大镜与记录构成的概念插图，不展示实测数据或系统集成。' : 'An editorial illustration of containers, inspection and records. It shows neither measured data nor system integration.'}</desc>
               <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
