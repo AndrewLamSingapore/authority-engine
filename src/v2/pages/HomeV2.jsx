@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import latestEngineering from '../../data/latest-engineering.json';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 
 const heroCopy = {
@@ -87,16 +88,14 @@ export default function HomeV2() {
       </section>
       <section id="latest-engineering" className="v2-section ae-home-evidence" aria-labelledby="latest-engineering-title">
         <div className="v2-wrap">
-          <p className="v2-kicker"><time dateTime="2026-12-20">{isZh ? "2026年12月20日" : "20 December 2026"}</time></p>
-          <h2 id="latest-engineering-title">{isZh ? "最新工程进展" : "Latest engineering results"}</h2>
-          <h3>{isZh ? "ORQEVIA · 双架构运行与恢复验证" : "ORQEVIA · runtime and recovery on two architectures"}</h3>
-          <p className="ae-home-readable">{isZh ? "在隔离的托管容器中，AMD64 和 ARM64 各通过50项确定性任务测试，无外部模型调用。两种架构均通过重启恢复、独立数据卷恢复及损坏备份拒绝测试。" : "Isolated hosted containers passed 50 deterministic task cases each on AMD64 and ARM64, with no external model calls. Both recovered after restart and restoration to a separate volume, and rejected corrupted backups."}</p>
-          <p className="v2-note">{isZh ? "测试版本 87f442db；不代表实际 ABEX 设备性能或独立生产认证。" : "Tested runtime 87f442db. These results do not certify physical ABEX hardware or production operation."}</p>
-          <a className="v2-link" href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/50587055092">{isZh ? "查看运行测试记录" : "Inspect runtime test records"}</a>
-          <h3>{isZh ? "Authority Engine · 公开网页验证" : "Authority Engine · public browser verification"}</h3>
-          <p className="ae-home-readable">{isZh ? "生产版本 66428cf0 通过184项公开浏览器检查，包括中英文页面、移动端模拟及编辑内容可见性检查。" : "Production revision 66428cf0 passed 184 of 184 public browser checks, including bilingual pages, mobile emulation and editorial visibility checks."}</p>
-          <p className="v2-note">{isZh ? "尚未完成真实手机及中国大陆运营商网络验证。" : "Physical phones and mainland carrier networks remain unverified."}</p>
-          <a className="v2-link" href="https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50588526957">{isZh ? "查看生产审计" : "Inspect production audit"}</a>
+          <p className="v2-kicker"><time dateTime={latestEngineering.date}>{latestEngineering.dateLabel[isZh ? 'zh' : 'en']}</time></p>
+          <h2 id="latest-engineering-title">{latestEngineering.title[isZh ? 'zh' : 'en']}</h2>
+          {latestEngineering.results.map(result => <article key={result.url}>
+            <h3>{result.title[isZh ? 'zh' : 'en']}</h3>
+            <p className="ae-home-readable">{result.description[isZh ? 'zh' : 'en']}</p>
+            <p className="v2-note">{result.limitation[isZh ? 'zh' : 'en']}</p>
+            <a className="v2-link" href={result.url}>{result.linkLabel[isZh ? 'zh' : 'en']}</a>
+          </article>)}
         </div>
       </section>
       <section id="capstone" className="v2-section ae-capstone-teaser" aria-labelledby="home-capstone-title">
