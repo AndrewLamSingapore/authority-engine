@@ -99,16 +99,16 @@ async def observe_public_visibility(page, item):
     # Inspect editorial material even below the fold. Do not confuse legitimate
     # accessible names, responsive record alternatives or print-only styles
     # with hidden public copy.
-    if await page.locator("main details:not([open])").count():
+    if await page.locator("main details").count():
         raise RuntimeError("Collapsed public material remains")
     concealed = await page.locator("main").evaluate("""root => {
-      const elements = root.querySelectorAll('h1,h2,h3,h4,figcaption,article,section[id],[hidden]');
+      const elements = root.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,dt,dd,figcaption,article,section[id],[hidden]');
       return [...elements].filter(el => {
         if (!el.textContent.trim() || el.closest('svg,.sr-only,.visually-hidden')) return false;
         for (let n=el;n && n!==root.parentElement;n=n.parentElement) {
           const style=getComputedStyle(n);
           if (n.hidden || n.getAttribute('aria-hidden') === 'true' || style.display === 'none' ||
-              style.visibility === 'hidden' || Number(style.opacity) === 0) return true;
+              ['hidden','collapse'].includes(style.visibility) || style.contentVisibility === 'hidden' || Number(style.opacity) === 0) return true;
         }
         return false;
       }).map(el => ({tag: el.tagName, id: el.id, text: el.textContent.trim().slice(0,100)}));
@@ -461,54 +461,17 @@ async def main():
                                 await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
                             item["verification_centre_links"] = 5
                         if path == "/ecosystem-architecture.html":
-                            new_heading = "Beyond agentic AI: building an interconnected intelligence ecosystem"
-                            old_heading = "One coordinator. Independent systems. Evidence you can inspect."
-                            observed_heading = (await page.locator("main h1").inner_text()).strip()
-                            if observed_heading not in (new_heading, old_heading) or (expected and observed_heading != new_heading):
-                                raise RuntimeError("Unexpected ecosystem heading for observed release")
-                            await page.get_by_role("heading", name=observed_heading, exact=True).wait_for(timeout=10000)
-                            if await page.locator(".architecture-flow li").count() != 4 or await page.locator('section[aria-labelledby="systems-title"] .system-grid article').count() != 6:
-                                raise RuntimeError("Ecosystem flow or domain cards missing")
-                            capabilities = page.locator('section[aria-labelledby="capability-title"] article')
-                            if observed_heading == new_heading:
-                                if await capabilities.count() != 10 or not all([await card.is_visible() for card in await capabilities.all()]):
-                                    raise RuntimeError("Visible ORQEVIA capability cards missing")
-                                if await page.locator("main details").count():
-                                    raise RuntimeError("Collapsed ecosystem material remains")
-                                item["architecture_capability_cards"] = 10
-                            else:
-                                item["architecture_capability_cards"] = None
-                            item["architecture_heading_observed"] = observed_heading
-                            item["expanded_architecture_observed"] = observed_heading == new_heading
-                            intro = await page.locator("header .intro").evaluate("""el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}""")
-                            if intro["size"] < 18 or intro["line"] / intro["size"] < 1.6 or "system-ui" not in intro["family"]:
-                                raise RuntimeError("Ecosystem introductory typography below reading standard")
-                            columns = await page.locator('section[aria-labelledby="systems-title"] .system-grid').evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                            if columns != (1 if width <= 540 else 3):
-                                raise RuntimeError("Ecosystem domain grid does not match viewport")
-                            if "remain unverified" not in await page.locator("header .boundary").inner_text():
-                                raise RuntimeError("Ecosystem evidence boundary missing")
-                            if await page.get_by_role("link", name="Try the ORQEVIA walkthrough").get_attribute("href") != "/orqevia":
-                                raise RuntimeError("ORQEVIA walkthrough link missing")
-                            await page.get_by_role("link", name="中文简介").click()
-                            await page.locator("#chinese").wait_for(state="visible", timeout=10000)
-                            if not await page.locator("#chinese").evaluate("el=>el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().bottom > 0"):
-                                raise RuntimeError("Chinese introduction anchor did not navigate")
-                            disclosure = page.get_by_text("Technical architecture and historical materials", exact=True)
-                            await disclosure.wait_for(state="visible")
-                            for diagram in ("public-positioning", "target-technical", "master-architecture"):
-                                href = "/ecosystem/" + diagram + ".svg"
-                                await page.locator('a[href="' + href + '"]').wait_for(state="visible", timeout=10000)
-                                response = await page.request.get(ORIGIN + href, timeout=15000)
-                                if not response.ok or "<svg" not in await response.text():
-                                    raise RuntimeError("Archived architecture asset unavailable: " + diagram)
-                            await page.evaluate("window.scrollTo(0, 0)")
-                            item["architecture_flow_steps"] = 4
-                            item["architecture_domain_cards"] = 6
-                            item["architecture_archived_diagrams_available"] = 3
-                            item["architecture_typography"] = intro
-                            item["architecture_grid_columns"] = columns
+                            await page.get_by_role("heading", name="Ecosystem", exact=True).wait_for(state="visible")
+                            for selector in ("#products", "#architecture", "#chinese"):
+                                await page.locator(selector).wait_for(state="visible")
+                            await page.get_by_text("No products have yet been admitted", exact=False).wait_for(state="visible")
+                            if await page.locator("main details, main [hidden], main [aria-expanded]").count():
+                                raise RuntimeError("Concealed or expandable ecosystem content")
+                            await page.get_by_role("link", name="中文", exact=True).click()
+                            await page.locator("#chinese").wait_for(state="visible")
+                            item["architecture_heading_observed"] = "Ecosystem"
                             item["architecture_chinese_navigation"] = True
+                            item["architecture_admitted_products"] = 0
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
                             await page.get_by_role('heading', name='VALID', exact=True).wait_for(timeout=10000)
