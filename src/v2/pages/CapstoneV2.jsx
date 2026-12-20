@@ -17,6 +17,19 @@ export default function CapstoneV2() {
         <h1 id="capstone-title">SilverCare SG</h1>
         <p className="v2-lede">{zh ? '让长者更轻松地使用科技。我们团队的课程项目旨在改善网页应用的无障碍体验与安全性。' : 'Making technology easier for older adults. Our team course project focuses on web accessibility and security.'}</p>
         <p className="ae-capstone-actions"><a className="v2-btn v2-btn-accent" href={app}>{zh ? '打开团队应用' : 'Open the team application'}</a></p>
+        <figure className="ae-editorial-illustration ae-capstone-illustration">
+          <svg viewBox="0 0 480 180" role="img" aria-labelledby="silvercare-art-title" aria-describedby="silvercare-art-desc">
+            <title id="silvercare-art-title">{zh ? '以人为本的无障碍设计' : 'Human-centred accessibility'}</title>
+            <desc id="silvercare-art-desc">{zh ? '一只手托起带有大字和清晰焦点框的页面，旁边是盾牌。概念插图，并非实际应用界面。' : 'A hand supports a page with large lettering and a clear focus outline, beside a shield. Concept illustration, not an application screenshot.'}</desc>
+            <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M135 15H293V129H135Z M151 29H277V88H151Z M151 103H235"/>
+              <path d="M177 73L193 42L209 73M183 62H203M220 73L232 51L244 73M225 65H239" strokeWidth="3"/>
+              <path d="M76 155L119 119Q130 110 144 118L175 135H240Q254 135 254 145Q254 155 240 155H181M254 145L301 121Q316 113 323 123L266 166H141L116 177"/>
+              <path d="M346 45L389 29L432 45V82Q432 111 389 135Q346 111 346 82Z M369 81H409M389 61V101"/>
+            </g>
+          </svg>
+          <figcaption className="v2-note">{zh ? '概念插图：无障碍设计与安全性，并非实际应用界面。' : 'Accessibility and security, illustrated. Not an application screenshot.'}</figcaption>
+        </figure>
         <h2>{zh ? '我的贡献' : 'My individual contribution'}</h2>
         <ul className="ae-capstone-contributions">
           <li>{zh ? '保存语言、文字大小与高对比度偏好。' : 'Persistent language, text-size and high-contrast preferences.'}</li>

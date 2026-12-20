@@ -50,7 +50,7 @@ export default function HomeV2() {
           <p className="v2-impact-subtitle">{isZh ? "工作中的每一个决定，都应该有据可查。我们从真实运营问题出发，构建能够协助人们理解情况、采取行动并验证成果的软件。" : "Good decisions start with evidence. Authority Engine brings operational experience and applied AI together to build systems that help people understand a situation, act on it and verify the result."}</p>
           <p className="ae-home-founder">{hc.subtitle}</p>
           <p className="v2-lede">{isZh ? "我的志向不止于人工智能技术本身，更在于让智能成为推动人类进步的力量。" : "My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress."}</p>
-          <figure className="ae-home-illustration">
+          <figure className="ae-editorial-illustration ae-home-illustration">
             <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title" aria-describedby="ae-art-desc">
               <title id="ae-art-title">{isZh ? '从运营到证据' : 'From operations to evidence'}</title>
               <desc id="ae-art-desc">{isZh ? '集装箱、放大镜与记录构成的概念插图，不展示实测数据或系统集成。' : 'An editorial illustration of containers, inspection and records. It shows neither measured data nor system integration.'}</desc>

@@ -95,6 +95,14 @@ jobs:
               await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
               await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               await expect(page.locator('html')).to_have_attribute('lang','en')
+              for legacy, canonical in [
+                  ('/jarvis?lang=zh-CN#greater-vision', '/orqevia?lang=zh-CN#greater-vision'),
+                  ('/jarvis/agents?lang=en#agents', '/orqevia/agents?lang=en#agents'),
+              ]:
+                  await page.goto(ORIGIN+legacy,wait_until='domcontentloaded')
+                  await expect(page).to_have_url(ORIGIN+canonical)
+              await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
+              await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               async def verify_visible_header(width):
                   await page.evaluate('() => document.fonts.ready')
                   header=page.locator('.v2-visible-header')
@@ -133,6 +141,8 @@ jobs:
               await page.keyboard.press('Enter')
               await expect(page).to_have_url(ORIGIN+'/capstone')
               await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
+                      await expect(page.get_by_role('img',name='Human-centred accessibility')).to_be_visible()
+                      await expect(page.locator('.ae-capstone-illustration figcaption')).to_contain_text('Not an application screenshot.')
               await page.goto(ORIGIN+'/#capstone',wait_until='domcontentloaded')
               await expect(page.locator('#capstone')).to_be_visible()
               await page.locator('#builds a[href="/ecosystem-architecture.html"]').focus()
@@ -575,6 +585,7 @@ jobs:
                       await page.goto(ORIGIN+'/capstone?lang=zh-CN',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await expect(page.get_by_text('我的贡献',exact=True)).to_be_visible()
+                      await expect(page.get_by_role('img',name='以人为本的无障碍设计')).to_be_visible()
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/capstone?lang=en',wait_until='domcontentloaded')
                       await expect(page.get_by_text('My individual contribution',exact=True)).to_be_visible()
