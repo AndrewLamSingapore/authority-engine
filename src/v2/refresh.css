@@ -554,3 +554,8 @@ html[data-shell='v2'][data-theme='dark'] .v2-root:not(.ae-home-shell) :is(#v2-ma
 .v2-root .ae-home-illustration { margin: 32px 0 24px; max-width: 960px; }
 .v2-root .ae-home-illustration svg { display: block; width: 100%; height: auto; }
 .v2-root .ae-home-illustration figcaption { margin-top: 12px; }
+
+.v2-root .ae-editorial-illustration { margin: 24px 0; }
+.v2-root .ae-editorial-illustration svg { display: block; width: 100%; height: auto; }
+.v2-root .ae-editorial-illustration figcaption { margin-top: 12px; }
+.v2-root .ae-capstone-illustration { max-width: 640px; }
