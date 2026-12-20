@@ -23,7 +23,7 @@ test('public standalone documents have no collapsed sections',()=>{
 });
 test('live acceptance reconciles complete public source inventory and exact production revision',()=>{
  const audit=read('scripts/live-public-browser-evidence.py');
- for(const term of ['def discover_routes','source_routes()','await await_revision','observe_public_visibility','observe_publication','main details:not([open])','/sitemap.xml','/insights/','film-mobile.mp4']) assert.ok(audit.includes(term),term);
+ for(const term of ['def discover_routes','source_routes()','await await_revision','observe_public_visibility','observe_publication','page.locator("main details").count()','style.contentVisibility','Number(style.opacity) === 0','h5,h6,p,li,dt,dd','/sitemap.xml','/insights/','film-mobile.mp4']) assert.ok(audit.includes(term),term);
  const workflow=read('.github/workflows/live-public-browser-evidence.yml');
  assert.ok(workflow.includes("github.event_name != 'pull_request'"));
  assert.ok(workflow.includes('|| github.sha'));
