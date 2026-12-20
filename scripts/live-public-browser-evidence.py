@@ -148,7 +148,7 @@ CHINESE_ROUTES = (
     "/maxwell-excel?lang=zh-CN", "/velyqua?lang=zh-CN",
     "/living-worlds?lang=zh-CN", "/sky-tablet?lang=zh-CN",
     "/contact?source=orqevia&intent=collaboration&lang=zh-CN",
-    "/capstone?lang=zh-CN",
+    "/capstone?lang=zh-CN", "/?lang=zh-CN",
 )
 CHINESE_PRODUCTS = CHINESE_ROUTES[2:8]
 CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-mobile.mp4"
@@ -159,6 +159,24 @@ RETIRED_FILMS = (
     "/cinematic-assets/authority-film-v2.mp4",
     "/cinematic-assets/authority-film-v2.webm",
 )
+
+
+async def observe_home_artwork(page, item, chinese=False):
+    artwork = page.locator("main figure.ae-home-illustration")
+    if await artwork.count() != 1:
+        raise RuntimeError("Expected exactly one homepage editorial illustration")
+    name = "从运营到证据" if chinese else "From operations to evidence"
+    caption = ("从运营到分析与证据。概念插图，不含实测数据。" if chinese else
+               "From operations to analysis and evidence. Concept illustration; no measured data.")
+    await artwork.get_by_role("img", name=name, exact=True).wait_for(state="visible")
+    await artwork.get_by_text(caption, exact=True).wait_for(state="visible")
+    if await artwork.locator("[style]").count() or await page.locator("main .ae-visitor-paths").count():
+        raise RuntimeError("Redundant visitor navigation or inline artwork styling")
+    bounds = await artwork.bounding_box()
+    width = await page.evaluate("() => innerWidth")
+    if not bounds or bounds["width"] <= 0 or bounds["height"] <= 0 or bounds["x"] < -1 or bounds["x"] + bounds["width"] > width + 1:
+        raise RuntimeError("Homepage illustration is clipped or has no rendered area")
+    item["editorial_artwork_visible"] = True
 
 
 async def observe_greater_vision(page, item, filename, chinese=False):
@@ -234,7 +252,7 @@ async def observe_chinese(p, results):
                       return n ? {responseStart:Math.round(n.responseStart),domContentLoaded:Math.round(n.domContentLoadedEventEnd)} : null;
                     }"""),
                 })
-                slug = urlsplit(path).path.strip("/").replace("/", "-").replace(".html", "")
+                slug = urlsplit(path).path.strip("/").replace("/", "-").replace(".html", "") or "home"
                 filename = f"webkit-iphone13-zh-{slug}.png"
                 await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
                 item["screenshot"] = filename
@@ -244,6 +262,8 @@ async def observe_chinese(p, results):
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
                     if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
                         raise RuntimeError("Missing Chinese product overview link")
+                if path == "/?lang=zh-CN":
+                    await observe_home_artwork(page, item, chinese=True)
                 if path == "/capstone?lang=zh-CN":
                     await page.get_by_role("heading", name="我的贡献", exact=True).wait_for(state="visible")
                     await page.get_by_role("link", name="打开团队应用", exact=True).wait_for(state="visible")
@@ -423,6 +443,7 @@ async def main():
                             vision_link = page.locator('a[href="/orqevia#greater-vision"]')
                             await vision_link.wait_for(state="visible", timeout=10000)
                             item["greater_vision_link_visible"] = True
+                            await observe_home_artwork(page, item)
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
                             if expected:

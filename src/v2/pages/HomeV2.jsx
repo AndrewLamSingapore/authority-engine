@@ -49,6 +49,24 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{isZh ? "工作中的每一个决定，都应该有据可查。我们从真实运营问题出发，构建能够协助人们理解情况、采取行动并验证成果的软件。" : "Good decisions start with evidence. Authority Engine brings operational experience and applied AI together to build systems that help people understand a situation, act on it and verify the result."}</p>
           <p className="ae-home-founder">{hc.subtitle}</p>
+          <figure className="ae-home-illustration">
+            <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title ae-art-desc">
+              <title id="ae-art-title">{isZh ? '从运营到证据' : 'From operations to evidence'}</title>
+              <desc id="ae-art-desc">{isZh ? '集装箱、放大镜与记录构成的概念插图，不展示实测数据或系统集成。' : 'An editorial illustration of containers, inspection and records. It shows neither measured data nor system integration.'}</desc>
+              <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                <path d="M20 174H700M20 180H700" opacity=".35"/>
+                {[0,1,2].map(i=><g key={i} transform={'translate('+ (24+i*52) +' '+(112-i*28)+')'}><path d="M0 0L48 -24L108 6L60 30Z M0 0V40L60 70L108 46V6 M60 30V70"/>{[12,24,36,48].map(x=><path key={x} d={'M'+x+' '+(x/2)+'v40'} opacity=".55"/>)}</g>)}
+                <circle cx="345" cy="85" r="51" strokeWidth="3"/>
+                <path d="M381 121L425 165" strokeWidth="8" strokeLinecap="round"/>
+                <path d="M320 66H369M320 85H369M320 104H353"/>
+                <path d="M525 34H642L680 72V166H525Z M642 34V72H680 M545 90H660M545 109H660M545 128H618"/>
+                <path d="M545 147H618" strokeWidth="3"/>
+                <path d="M222 92h22m-7-7 7 7-7 7M477 92h25m-7-7 7 7-7 7" opacity=".65"/>
+              </g>
+              <g fill="currentColor" fontSize="16" fontWeight="600" textAnchor="middle"><text x="115" y="205">{isZh ? '运营' : 'Operations'}</text><text x="355" y="205">{isZh ? '分析' : 'Analysis'}</text><text x="602" y="205">{isZh ? '证据' : 'Evidence'}</text></g>
+            </svg>
+            <figcaption className="v2-note">{isZh ? '从运营到分析与证据。概念插图，不含实测数据。' : 'From operations to analysis and evidence. Concept illustration; no measured data.'}</figcaption>
+          </figure>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
