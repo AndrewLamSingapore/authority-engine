@@ -110,6 +110,15 @@ async def observe_public_visibility(page, item):
           if (n.hidden || n.getAttribute('aria-hidden') === 'true' || style.display === 'none' ||
               ['hidden','collapse'].includes(style.visibility) || style.contentVisibility === 'hidden' || Number(style.opacity) === 0) return true;
         }
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return true;
+        for (let n=el.parentElement;n && n!==root.parentElement;n=n.parentElement) {
+          const style=getComputedStyle(n), box=n.getBoundingClientRect();
+          if (['hidden','clip'].includes(style.overflowY) &&
+              (rect.bottom <= box.top || rect.top >= box.bottom)) return true;
+          if (['hidden','clip'].includes(style.overflowX) &&
+              (rect.right <= box.left || rect.left >= box.right)) return true;
+        }
         return false;
       }).map(el => ({tag: el.tagName, id: el.id, text: el.textContent.trim().slice(0,100)}));
     }""")
@@ -168,7 +177,14 @@ async def observe_home_artwork(page, item, chinese=False):
     name = "从运营到证据" if chinese else "From operations to evidence"
     caption = ("从运营到分析与证据。概念插图，不含实测数据。" if chinese else
                "From operations to analysis and evidence. Concept illustration; no measured data.")
-    await artwork.get_by_role("img", name=name, exact=True).wait_for(state="visible")
+    image = artwork.get_by_role("img", name=name, exact=True)
+    await image.wait_for(state="visible")
+    image_bounds = await image.bounding_box()
+    if not image_bounds or image_bounds["width"] <= 0 or image_bounds["height"] <= 0:
+        raise RuntimeError("Homepage SVG has no rendered area")
+    vision = ("我的志向不止于人工智能技术本身，更在于让智能成为推动人类进步的力量。" if chinese else
+              "My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.")
+    await page.locator("main").get_by_text(vision, exact=True).wait_for(state="visible")
     await artwork.get_by_text(caption, exact=True).wait_for(state="visible")
     if await artwork.locator("[style]").count() or await page.locator("main .ae-visitor-paths").count():
         raise RuntimeError("Redundant visitor navigation or inline artwork styling")
