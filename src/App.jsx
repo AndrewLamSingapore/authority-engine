@@ -1,5 +1,5 @@
 import React, { lazy } from 'react';
-import { BrowserRouter as Router, Navigate, Route, Routes, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import ScrollToTop from './components/ScrollToTop';
 import SEO from './components/SEO';
@@ -41,6 +41,11 @@ function NotFound() {
 /** Product tools retain their behaviour inside the shared portfolio navigation. */
 function LegacyShell() {
   return <V2Shell legacy />;
+}
+
+function LegacyOrqeviaRedirect({ agents = false }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: agents ? '/orqevia/agents' : '/orqevia', search, hash }} replace />;
 }
 
 export default function App() {
@@ -126,8 +131,8 @@ export default function App() {
               </>
             }
           />
-          <Route path="jarvis" element={<Navigate to="/orqevia" replace />} />
-          <Route path="jarvis/agents" element={<Navigate to="/orqevia/agents" replace />} />
+          <Route path="jarvis" element={<LegacyOrqeviaRedirect />} />
+          <Route path="jarvis/agents" element={<LegacyOrqeviaRedirect agents />} />
           <Route path="orqevia" element={<OrqeviaControl />} />
           <Route path="orqevia/agents" element={<AgentNetwork />} />
           <Route path="locked-demo" element={<GatedDemo />} />
