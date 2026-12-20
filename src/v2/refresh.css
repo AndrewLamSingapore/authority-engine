@@ -544,3 +544,8 @@ html[data-shell='v2'][data-theme='dark'] .v2-root:not(.ae-home-shell) :is(#v2-ma
 .portfolio-root .ghost-button{border-color:#999;color:#fff;background:transparent}
 
 @media(max-width:360px){.v2-visible-header .v2-nav ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Compact ecosystem entry; retain accessible link target. */
+.v2-root .ae-home-ecosystem { padding-block: clamp(24px, 4vw, 48px); }
+.v2-root .ae-home-ecosystem .v2-link { display: inline-flex; min-height: 44px; align-items: center; }
+.v2-root .ae-home-ecosystem + .ae-home-evidence { padding-block-start: clamp(32px, 5vw, 64px); }
