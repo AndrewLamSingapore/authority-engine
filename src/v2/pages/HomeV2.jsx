@@ -69,7 +69,8 @@ export default function HomeV2() {
             <figcaption className="v2-note">{isZh ? '从运营到分析与证据。概念插图，不含实测数据。' : 'From operations to analysis and evidence. Concept illustration; no measured data.'}</figcaption>
           </figure>
           <div className="v2-hero-actions">
-            <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#latest-engineering">{isZh ? "最新工程进展 · 12月20日" : "Latest engineering results · 20 December"}</a>
+            <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
+            <a className="v2-value-brief-link" href="#latest-engineering">{isZh ? "最新工程进展 · 12月20日" : "Latest engineering results · 20 December"}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
             <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
