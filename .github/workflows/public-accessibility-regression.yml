@@ -508,7 +508,8 @@ jobs:
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==0
-                      await expect(page.get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
+                      await expect(page.locator('.v2-hero-actions').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#builds')
+                      await expect(page.locator('#builds').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
                       await expect(page.locator('main a[href="https://atomgit.com/AndrewLamSingapore"]')).to_be_visible()
