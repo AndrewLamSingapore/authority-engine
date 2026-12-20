@@ -511,6 +511,13 @@ jobs:
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==0
                       await expect(page.locator('.v2-hero-actions').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#builds')
+                      await expect(page.locator('.v2-hero-actions a[href="#latest-engineering"]')).to_be_visible()
+                      await expect(page.locator('#latest-engineering h2')).to_have_text('Latest engineering results')
+                      await expect(page.locator('#latest-engineering article')).to_have_count(2)
+                      await expect(page.locator('#latest-engineering article').first).to_be_visible()
+                      await expect(page.locator('#latest-engineering article').last).to_be_visible()
+                      fallback = await page.request.get(ORIGIN+'/')
+                      assert 'Production revision 66428cf0 passed 184 of 184' in await fallback.text()
                       await expect(page.locator('#builds').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
