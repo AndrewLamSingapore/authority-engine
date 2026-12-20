@@ -10,20 +10,31 @@ function meta(html, attribute, key, content) {
   return match.test(html) ? html.replace(match, () => tag) : html.replace('</head>', `${tag}</head>`);
 }
 const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
-function renderLatestEngineering(locale) {
-  return '<section id="latest-engineering" aria-labelledby="latest-engineering-title"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="latest-engineering-title">' + escape(latest.title[locale]) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
+function renderLatestEngineering(locale, id = 'latest-engineering') {
+  const headingId = id + '-title';
+  return '<section id="' + id + '" aria-labelledby="' + headingId + '"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="' + headingId + '">' + escape(latest.title[locale]) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
 }
-const zhPath = 'public/zh-CN.html';
-const zhSource = await fs.readFile(zhPath, 'utf8');
-const marker = /<!-- latest-engineering:start -->[\s\S]*?<!-- latest-engineering:end -->/g;
-if ([...zhSource.matchAll(marker)].length !== 1) throw new Error('Expected exactly one generated Chinese engineering section');
-const zhGenerated = zhSource.replace(marker, () => '<!-- latest-engineering:start -->' + renderLatestEngineering('zh') + '<!-- latest-engineering:end -->');
-if (process.argv.includes('--sync-zh')) {
-  await fs.writeFile(zhPath, zhGenerated);
-  console.log('Updated generated Chinese engineering publication from the canonical JSON.');
+const syncStatic = process.argv.includes('--sync-static-engineering');
+for (const [file, sections] of [
+  ['public/zh-CN.html', [['zh', 'latest-engineering']]],
+  ['public/ecosystem-architecture.html', [['en', 'latest-engineering'], ['zh', 'latest-engineering-zh']]],
+]) {
+  const source = await fs.readFile(file, 'utf8');
+  let generated = source;
+  for (const [locale, id] of sections) {
+    const start = '<!-- ' + id + ':start -->';
+    const end = '<!-- ' + id + ':end -->';
+    const marker = new RegExp(start + '[\\s\\S]*?' + end, 'g');
+    if ([...generated.matchAll(marker)].length !== 1) throw new Error('Expected exactly one generated section: ' + file + ' ' + id);
+    generated = generated.replace(marker, () => start + renderLatestEngineering(locale, id) + end);
+  }
+  if (syncStatic) await fs.writeFile(file, generated);
+  else if (source !== generated) throw new Error('Stale engineering publication: ' + file + '; run node scripts/generate-public-pages.mjs --sync-static-engineering');
+}
+if (syncStatic) {
+  console.log('Updated both static engineering publications from the canonical JSON.');
   process.exit(0);
 }
-if (zhSource !== zhGenerated) throw new Error('Stale Chinese engineering publication: run node scripts/generate-public-pages.mjs --sync-zh');
 const latestHtml = renderLatestEngineering('en');
 const pages = JSON.parse(await fs.readFile('src/data/public-pages.json', 'utf8'));
 const template = await fs.readFile('dist/index.html', 'utf8');
