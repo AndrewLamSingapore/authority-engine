@@ -58,6 +58,17 @@ export default function HomeV2() {
           </div>
         </div>
       </section>
+      <section className="v2-section ae-visitor-intro" aria-labelledby="visitor-path-title">
+        <style>{".ae-visitor-paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}.ae-visitor-paths a{display:flex;flex-direction:column;gap:12px;padding:24px;border:1px solid currentColor;border-radius:12px;text-decoration:none;color:inherit;min-width:0}.ae-visitor-paths a:hover,.ae-visitor-paths a:focus-visible{outline:2px solid currentColor;outline-offset:3px}.ae-visitor-paths strong{font-size:1.4rem;line-height:1.3}.ae-visitor-paths span{font-size:1rem;line-height:1.6}.ae-visitor-paths .ae-path-action{font-weight:700;margin-top:auto}.ae-visitor-intro{padding-block:clamp(28px,5vw,64px)}"}</style>
+        <div className="v2-wrap">
+          <h2 id="visitor-path-title">{isZh ? '从这里开始' : 'Start here'}</h2>
+          <div className="ae-visitor-paths">
+            <Link to={isZh ? '/orqevia?lang=zh-CN' : '/orqevia'}><strong>ORQEVIA</strong><span>{isZh ? '探索智能推理研究及其验证边界。' : 'Explore intelligence research and its verification boundaries.'}</span><span className="ae-path-action">{isZh ? '探索研究 →' : 'Explore the research →'}</span></Link>
+            <Link to={isZh ? '/capstone?lang=zh-CN' : '/capstone'}><strong>SilverCare SG</strong><span>{isZh ? '了解面向长者的团队结业项目及个人贡献。' : 'See the team project for older adults and my individual contributions.'}</span><span className="ae-path-action">{isZh ? '查看项目 →' : 'View the project →'}</span></Link>
+            <Link to="/evidence?grade=real"><strong>{isZh ? '运营证据' : 'Operating evidence'}</strong><span>{isZh ? '查阅实际物流运营记录。' : 'Inspect records from real logistics operations.'}</span><span className="ae-path-action">{isZh ? '查看记录 →' : 'Inspect the records →'}</span></Link>
+          </div>
+        </div>
+      </section>
       <section className="v2-impact-proof" aria-label={isZh ? "运营经验与公开运营证据" : "Experience and public operating evidence"}>
         <div className="v2-wrap v2-impact-metrics">
           <div><strong>20+</strong><span>{hc.mYears}</span></div>
