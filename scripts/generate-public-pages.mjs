@@ -2,8 +2,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 // Social crawlers and visitors without JavaScript receive the same route identity.
-const pages = JSON.parse(await fs.readFile('src/data/public-pages.json', 'utf8'));
-const template = await fs.readFile('dist/index.html', 'utf8');
 const origin = 'https://authority-engine-app.vercel.app';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 function meta(html, attribute, key, content) {
@@ -11,6 +9,24 @@ function meta(html, attribute, key, content) {
   const match = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${key}["'])[^>]*>`, 'gi');
   return match.test(html) ? html.replace(match, () => tag) : html.replace('</head>', `${tag}</head>`);
 }
+const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
+function renderLatestEngineering(locale) {
+  return '<section id="latest-engineering" aria-labelledby="latest-engineering-title"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="latest-engineering-title">' + escape(latest.title[locale]) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
+}
+const zhPath = 'public/zh-CN.html';
+const zhSource = await fs.readFile(zhPath, 'utf8');
+const marker = /<!-- latest-engineering:start -->[\s\S]*?<!-- latest-engineering:end -->/g;
+if ([...zhSource.matchAll(marker)].length !== 1) throw new Error('Expected exactly one generated Chinese engineering section');
+const zhGenerated = zhSource.replace(marker, () => '<!-- latest-engineering:start -->' + renderLatestEngineering('zh') + '<!-- latest-engineering:end -->');
+if (process.argv.includes('--sync-zh')) {
+  await fs.writeFile(zhPath, zhGenerated);
+  console.log('Updated generated Chinese engineering publication from the canonical JSON.');
+  process.exit(0);
+}
+if (zhSource !== zhGenerated) throw new Error('Stale Chinese engineering publication: run node scripts/generate-public-pages.mjs --sync-zh');
+const latestHtml = renderLatestEngineering('en');
+const pages = JSON.parse(await fs.readFile('src/data/public-pages.json', 'utf8'));
+const template = await fs.readFile('dist/index.html', 'utf8');
 // Reuse the published professional brief rather than maintain a second biography.
 const brief = await fs.readFile('public/professional-brief.html', 'utf8');
 const sections = ['proof', 'skills', 'projects'].map(id => {
@@ -19,8 +35,6 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
   return match[0];
 });
 const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
-const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
-const latestHtml = '<section id="latest-engineering" aria-labelledby="latest-engineering-title"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel.en) + '</time></p><h2 id="latest-engineering-title">' + escape(latest.title.en) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title.en) + '</h3><p>' + escape(result.description.en) + '</p><p>' + escape(result.limitation.en) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel.en) + '</a></p></article>').join('') + '</section>';
 const fallbackEvidence = new Map([
   ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + publicationLink + sections.join('')],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],

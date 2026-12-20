@@ -38,7 +38,8 @@ const heroCopy = {
 export default function HomeV2() {
   const { lang } = useOutletContext();
   const isZh = lang === 'zh';
-  const hc = isZh ? heroCopy.zh : heroCopy.en;
+  const locale = isZh ? 'zh' : 'en';
+  const hc = heroCopy[locale];
 
   return (
     <>
@@ -69,7 +70,7 @@ export default function HomeV2() {
           </figure>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
-            <a className="v2-value-brief-link" href="#latest-engineering">{isZh ? "最新工程进展 · 12月20日" : "Latest engineering results · 20 December"}</a>
+            <a className="v2-value-brief-link" href="#latest-engineering">{latestEngineering.title[locale]} · {latestEngineering.dateLabel[locale]}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
             <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
@@ -88,13 +89,13 @@ export default function HomeV2() {
       </section>
       <section id="latest-engineering" className="v2-section ae-home-evidence" aria-labelledby="latest-engineering-title">
         <div className="v2-wrap">
-          <p className="v2-kicker"><time dateTime={latestEngineering.date}>{latestEngineering.dateLabel[isZh ? 'zh' : 'en']}</time></p>
-          <h2 id="latest-engineering-title">{latestEngineering.title[isZh ? 'zh' : 'en']}</h2>
+          <p className="v2-kicker"><time dateTime={latestEngineering.date}>{latestEngineering.dateLabel[locale]}</time></p>
+          <h2 id="latest-engineering-title">{latestEngineering.title[locale]}</h2>
           {latestEngineering.results.map(result => <article key={result.url}>
-            <h3>{result.title[isZh ? 'zh' : 'en']}</h3>
-            <p className="ae-home-readable">{result.description[isZh ? 'zh' : 'en']}</p>
-            <p className="v2-note">{result.limitation[isZh ? 'zh' : 'en']}</p>
-            <a className="v2-link" href={result.url}>{result.linkLabel[isZh ? 'zh' : 'en']}</a>
+            <h3>{result.title[locale]}</h3>
+            <p className="ae-home-readable">{result.description[locale]}</p>
+            <p className="v2-note">{result.limitation[locale]}</p>
+            <a className="v2-link" href={result.url}>{result.linkLabel[locale]}</a>
           </article>)}
         </div>
       </section>
