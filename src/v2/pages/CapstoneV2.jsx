@@ -23,6 +23,9 @@ export default function CapstoneV2() {
           <li>{zh ? '改善键盘焦点、屏幕阅读器支持及无障碍求助功能。' : 'Keyboard focus, screen-reader support and an accessible Get Help interface.'}</li>
           <li>{zh ? '实施 HTTP 安全响应头。' : 'HTTP security headers.'}</li>
         </ul>
+        <h2>{zh ? '项目进度' : 'Delivery status'}</h2>
+        <p className="ae-home-readable">{zh ? '12月16日团队记录：Azure Build #106 的检查、Terraform 计划及部署均通过（main 提交 bbb492e3）。12月17日任务记录：管理员活动管理、护理请求及提醒已标记完成；语言及文字大小无障碍任务仍在进行。' : '16 December team record: Azure Build #106 passed checks, Terraform plan and deployment (main commit bbb492e3). The 17 December task record marked admin activity management, care requests and reminders done; language and text-size accessibility remained in progress.'}</p>
+        <p className="v2-note">{zh ? '以上为团队交付记录，并非当前线上功能的独立验收。' : 'These are reported team delivery milestones, not independent acceptance of current live functionality.'}</p>
         <h2>{zh ? '项目证据' : 'Project evidence'}</h2>
         <p className="ae-home-readable">{zh ? '12月13日项目记录报告23/23项 Python 测试通过。2026年12月18日（新加坡时间）独立观察确认公开端点 HTTP 200 及五项安全响应头。' : 'The 13 December project record reported 23/23 Python tests passing. On 18 December 2026 (Singapore time), an independent observation recorded HTTP 200 and five security response headers.'}</p>
         <p className="v2-note">{zh ? '当前线上版本尚未独立核验；响应头效果、无障碍认证及医疗成效均未验证。请仅使用测试资料。' : 'The current live revision has not been independently verified; header effectiveness, accessibility certification and medical outcomes are not established. Use test data only.'}</p>
