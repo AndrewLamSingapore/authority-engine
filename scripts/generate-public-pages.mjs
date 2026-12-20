@@ -20,7 +20,7 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
 });
 const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
 const fallbackEvidence = new Map([
-  ['/', publicationLink + sections.join('')],
+  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + publicationLink + sections.join('')],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
   ['/orqevia', publicationLink],
