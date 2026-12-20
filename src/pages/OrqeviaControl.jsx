@@ -215,7 +215,7 @@ function GatewayStudio({ zh }) {
           </div>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 sm:text-lg">{t("ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.")}</p>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-300"><strong className="text-white">{t("Verified MCP execution examples")}</strong> · <a className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={zh ? "/ecosystem-architecture.html#mcp-example-zh" : "/ecosystem-architecture.html#mcp-example"}>{t("Inspect the isolated execution results and their limits")}</a></p>
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-neutral-300"><strong className="text-white">{t("Verified MCP execution examples")}</strong> · <a className="font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={zh ? "/ecosystem-engineering-reference.html#mcp-example-zh" : "/ecosystem-engineering-reference.html#mcp-example"}>{t("Inspect the isolated execution results and their limits")}</a></p>
 
         </div>
         <div id="project-planning" className="mx-auto mt-10 max-w-3xl scroll-mt-28 rounded-3xl border border-white/25 bg-[#0b0b0b] p-4 shadow-none sm:p-7">
