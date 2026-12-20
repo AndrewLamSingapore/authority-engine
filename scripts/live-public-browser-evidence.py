@@ -146,7 +146,7 @@ async def observe_latest_engineering(page, item, locale, section_id="latest-engi
         await link.wait_for(state="visible")
         if await link.get_attribute("href") != result["url"]:
             raise RuntimeError("Engineering evidence link mismatch: " + section_id)
-    item["engineering_evidence_" + locale] = len(data["results"])
+    item["engineering_evidence_" + locale] = len(results)
 
 
 async def observe_publication(page, path, routes):
