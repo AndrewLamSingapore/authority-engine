@@ -12,7 +12,8 @@ test('ecosystem admits no unqualified products or speculative connections',()=>{
  for(const domain of domains){assert.ok(!section.includes(domain),domain);assert.ok(!ecosystem.includes(domain),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
  assert.match(ecosystem,/No products have yet been admitted/);
  assert.match(ecosystem,/目前尚无产品通过完整的生态准入标准/);
- assert.match(section,/Completed products and their verified connections/);
+ assert.match(section,/Products appear here after independent verification\. None are listed yet\./);
+ assert.match(read('src/v2/refresh.css'),/\.ae-home-ecosystem \{ padding-block: clamp\(24px, 4vw, 48px\)/);
  assert.match(section,/ecosystem-architecture\.html/);
  assert.doesNotMatch(section+ecosystem,/<details\b|aria-expanded=|\bhidden=|display\s*:\s*none/);
  assert.ok(shell.includes('/#builds'));
