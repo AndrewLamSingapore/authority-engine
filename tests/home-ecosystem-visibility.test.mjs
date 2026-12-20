@@ -4,35 +4,27 @@ import { readFileSync } from 'node:fs';
 const read = path => readFileSync(new URL('../'+path, import.meta.url), 'utf8');
 const home=read('src/v2/pages/HomeV2.jsx');
 const shell=read('src/v2/components/V2Shell.jsx');
-const architecture=read('public/ecosystem-architecture.html');
+const ecosystem=read('public/ecosystem-architecture.html');
+const architecture=read('public/ecosystem-engineering-reference.html');
 const domains=['velyqua-website.vercel.app','velyqua.vercel.app','maxwell-operations-toolkit.vercel.app','the-portal-ten.vercel.app','living-worlds-andrew-lam-singapore.vercel.app','sky-tablet.vercel.app'];
-test('all six external Vercel projects are directly reachable from the homepage ecosystem',()=>{
- const section=home.slice(home.indexOf('id="builds"'), home.indexOf('id="audience"'));
- for(const domain of domains){assert.ok(section.includes('https://'+domain+'/'),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
- assert.ok(section.includes('Intelligence in Service of Humanity.'));
- assert.ok(section.includes('让智能服务于人类。'));
- assert.ok(architecture.includes('Beyond agentic AI: building an interconnected intelligence ecosystem'));
- assert.ok(section.includes('/orqevia#greater-vision')&&section.includes('/orqevia?lang=zh-CN#greater-vision'));
- assert.ok(section.includes('Live interoperability, collective learning and autonomous improvement remain unverified.'));
- const vision=read('src/pages/OrqeviaControl.jsx');
- assert.ok(vision.includes('id="greater-vision"'), 'the homepage vision link has a destination');
- for(const term of ['ORQEVIA Core','21 agent identities','36 Fabric contracts','MCP & CLI','Academy','Library','God’s Eye','Trust Fabric','DOT','ORQEVIA Studio','Results as a Service']) assert.ok(section.includes(term),term);
- assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(section));
- assert.ok(section.includes('to="/orqevia"'));
- assert.ok(section.includes('/verification-centre.html'));
- assert.ok(home.indexOf('href="#builds"')<home.indexOf('id="builds"'));
+test('ecosystem admits no unqualified products or speculative connections',()=>{
+ const section=home.slice(home.indexOf('id="builds"'),home.indexOf('</section>',home.indexOf('id="builds"')));
+ for(const domain of domains){assert.ok(!section.includes(domain),domain);assert.ok(!ecosystem.includes(domain),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
+ assert.match(ecosystem,/No products have yet been admitted/);
+ assert.match(ecosystem,/目前尚无产品通过完整的生态准入标准/);
+ assert.match(section,/Completed products and their verified connections/);
+ assert.match(section,/ecosystem-architecture\.html/);
+ assert.doesNotMatch(section+ecosystem,/<details\b|aria-expanded=|\bhidden=|display\s*:\s*none/);
  assert.ok(shell.includes('/#builds'));
- assert.ok(!home.includes('aria-label="Wider portfolio"'));
 });
-
 test('ORQEVIA public reasoning and MCP proof remain openly visible',()=>{
  const walkthrough=read('src/pages/OrqeviaControl.jsx');
  const reasoning=walkthrough.slice(walkthrough.indexOf('id="decision-reasoning"'),walkthrough.indexOf('Illustrative decision record only.',walkthrough.indexOf('id="decision-reasoning"')));
  assert.ok(reasoning.includes('decision-reasoning-title'));
  assert.ok(!/<details\b|aria-expanded=|\bhidden=|showReasoning|setShowReasoning/.test(reasoning));
  assert.ok(!/showReasoning|setShowReasoning/.test(walkthrough));
- assert.ok(walkthrough.includes('/ecosystem-architecture.html#mcp-example'));
- assert.ok(walkthrough.includes('/ecosystem-architecture.html#mcp-example-zh'));
+ assert.ok(walkthrough.includes('/ecosystem-engineering-reference.html#mcp-example'));
+ assert.ok(walkthrough.includes('/ecosystem-engineering-reference.html#mcp-example-zh'));
  assert.ok(!/<details\b|\bhidden=|aria-expanded=/.test(architecture));
  for(const term of ['id="mcp-example"','id="mcp-example-zh"','50049406100','12 batches','40 units']) assert.ok(architecture.includes(term),term);
 });
@@ -62,17 +54,15 @@ test('variable Maxwell planning evidence and measurement limits are visible in b
  }
 });
 
- test('homepage presents the complete bilingual vision before the engineering inventory',()=>{
- const start=home.indexOf('id="greater-vision"');
- assert.ok(start>home.indexOf('id="builds"')&&start<home.indexOf('ORQEVIA Core'));
- const vision=home.slice(start,home.indexOf('</section>',start));
- for(const phrase of ['The Greater Vision','未来愿景','Intelligence in Service of Humanity.','Maximise human benefit.','Minimise human cost.','让智能服务于人类。','最大化人类福祉。','最小化人类代价。'])assert.ok(vision.includes(phrase),phrase);
- assert.ok(!/<details\b|aria-expanded=|\bhidden=/.test(vision));
+test('engineering evidence and roadmap remain separate from the ecosystem',()=>{
+ const section=home.slice(home.indexOf('id="builds"'),home.indexOf('</section>',home.indexOf('id="builds"')));
+ assert.doesNotMatch(section,/ORQEVIA Core|Fabric contracts|Results as a Service|greater-vision/);
  assert.ok(home.indexOf('public-evidence-title')<home.indexOf('home-evolution-title'));
  assert.ok(!home.includes('v2-impact-hero-art'));
  assert.ok(home.includes('development priorities, not claims of shipped production capability'));
+ assert.ok(architecture.includes('not proof of a deployed shared runtime'));
 });
-
+ 
 test('capstone has its own bilingual page and a compatible home anchor outside ORQEVIA',()=>{
  const start=home.indexOf('id="capstone"');
  assert.ok(start>=0 && start<home.indexOf('id="builds"'));
