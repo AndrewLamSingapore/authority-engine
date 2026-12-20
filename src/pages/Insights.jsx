@@ -93,7 +93,7 @@ export default function Insights() {
             </div>
           ) : (
             <>
-              <p role="status" className="sr-only">{filtered.length} articles found.</p>
+              <p role="status" className="sr-only">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'} found.</p>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((article) => (
                   <article key={article._id} className="system-card rounded-3xl p-7 flex flex-col">

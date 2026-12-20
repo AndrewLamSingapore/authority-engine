@@ -1,5 +1,5 @@
 import React, { lazy } from 'react';
-import { BrowserRouter as Router, Navigate, Route, Routes, Link } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes, Link, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import ScrollToTop from './components/ScrollToTop';
 import SEO from './components/SEO';
@@ -30,17 +30,18 @@ function NotFound() {
       <SEO title="404 - Page Not Found" description="The requested Authority Engine page could not be located." noindex />
       <div className="min-h-[65vh] flex flex-col items-center justify-center text-center px-4">
         <div className="eyebrow">404</div>
-        <h1 className="mt-4 text-5xl font-black text-white">Signal lost.</h1>
-        <p className="text-slate-400 mt-3 mb-7 max-w-md">The requested route does not exist or has moved.</p>
+        <h1 className="mt-4 text-5xl font-black text-white">Page not found.</h1>
+        <p className="text-slate-400 mt-3 mb-7 max-w-md">This page may have moved or been removed.</p>
         <Link to="/" className="premium-button px-6 py-3 rounded-full font-semibold">Return home</Link>
       </div>
     </>
   );
 }
 
-/** Product tools retain their behaviour inside the shared portfolio navigation. */
-function LegacyShell() {
-  return <V2Shell legacy />;
+// Preserve historical links without restoring retired products.
+function LegacyOrqeviaRedirect({ agents = false }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: agents ? '/orqevia/agents' : '/orqevia', search, hash }} replace />;
 }
 
 export default function App() {
@@ -100,7 +101,7 @@ export default function App() {
           />
         </Route>
 
-        <Route element={<LegacyShell />}>
+        <Route element={<V2Shell legacy />}>
           <Route
             path="insights"
             element={
@@ -126,8 +127,8 @@ export default function App() {
               </>
             }
           />
-          <Route path="jarvis" element={<Navigate to="/orqevia" replace />} />
-          <Route path="jarvis/agents" element={<Navigate to="/orqevia/agents" replace />} />
+          <Route path="jarvis" element={<LegacyOrqeviaRedirect />} />
+          <Route path="jarvis/agents" element={<LegacyOrqeviaRedirect agents />} />
           <Route path="orqevia" element={<OrqeviaControl />} />
           <Route path="orqevia/agents" element={<AgentNetwork />} />
           <Route path="locked-demo" element={<GatedDemo />} />

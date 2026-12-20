@@ -95,6 +95,14 @@ jobs:
               await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
               await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               await expect(page.locator('html')).to_have_attribute('lang','en')
+              for legacy, canonical in [
+                  ('/jarvis?lang=zh-CN#greater-vision', '/orqevia?lang=zh-CN#greater-vision'),
+                  ('/jarvis/agents?lang=en#agents', '/orqevia/agents?lang=en#agents'),
+              ]:
+                  await page.goto(ORIGIN+legacy,wait_until='domcontentloaded')
+                  await expect(page).to_have_url(ORIGIN+canonical)
+              await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
+              await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               async def verify_visible_header(width):
                   await page.evaluate('() => document.fonts.ready')
                   header=page.locator('.v2-visible-header')
@@ -458,6 +466,8 @@ jobs:
                     if path=='/zh-CN.html':
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await expect(page.locator('#projects article')).to_have_count(10)
+                      await expect(page.locator('#latest-engineering h2')).to_have_text('最新工程进展')
+                      await expect(page.locator('#latest-engineering article')).to_have_count(2)
                       await expect(page.locator('main a[href="/gateway-zh.html"]')).to_be_visible()
                       english_link=page.get_by_role('link',name='English',exact=True)
                       await expect(english_link).to_have_attribute('href','/?lang=en')
@@ -498,7 +508,7 @@ jobs:
                       await expect(page.locator('#builds details, #builds [hidden], #builds [aria-expanded], #builds article')).to_have_count(0)
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
-                      assert await page.locator('.v2-hero-actions a').count()==5
+                      assert await page.locator('.v2-hero-actions a').count()==6
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia#greater-vision"]')).to_be_visible()
                       await expect(page.locator('#builds a[href*="orqevia"]')).to_have_count(0)
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia-publication-20261219.html"]')).to_be_visible()
@@ -511,6 +521,13 @@ jobs:
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
                       assert await page.locator('#builds .v2-flagship-grid article').count()==0
                       await expect(page.locator('.v2-hero-actions').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#builds')
+                      await expect(page.locator('.v2-hero-actions a[href="#latest-engineering"]')).to_be_visible()
+                      await expect(page.locator('#latest-engineering h2')).to_have_text('Latest engineering results')
+                      await expect(page.locator('#latest-engineering article')).to_have_count(2)
+                      await expect(page.locator('#latest-engineering article').first).to_be_visible()
+                      await expect(page.locator('#latest-engineering article').last).to_be_visible()
+                      fallback = await page.request.get(ORIGIN+'/')
+                      assert 'Production revision 66428cf0 passed 184 of 184' in await fallback.text()
                       await expect(page.locator('#builds').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
@@ -551,12 +568,16 @@ jobs:
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await verify_black_home()
                       await expect(page.locator('#builds h2')).to_have_text('生态系统')
+                      await expect(page.locator('#latest-engineering h2')).to_have_text('最新工程进展')
+                      await expect(page.locator('#latest-engineering article')).to_have_count(2)
                       await expect(page.locator('#builds a[href="/ecosystem-architecture.html#chinese"]')).to_be_visible()
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','en')
                     if path=='/capstone':
                       await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
+                      await expect(page.get_by_role('img',name='Human-centred accessibility')).to_be_visible()
+                      await expect(page.locator('.ae-capstone-illustration figcaption')).to_contain_text('Not an application screenshot.')
                       await expect(page.get_by_text('My individual contribution',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Open the team application')).to_have_attribute('href','https://app-silvercare-6u6bnx.azurewebsites.net')
                       await expect(page.locator('main details, main [hidden], main [aria-expanded]')).to_have_count(0)
@@ -564,6 +585,7 @@ jobs:
                       await page.goto(ORIGIN+'/capstone?lang=zh-CN',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await expect(page.get_by_text('我的贡献',exact=True)).to_be_visible()
+                      await expect(page.get_by_role('img',name='以人为本的无障碍设计')).to_be_visible()
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/capstone?lang=en',wait_until='domcontentloaded')
                       await expect(page.get_by_text('My individual contribution',exact=True)).to_be_visible()
@@ -598,7 +620,12 @@ jobs:
                       await expect(page.locator('#products')).to_be_visible()
                       await expect(page.locator('#architecture')).to_be_visible()
                       await expect(page.locator('#zh-title')).to_be_visible()
-                      await expect(page.locator('main details, main [hidden], main [aria-expanded], main article')).to_have_count(0)
+                      await expect(page.locator('main details, main [hidden], main [aria-expanded]')).to_have_count(0)
+                      await expect(page.locator('section[aria-labelledby="products"] article, section[aria-labelledby="architecture"] article')).to_have_count(0)
+                      await expect(page.locator('#latest-engineering article')).to_have_count(2)
+                      await expect(page.locator('#latest-engineering-zh article')).to_have_count(2)
+                      await expect(page.locator('#latest-engineering h2')).to_be_visible()
+                      await expect(page.locator('#latest-engineering-zh h2')).to_be_visible()
                       await expect(page.locator('section[aria-labelledby="products"] p')).to_contain_text('No products have yet been admitted')
                       await page.get_by_role('link',name='中文',exact=True).click()
                       await expect(page.locator('#chinese')).to_be_in_viewport()

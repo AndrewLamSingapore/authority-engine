@@ -2,8 +2,6 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 // Social crawlers and visitors without JavaScript receive the same route identity.
-const pages = JSON.parse(await fs.readFile('src/data/public-pages.json', 'utf8'));
-const template = await fs.readFile('dist/index.html', 'utf8');
 const origin = 'https://authority-engine-app.vercel.app';
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 function meta(html, attribute, key, content) {
@@ -11,6 +9,38 @@ function meta(html, attribute, key, content) {
   const match = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${key}["'])[^>]*>`, 'gi');
   return match.test(html) ? html.replace(match, () => tag) : html.replace('</head>', `${tag}</head>`);
 }
+const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
+function renderLatestEngineering(locale, id = 'latest-engineering', results = latest.results) {
+  const headingId = id + '-title';
+  return '<section id="' + id + '" aria-labelledby="' + headingId + '"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="' + headingId + '">' + escape(latest.title[locale]) + '</h2>' + results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
+}
+const publicBrowserResult = latest.results.filter(result => result.id === 'authority-engine-public-browser');
+if (publicBrowserResult.length !== 1) throw new Error('Expected exactly one current public browser observation');
+const syncStatic = process.argv.includes('--sync-static-engineering');
+for (const [file, sections] of [
+  ['public/zh-CN.html', [['zh', 'latest-engineering']]],
+  ['public/ecosystem-architecture.html', [['en', 'latest-engineering'], ['zh', 'latest-engineering-zh']]],
+  ['public/public-browser-evidence.html', [['en', 'latest-engineering', publicBrowserResult]]],
+]) {
+  const source = await fs.readFile(file, 'utf8');
+  let generated = source;
+  for (const [locale, id, results] of sections) {
+    const start = '<!-- ' + id + ':start -->';
+    const end = '<!-- ' + id + ':end -->';
+    const marker = new RegExp(start + '[\\s\\S]*?' + end, 'g');
+    if ([...generated.matchAll(marker)].length !== 1) throw new Error('Expected exactly one generated section: ' + file + ' ' + id);
+    generated = generated.replace(marker, () => start + renderLatestEngineering(locale, id, results) + end);
+  }
+  if (syncStatic) await fs.writeFile(file, generated);
+  else if (source !== generated) throw new Error('Stale engineering publication: ' + file + '; run node scripts/generate-public-pages.mjs --sync-static-engineering');
+}
+if (syncStatic) {
+  console.log('Updated static engineering publications from the canonical JSON.');
+  process.exit(0);
+}
+const latestHtml = renderLatestEngineering('en');
+const pages = JSON.parse(await fs.readFile('src/data/public-pages.json', 'utf8'));
+const template = await fs.readFile('dist/index.html', 'utf8');
 // Reuse the published professional brief rather than maintain a second biography.
 const brief = await fs.readFile('public/professional-brief.html', 'utf8');
 const sections = ['proof', 'skills', 'projects'].map(id => {
@@ -20,7 +50,7 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
 });
 const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
 const fallbackEvidence = new Map([
-  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + publicationLink + sections.join('')],
+  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + publicationLink + sections.join('')],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
   ['/orqevia', publicationLink],

@@ -1,12 +1,6 @@
 import { projects } from '../../data/projects.js';
 
-/**
- * Authority Engine V2 content.
- *
- * Copy lives here so the pages, the container yard and the footer all describe
- * the same evidence in the same words, and so the design-contract test can
- * assert the exact wording.
- */
+/** Shared copy for active portfolio pages and navigation. */
 
 export const profile = {
   name: 'Andrew Lam',
@@ -14,31 +8,6 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/lam-teck-sing-andrew-79886719',
   github: 'https://github.com/AndrewLamSingapore',
 };
-
-export const home = {
-  kicker: 'Andrew Lam · Singapore',
-  h1: 'From operating records to clearer decisions.',
-  lede: 'I’m Andrew Lam. I bring 20+ years in supply chain and operations to practical analytics and applied AI. Explore the evidence, try a project, or bring me a problem worth solving.',
-  meta: 'Singapore. Open to operations intelligence, AI-enabled operations, analytics and cloud support roles.',
-  credential: 'BCG RISE Capstone Top 2 · Python Expert · Machine Learning Expert',
-  primaryAction: 'Explore the evidence',
-  secondaryAction: 'Explore VELYQUA',
-};
-
-export const homeEvidence = {
-  h2: 'Start with the operational evidence.',
-  lede: 'Start with 391 anonymised container jobs. Follow the records into workload, service mix and workforce-planning questions. Synthetic demonstrations and concepts carry separate labels.',
-  figures: [
-    '391 anonymised container jobs',
-    '7 reporting periods',
-    'S$75,720 recorded revenue',
-  ],
-  sentence:
-    'Dataset figures are factual. No profit, savings or production-impact claim is made from them.',
-  link: "See what it supports and what it doesn't",
-};
-
-export const buildItems = projects;
 
 export const professionalDirection = {
   h2: 'Developing a career and a product',
@@ -237,49 +206,3 @@ export const products = [
   { name: 'Maxwell Excel', to: '/maxwell-excel' },
 ];
 
-export const evidenceHint = 'Solid means real. Tap a container to see what it proves.';
-
-export const yardContainers = [
-  {
-    id: 'real',
-    x: 10,
-    y: 208,
-    width: 470,
-    tone: 'real',
-    title: 'Container operations',
-    detail: '391 jobs, 7 periods',
-    href: '/evidence?grade=real',
-    ariaLabel:
-      'Container operations 391 jobs, 7 periods. Real operating evidence: anonymised container jobs across 7 reporting periods.',
-  },
-  {
-    id: 'synth',
-    x: 50,
-    y: 112,
-    width: 390,
-    tone: 'synth',
-    title: 'Cold-chain risk',
-    detail: '1,800 synthetic records',
-    href: '/evidence?grade=synth',
-    ariaLabel:
-      'Cold-chain risk 1,800 synthetic records. AI-assisted synthetic prototype across six warehouse zones.',
-  },
-  {
-    id: 'concept',
-    x: 90,
-    y: 16,
-    width: 300,
-    tone: 'concept',
-    title: 'Control tower',
-    detail: 'Concept only',
-    href: '/evidence?grade=concept',
-    ariaLabel:
-      'Control tower Concept only. Supply chain control tower: an AI-assisted synthetic concept, not a shipped capability.',
-  },
-];
-
-export const yardLegend = [
-  { tone: 'real', text: 'solid = real operating records' },
-  { tone: 'synth', text: 'lighter = synthetic prototype' },
-  { tone: 'concept', text: 'dashed = concept' },
-];

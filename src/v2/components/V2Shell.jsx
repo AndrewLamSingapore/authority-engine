@@ -2,7 +2,6 @@ import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { applyShell, applyTheme, preferredTheme } from '../theme';
 import { products, profile } from '../data/content';
-import AuthorityMotion from '../../components/AuthorityMotion';
 import SoundControl from '../../components/SoundControl';
 import EcosystemLinks from '../../components/EcosystemLinks';
 
@@ -19,8 +18,7 @@ const shellCopy = {
   en: {
     skip: 'Skip to main content',
     loading: 'Loading page…',
-    footerKicker: 'Start a useful conversation',
-    footerH2: 'What would you like to make possible?',
+    footerH2: 'Discuss a project or role',
     connect: 'Connect with Andrew',
     linkedin: 'LinkedIn',
     github: 'GitHub',
@@ -38,8 +36,7 @@ const shellCopy = {
   zh: {
     skip: '跳至主要内容',
     loading: '正在加载页面…',
-    footerKicker: '开启一次有用的对话',
-    footerH2: '你想让什么成为可能？',
+    footerH2: '讨论项目或工作机会',
     connect: '与 Andrew 联系',
     linkedin: '领英',
     github: 'GitHub',
@@ -168,7 +165,7 @@ function V2Footer({ lang, copy }) {
     <footer className="v2-footer">
       <div className="v2-wrap">
         {pathname !== '/contact' && <div className="v2-footer-invitation">
-          <div><p className="v2-kicker">{copy.footerKicker}</p><h2>{copy.footerH2}</h2></div>
+          <h2>{copy.footerH2}</h2>
           <Link className="v2-btn v2-btn-accent" to="/contact">{copy.connect}</Link>
         </div>}
         <div className="v2-footer-grid">
@@ -272,7 +269,6 @@ export default function V2Shell({ legacy = false }) {
 
   return (
     <div className={(legacy ? 'portfolio-root' : 'v2-root') + (isOrqevia ? ' oq-product-shell' : '') + (!legacy && pathname === '/' ? ' ae-home-shell' : '')}>
-      {legacy && !isOrqevia && <AuthorityMotion />}
       <a className="v2-skip" href="#v2-main">
         {copy.skip}
       </a>

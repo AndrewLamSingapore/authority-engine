@@ -128,6 +128,27 @@ async def observe_public_visibility(page, item):
     item["collapsed_public_material"] = 0
 
 
+async def observe_latest_engineering(page, item, locale, section_id="latest-engineering", result_id=None):
+    data = json.loads(Path("src/data/latest-engineering.json").read_text(encoding="utf-8"))
+    results = [result for result in data["results"] if result_id is None or result.get("id") == result_id]
+    if not results:
+        raise RuntimeError("Missing engineering evidence: " + str(result_id))
+    section = page.locator("#" + section_id)
+    await section.wait_for(state="visible", timeout=10000)
+    await section.get_by_role("heading", name=data["title"][locale], exact=True).wait_for(state="visible")
+    if await section.locator("article").count() != len(results):
+        raise RuntimeError("Unexpected engineering evidence inventory: " + section_id)
+    for index, result in enumerate(results):
+        article = section.locator("article").nth(index)
+        for field in ("title", "description", "limitation"):
+            await article.get_by_text(result[field][locale], exact=True).wait_for(state="visible")
+        link = article.get_by_role("link", name=result["linkLabel"][locale], exact=True)
+        await link.wait_for(state="visible")
+        if await link.get_attribute("href") != result["url"]:
+            raise RuntimeError("Engineering evidence link mismatch: " + section_id)
+    item["engineering_evidence_" + locale] = len(data["results"])
+
+
 async def observe_publication(page, path, routes):
     if path in ("/", "/orqevia", "/insights", "/gateway.html", "/gateway-zh.html", "/zh-CN.html"):
         target = PUBLICATION + ("#zh" if path in ("/gateway-zh.html", "/zh-CN.html") else "")
@@ -278,8 +299,11 @@ async def observe_chinese(p, results):
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
                     if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
                         raise RuntimeError("Missing Chinese product overview link")
+                if path == "/zh-CN.html":
+                    await observe_latest_engineering(page, item, "zh")
                 if path == "/?lang=zh-CN":
                     await observe_home_artwork(page, item, chinese=True)
+                    await observe_latest_engineering(page, item, "zh")
                 if path == "/capstone?lang=zh-CN":
                     await page.get_by_role("heading", name="我的贡献", exact=True).wait_for(state="visible")
                     await page.get_by_role("link", name="打开团队应用", exact=True).wait_for(state="visible")
@@ -460,6 +484,9 @@ async def main():
                             await vision_link.wait_for(state="visible", timeout=10000)
                             item["greater_vision_link_visible"] = True
                             await observe_home_artwork(page, item)
+                            await observe_latest_engineering(page, item, "en")
+                        if path == "/zh-CN.html":
+                            await observe_latest_engineering(page, item, "zh")
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
                             if expected:
@@ -497,6 +524,8 @@ async def main():
                             for slug in ("maxwell", "velyqua", "portal", "genesis", "living-worlds"):
                                 await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
                             item["verification_centre_links"] = 5
+                        if path == "/public-browser-evidence.html":
+                            await observe_latest_engineering(page, item, "en", result_id="authority-engine-public-browser")
                         if path == "/ecosystem-architecture.html":
                             await page.get_by_role("heading", name="Ecosystem", exact=True).wait_for(state="visible")
                             for selector in ("#products", "#architecture", "#chinese"):
@@ -508,6 +537,10 @@ async def main():
                             await page.locator("#chinese").wait_for(state="visible")
                             item["architecture_heading_observed"] = "Ecosystem"
                             item["architecture_chinese_navigation"] = True
+                            if await page.locator('section[aria-labelledby="products"] article, section[aria-labelledby="architecture"] article').count():
+                                raise RuntimeError("Unqualified product listed as admitted")
+                            await observe_latest_engineering(page, item, "en")
+                            await observe_latest_engineering(page, item, "zh", "latest-engineering-zh")
                             item["architecture_admitted_products"] = 0
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
