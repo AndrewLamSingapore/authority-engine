@@ -135,9 +135,9 @@ jobs:
               await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
               await page.goto(ORIGIN+'/#capstone',wait_until='domcontentloaded')
               await expect(page.locator('#capstone')).to_be_visible()
-              await page.locator('#builds .v2-flagship-grid a[href="/orqevia"]').focus()
+              await page.locator('#builds a[href="/ecosystem-architecture.html"]').focus()
               await page.keyboard.press('Enter')
-              await expect(page).to_have_url(ORIGIN+'/orqevia')
+              await expect(page).to_have_url(ORIGIN+'/ecosystem-architecture.html')
               await page.go_back(wait_until='domcontentloaded')
               await page.get_by_role('button',name='Switch to Simplified Chinese').click()
               await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
@@ -316,7 +316,7 @@ jobs:
                     reasoning=page.locator('#decision-reasoning')
                     await expect(reasoning).to_be_visible()
                     await expect(reasoning.get_by_role('heading',name='分析思路',exact=True)).to_be_visible()
-                    await expect(page.locator('a[href="/ecosystem-architecture.html#mcp-example-zh"]')).to_be_visible()
+                    await expect(page.locator('a[href="/ecosystem-engineering-reference.html#mcp-example-zh"]')).to_be_visible()
                     await page.locator('#try-orqevia').get_by_role('button',name='研究问题',exact=True).click()
                     await expect(reasoning).to_be_visible()
                     await page.get_by_role('button',name='使用示例',exact=True).click()
@@ -328,7 +328,7 @@ jobs:
                     await page.goto(ORIGIN+'/orqevia?lang=en',wait_until='domcontentloaded')
                     await expect(page.locator('html')).to_have_attribute('lang','en')
                     await expect(reasoning.get_by_role('heading',name='How to approach it',exact=True)).to_be_visible()
-                    await expect(page.locator('a[href="/ecosystem-architecture.html#mcp-example"]')).to_be_visible()
+                    await expect(page.locator('a[href="/ecosystem-engineering-reference.html#mcp-example"]')).to_be_visible()
                     await page.locator('#try-orqevia').get_by_role('button',name='A research question',exact=True).click()
                     await expect(reasoning).to_be_visible()
                     await page.get_by_label('Simulate an unavailable source',exact=True).check()
@@ -400,7 +400,7 @@ jobs:
                   await context.route('**/*',safe)
                   page=await context.new_page()
                   await page.route(ORIGIN+'/__axe_fixture.js',lambda route:route.fulfill(status=200,content_type='application/javascript',body=AXE))
-                  for path in ['/','/capstone','/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/orqevia-publication-20261219.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                  for path in ['/','/capstone','/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/living-worlds','/sky-tablet','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/ecosystem-engineering-reference.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/orqevia-publication-20261219.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                     await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                     await page.locator('main h1').first.wait_for()
                     await page.wait_for_timeout(700)
@@ -410,7 +410,7 @@ jobs:
                     # Inspect the uninstrumented page before injecting the test-only axe script.
                     if path in ['/gateway.html','/gateway-zh.html']:
                       assert await page.locator('script,iframe,form').count()==0, (path,width,theme,'unexpected active content')
-                    if path in ['/', '/capstone', '/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                    if path in ['/', '/capstone', '/cinematic','/watch-beyond-boundaries.html','/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ai-web3-briefing.html','/ecosystem-architecture.html','/ecosystem-engineering-reference.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html']:
                       await page.add_script_tag(url=ORIGIN+'/__axe_fixture.js')
                       violations=await page.evaluate("""async () => (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))""")
                       assert not violations, (path,width,theme,violations)
@@ -418,7 +418,7 @@ jobs:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
                     if path=='/about':
                       await expect(page.locator('.v2-theme-toggle')).to_be_visible()
-                    if path in ['/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ecosystem-architecture.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
+                    if path in ['/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ecosystem-architecture.html','/ecosystem-engineering-reference.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       # Default is black even on a light OS. User-selected light mode remains available on non-home portfolio pages.
                       if path in ['/about','/evidence','/frameworks']:
                         await expect(page.locator('html')).to_have_attribute('data-theme','dark')
@@ -483,9 +483,9 @@ jobs:
                       async def verify_black_home():
                         # A language reload mounts the lazy route after the shell updates document.lang.
                         await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
-                        await expect(page.locator('#greater-vision')).to_be_visible()
+                        await expect(page.locator('#builds')).to_be_visible()
                         palette=await page.evaluate("""() => {
-                          const selectors=['.v2-root','#v2-main','.v2-header','.v2-footer','.ae-home-hero','#builds','#greater-vision','#capstone','.v2-impact-proof','.ae-home-evidence','.ae-home-evolution','#audience','#repositories','.ae-home-projects>article','.v2-repository-entry','.v2-value-paths>article'];
+                          const selectors=['.v2-root','#v2-main','.v2-header','.v2-footer','.ae-home-hero','#builds','#capstone','.v2-impact-proof','.ae-home-evidence','.ae-home-evolution','#audience','#repositories','.ae-home-projects>article','.v2-repository-entry','.v2-value-paths>article'];
                           return selectors.map(selector=>{const el=document.querySelector(selector);return {selector,bg:el?getComputedStyle(el).backgroundColor:null,fg:el?getComputedStyle(el).color:null};});
                         }""")
                         assert all(x['bg']=='rgb(0, 0, 0)' for x in palette),(engine,width,theme,palette)
@@ -493,14 +493,9 @@ jobs:
                         await expect(page.locator('.v2-theme-toggle')).to_have_count(0)
                         await expect(page.locator('.v2-lang-toggle')).to_be_visible()
                       await verify_black_home()
-                      vision=page.locator('#builds #greater-vision')
-                      await expect(vision.get_by_role('heading',name='The Greater Vision',exact=True)).to_be_visible()
-                      await expect(vision.locator('.ae-home-vision-closing span')).to_have_text(['Maximise human benefit.','Minimise human cost.'])
-                      for line in await vision.locator('.ae-home-vision-closing span').all():
-                        await expect(line).to_be_visible()
-                      metrics=await vision.locator('.ae-home-vision-copy').evaluate("el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily,left:r.left,right:r.right}}")
-                      assert metrics['size']>=18 and metrics['line']/metrics['size']>=1.7 and metrics['left']>=0 and metrics['right']<=width+1,(engine,width,theme,metrics)
-                      assert await page.evaluate("() => Boolean(document.querySelector('#greater-vision').compareDocumentPosition(document.querySelector('#builds dl')) & Node.DOCUMENT_POSITION_FOLLOWING)")
+                      await expect(page.locator('#builds h2')).to_have_text('Ecosystem')
+                      await expect(page.locator('#builds a[href="/ecosystem-architecture.html"]')).to_be_visible()
+                      await expect(page.locator('#builds details, #builds [hidden], #builds [aria-expanded], #builds article')).to_have_count(0)
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       assert await page.locator('.v2-hero-actions a').count()==4
@@ -510,23 +505,17 @@ jobs:
                       assert await page.evaluate("() => Boolean(document.querySelector('.v2-impact-proof').compareDocumentPosition(document.querySelector('#builds')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       reading=await page.locator('#audience article p').first.evaluate("el=>{const s=getComputedStyle(el);return {family:s.fontFamily,size:parseFloat(s.fontSize),spacing:parseFloat(s.lineHeight)/parseFloat(s.fontSize)}}")
                       assert 'system-ui' in reading['family'] and reading['size']>=17 and reading['spacing']>=1.65, reading
-                      notes=await page.locator('#builds .v2-note').first.evaluate("el=>parseFloat(getComputedStyle(el).fontSize)")
-                      assert notes>=15, notes
                       await expect(page.get_by_role('link',name='View professional brief',exact=True)).to_be_visible()
                       await expect(page.get_by_role('link',name='Enter the intelligence gateway',exact=True)).to_be_visible()
-                      assert await page.locator('#builds .v2-flagship-grid article').count()==6
-                      await expect(page.get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','#builds')
+                      assert await page.locator('#builds .v2-flagship-grid article').count()==0
+                      await expect(page.get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
                       await expect(page.locator('main a[href="https://atomgit.com/AndrewLamSingapore"]')).to_be_visible()
                       assert await page.locator('section[aria-labelledby="public-evidence-title"] .v2-flagship-grid article').count()==3
-                      for destination in ['/orqevia','/velyqua','/maxwell-excel','/portal','/living-worlds','/sky-tablet','https://velyqua-website.vercel.app/','https://velyqua.vercel.app/','https://maxwell-operations-toolkit.vercel.app/','https://the-portal-ten.vercel.app/','https://living-worlds-andrew-lam-singapore.vercel.app/','https://sky-tablet.vercel.app/']:
-                        await expect(page.locator('#builds .v2-flagship-grid a[href="'+destination+'"]')).to_be_visible()
                       assert await page.locator('.v2-impact-project-art img').count()==0
-                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(5)
+                      await expect(page.locator('#builds .v2-portfolio-mark')).to_have_count(0)
                       await expect(page.locator('.v2-impact-projects')).to_have_count(0)
-                      for slug in ['orqevia','velyqua','the-portal','living-worlds','sky-tablet']:
-                        await expect(page.locator('main img.v2-portfolio-mark[src="/brands/identity-candidates/'+slug+'.svg"]').first).to_be_visible()
                       assert await page.locator('.v2-value-paths article').count()==3
                       assert await page.locator('.v2-value-paths .v2-audience-primary').count()==3
                       await expect(page.locator('.v2-hero-actions .v2-impact-primary')).to_have_attribute('href','/capstone')
@@ -558,11 +547,8 @@ jobs:
                       await page.goto(ORIGIN+'/?lang=zh-CN',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await verify_black_home()
-                      zhvision=page.locator('#builds #greater-vision')
-                      await expect(zhvision.get_by_role('heading',name='未来愿景',exact=True)).to_be_visible()
-                      await expect(zhvision.locator('.ae-home-vision-closing span')).to_have_text(['最大化人类福祉。','最小化人类代价。'])
-                      zhm=await zhvision.locator('.ae-home-vision-copy').evaluate("el=>{const s=getComputedStyle(el);return {size:parseFloat(s.fontSize),line:parseFloat(s.lineHeight),family:s.fontFamily}}")
-                      assert zhm['size']>=18 and zhm['line']/zhm['size']>=1.8 and 'PingFang SC' in zhm['family'],(engine,width,theme,zhm)
+                      await expect(page.locator('#builds h2')).to_have_text('生态系统')
+                      await expect(page.locator('#builds a[href="/ecosystem-architecture.html#chinese"]')).to_be_visible()
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','en')
@@ -604,9 +590,16 @@ jobs:
                       await expect(page.get_by_role('heading',name='Ecosystem Intelligence & Verification Centre',exact=True)).to_be_visible()
                       for slug in ['maxwell','velyqua','portal','genesis','living-worlds']:
                         await expect(page.locator('a[href="/'+slug+'-receipt.html"]').first).to_be_visible()
-                    if path=='/':
-                      await expect(page.get_by_role('link',name='See how the systems fit',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                     if path=='/ecosystem-architecture.html':
+                      await expect(page.locator('h1')).to_have_text('Ecosystem')
+                      await expect(page.locator('#products')).to_be_visible()
+                      await expect(page.locator('#architecture')).to_be_visible()
+                      await expect(page.locator('#zh-title')).to_be_visible()
+                      await expect(page.locator('main details, main [hidden], main [aria-expanded], main article')).to_have_count(0)
+                      await expect(page.locator('section[aria-labelledby="products"] p')).to_contain_text('No products have yet been admitted')
+                      await page.get_by_role('link',name='中文',exact=True).click()
+                      await expect(page.locator('#chinese')).to_be_in_viewport()
+                    if path=='/ecosystem-engineering-reference.html':
                       await expect(page.locator('main h1')).to_have_text('Beyond agentic AI: building an interconnected intelligence ecosystem')
                       await expect(page.locator('.architecture-flow li')).to_have_count(4)
                       await expect(page.locator('section[aria-labelledby="systems-title"] .system-grid article')).to_have_count(6)
