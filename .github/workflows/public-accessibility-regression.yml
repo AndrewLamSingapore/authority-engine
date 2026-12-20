@@ -498,7 +498,9 @@ jobs:
                       await expect(page.locator('#builds details, #builds [hidden], #builds [aria-expanded], #builds article')).to_have_count(0)
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
-                      assert await page.locator('.v2-hero-actions a').count()==4
+                      assert await page.locator('.v2-hero-actions a').count()==5
+                      await expect(page.locator('.v2-hero-actions a[href="/orqevia#greater-vision"]')).to_be_visible()
+                      await expect(page.locator('#builds a[href*="orqevia"]')).to_have_count(0)
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia-publication-20261219.html"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_have_text('Discuss a role →')
