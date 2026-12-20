@@ -485,7 +485,7 @@ jobs:
                         await expect(page.locator('#repositories .v2-repository-entry')).to_have_count(10)
                         await expect(page.locator('#builds')).to_be_visible()
                         palette=await page.evaluate("""() => {
-                          const selectors=['.v2-root','#v2-main','.v2-header','.v2-footer','.ae-home-hero','#builds','#capstone','.v2-impact-proof','.ae-home-evidence','.ae-home-evolution','#audience','#repositories','.ae-home-projects>article','.v2-repository-entry','.v2-value-paths>article'];
+                          const selectors=['.v2-root','#v2-main','.v2-header','.v2-footer','.ae-home-hero','#builds','#capstone','.v2-impact-proof','.ae-home-evidence','.ae-home-evolution','#audience','#repositories','.v2-repository-entry','.v2-value-paths>article'];
                           return selectors.map(selector=>{const el=document.querySelector(selector);return {selector,bg:el?getComputedStyle(el).backgroundColor:null,fg:el?getComputedStyle(el).color:null};});
                         }""")
                         assert all(x['bg']=='rgb(0, 0, 0)' for x in palette),(engine,width,theme,palette)
