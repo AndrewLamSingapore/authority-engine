@@ -95,6 +95,14 @@ jobs:
               await page.goto(ORIGIN+'/',wait_until='domcontentloaded')
               await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               await expect(page.locator('html')).to_have_attribute('lang','en')
+              for legacy, canonical in [
+                  ('/jarvis?lang=zh-CN#greater-vision', '/orqevia?lang=zh-CN#greater-vision'),
+                  ('/jarvis/agents?lang=en#agents', '/orqevia/agents?lang=en#agents'),
+              ]:
+                  await page.goto(ORIGIN+legacy,wait_until='domcontentloaded')
+                  await expect(page).to_have_url(ORIGIN+canonical)
+              await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
+              await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
               async def verify_visible_header(width):
                   await page.evaluate('() => document.fonts.ready')
                   header=page.locator('.v2-visible-header')
