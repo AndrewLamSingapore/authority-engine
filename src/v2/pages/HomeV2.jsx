@@ -49,6 +49,25 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{isZh ? "工作中的每一个决定，都应该有据可查。我们从真实运营问题出发，构建能够协助人们理解情况、采取行动并验证成果的软件。" : "Good decisions start with evidence. Authority Engine brings operational experience and applied AI together to build systems that help people understand a situation, act on it and verify the result."}</p>
           <p className="ae-home-founder">{hc.subtitle}</p>
+          <figure style={{margin:'32px 0 24px',maxWidth:'960px'}}>
+            <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title ae-art-desc" style={{display:'block',height:'auto',color:'inherit'}}>
+              <title id="ae-art-title">{isZh ? '从运营到证据' : 'From operations to evidence'}</title>
+              <desc id="ae-art-desc">{isZh ? '集装箱、分析曲线与记录构成的概念插图，并非系统集成图。' : 'An editorial illustration of containers, analysis and records, not a system integration diagram.'}</desc>
+              <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                <path d="M20 174H700M20 180H700" opacity=".35"/>
+                {[0,1,2].map(i=><g key={i} transform={'translate('+ (24+i*52) +' '+(112-i*28)+')'}><path d="M0 0L48 -24L108 6L60 30Z M0 0V40L60 70L108 46V6 M60 30V70"/>{[12,24,36,48].map(x=><path key={x} d={'M'+x+' '+(x/2)+'v40'} opacity=".55"/>)}</g>)}
+                <path d="M255 150H458M255 150V28" opacity=".5"/>
+                {[55,85,115].map(y=><path key={y} d={'M255 '+y+'H458'} strokeDasharray="3 6" opacity=".35"/>)}
+                <path d="M265 130L303 102L340 117L377 63L414 77L450 37" strokeWidth="3"/>
+                {[ [265,130],[303,102],[340,117],[377,63],[414,77],[450,37] ].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="currentColor"/>)}
+                <path d="M525 34H642L680 72V166H525Z M642 34V72H680 M545 90H660M545 109H660M545 128H618"/>
+                <path d="M636 143l9 9 19-22" strokeWidth="3"/>
+                <path d="M222 92h22m-7-7 7 7-7 7M477 92h25m-7-7 7 7-7 7" opacity=".65"/>
+              </g>
+              <g fill="currentColor" fontSize="16" fontWeight="600" textAnchor="middle"><text x="115" y="205">{isZh ? '运营' : 'Operations'}</text><text x="355" y="205">{isZh ? '分析' : 'Analysis'}</text><text x="602" y="205">{isZh ? '证据' : 'Evidence'}</text></g>
+            </svg>
+            <figcaption className="v2-note">{isZh ? '从实际运营记录出发，分析问题并保留可查验的证据。概念插图。' : 'Start with operating records, analyse the problem and retain inspectable evidence. Concept illustration.'}</figcaption>
+          </figure>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
