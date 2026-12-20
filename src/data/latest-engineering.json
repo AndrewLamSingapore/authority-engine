@@ -26,7 +26,8 @@
         "zh": "查看运行测试记录",
         "en": "Inspect runtime test records"
       },
-      "url": "https://github.com/AndrewLamSingapore/orqevia/actions/runs/50587055092"
+      "url": "https://github.com/AndrewLamSingapore/orqevia/actions/runs/50587055092",
+      "id": "orqevia-runtime-recovery"
     },
     {
       "title": {
@@ -45,7 +46,8 @@
         "zh": "查看生产审计",
         "en": "Inspect production audit"
       },
-      "url": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50588526957"
+      "url": "https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50588526957",
+      "id": "authority-engine-public-browser"
     }
   ]
 }

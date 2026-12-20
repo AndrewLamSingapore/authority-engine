@@ -9,7 +9,7 @@ test('generated public pages retain canonical identity and evidence without Java
   const dir = await mkdtemp(join(tmpdir(), 'authority-pages-'));
   try {
     for (const folder of ['dist', 'src/data', 'public']) await mkdir(join(dir, folder), { recursive: true });
-    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
+    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/public-browser-evidence.html','public/public-browser-evidence.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
     execFileSync(process.execPath, [resolve('scripts/generate-public-pages.mjs')], { cwd: dir });
     const latest = JSON.parse(await readFile(join(dir,'src/data/latest-engineering.json'),'utf8'));
     const zh = await readFile(join(dir,'public/zh-CN.html'),'utf8');
@@ -24,6 +24,11 @@ test('generated public pages retain canonical identity and evidence without Java
         assert.ok(section.includes(result.url));
       }
     }
+    const audit = await readFile(join(dir,'public/public-browser-evidence.html'),'utf8');
+    const browserResult = latest.results.find(result => result.id === 'authority-engine-public-browser');
+    assert.equal((audit.match(/id="latest-engineering"/g) ?? []).length, 1);
+    for (const field of ['description','limitation']) assert.ok(audit.includes(browserResult[field].en));
+    assert.ok(audit.includes(browserResult.url));
     const en = await readFile(join(dir,'dist/index.html'),'utf8');
     for (const [locale, html] of [['en',en],['zh',zh]]) {
       assert.equal((html.match(/id="latest-engineering"/g) ?? []).length, 1);

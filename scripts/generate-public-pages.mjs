@@ -10,29 +10,32 @@ function meta(html, attribute, key, content) {
   return match.test(html) ? html.replace(match, () => tag) : html.replace('</head>', `${tag}</head>`);
 }
 const latest = JSON.parse(await fs.readFile('src/data/latest-engineering.json', 'utf8'));
-function renderLatestEngineering(locale, id = 'latest-engineering') {
+function renderLatestEngineering(locale, id = 'latest-engineering', results = latest.results) {
   const headingId = id + '-title';
-  return '<section id="' + id + '" aria-labelledby="' + headingId + '"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="' + headingId + '">' + escape(latest.title[locale]) + '</h2>' + latest.results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
+  return '<section id="' + id + '" aria-labelledby="' + headingId + '"><p><time datetime="' + escape(latest.date) + '">' + escape(latest.dateLabel[locale]) + '</time></p><h2 id="' + headingId + '">' + escape(latest.title[locale]) + '</h2>' + results.map(result => '<article><h3>' + escape(result.title[locale]) + '</h3><p>' + escape(result.description[locale]) + '</p><p>' + escape(result.limitation[locale]) + '</p><p><a href="' + escape(result.url) + '">' + escape(result.linkLabel[locale]) + '</a></p></article>').join('') + '</section>';
 }
+const publicBrowserResult = latest.results.filter(result => result.id === 'authority-engine-public-browser');
+if (publicBrowserResult.length !== 1) throw new Error('Expected exactly one current public browser observation');
 const syncStatic = process.argv.includes('--sync-static-engineering');
 for (const [file, sections] of [
   ['public/zh-CN.html', [['zh', 'latest-engineering']]],
   ['public/ecosystem-architecture.html', [['en', 'latest-engineering'], ['zh', 'latest-engineering-zh']]],
+  ['public/public-browser-evidence.html', [['en', 'latest-engineering', publicBrowserResult]]],
 ]) {
   const source = await fs.readFile(file, 'utf8');
   let generated = source;
-  for (const [locale, id] of sections) {
+  for (const [locale, id, results] of sections) {
     const start = '<!-- ' + id + ':start -->';
     const end = '<!-- ' + id + ':end -->';
     const marker = new RegExp(start + '[\\s\\S]*?' + end, 'g');
     if ([...generated.matchAll(marker)].length !== 1) throw new Error('Expected exactly one generated section: ' + file + ' ' + id);
-    generated = generated.replace(marker, () => start + renderLatestEngineering(locale, id) + end);
+    generated = generated.replace(marker, () => start + renderLatestEngineering(locale, id, results) + end);
   }
   if (syncStatic) await fs.writeFile(file, generated);
   else if (source !== generated) throw new Error('Stale engineering publication: ' + file + '; run node scripts/generate-public-pages.mjs --sync-static-engineering');
 }
 if (syncStatic) {
-  console.log('Updated both static engineering publications from the canonical JSON.');
+  console.log('Updated static engineering publications from the canonical JSON.');
   process.exit(0);
 }
 const latestHtml = renderLatestEngineering('en');

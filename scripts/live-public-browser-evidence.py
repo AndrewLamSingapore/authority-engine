@@ -128,14 +128,17 @@ async def observe_public_visibility(page, item):
     item["collapsed_public_material"] = 0
 
 
-async def observe_latest_engineering(page, item, locale, section_id="latest-engineering"):
+async def observe_latest_engineering(page, item, locale, section_id="latest-engineering", result_id=None):
     data = json.loads(Path("src/data/latest-engineering.json").read_text(encoding="utf-8"))
+    results = [result for result in data["results"] if result_id is None or result.get("id") == result_id]
+    if not results:
+        raise RuntimeError("Missing engineering evidence: " + str(result_id))
     section = page.locator("#" + section_id)
     await section.wait_for(state="visible", timeout=10000)
     await section.get_by_role("heading", name=data["title"][locale], exact=True).wait_for(state="visible")
-    if await section.locator("article").count() != len(data["results"]):
+    if await section.locator("article").count() != len(results):
         raise RuntimeError("Unexpected engineering evidence inventory: " + section_id)
-    for index, result in enumerate(data["results"]):
+    for index, result in enumerate(results):
         article = section.locator("article").nth(index)
         for field in ("title", "description", "limitation"):
             await article.get_by_text(result[field][locale], exact=True).wait_for(state="visible")
@@ -521,6 +524,8 @@ async def main():
                             for slug in ("maxwell", "velyqua", "portal", "genesis", "living-worlds"):
                                 await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
                             item["verification_centre_links"] = 5
+                        if path == "/public-browser-evidence.html":
+                            await observe_latest_engineering(page, item, "en", result_id="authority-engine-public-browser")
                         if path == "/ecosystem-architecture.html":
                             await page.get_by_role("heading", name="Ecosystem", exact=True).wait_for(state="visible")
                             for selector in ("#products", "#architecture", "#chinese"):
