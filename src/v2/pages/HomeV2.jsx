@@ -72,7 +72,7 @@ export default function HomeV2() {
       <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
         <div className="v2-wrap">
           <h2 id="home-building-title">{isZh ? "生态系统" : "Ecosystem"}</h2>
-          <p className="v2-prose">{isZh ? "仅展示已完成并通过验证的产品及其实际连接。" : "Completed products and their verified connections."}</p>
+          <p className="v2-prose">{isZh ? "产品通过独立验证后才会在此展示。目前暂无。" : "Products appear here after independent verification. None are listed yet."}</p>
           <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "查看生态系统" : "Explore the ecosystem"}</a>
         </div>
       </section>
