@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
+import latestEngineering from '../../data/latest-engineering.json';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 
 const heroCopy = {
@@ -9,7 +10,6 @@ const heroCopy = {
     h1b: 'Applied AI.',
     subtitle: 'I draw on 20+ years in logistics and supply chain to spot patterns and risks, using data and AI to inform staffing and workload decisions. Open to operations intelligence, analytics and cloud support roles in Singapore.',
     professionalBrief: 'View professional brief',
-    contact: 'Discuss a role',
     explore: 'Explore the ecosystem',
     gateway: 'Enter the intelligence gateway',
     mYears: 'Years in operations',
@@ -25,7 +25,6 @@ const heroCopy = {
     h1b: '应用 AI。',
     subtitle: '凭借20余年物流与供应链运营经验，识别规律与风险，运用数据和 AI 辅助人员配置及作业量规划。寻求新加坡的运营智能、数据分析及云支持职位。',
     professionalBrief: '查看职业简介（英文）',
-    contact: '探讨职业机会',
     explore: '探索智能生态',
     gateway: '进入自主智能网关',
     mYears: '年运营经验',
@@ -39,7 +38,8 @@ const heroCopy = {
 export default function HomeV2() {
   const { lang } = useOutletContext();
   const isZh = lang === 'zh';
-  const hc = isZh ? heroCopy.zh : heroCopy.en;
+  const locale = isZh ? 'zh' : 'en';
+  const hc = heroCopy[locale];
 
   return (
     <>
@@ -49,8 +49,28 @@ export default function HomeV2() {
           <h1 id="home-title">{hc.h1a}<br/>{hc.h1b}</h1>
           <p className="v2-impact-subtitle">{isZh ? "工作中的每一个决定，都应该有据可查。我们从真实运营问题出发，构建能够协助人们理解情况、采取行动并验证成果的软件。" : "Good decisions start with evidence. Authority Engine brings operational experience and applied AI together to build systems that help people understand a situation, act on it and verify the result."}</p>
           <p className="ae-home-founder">{hc.subtitle}</p>
+          <p className="v2-lede">{isZh ? "我的志向不止于人工智能技术本身，更在于让智能成为推动人类进步的力量。" : "My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress."}</p>
+          <figure className="ae-editorial-illustration ae-home-illustration">
+            <svg viewBox="0 0 720 216" width="100%" role="img" aria-labelledby="ae-art-title" aria-describedby="ae-art-desc">
+              <title id="ae-art-title">{isZh ? '从运营到证据' : 'From operations to evidence'}</title>
+              <desc id="ae-art-desc">{isZh ? '集装箱、放大镜与记录构成的概念插图，不展示实测数据或系统集成。' : 'An editorial illustration of containers, inspection and records. It shows neither measured data nor system integration.'}</desc>
+              <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                <path d="M20 174H700M20 180H700" opacity=".35"/>
+                {[0,1,2].map(i=><g key={i} transform={'translate('+ (24+i*52) +' '+(112-i*28)+')'}><path d="M0 0L48 -24L108 6L60 30Z M0 0V40L60 70L108 46V6 M60 30V70"/>{[12,24,36,48].map(x=><path key={x} d={'M'+x+' '+(x/2)+'v40'} opacity=".55"/>)}</g>)}
+                <circle cx="345" cy="85" r="51" strokeWidth="3"/>
+                <path d="M381 121L425 165" strokeWidth="8" strokeLinecap="round"/>
+                <path d="M320 66H369M320 85H369M320 104H353"/>
+                <path d="M525 34H642L680 72V166H525Z M642 34V72H680 M545 90H660M545 109H660M545 128H618"/>
+                <path d="M545 147H618" strokeWidth="3"/>
+                <path d="M222 92h22m-7-7 7 7-7 7M477 92h25m-7-7 7 7-7 7" opacity=".65"/>
+              </g>
+              <g fill="currentColor" fontSize="16" fontWeight="600" textAnchor="middle"><text x="115" y="205">{isZh ? '运营' : 'Operations'}</text><text x="355" y="205">{isZh ? '分析' : 'Analysis'}</text><text x="602" y="205">{isZh ? '证据' : 'Evidence'}</text></g>
+            </svg>
+            <figcaption className="v2-note">{isZh ? '从运营到分析与证据。概念插图，不含实测数据。' : 'From operations to analysis and evidence. Concept illustration; no measured data.'}</figcaption>
+          </figure>
           <div className="v2-hero-actions">
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
+            <a className="v2-value-brief-link" href="#latest-engineering">{latestEngineering.title[locale]} · {latestEngineering.dateLabel[locale]}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
             <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
@@ -66,6 +86,18 @@ export default function HomeV2() {
           <div><strong>10</strong><span>{hc.mRepos}</span></div>
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
+      </section>
+      <section id="latest-engineering" className="v2-section ae-home-evidence" aria-labelledby="latest-engineering-title">
+        <div className="v2-wrap">
+          <p className="v2-kicker"><time dateTime={latestEngineering.date}>{latestEngineering.dateLabel[locale]}</time></p>
+          <h2 id="latest-engineering-title">{latestEngineering.title[locale]}</h2>
+          {latestEngineering.results.map(result => <article key={result.url}>
+            <h3>{result.title[locale]}</h3>
+            <p className="ae-home-readable">{result.description[locale]}</p>
+            <p className="v2-note">{result.limitation[locale]}</p>
+            <a className="v2-link" href={result.url}>{result.linkLabel[locale]}</a>
+          </article>)}
+        </div>
       </section>
       <section id="capstone" className="v2-section ae-capstone-teaser" aria-labelledby="home-capstone-title">
         <div className="v2-wrap"><h2 id="home-capstone-title">SilverCare SG</h2><p className="ae-home-readable">{isZh ? "团队结业项目：改善长者使用网页应用的体验。" : "Team capstone: improving the web experience for older adults."}</p><Link className="v2-link" to={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "View the capstone"}</Link></div>

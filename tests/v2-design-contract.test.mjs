@@ -2,27 +2,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { about, buildItems, evidenceItems, evidencePage, home, homeEvidence, professionalDirection, talk, yardContainers } from '../src/v2/data/content.js';
+import { about, evidenceItems, evidencePage, professionalDirection, talk } from '../src/v2/data/content.js';
+
+import { projects } from '../src/data/projects.js';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 const css = read('src/v2/v2.css');
 const app = read('src/App.jsx');
 const evidencePageSource = read('src/v2/pages/EvidenceV2.jsx');
-const yardSource = read('src/v2/components/ContainerYard.jsx');
+const homeSource = read('src/v2/pages/HomeV2.jsx');
 const shellSource = read('src/v2/components/V2Shell.jsx');
 const talkSource = read('src/v2/components/TalkSection.jsx');
 const indexHtml = read('index.html');
 
-test('V2 home copy reflects the current professional profile', () => {
-  assert.match(home.h1, /operating records.*clearer decisions/i);
-  assert.equal(
-    home.lede,
-    'I’m Andrew Lam. I bring 20+ years in supply chain and operations to practical analytics and applied AI. Explore the evidence, try a project, or bring me a problem worth solving.',
-  );
-  assert.equal(home.meta, 'Singapore. Open to operations intelligence, AI-enabled operations, analytics and cloud support roles.');
-  assert.equal(home.primaryAction, 'Explore the evidence');
-  assert.equal(home.secondaryAction, 'Explore VELYQUA');
+test('active home copy reflects the current professional profile', () => {
+  assert.match(homeSource, /Operations intelligence\./);
+  assert.match(homeSource, /Applied AI\./);
+  assert.match(homeSource, /20\+ years in logistics and supply chain/);
+  assert.match(homeSource, /Open to operations intelligence, analytics and cloud support roles in Singapore/);
 });
 
 test('professional positioning connects operational judgment, AI and evidence across public entry points', () => {
@@ -49,31 +47,24 @@ test('public professional typography keeps readable body text and evidence notes
   assert.match(css, /font-stretch: 100%;\s*font-weight: 680;/);
 });
 
-test('the home evidence band states the recorded figures and its own limit', () => {
-  assert.equal(homeEvidence.h2, 'Start with the operational evidence.');
-  assert.deepEqual(homeEvidence.figures, [
-    '391 anonymised container jobs',
-    '7 reporting periods',
-    'S$75,720 recorded revenue',
-  ]);
-  assert.equal(
-    homeEvidence.sentence,
-    'Dataset figures are factual. No profit, savings or production-impact claim is made from them.',
-  );
-  assert.equal(homeEvidence.link, "See what it supports and what it doesn't");
+test('the active home evidence band states the recorded figures and its own limit', () => {
+  assert.match(homeSource, /<strong>391<\/strong>/);
+  assert.match(homeSource, /<strong>S\$75,720<\/strong>/);
+  assert.match(homeSource, /seven reporting periods; not claimed savings or profit/);
+  assert.match(homeSource, /to="\/evidence\?grade=real"/);
 });
 
 test('all five public builds have distinct, safe destinations and explicit evidence boundaries', () => {
-  assert.deepEqual(buildItems.map((item) => item.id), ['portal', 'orqevia', 'velyqua', 'living-worlds', 'sky-tablet']);
-  assert.equal(new Set(buildItems.map((item) => item.path)).size, 5);
-  for (const item of buildItems) {
+  assert.deepEqual(projects.map((item) => item.id), ['portal', 'orqevia', 'velyqua', 'living-worlds', 'sky-tablet']);
+  assert.equal(new Set(projects.map((item) => item.path)).size, 5);
+  for (const item of projects) {
     assert.ok(item.path.startsWith('/'));
     assert.ok(item.boundary.length > 30, `${item.id} explains its evidence limit`);
     assert.ok(item.external ? item.href.startsWith('https://') : item.href.startsWith('/'));
   }
-  assert.equal(buildItems[1].external, false, 'ORQEVIA remains a local public walkthrough');
-  assert.match(buildItems[1].boundary, /does not execute private/);
-  assert.match(buildItems[2].boundary, /development and validation goals/);
+  assert.equal(projects[1].external, false, 'ORQEVIA remains a local public walkthrough');
+  assert.match(projects[1].boundary, /does not execute private/);
+  assert.match(projects[2].boundary, /development and validation goals/);
 });
 
 test('about copy matches the supplied brief and only links LinkedIn when configured', () => {
@@ -139,24 +130,9 @@ test('the talk band keeps the three enquiry paths and current hiring direction',
   assert.match(professionalDirection.foundation, /next areas to develop/);
 });
 
-test('the container yard keeps the specified geometry and accessible links', () => {
-  assert.match(yardSource, /viewBox="0 0 500 322"/);
-  const [real, synth, concept] = yardContainers;
-  assert.deepEqual(
-    [real.x, real.y, real.width, synth.x, synth.y, synth.width, concept.x, concept.y, concept.width],
-    [10, 208, 470, 50, 112, 390, 90, 16, 300],
-  );
-  assert.equal(real.href, '/evidence?grade=real');
-  assert.equal(synth.href, '/evidence?grade=synth');
-  assert.equal(concept.href, '/evidence?grade=concept');
-  for (const container of yardContainers) {
-    assert.ok(container.ariaLabel.length > 20, `${container.id} carries an accessible link label`);
-  }
-  assert.match(yardSource, /aria-label=\{ariaLabel\}/);
-  assert.equal(yardContainers[2].tone, 'concept');
-  assert.match(css, /\.v2-yard-link-1 \{ animation-delay: 0ms; \}/);
-  assert.match(css, /\.v2-yard-link-2 \{ animation-delay: 160ms; \}/);
-  assert.match(css, /\.v2-yard-link-3 \{ animation-delay: 320ms; \}/);
+test('active editorial artwork has an accessible name and concept boundary', () => {
+  assert.match(homeSource, /role="img" aria-labelledby="ae-art-title" aria-describedby="ae-art-desc"/);
+  assert.match(homeSource, /Concept illustration; no measured data/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
@@ -228,16 +204,11 @@ test('every existing public route still resolves in the redesigned app', () => {
   assert.match(app, /<Route\s+index/);
 });
 
-test('SVG container link names begin with their visible title and detail for speech input', () => {
-  const normalize = value => value.toLocaleLowerCase('en').replace(/\s+/g, ' ').trim();
-  for (const container of yardContainers) {
-    assert.ok(
-      normalize(container.ariaLabel).startsWith(normalize(`${container.title} ${container.detail}`)),
-      `${container.id} includes the complete visible link label in reading order`,
-    );
-  }
+test('the retired ornamental runtime and duplicate editorial components remain absent', () => {
+  assert.doesNotMatch(shellSource, /AuthorityMotion/);
+  assert.doesNotMatch(homeSource, /ContainerYard|VelyquaFeature/);
+  assert.doesNotMatch(css, /\.v2-yard-link/);
 });
-
 
 test('ORQEVIA monochrome control boundaries and reading text meet source contrast targets', () => {
   const l = hex => { const v = hex.match(/../g).map(x => parseInt(x,16)/255).map(x => x<=.04045 ? x/12.92 : ((x+.055)/1.055)**2.4); return .2126*v[0]+.7152*v[1]+.0722*v[2]; };

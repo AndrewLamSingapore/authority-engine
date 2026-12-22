@@ -110,6 +110,15 @@ async def observe_public_visibility(page, item):
           if (n.hidden || n.getAttribute('aria-hidden') === 'true' || style.display === 'none' ||
               ['hidden','collapse'].includes(style.visibility) || style.contentVisibility === 'hidden' || Number(style.opacity) === 0) return true;
         }
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return true;
+        for (let n=el.parentElement;n && n!==root.parentElement;n=n.parentElement) {
+          const style=getComputedStyle(n), box=n.getBoundingClientRect();
+          if (['hidden','clip'].includes(style.overflowY) &&
+              (rect.bottom <= box.top || rect.top >= box.bottom)) return true;
+          if (['hidden','clip'].includes(style.overflowX) &&
+              (rect.right <= box.left || rect.left >= box.right)) return true;
+        }
         return false;
       }).map(el => ({tag: el.tagName, id: el.id, text: el.textContent.trim().slice(0,100)}));
     }""")
@@ -117,6 +126,27 @@ async def observe_public_visibility(page, item):
     if concealed:
         raise RuntimeError("Hidden public material: " + json.dumps(concealed, ensure_ascii=True)[:450])
     item["collapsed_public_material"] = 0
+
+
+async def observe_latest_engineering(page, item, locale, section_id="latest-engineering", result_id=None):
+    data = json.loads(Path("src/data/latest-engineering.json").read_text(encoding="utf-8"))
+    results = [result for result in data["results"] if result_id is None or result.get("id") == result_id]
+    if not results:
+        raise RuntimeError("Missing engineering evidence: " + str(result_id))
+    section = page.locator("#" + section_id)
+    await section.wait_for(state="visible", timeout=10000)
+    await section.get_by_role("heading", name=data["title"][locale], exact=True).wait_for(state="visible")
+    if await section.locator("article").count() != len(results):
+        raise RuntimeError("Unexpected engineering evidence inventory: " + section_id)
+    for index, result in enumerate(results):
+        article = section.locator("article").nth(index)
+        for field in ("title", "description", "limitation"):
+            await article.get_by_text(result[field][locale], exact=True).wait_for(state="visible")
+        link = article.get_by_role("link", name=result["linkLabel"][locale], exact=True)
+        await link.wait_for(state="visible")
+        if await link.get_attribute("href") != result["url"]:
+            raise RuntimeError("Engineering evidence link mismatch: " + section_id)
+    item["engineering_evidence_" + locale] = len(results)
 
 
 async def observe_publication(page, path, routes):
@@ -148,7 +178,7 @@ CHINESE_ROUTES = (
     "/maxwell-excel?lang=zh-CN", "/velyqua?lang=zh-CN",
     "/living-worlds?lang=zh-CN", "/sky-tablet?lang=zh-CN",
     "/contact?source=orqevia&intent=collaboration&lang=zh-CN",
-    "/capstone?lang=zh-CN",
+    "/capstone?lang=zh-CN", "/?lang=zh-CN",
 )
 CHINESE_PRODUCTS = CHINESE_ROUTES[2:8]
 CURRENT_FILM = "/cinematic-assets/living-frontier-20261210/film-mobile.mp4"
@@ -159,6 +189,31 @@ RETIRED_FILMS = (
     "/cinematic-assets/authority-film-v2.mp4",
     "/cinematic-assets/authority-film-v2.webm",
 )
+
+
+async def observe_home_artwork(page, item, chinese=False):
+    artwork = page.locator("main figure.ae-home-illustration")
+    if await artwork.count() != 1:
+        raise RuntimeError("Expected exactly one homepage editorial illustration")
+    name = "从运营到证据" if chinese else "From operations to evidence"
+    caption = ("从运营到分析与证据。概念插图，不含实测数据。" if chinese else
+               "From operations to analysis and evidence. Concept illustration; no measured data.")
+    image = artwork.get_by_role("img", name=name, exact=True)
+    await image.wait_for(state="visible")
+    image_bounds = await image.bounding_box()
+    if not image_bounds or image_bounds["width"] <= 0 or image_bounds["height"] <= 0:
+        raise RuntimeError("Homepage SVG has no rendered area")
+    vision = ("我的志向不止于人工智能技术本身，更在于让智能成为推动人类进步的力量。" if chinese else
+              "My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.")
+    await page.locator("main").get_by_text(vision, exact=True).wait_for(state="visible")
+    await artwork.get_by_text(caption, exact=True).wait_for(state="visible")
+    if await artwork.locator("[style]").count() or await page.locator("main .ae-visitor-paths").count():
+        raise RuntimeError("Redundant visitor navigation or inline artwork styling")
+    bounds = await artwork.bounding_box()
+    width = await page.evaluate("() => innerWidth")
+    if not bounds or bounds["width"] <= 0 or bounds["height"] <= 0 or bounds["x"] < -1 or bounds["x"] + bounds["width"] > width + 1:
+        raise RuntimeError("Homepage illustration is clipped or has no rendered area")
+    item["editorial_artwork_visible"] = True
 
 
 async def observe_greater_vision(page, item, filename, chinese=False):
@@ -234,7 +289,7 @@ async def observe_chinese(p, results):
                       return n ? {responseStart:Math.round(n.responseStart),domContentLoaded:Math.round(n.domContentLoadedEventEnd)} : null;
                     }"""),
                 })
-                slug = urlsplit(path).path.strip("/").replace("/", "-").replace(".html", "")
+                slug = urlsplit(path).path.strip("/").replace("/", "-").replace(".html", "") or "home"
                 filename = f"webkit-iphone13-zh-{slug}.png"
                 await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
                 item["screenshot"] = filename
@@ -244,6 +299,11 @@ async def observe_chinese(p, results):
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
                     if set(item["chinese_product_links"]) != set(CHINESE_PRODUCTS):
                         raise RuntimeError("Missing Chinese product overview link")
+                if path == "/zh-CN.html":
+                    await observe_latest_engineering(page, item, "zh")
+                if path == "/?lang=zh-CN":
+                    await observe_home_artwork(page, item, chinese=True)
+                    await observe_latest_engineering(page, item, "zh")
                 if path == "/capstone?lang=zh-CN":
                     await page.get_by_role("heading", name="我的贡献", exact=True).wait_for(state="visible")
                     await page.get_by_role("link", name="打开团队应用", exact=True).wait_for(state="visible")
@@ -423,6 +483,10 @@ async def main():
                             vision_link = page.locator('a[href="/orqevia#greater-vision"]')
                             await vision_link.wait_for(state="visible", timeout=10000)
                             item["greater_vision_link_visible"] = True
+                            await observe_home_artwork(page, item)
+                            await observe_latest_engineering(page, item, "en")
+                        if path == "/zh-CN.html":
+                            await observe_latest_engineering(page, item, "zh")
                         if path == "/cinematic":
                             item["film_present"] = bool(await page.locator("video").count())
                             if expected:
@@ -460,6 +524,8 @@ async def main():
                             for slug in ("maxwell", "velyqua", "portal", "genesis", "living-worlds"):
                                 await page.locator('a[href="/' + slug + '-receipt.html"]').first.wait_for(state="visible", timeout=10000)
                             item["verification_centre_links"] = 5
+                        if path == "/public-browser-evidence.html":
+                            await observe_latest_engineering(page, item, "en", result_id="authority-engine-public-browser")
                         if path == "/ecosystem-architecture.html":
                             await page.get_by_role("heading", name="Ecosystem", exact=True).wait_for(state="visible")
                             for selector in ("#products", "#architecture", "#chinese"):
@@ -471,6 +537,10 @@ async def main():
                             await page.locator("#chinese").wait_for(state="visible")
                             item["architecture_heading_observed"] = "Ecosystem"
                             item["architecture_chinese_navigation"] = True
+                            if await page.locator('section[aria-labelledby="products"] article, section[aria-labelledby="architecture"] article').count():
+                                raise RuntimeError("Unqualified product listed as admitted")
+                            await observe_latest_engineering(page, item, "en")
+                            await observe_latest_engineering(page, item, "zh", "latest-engineering-zh")
                             item["architecture_admitted_products"] = 0
                         if path == '/trust-fabric.html':
                             await page.get_by_role('button', name='Verify receipt').click()
