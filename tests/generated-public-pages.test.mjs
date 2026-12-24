@@ -48,6 +48,11 @@ test('generated public pages retain canonical identity and evidence without Java
       assert.ok(repositorySection.includes('href="'+profile.repository+'"'),profile.slug);
       assert.ok(zh.includes('href="'+profile.repository+'"'),profile.slug);
     }
+    const ecosystemSection = en.match(/<section id="builds">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(ecosystemSection);
+    for (const route of ['/orqevia','/velyqua','/portal','/living-worlds','/sky-tablet','/maxwell-excel']) assert.ok(ecosystemSection.includes('href="'+route+'"'),route);
+    const about = await readFile(join(dir,'dist/about.html'),'utf8');
+    assert.match(about, /id="repositories"><a href="\/#repositories"/);
     const vision = JSON.parse(await readFile(join(dir,'src/data/orqevia-vision.json'),'utf8'));
     const orqevia = await readFile(join(dir,'dist/orqevia.html'),'utf8');
     const archived = await readFile(join(dir,'dist/insights.html'),'utf8');
