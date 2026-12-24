@@ -1,10 +1,15 @@
 {
   "charterUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026",
+  "efficiencyEvidenceUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/1821ab45ab7f929d8dcacdf054d3ce9feb7df1ce/docs/ESTATE-SWEEP-20261106.md#verification-scope",
   "en": {
     "heading": "The Greater Vision",
     "lead": "Born in Singapore. Built for humanity.",
     "description": "Our goal is an independent, local-first digital colleague that can be installed on a person's computer and reliably complete real work across existing applications.",
     "direction": "An open-source core, local control of knowledge and the freedom to use qualified technologies from anywhere in the world.",
+    "efficiencyPrinciple": "Intelligence should be measured not by its computational power, but by its ability to achieve the right outcome with the least necessary resources.",
+    "efficiencyExample": "In a five-problem probability test recorded on 6 November 2026, ORQEVIA’s deterministic solver answered all five correctly, while its local 12-billion-parameter language model answered one.",
+    "efficiencyConclusion": "This small, bounded test supports selecting the most appropriate intelligence for each task, rather than defaulting to the most powerful model. It does not establish general reasoning superiority.",
+    "efficiencyEvidenceLink": "Inspect the recorded probability test",
     "charterHeading": "Our Founding Charter",
     "charterIntro": "The founding charter sets the enduring commitments that guide ORQEVIA's development. These are its principles, not claims of finished capabilities.",
     "principles": [
@@ -34,6 +39,10 @@
     "lead": "源自新加坡，服务全人类。",
     "description": "我们的目标是打造一个独立、本地优先的数字同事，可安装在个人电脑上，并能够跨现有应用可靠地完成实际工作。",
     "direction": "坚持开源核心、知识的本地自主掌控，以及自由选用世界各地经过验证的技术。",
+    "efficiencyPrinciple": "衡量智能的标准，不应是算力有多强，而应是能否以最少的必要资源取得正确的结果。",
+    "efficiencyExample": "在 2026 年 11 月 6 日记录的一项包含五道概率题的测试中，ORQEVIA 的确定性求解器全部答对，而其本地 120 亿参数语言模型仅答对一道。",
+    "efficiencyConclusion": "这项范围有限的小规模测试支持为每项任务选择最合适的智能，而非默认使用最强大的模型。它不能证明通用推理能力更优。",
+    "efficiencyEvidenceLink": "查阅概率测试记录（英文）",
     "charterHeading": "我们的创始宪章",
     "charterIntro": "创始宪章确立了指导 ORQEVIA 发展的长远承诺。这些是发展原则，而非已实现的功能声明。",
     "principles": [
