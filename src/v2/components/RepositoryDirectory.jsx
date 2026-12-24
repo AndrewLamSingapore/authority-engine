@@ -1,16 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import repositoryProfiles from '../../data/repository-profiles.json';
 import PortfolioMark from './PortfolioMark';
 
 export default function RepositoryDirectory() {
-  const { hash } = useLocation();
-  const section = useRef(null);
-  useEffect(() => {
-    if (hash === '#repositories') {
-      section.current?.scrollIntoView();
-    }
-  }, [hash]);
   const entries = (
 
         <div className="v2-repository-list">
@@ -35,7 +28,7 @@ export default function RepositoryDirectory() {
                 </div>
                 <div className="v2-repository-links">
                   {site ? <a className="v2-link" href={site} target="_blank" rel="noreferrer">Open public experience</a> : <span className="v2-note">No public deployment</span>}
-                  <a className="v2-link" href={repository} target="_blank" rel="noreferrer">Inspect GitHub source</a>
+                  <a className="v2-link" href={repository} target="_blank" rel="noreferrer" aria-label={`Inspect GitHub source: ${name}`}>Inspect GitHub source</a>
                   <a className="v2-link" href={`${repository}/actions`} target="_blank" rel="noreferrer">Inspect test history</a>
                   {details !== "/" && <Link className="v2-link" to={details}>Project context</Link>}
                 </div>
@@ -46,10 +39,10 @@ export default function RepositoryDirectory() {
   );
 
   return (
-    <section ref={section} className="v2-section v2-tint" id="repositories" aria-labelledby="repository-directory-title">
+    <section className="v2-section v2-tint" id="repositories" aria-labelledby="repository-directory-title">
       <div className="v2-wrap">
         <p className="v2-kicker">Public source · {repositoryProfiles.length} repositories</p>
-        <h2 id="repository-directory-title">Explore the work. Inspect the source.</h2>
+        <h2 id="repository-directory-title">Public repository directory</h2>
         <p className="v2-lede" style={{ marginTop: '20px' }}>Browse project context, source code and test history.</p>
         {entries}
         <p className="v2-note" style={{ marginTop: '24px' }}>

@@ -29,7 +29,6 @@ const shellCopy = {
     publicBrowserAudit: 'Public browser audit',
     productsExperiments: 'Products and experiments',
     more: 'More',
-    insightsCaseStudies: 'Insights and case studies',
     footerNote: 'Operating records, demonstrations and prototypes are labelled at their actual stage. Anonymised evidence stays anonymised.',
     copyright: 'Operations Intelligence and Applied AI.',
   },
@@ -47,7 +46,6 @@ const shellCopy = {
     publicBrowserAudit: '公开浏览器审计',
     productsExperiments: '产品与实验',
     more: '更多',
-    insightsCaseStudies: '洞察与案例研究',
     footerNote: '运营记录、演示与原型均标注其实际阶段。匿名证据保持匿名。',
     copyright: '运营智能与应用 AI。',
   },
@@ -148,6 +146,7 @@ function OrqeviaProductHeader({lang, toggleLang}) {
         <nav className="oq-product-navigation" aria-label={zh ? "ORQEVIA 产品导航" : "ORQEVIA product navigation"}>
           {zh ? <a href="/zh-CN.html">作品集首页</a> : <Link to="/">Portfolio home</Link>}
           <a href={zh ? "/?lang=zh-CN#builds" : "/#builds"}>{zh ? "生态" : "Ecosystem"}</a>
+          <a href="#greater-vision">{zh ? '愿景' : 'Vision'}</a>
           <a href="#creation-engine">{zh ? '创建' : 'Create'}</a>
           <a href="#project-planning">{zh ? '规划' : 'Plan'}</a>
           <a href="#try-orqevia">{zh ? '证据' : 'Evidence'}</a>
@@ -210,9 +209,6 @@ function V2Footer({ lang, copy }) {
                   <Link to={to}>{name}</Link>
                 </li>
               ))}
-              <li>
-                <Link to="/insights">{copy.insightsCaseStudies}</Link>
-              </li>
             </ul>
           </div>
         </div>

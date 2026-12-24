@@ -3,6 +3,8 @@ import { Link, useOutletContext } from 'react-router-dom';
 import latestEngineering from '../../data/latest-engineering.json';
 import visionCopy from '../../data/orqevia-vision.json';
 import RepositoryDirectory from '../components/RepositoryDirectory';
+import repositoryProfiles from '../../data/repository-profiles.json';
+import { products } from '../data/content';
 
 const heroCopy = {
   en: {
@@ -83,9 +85,23 @@ export default function HomeV2() {
           <div><strong>20+</strong><span>{hc.mYears}</span></div>
           <div><strong>391</strong><span>{hc.mJobs}</span></div>
           <div><strong>S$75,720</strong><span>{hc.mRevenue}</span></div>
-          <div><strong>10</strong><span>{hc.mRepos}</span></div>
+          <div><a className="v2-metric-link" href="#repositories"><strong>{repositoryProfiles.length}</strong><span>{hc.mRepos}</span></a></div>
         </div>
         <div className="v2-wrap v2-impact-proof-note"><p>{hc.proofNote}</p><Link to="/evidence?grade=real">{hc.inspectEvidence} →</Link></div>
+      </section>
+      <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
+        <div className="v2-wrap">
+          <h2 id="home-building-title">{isZh ? "生态系统" : "Ecosystem"}</h2>
+          <p className="v2-prose">{isZh ? "了解独立项目、原型和研究，并查看各自的验证范围。" : "Explore the independent projects, prototypes and research, with their evidence and limits."}</p>
+          <ul className="v2-ecosystem-projects">
+            {products.map(({ name, to }) => <li key={to}><Link className="v2-link" to={isZh ? to + '?lang=zh-CN' : to}>{name}</Link></li>)}
+          </ul>
+          <p className="v2-note">{isZh ? "项目公开不代表已通过完整产品验证或实际互联。" : "Public projects are not necessarily fully qualified products or verified integrations."}</p>
+          <div className="v2-ecosystem-actions">
+            <a className="v2-link" href="#repositories">{isZh ? `查看全部 ${repositoryProfiles.length} 个仓库` : `View all ${repositoryProfiles.length} repositories`}</a>
+            <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "查看产品验证与连接" : "Product qualification and connections"}</a>
+          </div>
+        </div>
       </section>
       <section id="latest-engineering" className="v2-section ae-home-evidence" aria-labelledby="latest-engineering-title">
         <div className="v2-wrap">
@@ -101,13 +117,6 @@ export default function HomeV2() {
       </section>
       <section id="capstone" className="v2-section ae-capstone-teaser" aria-labelledby="home-capstone-title">
         <div className="v2-wrap"><h2 id="home-capstone-title">SilverCare SG</h2><p className="ae-home-readable">{isZh ? "团队结业项目：改善长者使用网页应用的体验。" : "Team capstone: improving the web experience for older adults."}</p><Link className="v2-link" to={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "View the capstone"}</Link></div>
-      </section>
-      <section className="v2-section v2-ecosystem ae-home-ecosystem" id="builds" aria-labelledby="home-building-title">
-        <div className="v2-wrap">
-          <h2 id="home-building-title">{isZh ? "生态系统" : "Ecosystem"}</h2>
-          <p className="v2-prose">{isZh ? "产品通过独立验证后才会在此展示。目前暂无。" : "Products appear here after independent verification. None are listed yet."}</p>
-          <a className="v2-link" href={isZh ? "/ecosystem-architecture.html#chinese" : "/ecosystem-architecture.html"}>{isZh ? "查看生态系统" : "Explore the ecosystem"}</a>
-        </div>
       </section>
       <section className="v2-section ae-home-evidence" aria-labelledby="public-evidence-title">
         <div className="v2-wrap">
