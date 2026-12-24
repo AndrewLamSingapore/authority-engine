@@ -442,7 +442,7 @@ jobs:
                     if path=='/about':
                       await expect(page.locator('.v2-theme-toggle')).to_be_visible()
                       await expect(page.locator('#repositories a[href="/#repositories"]')).to_be_visible()
-                      await expect(page.locator('.v2-repository-entry')).to_have_count(0)
+                      await expect(page.locator('#repository-directory-title, #repositories .v2-repository-entry')).to_have_count(0)
                     if path in ['/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ecosystem-architecture.html','/ecosystem-engineering-reference.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       # Default is black even on a light OS. User-selected light mode remains available on non-home portfolio pages.
                       if path in ['/about','/evidence','/frameworks']:

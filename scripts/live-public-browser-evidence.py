@@ -541,7 +541,7 @@ async def main():
                             if path == "/about":
                                 await page.locator(".v2-about-portrait figcaption").wait_for(state="visible")
                                 await page.locator('#repositories a[href="/#repositories"]').wait_for(state="visible")
-                                if await page.locator(".v2-repository-entry").count():
+                                if await page.locator("#repository-directory-title, #repositories .v2-repository-entry").count():
                                     raise RuntimeError("Duplicate repository directory on About")
                             else:
                                 await page.get_by_text("On-site, hybrid and remote opportunities", exact=True).wait_for(state="visible")

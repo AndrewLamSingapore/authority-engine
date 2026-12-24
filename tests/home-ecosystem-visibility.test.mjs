@@ -12,7 +12,9 @@ test('ecosystem admits no unqualified products or speculative connections',()=>{
  for(const domain of domains){assert.ok(!section.includes(domain),domain);assert.ok(!ecosystem.includes(domain),domain);assert.ok(architecture.includes('https://'+domain+'/'),domain);}
  assert.match(ecosystem,/No products have yet been admitted/);
  assert.match(ecosystem,/目前尚无产品通过完整的生态准入标准/);
- assert.match(section,/Products appear here after independent verification\. None are listed yet\./);
+ assert.match(section,/Public projects are not necessarily fully qualified products or verified integrations\./);
+ assert.match(section,/products.map\(/);
+ assert.match(section,/View all \$\{repositoryProfiles.length\} repositories/);
  assert.match(read('src/v2/refresh.css'),/\.ae-home-ecosystem \{ padding-block: clamp\(24px, 4vw, 48px\)/);
  assert.match(section,/ecosystem-architecture\.html/);
  assert.doesNotMatch(section+ecosystem,/<details\b|aria-expanded=|\bhidden=|display\s*:\s*none/);
@@ -66,7 +68,11 @@ test('engineering evidence and roadmap remain separate from the ecosystem',()=>{
  
 test('capstone has its own bilingual page and a compatible home anchor outside ORQEVIA',()=>{
  const start=home.indexOf('id="capstone"');
- assert.ok(start>=0 && start<home.indexOf('id="builds"'));
+ const ecosystemStart=home.indexOf('id="builds"');
+ const ecosystemEnd=home.indexOf('</section>',ecosystemStart);
+ assert.ok(start>ecosystemEnd && ecosystemStart>=0);
+ assert.ok(home.indexOf('id="home-capstone-title"',start)>start);
+ assert.doesNotMatch(home.slice(ecosystemStart,ecosystemEnd),/SilverCare|id="capstone"/);
  assert.ok(home.includes('/capstone?lang=zh-CN') && shell.includes('/capstone?lang=zh-CN'));
  const capstone=read('src/v2/pages/CapstoneV2.jsx');
  const record=read('docs/SILVERCARE-CAPSTONE.md');
