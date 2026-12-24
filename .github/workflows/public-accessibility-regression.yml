@@ -70,9 +70,10 @@ jobs:
               raise SystemExit('Preview server did not become ready')
           READY
           python - <<'PY'
-          import asyncio, json
+          import asyncio, json, runpy
           from pathlib import Path
           from playwright.async_api import async_playwright, expect
+          observe_greater_vision=runpy.run_path('scripts/live-public-browser-evidence.py')['observe_greater_vision']
           ORIGIN='http://127.0.0.1:4173'
           AXE=Path('/tmp/qa-axe/node_modules/axe-core/axe.min.js').read_text()
           async def main():
@@ -321,8 +322,7 @@ jobs:
                   await page.evaluate('() => document.fonts.ready')
                   assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'),(engine,path,width)
                   if path=='/orqevia':
-                    for phrase in ('让智能服务于人类。','最大化人类福祉。','最小化人类代价。'):
-                      await expect(page.locator('.oq-manifesto').get_by_text(phrase,exact=False).first).to_be_visible()
+                    await observe_greater_vision(page, {}, f'candidate-{engine}-{width}-vision-zh.png', chinese=True)
                     reasoning=page.locator('#decision-reasoning')
                     await expect(reasoning).to_be_visible()
                     await expect(reasoning.get_by_role('heading',name='分析思路',exact=True)).to_be_visible()
@@ -337,6 +337,7 @@ jobs:
                     await expect(reasoning).to_be_visible()
                     await page.goto(ORIGIN+'/orqevia?lang=en',wait_until='domcontentloaded')
                     await expect(page.locator('html')).to_have_attribute('lang','en')
+                    await observe_greater_vision(page, {}, f'candidate-{engine}-{width}-vision-en.png')
                     await expect(reasoning.get_by_role('heading',name='How to approach it',exact=True)).to_be_visible()
                     await expect(page.locator('a[href="/ecosystem-engineering-reference.html#mcp-example"]')).to_be_visible()
                     await page.locator('#try-orqevia').get_by_role('button',name='A research question',exact=True).click()
