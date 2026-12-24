@@ -164,6 +164,21 @@ jobs:
                           assert urlsplit(page.url).netloc == urlsplit(origin).netloc
                           if template == cases[0][0]:
                               planner = page.locator("#project-planning")
+                              hero = page.locator(".oq-hero-layout")
+                              copy = hero.locator(".oq-manifesto")
+                              expect(hero.get_by_role("heading", level=1)).to_contain_text("Results you can verify.")
+                              expect(hero.get_by_role("link", name="Create a working app")).to_have_attribute("href", "#creation-engine")
+                              expect(hero.get_by_role("link", name="Explore the decision walkthrough")).to_have_attribute("href", "#try-orqevia")
+                              expect(planner.get_by_role("heading", name="Plan a project")).to_be_visible()
+                              left, right = copy.bounding_box(), planner.bounding_box()
+                              assert left and right, "Missing product hero or interactive planner"
+                              if width >= 960:
+                                  assert left["x"] + left["width"] <= right["x"] + 1, (left, right)
+                                  assert right["y"] < left["y"] + left["height"], (left, right)
+                              else:
+                                  assert left["y"] + left["height"] <= right["y"] + 1, (left, right)
+                              assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                              hero.screenshot(path=output / (engine + "-" + str(width) + "-hero.png"), animations="disabled")
                               planner.get_by_role("button", name="Use an example").click()
                               planner.get_by_role("button", name="Preview project brief").click()
                               expect(planner.get_by_role("button", name="Download project specification (JSON)")).to_be_visible()

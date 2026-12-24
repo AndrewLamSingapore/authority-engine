@@ -142,17 +142,17 @@ function OrqeviaProductHeader({lang, toggleLang}) {
   const zh = lang === 'zh';
   const contact = '/contact?source=orqevia&intent=collaboration' + (zh ? '&lang=zh-CN' : '');
   return (
-    <header className="v2-header" style={{background:'#000', color:'#fff', borderBottom:'1px solid #303030'}}>
-      <div className="v2-wrap" style={{display:'flex', flexWrap:'wrap', alignItems:'center', justifyContent:'space-between', gap:'0.5rem 1.5rem', paddingBlock:'0.75rem'}}>
-        <Link to={zh ? "/orqevia?lang=zh-CN" : "/orqevia"} className="oq-product-wordmark" aria-label={zh ? "ORQEVIA 首页" : "ORQEVIA home"} style={{color:'#fff', fontSize:'1.15rem', fontWeight:600, letterSpacing:'.18em', lineHeight:1.4, textDecoration:'none', display:'inline-flex', alignItems:'center', minHeight:44}}>ORQEVIA</Link>
-        <nav aria-label={zh ? "ORQEVIA 产品导航" : "ORQEVIA product navigation"} style={{display:'flex', flexWrap:'wrap', alignItems:'center', gap:'0.25rem 1rem', maxWidth:'100%'}}>
-          {zh ? <a href="/zh-CN.html" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>作品集首页</a> : <Link to="/" style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>Portfolio home</Link>}
-          <a href={zh ? "/?lang=zh-CN#builds" : "/#builds"} style={{color:"#fff", minHeight:44, display:"inline-flex", alignItems:"center"}}>{zh ? "生态" : "Ecosystem"}</a>
-          <a href="#creation-engine" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '创建' : 'Create'}</a>
-          <a href="#project-planning" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '规划' : 'Plan'}</a>
-          <a href="#try-orqevia" style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '证据' : 'Evidence'}</a>
-          <Link to={contact} style={{color:'#fff', minHeight:44, display:'inline-flex', alignItems:'center'}}>{zh ? '联系' : 'Contact'}</Link>
+    <header className="v2-header">
+      <div className="v2-wrap oq-product-header-inner">
+        <Link to={zh ? "/orqevia?lang=zh-CN" : "/orqevia"} className="oq-product-wordmark" aria-label={zh ? "ORQEVIA 首页" : "ORQEVIA home"}>ORQEVIA</Link>
+        <nav className="oq-product-navigation" aria-label={zh ? "ORQEVIA 产品导航" : "ORQEVIA product navigation"}>
+          {zh ? <a href="/zh-CN.html">作品集首页</a> : <Link to="/">Portfolio home</Link>}
+          <a href={zh ? "/?lang=zh-CN#builds" : "/#builds"}>{zh ? "生态" : "Ecosystem"}</a>
+          <a href="#creation-engine">{zh ? '创建' : 'Create'}</a>
+          <a href="#project-planning">{zh ? '规划' : 'Plan'}</a>
+          <a href="#try-orqevia">{zh ? '证据' : 'Evidence'}</a>
           <LangToggle lang={lang} onToggle={toggleLang} monochrome />
+          <Link to={contact} className="oq-product-contact">{zh ? '联系' : 'Contact'}</Link>
         </nav>
       </div>
     </header>
