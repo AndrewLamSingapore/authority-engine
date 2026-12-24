@@ -3,7 +3,6 @@ import { Link, useOutletContext } from 'react-router-dom';
 import TalkSection from '../components/TalkSection';
 import AboutFieldGallery from '../components/AboutFieldGallery';
 import ProfessionalDirection from '../components/ProfessionalDirection';
-import RepositoryDirectory from '../components/RepositoryDirectory';
 import PublicTrustCentre from '../components/PublicTrustCentre';
 import VerifiableIntelligence from '../components/VerifiableIntelligence';
 import { about, credentials } from '../data/content';
@@ -191,14 +190,13 @@ export default function AboutV2() {
             <li><a href="https://github.com/AndrewLamSingapore/AndrewLamSingapore/blob/main/presentations/ORQEVIA_Verifiable_Agentic_Intelligence.pptx">{isZh ? "ORQEVIA 原始十页演示文稿" : "Original 10-slide PowerPoint"}</a></li>
             <li><a href="#trust">{isZh ? "公开信任中心" : "Public Trust Centre"}</a></li>
             <li><a href="/operations-evidence-method.html">{isZh ? "证据方法" : "Evidence methods"}</a></li>
-            <li><a href="#repositories">{isZh ? "全部仓库" : "All repository profiles"}</a></li>
+            <li id="repositories"><Link to={isZh ? "/?lang=zh-CN#repositories" : "/#repositories"}>{isZh ? "全部仓库" : "All repository profiles"}</Link></li>
             <li><a href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md">{isZh ? "MCP 与 CLI 验证证据" : "MCP and CLI qualification evidence"}</a></li>
           </ul>
         </div>
       </section>
       <VerifiableIntelligence personal />
       <PublicTrustCentre />
-      <RepositoryDirectory />
       <TalkSection />
     </>
   );

@@ -14,5 +14,5 @@ test('all ten repositories expose ordered public engine explanations and source 
   }
   assert.doesNotMatch(directory,/<details/); assert.match(directory,/Engine and decision logic/);
   assert.match(directory,/engine\.boundary/); assert.match(directory,/Inspect test history/);
-  assert.match(cinematic,/living between Singapore and China/); assert.match(cinematic,/\/about#repositories/);
+  assert.match(cinematic,/living between Singapore and China/); assert.match(cinematic,/\/#repositories/);
 });

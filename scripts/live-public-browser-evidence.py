@@ -128,6 +128,62 @@ async def observe_public_visibility(page, item):
     item["collapsed_public_material"] = 0
 
 
+async def observe_repository_navigation(page, item, chinese=False):
+    profiles = json.loads(Path("src/data/repository-profiles.json").read_text(encoding="utf-8"))
+    directory = page.locator("#repositories")
+    await directory.wait_for(state="visible")
+    entries = directory.locator(".v2-repository-entry")
+    if len(profiles) != 10 or await entries.count() != len(profiles):
+        raise RuntimeError("Public repository directory inventory mismatch")
+    for profile in profiles:
+        link = directory.locator('a[href="' + profile["repository"] + '"]')
+        if await link.count() != 1 or not await link.is_visible():
+            raise RuntimeError("Missing, hidden or duplicate source link: " + profile["slug"])
+        if await link.get_attribute("aria-label") != "Inspect GitHub source: " + profile["name"]:
+            raise RuntimeError("Repository link missing its distinct accessible name")
+    projects = page.locator("#builds .v2-ecosystem-projects a")
+    expected = {"/portal", "/orqevia", "/velyqua", "/living-worlds", "/sky-tablet", "/maxwell-excel"}
+    actual = {urlsplit(await link.get_attribute("href")).path for link in await projects.all() if await link.is_visible()}
+    if await projects.count() != len(expected) or actual != expected:
+        raise RuntimeError("Project navigation mismatch: " + str(sorted(actual)))
+    for selector in ('.v2-metric-link[href="#repositories"]', '#builds a[href="#repositories"]'):
+        link = page.locator(selector)
+        await link.wait_for(state="visible")
+        if await link.count() != 1 or (await link.bounding_box())["height"] < 44:
+            raise RuntimeError("Repository entry point is missing or too small")
+    await page.locator('#builds a[href="' + ("/ecosystem-architecture.html#chinese" if chinese else "/ecosystem-architecture.html") + '"]').wait_for(state="visible")
+    item["visible_source_destinations"] = len(profiles)
+    item["visible_project_destinations"] = len(expected)
+
+
+async def visible_public_destinations(page, routes):
+    # Count real rendered links, not URLs embedded in text, scripts or metadata.
+    hrefs = await page.locator("a[href]").evaluate_all("""links => links.filter(a => {
+      if (!a.getClientRects().length || a.closest('[hidden],[aria-hidden="true"]')) return false;
+      for (let n=a;n;n=n.parentElement) {
+        const s=getComputedStyle(n);
+        if (s.display==='none' || s.visibility==='hidden' || s.visibility==='collapse' ||
+            s.contentVisibility==='hidden' || Number(s.opacity)===0) return false;
+      }
+      return true;
+    }).map(a=>a.href)""")
+    origin = urlsplit(page.url)
+    public = set(routes)
+    return sorted({u.path for href in hrefs if (u := urlsplit(href)).netloc == origin.netloc
+                   and u.scheme == origin.scheme and u.path in public})
+
+
+def reachable_public_routes(edges):
+    reached = {"/"}
+    pending = ["/"]
+    while pending:
+        for destination in edges.get(pending.pop(), ()):
+            if destination not in reached:
+                reached.add(destination)
+                pending.append(destination)
+    return reached
+
+
 async def observe_latest_engineering(page, item, locale, section_id="latest-engineering", result_id=None):
     data = json.loads(Path("src/data/latest-engineering.json").read_text(encoding="utf-8"))
     results = [result for result in data["results"] if result_id is None or result.get("id") == result_id]
@@ -321,6 +377,7 @@ async def observe_chinese(p, results):
                     await observe_latest_engineering(page, item, "zh")
                 if path == "/?lang=zh-CN":
                     await observe_home_artwork(page, item, chinese=True)
+                    await observe_repository_navigation(page, item, chinese=True)
                     await observe_latest_engineering(page, item, "zh")
                 if path == "/capstone?lang=zh-CN":
                     await page.get_by_role("heading", name="我的贡献", exact=True).wait_for(state="visible")
@@ -451,6 +508,7 @@ async def main():
                         await route.continue_()
 
                 await context.route("**/*", read_only)
+                edges = {}
                 for path in routes:
                     page = await context.new_page()
                     errors = []
@@ -464,6 +522,8 @@ async def main():
                         await page.evaluate("() => document.fonts.ready")
                         await observe_publication(page, path, routes)
                         await observe_public_visibility(page, item)
+                        edges[path] = await visible_public_destinations(page, routes)
+                        item["visible_public_destinations"] = edges[path]
                         canonical_links = page.locator('link[rel="canonical"]')
                         if await canonical_links.count() != 1:
                             raise RuntimeError("Expected exactly one canonical link on the public route")
@@ -480,6 +540,9 @@ async def main():
                         if path in ("/about", "/contact"):
                             if path == "/about":
                                 await page.locator(".v2-about-portrait figcaption").wait_for(state="visible")
+                                await page.locator('#repositories a[href="/#repositories"]').wait_for(state="visible")
+                                if await page.locator("#repository-directory-title, #repositories .v2-repository-entry").count():
+                                    raise RuntimeError("Duplicate repository directory on About")
                             else:
                                 await page.get_by_text("On-site, hybrid and remote opportunities", exact=True).wait_for(state="visible")
                         item.update({
@@ -502,6 +565,7 @@ async def main():
                             await vision_link.wait_for(state="visible", timeout=10000)
                             item["greater_vision_link_visible"] = True
                             await observe_home_artwork(page, item)
+                            await observe_repository_navigation(page, item)
                             await observe_latest_engineering(page, item, "en")
                         if path == "/zh-CN.html":
                             await observe_latest_engineering(page, item, "zh")
@@ -579,6 +643,10 @@ async def main():
                         await page.close()
                     results.append(item)
                     print("PUBLIC_BROWSER", json.dumps(item, ensure_ascii=True), flush=True)
+                missing = sorted(set(routes) - reachable_public_routes(edges))
+                if missing:
+                    raise RuntimeError("Public routes unreachable from home through visible links: " + json.dumps(missing))
+                print("PUBLIC_NAVIGATION_REACHABLE", name, width, len(routes), flush=True)
                 await context.close()
             await browser.close()
         await observe_chinese(p, results)

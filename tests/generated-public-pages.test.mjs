@@ -9,7 +9,7 @@ test('generated public pages retain canonical identity and evidence without Java
   const dir = await mkdtemp(join(tmpdir(), 'authority-pages-'));
   try {
     for (const folder of ['dist', 'src/data', 'public']) await mkdir(join(dir, folder), { recursive: true });
-    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['src/data/orqevia-vision.json','src/data/orqevia-vision.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/public-browser-evidence.html','public/public-browser-evidence.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
+    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/repository-profiles.json','src/data/repository-profiles.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['src/data/orqevia-vision.json','src/data/orqevia-vision.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/public-browser-evidence.html','public/public-browser-evidence.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
     execFileSync(process.execPath, [resolve('scripts/generate-public-pages.mjs')], { cwd: dir });
     const latest = JSON.parse(await readFile(join(dir,'src/data/latest-engineering.json'),'utf8'));
     const zh = await readFile(join(dir,'public/zh-CN.html'),'utf8');
@@ -39,6 +39,20 @@ test('generated public pages retain canonical identity and evidence without Java
         assert.ok(html.includes(result.url));
       }
     }
+    const profiles = JSON.parse(await readFile(join(dir,'src/data/repository-profiles.json'),'utf8'));
+    assert.equal(profiles.length,10);
+    const repositorySection = en.match(/<section id="repositories">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(repositorySection);
+    assert.equal((repositorySection.match(/<li>/g) ?? []).length,profiles.length);
+    for (const profile of profiles) {
+      assert.ok(repositorySection.includes('href="'+profile.repository+'"'),profile.slug);
+      assert.ok(zh.includes('href="'+profile.repository+'"'),profile.slug);
+    }
+    const ecosystemSection = en.match(/<section id="builds">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(ecosystemSection);
+    for (const route of ['/orqevia','/velyqua','/portal','/living-worlds','/sky-tablet','/maxwell-excel']) assert.ok(ecosystemSection.includes('href="'+route+'"'),route);
+    const about = await readFile(join(dir,'dist/about.html'),'utf8');
+    assert.match(about, /id="repositories"><a href="\/#repositories"/);
     const vision = JSON.parse(await readFile(join(dir,'src/data/orqevia-vision.json'),'utf8'));
     const orqevia = await readFile(join(dir,'dist/orqevia.html'),'utf8');
     const archived = await readFile(join(dir,'dist/insights.html'),'utf8');

@@ -73,7 +73,9 @@ jobs:
           import asyncio, json, runpy
           from pathlib import Path
           from playwright.async_api import async_playwright, expect
-          observe_greater_vision=runpy.run_path('scripts/live-public-browser-evidence.py')['observe_greater_vision']
+          public_audit=runpy.run_path('scripts/live-public-browser-evidence.py')
+          observe_greater_vision=public_audit['observe_greater_vision']
+          observe_repository_navigation=public_audit['observe_repository_navigation']
           ORIGIN='http://127.0.0.1:4173'
           AXE=Path('/tmp/qa-axe/node_modules/axe-core/axe.min.js').read_text()
           async def main():
@@ -142,6 +144,14 @@ jobs:
               await page.keyboard.press('Enter')
               await expect(page).to_have_url(ORIGIN+'/capstone')
               await expect(page.locator('#capstone-title')).to_have_text('SilverCare SG')
+              await page.goto(ORIGIN+'/about#repositories',wait_until='domcontentloaded')
+              await expect(page.locator('#repositories a[href="/#repositories"]')).to_be_visible()
+              await page.locator('#repositories a[href="/#repositories"]').click()
+              await expect(page).to_have_url(ORIGIN+'/#repositories')
+              await expect(page.locator('#repository-directory-title')).to_be_visible()
+              await page.locator('.v2-metric-link').focus()
+              await page.keyboard.press('Enter')
+              await expect(page).to_have_url(ORIGIN+'/#repositories')
               await page.goto(ORIGIN+'/#capstone',wait_until='domcontentloaded')
               await expect(page.locator('#capstone')).to_be_visible()
               await page.locator('#builds a[href="/ecosystem-architecture.html"]').focus()
@@ -431,6 +441,8 @@ jobs:
                       await expect(page.get_by_role('link',name='Inspect public verification',exact=True)).to_be_visible()
                     if path=='/about':
                       await expect(page.locator('.v2-theme-toggle')).to_be_visible()
+                      await expect(page.locator('#repositories a[href="/#repositories"]')).to_be_visible()
+                      await expect(page.locator('#repository-directory-title, #repositories .v2-repository-entry')).to_have_count(0)
                     if path in ['/about','/evidence','/frameworks','/professional-brief.html','/trust-fabric.html','/ecosystem-architecture.html','/ecosystem-engineering-reference.html','/verification-centre.html','/zh-CN.html','/gateway.html','/gateway-zh.html','/maxwell-receipt.html','/velyqua-receipt.html','/portal-receipt.html','/genesis-receipt.html','/living-worlds-receipt.html']:
                       # Default is black even on a light OS. User-selected light mode remains available on non-home portfolio pages.
                       if path in ['/about','/evidence','/frameworks']:
@@ -515,7 +527,7 @@ jobs:
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       assert await page.locator('.v2-hero-actions a').count()==5
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia#greater-vision"]')).to_be_visible()
-                      await expect(page.locator('#builds a[href*="orqevia"]')).to_have_count(0)
+                      await observe_repository_navigation(page, {}, chinese=False)
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_have_text('Discuss a role →')
                       assert await page.evaluate("() => Boolean(document.querySelector('.v2-impact-proof').compareDocumentPosition(document.querySelector('#builds')) & Node.DOCUMENT_POSITION_FOLLOWING)")
@@ -532,7 +544,7 @@ jobs:
                       await expect(page.locator('#latest-engineering article').last).to_be_visible()
                       fallback = await page.request.get(ORIGIN+'/')
                       assert 'Production revision 66428cf0 passed 184 of 184' in await fallback.text()
-                      await expect(page.locator('#builds').get_by_role('link',name='Explore the ecosystem',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
+                      await expect(page.locator('#builds').get_by_role('link',name='Product qualification and connections',exact=True)).to_have_attribute('href','/ecosystem-architecture.html')
                       assert await page.evaluate("() => Boolean(document.querySelector('#builds').compareDocumentPosition(document.querySelector('[aria-labelledby=public-evidence-title]')) & Node.DOCUMENT_POSITION_FOLLOWING)")
                       await expect(page.locator('main a[href="https://gitee.com/AndrewLamSingapore"]')).to_be_visible()
                       await expect(page.locator('main a[href="https://atomgit.com/AndrewLamSingapore"]')).to_be_visible()
@@ -577,6 +589,7 @@ jobs:
                       await expect(page.locator('#latest-engineering h2')).to_have_text('最新工程进展')
                       await expect(page.locator('#latest-engineering article')).to_have_count(2)
                       await expect(page.locator('#builds a[href="/ecosystem-architecture.html#chinese"]')).to_be_visible()
+                      await observe_repository_navigation(page, {}, chinese=True)
                       assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1')
                       await page.goto(ORIGIN+'/?lang=en',wait_until='domcontentloaded')
                       await expect(page.locator('html')).to_have_attribute('lang','en')

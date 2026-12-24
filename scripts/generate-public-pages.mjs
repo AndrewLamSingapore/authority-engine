@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { products } from '../src/v2/data/content.js';
 
 // Social crawlers and visitors without JavaScript receive the same route identity.
 const origin = 'https://authority-engine-app.vercel.app';
@@ -54,12 +55,15 @@ const visionCopy = JSON.parse(await fs.readFile('src/data/orqevia-vision.json', 
 const vision = visionCopy.en;
 const visionLink = '<p><a href="/orqevia#greater-vision">' + escape(vision.entryLink) + '</a></p>';
 const visionFallback = '<section id="greater-vision"><h2>' + escape(vision.heading) + '</h2><p><strong>' + escape(vision.lead) + '</strong></p><p>' + escape(vision.description) + '</p><p>' + escape(vision.direction) + '</p><h3>' + escape(vision.charterHeading) + '</h3><p>' + escape(vision.charterIntro) + '</p><ul>' + vision.principles.map(principle => '<li><strong>' + escape(principle.title) + '</strong> — ' + escape(principle.description) + '</li>').join('') + '</ul><p><a href="' + escape(visionCopy.charterUrl) + '">' + escape(vision.charterLink) + '</a></p><p>' + escape(vision.boundary) + '</p></section>';
+const repositoryProfiles = JSON.parse(await fs.readFile('src/data/repository-profiles.json', 'utf8'));
+const repositoryFallback = '<section id="repositories"><h2>Public repository directory</h2><ul>' + repositoryProfiles.map(profile => '<li><a href="' + escape(profile.repository) + '">' + escape(profile.name) + '</a> — ' + escape(profile.kind) + '</li>').join('') + '</ul></section>';
+const ecosystemFallback = '<section id="builds"><h2>Ecosystem</h2><p>Explore independent projects and prototypes; public availability does not establish product qualification or integration.</p><ul>' + products.map(project => '<li><a href="' + escape(project.to) + '">' + escape(project.name) + '</a></li>').join('') + '</ul><p><a href="#repositories">View all ' + repositoryProfiles.length + ' repositories</a> · <a href="/ecosystem-architecture.html">Product qualification and connections</a></p></section>';
 const fallbackEvidence = new Map([
-  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + visionLink + sections.join('')],
+  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + ecosystemFallback + latestHtml + visionLink + sections.join('') + repositoryFallback],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
   ['/orqevia', visionFallback],
-  ['/about', sections[1]],
+  ['/about', sections[1] + '<p id="repositories"><a href="/#repositories">All repository profiles</a></p>'],
   ['/evidence', sections[0]],
 ]);
 for (const [route, page] of Object.entries(pages)) {
@@ -75,7 +79,7 @@ for (const [route, page] of Object.entries(pages)) {
     ['name', 'twitter:title', title], ['name', 'twitter:description', page.description],
   ]) html = meta(html, attribute, key, value);
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi, () => `<link rel="canonical" href="${url}">`);
-  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${fallbackEvidence.get(route) ?? ''}<nav aria-label="Explore the portfolio"><a href="/professional-brief.html">Professional brief</a> · <a href="/about">Experience and credentials</a> · <a href="/evidence">Operating evidence</a> · <a href="/orqevia">ORQEVIA</a> · <a href="/velyqua">VELYQUA</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
+  html = html.replace(/<div id="root"><\/div>/, () => `<div id="root"><main style="max-width:70rem;margin:4rem auto;padding:2rem;font:1.125rem/1.6 system-ui"><p>Andrew Lam · Singapore</p><h1>${escape(page.title)}</h1><p>${escape(page.description)}</p>${fallbackEvidence.get(route) ?? ''}<nav aria-label="Explore the portfolio"><a href="/professional-brief.html">Professional brief</a> · <a href="/about">Experience and credentials</a> · <a href="/evidence">Operating evidence</a> · <a href="/#builds">Ecosystem</a> · <a href="/#repositories">All repositories</a> · <a href="/capstone">Capstone</a> · <a href="/insights">Insights</a> · <a href="/contact">Contact Andrew</a></nav></main></div>`);
   // Describe the current page without duplicating the canonical Person identity.
   let schemaInjected = false;
   html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/, (tag, json) => {
