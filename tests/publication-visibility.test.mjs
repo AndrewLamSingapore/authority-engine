@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 const read = path => readFileSync(new URL('../'+path, import.meta.url), 'utf8');
 const publication='/orqevia-publication-20261219.html';
-test('latest ORQEVIA publication is standalone, discoverable and evidence bounded',()=>{
+test('historical ORQEVIA publication remains standalone, discoverable through Insights and evidence bounded',()=>{
  const html=read('public'+publication);
  for(const term of ['Intelligence in Service of Humanity','19 December 2026','119/119','2,662/2,662','36/36','What remains unproven','/pull/1060','id="zh"']) assert.ok(html.includes(term),term);
  assert.ok(html.includes('rel="canonical" href="https://authority-engine-app.vercel.app'+publication+'"'));
- for(const path of ['src/v2/pages/HomeV2.jsx','src/pages/Insights.jsx','src/pages/OrqeviaControl.jsx','scripts/generate-sitemap.js','public/sitemap.xml','scripts/generate-public-pages.mjs']) assert.ok(read(path).includes(publication),path);
+ for(const path of ['src/pages/Insights.jsx','scripts/generate-sitemap.js','public/sitemap.xml','scripts/generate-public-pages.mjs']) assert.ok(read(path).includes(publication),path);
+ assert.match(read('src/pages/Insights.jsx'),/Historical publication/);
+ for(const path of ['src/v2/pages/HomeV2.jsx','src/pages/OrqeviaControl.jsx','public/gateway.html','public/gateway-zh.html','public/zh-CN.html']) assert.ok(!read(path).includes(publication),path);
+ assert.ok(read('src/v2/pages/HomeV2.jsx').includes('/orqevia#greater-vision'));
+ assert.ok(read('public/zh-CN.html').includes('/orqevia?lang=zh-CN#greater-vision'));
  assert.ok(read('src/v2/components/V2Shell.jsx').includes('to="/insights"'));
  const state=JSON.parse(read('public/data/orqevia-public-state.json'));
  assert.equal(state.source_observed_on,'2026-12-19');
@@ -36,7 +40,8 @@ test('the public vision precedes one linked canonical charter and shares its edi
  assert.equal(vision.charterUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026');
  for(const locale of ['en','zh']) {
    const copy=vision[locale];
-   for(const key of ['heading','lead','description','direction','charterHeading','charterIntro','charterLink','publicationLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
+   for(const key of ['heading','lead','description','direction','charterHeading','charterIntro','charterLink','entryLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
+   assert.ok(!('publicationLink' in copy));
    assert.equal(copy.principles.length,4);
    assert.equal(new Set(copy.principles.map(item=>item.title)).size,4);
    assert.ok(copy.principles.every(item=>item.title.trim()&&item.description.trim()));

@@ -270,10 +270,9 @@ export default function OrqeviaControl() {
                 </li>
               ))}
             </ul>
-            <a className="premium-button mt-7 inline-flex min-h-12 max-w-full items-center gap-2 px-5 py-2.5 font-semibold" href={visionCopy.charterUrl}>{vision.charterLink} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+            <a className="premium-button mt-7 inline-flex min-h-12 max-w-full items-center gap-2 px-5 py-2.5 text-base font-semibold" href={visionCopy.charterUrl}>{vision.charterLink} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
           </div>
           <p className="mt-5 text-base leading-relaxed text-neutral-300">{vision.boundary}</p>
-          <p className="mt-3 text-base"><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={zh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{vision.publicationLink}</a></p>
         </div>
       </section>
       <OrqeviaCreationStudio />
