@@ -418,6 +418,8 @@ jobs:
                     await page.evaluate('() => document.fonts.ready')
                     dims=await page.evaluate('() => [innerWidth, document.documentElement.scrollWidth]')
                     assert max(dims)<=width+1, (path,width,theme,dims)
+                    if path in ['/','/zh-CN.html','/gateway.html','/gateway-zh.html']:
+                      await expect(page.locator('main a[href^="/orqevia-publication-20261219.html"]')).to_have_count(0)
                     # Inspect the uninstrumented page before injecting the test-only axe script.
                     if path in ['/gateway.html','/gateway-zh.html']:
                       assert await page.locator('script,iframe,form').count()==0, (path,width,theme,'unexpected active content')
@@ -511,10 +513,9 @@ jobs:
                       await expect(page.locator('#builds details, #builds [hidden], #builds [aria-expanded], #builds article')).to_have_count(0)
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
-                      assert await page.locator('.v2-hero-actions a').count()==6
+                      assert await page.locator('.v2-hero-actions a').count()==5
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia#greater-vision"]')).to_be_visible()
                       await expect(page.locator('#builds a[href*="orqevia"]')).to_have_count(0)
-                      await expect(page.locator('.v2-hero-actions a[href="/orqevia-publication-20261219.html"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_have_text('Discuss a role →')
                       assert await page.evaluate("() => Boolean(document.querySelector('.v2-impact-proof').compareDocumentPosition(document.querySelector('#builds')) & Node.DOCUMENT_POSITION_FOLLOWING)")
@@ -571,6 +572,8 @@ jobs:
                       await expect(page.locator('html')).to_have_attribute('lang','zh-CN')
                       await verify_black_home()
                       await expect(page.locator('#builds h2')).to_have_text('生态系统')
+                      await expect(page.locator('.v2-hero-actions a[href="/orqevia?lang=zh-CN#greater-vision"]')).to_be_visible()
+                      await expect(page.locator('main a[href^="/orqevia-publication-20261219.html"]')).to_have_count(0)
                       await expect(page.locator('#latest-engineering h2')).to_have_text('最新工程进展')
                       await expect(page.locator('#latest-engineering article')).to_have_count(2)
                       await expect(page.locator('#builds a[href="/ecosystem-architecture.html#chinese"]')).to_be_visible()

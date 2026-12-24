@@ -50,9 +50,9 @@ export default function Insights() {
         </div>
 
         <article id="latest-publication" className="mt-9 system-card rounded-3xl p-7">
-          <p className="text-sm text-emerald-300"><time dateTime="2026-12-19">19 December 2026</time> · Latest publication</p>
+          <p className="text-sm text-emerald-300"><time dateTime="2026-12-19">19 December 2026</time> · Historical publication</p>
           <h2 className="mt-3 text-2xl font-black"><a className="underline underline-offset-4" href="/orqevia-publication-20261219.html">ORQEVIA — Intelligence in Service of Humanity</a></h2>
-          <p className="mt-3 text-slate-300">Maximise human benefit. Minimise human cost. The mission, bounded engineering test results and remaining qualification priorities.</p>
+          <p className="mt-3 text-slate-300">A dated record of the mission, bounded engineering test results and qualification priorities before adoption of the founding charter.</p>
         </article>
         <div className="mt-16 grid lg:grid-cols-3 gap-4">
           {flagship.map((project) => (

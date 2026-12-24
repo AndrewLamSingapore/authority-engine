@@ -48,16 +48,17 @@ const sections = ['proof', 'skills', 'projects'].map(id => {
   if (!match) throw new Error('Missing professional brief section: ' + id);
   return match[0];
 });
-const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA latest publication · 19 December 2026</a></p>';
+const publicationLink = '<p><a href="/orqevia-publication-20261219.html">ORQEVIA — historical publication · 19 December 2026</a></p>';
 // The public vision is an editorial summary, shared with the interactive page, not a second charter.
 const visionCopy = JSON.parse(await fs.readFile('src/data/orqevia-vision.json', 'utf8'));
 const vision = visionCopy.en;
+const visionLink = '<p><a href="/orqevia#greater-vision">' + escape(vision.entryLink) + '</a></p>';
 const visionFallback = '<section id="greater-vision"><h2>' + escape(vision.heading) + '</h2><p><strong>' + escape(vision.lead) + '</strong></p><p>' + escape(vision.description) + '</p><p>' + escape(vision.direction) + '</p><h3>' + escape(vision.charterHeading) + '</h3><p>' + escape(vision.charterIntro) + '</p><ul>' + vision.principles.map(principle => '<li><strong>' + escape(principle.title) + '</strong> — ' + escape(principle.description) + '</li>').join('') + '</ul><p><a href="' + escape(visionCopy.charterUrl) + '">' + escape(vision.charterLink) + '</a></p><p>' + escape(vision.boundary) + '</p></section>';
 const fallbackEvidence = new Map([
-  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + publicationLink + sections.join('')],
+  ['/', '<p>My ambition extends beyond artificial intelligence as a technology, towards intelligence as a force for human progress.</p>' + latestHtml + visionLink + sections.join('')],
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
-  ['/orqevia', visionFallback + publicationLink],
+  ['/orqevia', visionFallback],
   ['/about', sections[1]],
   ['/evidence', sections[0]],
 ]);

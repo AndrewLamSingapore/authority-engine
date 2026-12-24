@@ -41,6 +41,13 @@ test('generated public pages retain canonical identity and evidence without Java
     }
     const vision = JSON.parse(await readFile(join(dir,'src/data/orqevia-vision.json'),'utf8'));
     const orqevia = await readFile(join(dir,'dist/orqevia.html'),'utf8');
+    const archived = await readFile(join(dir,'dist/insights.html'),'utf8');
+    const publication = '/orqevia-publication-20261219.html';
+    assert.ok(archived.includes('href="'+publication+'"'));
+    assert.ok(archived.includes('historical publication'));
+    assert.ok([en,zh,orqevia].every(html=>!html.includes(publication)));
+    assert.ok(en.includes('href="/orqevia#greater-vision"'));
+    assert.ok(zh.includes('href="/orqevia?lang=zh-CN#greater-vision"'));
     const start = orqevia.indexOf('id="greater-vision"');
     assert.ok(start>=0);
     assert.equal((orqevia.match(/id="greater-vision"/g) ?? []).length,1);

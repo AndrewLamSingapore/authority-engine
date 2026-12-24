@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import latestEngineering from '../../data/latest-engineering.json';
+import visionCopy from '../../data/orqevia-vision.json';
 import RepositoryDirectory from '../components/RepositoryDirectory';
 
 const heroCopy = {
@@ -73,8 +74,7 @@ export default function HomeV2() {
             <a className="v2-value-brief-link" href="#latest-engineering">{latestEngineering.title[locale]} · {latestEngineering.dateLabel[locale]}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
-            <a className="v2-value-brief-link" href={isZh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{isZh ? "ORQEVIA 最新发布（12月19日）" : "ORQEVIA latest publication · 19 December"}</a>
-            <a className="v2-value-brief-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{isZh ? "ORQEVIA 愿景" : "ORQEVIA vision"}</a>
+            <a className="v2-value-brief-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{visionCopy[locale].entryLink}</a>
           </div>
         </div>
       </section>

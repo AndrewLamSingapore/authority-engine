@@ -150,19 +150,22 @@ async def observe_latest_engineering(page, item, locale, section_id="latest-engi
 
 
 async def observe_publication(page, path, routes):
-    if path in ("/", "/orqevia", "/insights", "/gateway.html", "/gateway-zh.html", "/zh-CN.html"):
-        target = PUBLICATION + ("#zh" if path in ("/gateway-zh.html", "/zh-CN.html") else "")
-        link = page.locator('main a[href="' + target + '"]').first
+    route_path = urlsplit(path).path
+    if route_path in ("/", "/orqevia", "/gateway.html", "/gateway-zh.html", "/zh-CN.html"):
+        if await page.locator('main a[href^="' + PUBLICATION + '"]').count():
+            raise RuntimeError("Historical publication competes with primary public navigation: " + path)
+    if route_path == "/insights":
+        link = page.locator('main a[href="' + PUBLICATION + '"]')
         await link.wait_for(state="visible", timeout=10000)
-        if path == "/insights":
-            await page.locator('[aria-busy="false"]').wait_for(state="visible", timeout=20000)
-            listed = set(await page.locator('main a[href^="/insights/"]').evaluate_all(
-                "els=>els.map(a=>a.getAttribute('href'))"))
-            published = {route for route in routes if route.startswith("/insights/")}
-            if listed != published:
-                raise RuntimeError("Published Insights and sitemap differ: " + json.dumps({"missing_from_list": sorted(published-listed), "missing_from_sitemap": sorted(listed-published)}))
-            if await page.get_by_role("alert").count():
-                raise RuntimeError("Published CMS article list failed to load")
+        await page.get_by_text("Historical publication", exact=False).wait_for(state="visible")
+        await page.locator('[aria-busy="false"]').wait_for(state="visible", timeout=20000)
+        listed = set(await page.locator('main a[href^="/insights/"]').evaluate_all(
+            "els=>els.map(a=>a.getAttribute('href'))"))
+        published = {route for route in routes if route.startswith("/insights/")}
+        if listed != published:
+            raise RuntimeError("Published Insights and sitemap differ: " + json.dumps({"missing_from_list": sorted(published-listed), "missing_from_sitemap": sorted(listed-published)}))
+        if await page.get_by_role("alert").count():
+            raise RuntimeError("Published CMS article list failed to load")
     if path == PUBLICATION:
         await page.get_by_role("heading", name=PUBLICATION_TITLE, exact=True).wait_for(state="visible")
         for phrase in ("119/119", "2,662/2,662", "What remains unproven"):
@@ -226,9 +229,8 @@ async def observe_greater_vision(page, item, filename, chinese=False):
         "Intelligence in Service of Humanity.", "Maximise human benefit.", "Minimise human cost."]
     for phrase in expected:
         await hero.get_by_text(phrase, exact=False).first.wait_for(state="visible", timeout=10000)
-    target = PUBLICATION + ("#zh" if chinese else "")
-    link = section.locator('a[href="' + target + '"]')
-    await link.wait_for(state="visible", timeout=10000)
+    if await section.locator('a[href^="' + PUBLICATION + '"]').count():
+        raise RuntimeError("The current vision must not promote a historical publication")
     charter = section.locator('a[href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026"]')
     await charter.wait_for(state="visible", timeout=10000)
     if await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').count() != 1:
@@ -244,8 +246,8 @@ async def observe_greater_vision(page, item, filename, chinese=False):
     await section.get_by_text(boundary, exact=False).wait_for(state="visible")
     if not await section.evaluate("el => Boolean(el.querySelector('h2').compareDocumentPosition(el.querySelector('h3')) & Node.DOCUMENT_POSITION_FOLLOWING)"):
         raise RuntimeError("Founding charter must follow the vision")
-    # Measure the same verified publication link, independent of presentation classes.
-    metrics = await link.evaluate("""link => {
+    # Measure the canonical charter link, independent of presentation classes.
+    metrics = await charter.evaluate("""link => {
         const el=link.closest('#greater-vision');
         const r=link.getBoundingClientRect(), s=getComputedStyle(link);
         return {size:parseFloat(s.fontSize), language:el.closest('[lang]')?.lang,
@@ -308,6 +310,8 @@ async def observe_chinese(p, results):
                 await page.screenshot(path=OUT / filename, animations="disabled", timeout=15000)
                 item["screenshot"] = filename
                 item["sha256"] = hashlib.sha256((OUT / filename).read_bytes()).hexdigest()
+                if path in ("/zh-CN.html", "/gateway-zh.html", "/?lang=zh-CN", "/orqevia?lang=zh-CN"):
+                    await observe_publication(page, path, ())
                 if path in ("/zh-CN.html", "/gateway-zh.html"):
                     links = await page.locator("main a").evaluate_all("(els) => els.map(a=>a.getAttribute('href'))")
                     item["chinese_product_links"] = [r for r in CHINESE_PRODUCTS if r in links]
