@@ -9,7 +9,7 @@ test('generated public pages retain canonical identity and evidence without Java
   const dir = await mkdtemp(join(tmpdir(), 'authority-pages-'));
   try {
     for (const folder of ['dist', 'src/data', 'public']) await mkdir(join(dir, folder), { recursive: true });
-    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/public-browser-evidence.html','public/public-browser-evidence.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
+    for (const [source, target] of [['index.html','dist/index.html'],['src/data/public-pages.json','src/data/public-pages.json'],['src/data/latest-engineering.json','src/data/latest-engineering.json'],['src/data/orqevia-vision.json','src/data/orqevia-vision.json'],['public/zh-CN.html','public/zh-CN.html'],['public/ecosystem-architecture.html','public/ecosystem-architecture.html'],['public/public-browser-evidence.html','public/public-browser-evidence.html'],['public/professional-brief.html','public/professional-brief.html'],['llms.txt','llms.txt']]) await copyFile(source, join(dir,target));
     execFileSync(process.execPath, [resolve('scripts/generate-public-pages.mjs')], { cwd: dir });
     const latest = JSON.parse(await readFile(join(dir,'src/data/latest-engineering.json'),'utf8'));
     const zh = await readFile(join(dir,'public/zh-CN.html'),'utf8');
@@ -39,6 +39,17 @@ test('generated public pages retain canonical identity and evidence without Java
         assert.ok(html.includes(result.url));
       }
     }
+    const vision = JSON.parse(await readFile(join(dir,'src/data/orqevia-vision.json'),'utf8'));
+    const orqevia = await readFile(join(dir,'dist/orqevia.html'),'utf8');
+    const start = orqevia.indexOf('id="greater-vision"');
+    assert.ok(start>=0);
+    assert.equal((orqevia.match(/id="greater-vision"/g) ?? []).length,1);
+    const section = orqevia.slice(start,orqevia.indexOf('</section>',start));
+    for(const field of ['heading','lead','charterHeading','boundary']) assert.ok(section.includes(vision.en[field]),field);
+    assert.ok(section.includes('href="'+vision.charterUrl+'"'));
+    assert.equal((section.match(/<li>/g) ?? []).length,4);
+    for(const principle of vision.en.principles) assert.ok(section.includes(principle.title));
+    assert.ok(section.indexOf(vision.en.heading)<section.indexOf(vision.en.charterHeading));
     const pages = JSON.parse(await readFile(join(dir,'src/data/public-pages.json'),'utf8'));
     const origin = 'https://authority-engine-app.vercel.app';
     for (const [route,page] of Object.entries(pages)) {

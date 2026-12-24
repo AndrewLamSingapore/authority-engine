@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BrainCircuit, FileSearch, Network, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BrainCircuit, Network } from 'lucide-react';
 import SEO from '../components/SEO';
+import visionCopy from '../data/orqevia-vision.json';
 import OrqeviaCreationStudio from '../components/OrqeviaCreationStudio';
 import { STUDIO_MODES as gatewayModes, createProjectBrief, serializeProjectBrief } from '../lib/orqevia-studio.mjs';
 
@@ -82,14 +83,6 @@ const zhCopy = {
   "Do not substitute a model guess for the missing source.": "不要以模型猜测替代缺失的证据。",
   "Request the original evidence. Keep the decision open until it can be reviewed.": "请求原始证据，在完成复核前保留决策。",
   "Next step proposed": "已提出下一步建议",
-  "The approach": "设计方法",
-  "Evidence you can inspect": "可核查的证据",
-  "Follow a claim back to its source. Keep missing information visible.": "将主张追溯至来源，明确呈现缺失信息。",
-  "Work shaped around the task": "围绕任务安排工作",
-  "The intended architecture routes bounded work through deterministic, qualified local and cloud paths.": "拟议架构通过确定性流程及经过验证的本地和云端路径处理范围明确的工作。",
-  "Actions with accountability": "行动与责任相连",
-  "Keep permissions, task results and review evidence connected. Consequential actions retain specific controls.": "关联权限、任务结果和复核证据；对有实际后果的操作保留明确控制。",
-  "The Greater Vision": "未来愿景",
   "Intelligence in Service of Humanity.": "让智能服务于人类。",
   "Maximise human benefit.": "最大化人类福祉。",
   "Minimise human cost.": "最小化人类代价。",
@@ -158,11 +151,6 @@ const scenarios = [
   { id: 'operations', label: 'An operating decision', question: 'The handover is unclear. What needs attention first?', context: 'A shift note mentions a late delivery. The plan still shows the original arrival time.', evidence: 'Compare the dated handover note with the latest carrier update. An old plan cannot confirm a new arrival time.', gap: 'The current arrival time and the person responsible for the next update are missing.', next: 'Confirm those two facts, then write a short handover with an owner and next checkpoint.', message: 'I explored the ORQEVIA handover example. I’d like to discuss an operating decision or handover challenge.' },
   { id: 'research', label: 'A research question', question: 'Two sources disagree. Which claim can you use?', context: 'A polished summary states a finding with certainty. The underlying source describes a limited experiment.', evidence: 'Follow the claim back to the original source. Compare its methods, date and stated limits.', gap: 'The result has not been shown to apply to your setting.', next: 'Keep the finding and its limits together. Identify what additional evidence would justify the decision.', message: 'I explored the ORQEVIA research example. I’d like to discuss evidence handling or a research collaboration.' },
   { id: 'build', label: 'A project idea', question: 'A useful idea. What would make it testable?', context: 'A team wants an AI assistant to reduce time spent preparing routine updates.', evidence: 'Map one real workflow, its inputs, who uses the output and how they judge whether it is useful.', gap: 'There is no measured baseline or agreed acceptance criterion yet.', next: 'Choose one bounded prototype. Measure the existing process and compare reviewed outputs before expanding.', message: 'I explored the ORQEVIA project example. I’d like to discuss a practical AI prototype or collaboration.' },
-];
-const principles = [
-  [FileSearch, 'Evidence you can inspect', 'Follow a claim back to its source. Keep missing information visible.'],
-  [BrainCircuit, 'Work shaped around the task', 'The intended architecture routes bounded work through deterministic, qualified local and cloud paths.'],
-  [ShieldCheck, 'Actions with accountability', 'Keep permissions, task results and review evidence connected. Consequential actions retain specific controls.'],
 ];
 const projects = [
   ['Authority Engine', 'Meet Andrew and inspect the operating evidence.', '/'],
@@ -245,6 +233,7 @@ export default function OrqeviaControl() {
   const { lang } = useOutletContext();
   const zh = lang === 'zh';
   const t = value => translate(zh,value);
+  const vision = visionCopy[zh ? 'zh' : 'en'];
   const [selected, setSelected] = useState('operations');
   const [evidenceMissing, setEvidenceMissing] = useState(false);
   const [systemSignal, setSystemSignal] = useState(null);
@@ -264,6 +253,29 @@ export default function OrqeviaControl() {
     <SEO title={zh?'ORQEVIA — 受控 AI 任务协调':'ORQEVIA — Governed AI orchestration'} description={zh?'探索受控 AI 任务协调、执行证据及公开模板原型。成果即服务仍是拟议商业模式。':'Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed.'} favicon="/brands/identity-candidates/orqevia.svg" />
     <div className="orqevia-public overflow-hidden" lang={zh ? "zh-CN" : "en"}>
       <GatewayStudio zh={zh} />
+      <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-b border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{vision.heading}</h2>
+          <p className="mt-5 text-xl font-semibold leading-relaxed text-white">{vision.lead}</p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-300">{vision.description}</p>
+          <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.direction}</p>
+          <div className="mt-8 border-t border-white/10 pt-8">
+            <h3 id="founding-charter-title" className="text-2xl font-semibold text-white">{vision.charterHeading}</h3>
+            <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.charterIntro}</p>
+            <ul className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2" aria-labelledby="founding-charter-title">
+              {vision.principles.map(({ title, description }) => (
+                <li key={title} className="border-t border-white/15 pt-4">
+                  <h4 className="font-semibold text-white">{title}</h4>
+                  <p className="mt-2 text-base leading-relaxed text-neutral-300">{description}</p>
+                </li>
+              ))}
+            </ul>
+            <a className="premium-button mt-7 inline-flex min-h-12 max-w-full items-center gap-2 px-5 py-2.5 font-semibold" href={visionCopy.charterUrl}>{vision.charterLink} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+          </div>
+          <p className="mt-5 text-base leading-relaxed text-neutral-300">{vision.boundary}</p>
+          <p className="mt-3 text-base"><a className="inline-flex min-h-11 items-center underline underline-offset-4" href={zh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{vision.publicationLink}</a></p>
+        </div>
+      </section>
       <OrqeviaCreationStudio />
       <section className="orqevia-hero relative py-12 sm:py-16">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid xl:grid-cols-[.9fr_1.1fr] gap-12 xl:gap-16 items-center">
@@ -298,20 +310,6 @@ export default function OrqeviaControl() {
               <p className="text-xs leading-relaxed text-neutral-300">{t("Illustrative decision record only. No task is dispatched, no private record is read or written, and no permission is granted.")}</p>
             </section>
           </section>
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <h2 className="text-3xl sm:text-5xl font-black tracking-[-.04em] text-white">{t("The approach")}</h2>
-        <div className="mt-10 grid md:grid-cols-3 gap-4">{principles.map(([Icon, title, text]) => <article key={title} className="system-card rounded-3xl p-7"><Icon className="w-7 h-7 text-white" /><h3 className="mt-8 text-xl font-bold text-white">{t(title)}</h3><p className="mt-3 text-sm leading-relaxed text-neutral-300">{t(text)}</p></article>)}</div>
-      </section>
-
-      <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
-          <p className="mt-3"><a className="underline underline-offset-4" href={zh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{zh ? "阅读最新发布（2026年12月19日）" : "Read the latest publication (19 December 2026)"}</a></p>
-          <p className="mt-3"><a className="underline underline-offset-4" href="https://github.com/AndrewLamSingapore/orqevia/blob/4b8489d58270328203869a06ca5d9713f11e844b/docs/STRATEGIC-MISSION.md">{zh ? "查看战略使命源码" : "Inspect the strategic mission source"}</a></p>
-
         </div>
       </section>
 

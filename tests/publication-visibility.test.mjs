@@ -28,3 +28,26 @@ test('live acceptance reconciles complete public source inventory and exact prod
  assert.ok(workflow.includes("github.event_name != 'pull_request'"));
  assert.ok(workflow.includes('|| github.sha'));
 });
+
+test('the public vision precedes one linked canonical charter and shares its editorial summary with the static fallback',()=>{
+ const page=read('src/pages/OrqeviaControl.jsx');
+ const generator=read('scripts/generate-public-pages.mjs');
+ const vision=JSON.parse(read('src/data/orqevia-vision.json'));
+ assert.equal(vision.charterUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026');
+ for(const locale of ['en','zh']) {
+   const copy=vision[locale];
+   for(const key of ['heading','lead','description','direction','charterHeading','charterIntro','charterLink','publicationLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
+   assert.equal(copy.principles.length,4);
+   assert.equal(new Set(copy.principles.map(item=>item.title)).size,4);
+   assert.ok(copy.principles.every(item=>item.title.trim()&&item.description.trim()));
+ }
+ assert.match(vision.en.description,/Our goal is an independent, local-first digital colleague/);
+ assert.match(vision.en.boundary,/remain unverified/);
+ assert.match(vision.zh.boundary,/仍未得到验证/);
+ assert.ok(page.indexOf('id="greater-vision-title"')<page.indexOf('id="founding-charter-title"'));
+ assert.ok(page.indexOf('id="founding-charter-title"')<page.indexOf('<OrqeviaCreationStudio />'));
+ assert.equal((page.match(/href=\{visionCopy\.charterUrl\}/g)||[]).length,1);
+ assert.doesNotMatch(page,/4b8489d58270328203869a06ca5d9713f11e844b|const principles =|t\("The approach"\)/);
+ for(const source of [page,generator]) assert.ok(source.includes('orqevia-vision.json'));
+ assert.ok(generator.includes('visionCopy.charterUrl'));
+});
