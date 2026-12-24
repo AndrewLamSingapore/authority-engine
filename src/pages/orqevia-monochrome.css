@@ -14,8 +14,6 @@
 }
 .portfolio-root .orqevia-public .orqevia-hero,
 .orqevia-public .orqevia-hero { background: #000; }
-.orqevia-public .orqevia-grid,
-.orqevia-public .orqevia-orb { display: none; }
 .portfolio-root .orqevia-public .eyebrow,
 .orqevia-public .eyebrow { color: var(--oq-muted); letter-spacing: .14em; font-weight: 600; }
 .portfolio-root .orqevia-public .premium-button,
@@ -41,8 +39,9 @@
 .portfolio-root .orqevia-public #gateway-title,
 .orqevia-public #gateway-title {
   font-family: inherit;
-  font-size: clamp(1.75rem, 7.2vw, 4.6rem);
-  font-weight: 500; letter-spacing: .08em; line-height: 1.15; max-width: none; margin-inline: auto;
+  color: #fff; font-size: clamp(2.4rem, 4.55vw, 4.35rem);
+  font-weight: 750; letter-spacing: -.048em; line-height: 1.08; max-width: 16ch; margin: 0;
+  overflow-wrap: break-word; text-wrap: balance;
 }
 .orqevia-public :is(h2,h3,h4) { font-family: inherit; }
 .portfolio-root .orqevia-public :is(h2,h3,h4),
@@ -72,15 +71,7 @@
   color: #dedede;
   overflow-wrap: anywhere;
 }
-.orqevia-public #greater-vision .oq-vision-closing {
-  max-inline-size: 64ch;
-  font-size: clamp(1.25rem, 1.125rem + .55vw, 1.5rem);
-  line-height: 1.55;
-  font-weight: 600;
-  letter-spacing: normal;
-  overflow-wrap: anywhere;
-}
-.orqevia-public:lang(zh) #greater-vision :is(.oq-vision-copy,.oq-vision-closing) {
+.orqevia-public:lang(zh) #greater-vision .oq-vision-copy {
   max-inline-size: 36em;
   line-height: 1.85;
 }
@@ -90,16 +81,6 @@
 .orqevia-public :is(button,input,textarea):disabled { cursor: not-allowed; }
 .orqevia-public input[type=checkbox],
 .orqevia-public input[type=radio] { accent-color: #fff; }
-.orqevia-public .oq-manifesto {
-  border: 1px solid #303030; border-radius: clamp(20px,4vw,44px);
-  padding: clamp(1.5rem,5.5vw,4.25rem) clamp(1rem,4.5vw,3.5rem);
-  background: #000; text-align: center;
-}
-.orqevia-public .oq-manifesto-rule { border-top: 1px solid #303030; margin-block: clamp(1.5rem,4vw,3rem); }
-.orqevia-public .oq-manifesto-statement { font-size: clamp(1.5rem,4.5vw,3.5rem); line-height: 1.4; font-weight: 600; letter-spacing: normal; }
-.orqevia-public .oq-manifesto-action { font-size: clamp(1.125rem,3vw,2.4rem); font-weight: 600; line-height: 1.4; }
-.orqevia-public .oq-manifesto-subtitle { color: #b3b3b3; font-size: clamp(.95rem,2.5vw,1.8rem); line-height: 1.5; margin-top: clamp(1rem,3vw,2rem); }
-
 /* Scope portfolio chrome to ORQEVIA only. Keep navigation functional, never overlay editing. */
 .portfolio-root.oq-product-shell,
 .v2-root.oq-product-shell {
@@ -108,32 +89,129 @@
   background: #000; color: #fff; color-scheme: dark;
 }
 .oq-product-shell .v2-header { position: relative; inset: auto; background: #000; border-color: #303030; box-shadow: none; backdrop-filter: none; }
-.oq-product-shell .v2-header-inner { min-height: 68px; }
-.oq-product-shell .v2-header .v2-brand-name,
-.oq-product-shell .v2-header .v2-nav-cinematic,
-.oq-product-shell .v2-header .v2-nav a,
-.oq-product-shell .v2-header .v2-project-menu summary { color: #fff; }
-.oq-product-shell .v2-header .v2-brand-detail { color: #b3b3b3; }
-.oq-product-shell .v2-header .v2-project-menu-panel { background: #0b0b0b; border-color: #303030; }
-.oq-product-shell .v2-header .v2-btn-accent,
+.oq-product-shell .oq-product-header-inner,
+.oq-product-shell .oq-product-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.oq-product-shell .oq-product-header-inner {
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  padding-block: .75rem;
+}
+.oq-product-shell .oq-product-navigation { gap: .25rem 1rem; max-width: 100%; }
+.oq-product-shell .oq-product-wordmark,
+.oq-product-shell .oq-product-navigation a {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.oq-product-shell .oq-product-wordmark { font-size: 1.15rem; font-weight: 700; letter-spacing: .15em; line-height: 1.4; }
+.oq-product-shell .oq-product-navigation a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.oq-product-shell .oq-product-navigation .oq-product-contact {
+  background: #fff;
+  color: #000;
+  border-radius: 8px;
+  padding-inline: 1rem;
+  font-weight: 650;
+}
 .oq-product-shell .v2-footer .v2-btn-accent { background: #fff; color: #000; border-color: #fff; }
 .oq-product-shell .v2-footer { background: #000; color: #b3b3b3; border-color: #303030; }
 .oq-product-shell .v2-footer a { color: #fff; }
-.oq-product-shell .v2-footer .v2-btn-accent { color: #000; }
 .oq-product-shell .v2-footer h4,
 .oq-product-shell .v2-footer-invitation h2 { color: #fff; }
 .oq-product-shell :focus-visible { outline-color: #fff; }
 
-/* ORQEVIA's own landing composition: quiet light, clear mission, direct actions. */
-.orqevia-public .oq-landing .oq-manifesto {
-  border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 100%, #172639 0%, #080e16 36%, #000 70%);
-  padding: clamp(2rem,8vw,6rem) clamp(1rem,4vw,3.5rem);
+/* One product hero. The real planning tool is the demonstration, not a second mock UI. */
+.orqevia-public .oq-landing {
+  padding-block: clamp(2.75rem, 6.25vw, 6rem);
 }
-.orqevia-public .oq-landing .oq-manifesto-statement {
-  font-size: clamp(2rem, 6.5vw, 4.75rem); line-height: 1.12; font-weight: 700;
-  max-inline-size: 18ch; margin-inline: auto; text-wrap: balance;
+.orqevia-public .oq-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.75rem);
+  align-items: center;
+  width: min(100% - 2rem, 76rem);
+  margin-inline: auto;
 }
-.orqevia-public:lang(zh) .oq-landing .oq-manifesto-statement { max-inline-size: 12em; line-height: 1.3; }
-.orqevia-public .oq-landing-value { font-size: clamp(1.1rem,2.2vw,1.4rem); line-height: 1.6; color: #dedede; margin-top: 1.25rem; }
-.orqevia-public .oq-landing-actions a { border-radius: 999px; max-width: 100%; }
-@media (max-width: 480px) { .orqevia-public .oq-landing-actions { flex-direction: column; } .orqevia-public .oq-landing-actions a { width: min(100%, 19rem); } }
+.orqevia-public .oq-manifesto { min-width: 0; }
+.orqevia-public .oq-hero-mission {
+  margin: 0 0 1.25rem;
+  color: #c1d4e7;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.orqevia-public .oq-hero-name {
+  display: block;
+  margin-bottom: .75rem;
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .16em;
+}
+.orqevia-public #gateway-title em {
+  display: block;
+  color: #c1d4e7;
+  font-style: normal;
+}
+.orqevia-public:lang(zh) #gateway-title {
+  font-size: clamp(2rem, 4.5vw, 3.65rem);
+  letter-spacing: normal;
+  line-height: 1.28;
+}
+.orqevia-public .oq-hero-summary {
+  max-width: 37ch;
+  margin: 1.5rem 0 0;
+  color: #dedede;
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+}
+.orqevia-public .oq-landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.75rem;
+}
+.orqevia-public .oq-landing-actions a {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+.orqevia-public .oq-hero-note {
+  max-width: 57ch;
+  margin: 1.25rem 0 0;
+  color: var(--oq-muted);
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.orqevia-public .oq-planner {
+  min-width: 0;
+  align-self: start;
+  background: #11151b;
+  border: 1px solid #3b444f;
+  border-radius: 20px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+.orqevia-public .oq-planner-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #3b444f;
+}
+.orqevia-public .oq-planner-header h2 {
+  color: #fff;
+  margin: .5rem 0 .25rem;
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+}
+.orqevia-public .oq-planner-header p { margin: 0; color: #ced4dc; }
+.orqevia-public .oq-planner-label { font-size: .85rem; font-weight: 650; }
+@media (min-width: 960px) {
+  .orqevia-public .oq-hero-layout {
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    width: min(100% - 4rem, 76rem);
+  }
+}
+@media (max-width: 480px) {
+  .orqevia-public .oq-landing-actions a { width: 100%; }
+}

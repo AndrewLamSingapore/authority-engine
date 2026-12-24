@@ -188,9 +188,6 @@ body[data-shell='v2'], .v2-root { font-size: 1.125rem; line-height: 1.7; }
 .v2-project-meta { grid-column: 2; margin: 0; padding: 0; border: 0; }
 .v2-project-links { grid-column: 2; padding-top: 4px; }
 .v2-project-sky-tablet { grid-column: auto; }
-.portfolio-experience .orqevia-hero { background: radial-gradient(ellipse at 80% 10%, #1f6a6030, transparent 65%); }
-.portfolio-experience .orqevia-public h1 { font-size: clamp(2.8rem, 5.8vw, 5rem); max-width: 16ch; line-height: 1.05; }
-.portfolio-experience .orqevia-public #try-orqevia { border-radius: 20px; background: #102d30; border-color: #7ab9b24d; box-shadow: 0 24px 70px #0003; }
 @media(max-width:900px) { .v2-hero-inner { grid-template-columns: minmax(0, 1fr); } }
 @media(max-width:600px) {
   .v2-hero h1 { font-size: clamp(2.7rem, 10vw, 3.8rem); }
