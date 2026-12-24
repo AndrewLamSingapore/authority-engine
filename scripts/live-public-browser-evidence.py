@@ -231,8 +231,9 @@ async def observe_greater_vision(page, item, filename, chinese=False):
     await link.wait_for(state="visible", timeout=10000)
     if not await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').is_visible():
         raise RuntimeError("Strategic mission source is not visible")
-    metrics = await section.evaluate("""el => {
-        const link=el.querySelector('.oq-vision-copy a');
+    # Measure the same verified publication link, independent of presentation classes.
+    metrics = await link.evaluate("""link => {
+        const el=link.closest('#greater-vision');
         const r=link.getBoundingClientRect(), s=getComputedStyle(link);
         return {size:parseFloat(s.fontSize), language:el.closest('[lang]')?.lang,
                 fits_viewport:r.left>=-1 && r.right<=innerWidth+1,
