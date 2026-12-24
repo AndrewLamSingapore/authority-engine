@@ -68,6 +68,10 @@ test('generated public pages retain canonical identity and evidence without Java
     const section = orqevia.slice(start,orqevia.indexOf('</section>',start));
     for(const field of ['heading','lead','charterHeading','boundary']) assert.ok(section.includes(vision.en[field]),field);
     assert.ok(section.includes('href="'+vision.charterUrl+'"'));
+    assert.equal((section.match(/id="effective-intelligence"/g) ?? []).length,1);
+    assert.equal(section.split('href="'+vision.efficiencyEvidenceUrl+'"').length,2);
+    for (const key of ['efficiencyPrinciple','efficiencyExample','efficiencyConclusion','efficiencyEvidenceLink']) assert.ok(section.includes(vision.en[key]),key);
+    assert.ok(section.indexOf('id="effective-intelligence"')<section.indexOf(vision.en.charterHeading));
     assert.equal((section.match(/<li>/g) ?? []).length,4);
     for(const principle of vision.en.principles) assert.ok(section.includes(principle.title));
     assert.ok(section.indexOf(vision.en.heading)<section.indexOf(vision.en.charterHeading));

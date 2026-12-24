@@ -295,6 +295,23 @@ async def observe_greater_vision(page, item, filename, chinese=False):
     await section.get_by_role("heading", name=charter_heading, exact=True).wait_for(state="visible")
     vision_text = "独立、本地优先的数字同事" if chinese else "independent, local-first digital colleague"
     await section.get_by_text(vision_text, exact=False).wait_for(state="visible")
+    copy = json.loads(Path("src/data/orqevia-vision.json").read_text(encoding="utf-8"))
+    locale = copy["zh" if chinese else "en"]
+    effective = section.locator("#effective-intelligence")
+    if await effective.count() != 1:
+        raise RuntimeError("Expected exactly one effective intelligence explanation")
+    for key in ("efficiencyPrinciple", "efficiencyExample", "efficiencyConclusion"):
+        await effective.get_by_text(locale[key], exact=True).wait_for(state="visible", timeout=10000)
+    evidence = effective.get_by_role("link", name=locale["efficiencyEvidenceLink"], exact=True)
+    await evidence.wait_for(state="visible", timeout=10000)
+    if await evidence.get_attribute("href") != copy["efficiencyEvidenceUrl"] or await section.locator('a[href="' + copy["efficiencyEvidenceUrl"] + '"]').count() != 1:
+        raise RuntimeError("Missing or duplicate pinned probability test evidence")
+    if not await effective.evaluate("el => Boolean(el.compareDocumentPosition(document.querySelector('#founding-charter-title')) & Node.DOCUMENT_POSITION_FOLLOWING)"):
+        raise RuntimeError("The supporting example must precede the founding charter")
+    evidence_metrics = await evidence.evaluate("el => {const r=el.getBoundingClientRect();return {height:r.height,size:parseFloat(getComputedStyle(el).fontSize),fits:r.left>=-1&&r.right<=innerWidth+1}}")
+    if evidence_metrics["height"] < 44 or evidence_metrics["size"] < 16 or not evidence_metrics["fits"]:
+        raise RuntimeError("Probability test evidence link readability regression")
+    item["effective_intelligence"] = evidence_metrics
     principles = section.locator('ul[aria-labelledby="founding-charter-title"] > li')
     if await principles.count() != 4 or not all([await principle.is_visible() for principle in await principles.all()]):
         raise RuntimeError("Missing or hidden founding charter summaries")

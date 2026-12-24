@@ -259,6 +259,12 @@ export default function OrqeviaControl() {
           <p className="mt-5 text-xl font-semibold leading-relaxed text-white">{vision.lead}</p>
           <p className="mt-4 text-lg leading-relaxed text-neutral-300">{vision.description}</p>
           <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.direction}</p>
+          <div id="effective-intelligence" className="mt-6">
+            <p className="text-lg font-semibold leading-relaxed text-white">{vision.efficiencyPrinciple}</p>
+            <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.efficiencyExample}</p>
+            <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.efficiencyConclusion}</p>
+            <a className="mt-2 inline-flex min-h-12 max-w-full items-center gap-2 py-2 text-base text-white underline underline-offset-4" href={visionCopy.efficiencyEvidenceUrl}>{vision.efficiencyEvidenceLink} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+          </div>
           <div className="mt-8 border-t border-white/10 pt-8">
             <h3 id="founding-charter-title" className="text-2xl font-semibold text-white">{vision.charterHeading}</h3>
             <p className="mt-3 text-base leading-relaxed text-neutral-300">{vision.charterIntro}</p>

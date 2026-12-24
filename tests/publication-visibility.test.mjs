@@ -38,20 +38,29 @@ test('the public vision precedes one linked canonical charter and shares its edi
  const generator=read('scripts/generate-public-pages.mjs');
  const vision=JSON.parse(read('src/data/orqevia-vision.json'));
  assert.equal(vision.charterUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026');
+ assert.equal(vision.efficiencyEvidenceUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/1821ab45ab7f929d8dcacdf054d3ce9feb7df1ce/docs/ESTATE-SWEEP-20261106.md#verification-scope');
  for(const locale of ['en','zh']) {
    const copy=vision[locale];
-   for(const key of ['heading','lead','description','direction','charterHeading','charterIntro','charterLink','entryLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
+   for(const key of ['heading','lead','description','direction','efficiencyPrinciple','efficiencyExample','efficiencyConclusion','efficiencyEvidenceLink','charterHeading','charterIntro','charterLink','entryLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
    assert.ok(!('publicationLink' in copy));
    assert.equal(copy.principles.length,4);
    assert.equal(new Set(copy.principles.map(item=>item.title)).size,4);
    assert.ok(copy.principles.every(item=>item.title.trim()&&item.description.trim()));
  }
  assert.match(vision.en.description,/Our goal is an independent, local-first digital colleague/);
+ assert.match(vision.en.efficiencyExample,/five-problem probability test.*6 November 2026.*all five correctly.*12-billion-parameter.*answered one/);
+ assert.match(vision.zh.efficiencyExample,/2026 年 11 月 6 日.*五道概率题.*全部答对.*120 亿参数.*仅答对一道/);
+ assert.match(vision.en.efficiencyConclusion,/does not establish general reasoning superiority/);
+ assert.match(vision.zh.efficiencyConclusion,/不能证明通用推理能力更优/);
  assert.match(vision.en.boundary,/remain unverified/);
  assert.match(vision.zh.boundary,/仍未得到验证/);
  assert.ok(page.indexOf('id="greater-vision-title"')<page.indexOf('id="founding-charter-title"'));
  assert.ok(page.indexOf('id="founding-charter-title"')<page.indexOf('<OrqeviaCreationStudio />'));
  assert.equal((page.match(/href=\{visionCopy\.charterUrl\}/g)||[]).length,1);
+ assert.equal((page.match(/href=\{visionCopy\.efficiencyEvidenceUrl\}/g)||[]).length,1);
+ assert.ok(page.indexOf('id="greater-vision-title"')<page.indexOf('id="effective-intelligence"'));
+ assert.ok(page.indexOf('id="effective-intelligence"')<page.indexOf('id="founding-charter-title"'));
+ assert.ok(generator.includes('visionCopy.efficiencyEvidenceUrl'));
  assert.doesNotMatch(page,/4b8489d58270328203869a06ca5d9713f11e844b|const principles =|t\("The approach"\)/);
  for(const source of [page,generator]) assert.ok(source.includes('orqevia-vision.json'));
  assert.ok(generator.includes('visionCopy.charterUrl'));
