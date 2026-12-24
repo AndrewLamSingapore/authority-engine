@@ -229,8 +229,21 @@ async def observe_greater_vision(page, item, filename, chinese=False):
     target = PUBLICATION + ("#zh" if chinese else "")
     link = section.locator('a[href="' + target + '"]')
     await link.wait_for(state="visible", timeout=10000)
-    if not await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').is_visible():
-        raise RuntimeError("Strategic mission source is not visible")
+    charter = section.locator('a[href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026"]')
+    await charter.wait_for(state="visible", timeout=10000)
+    if await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').count() != 1:
+        raise RuntimeError("Expected one canonical founding charter link")
+    charter_heading = "我们的创始宪章" if chinese else "Our Founding Charter"
+    await section.get_by_role("heading", name=charter_heading, exact=True).wait_for(state="visible")
+    vision_text = "独立、本地优先的数字同事" if chinese else "independent, local-first digital colleague"
+    await section.get_by_text(vision_text, exact=False).wait_for(state="visible")
+    principles = section.locator('ul[aria-labelledby="founding-charter-title"] > li')
+    if await principles.count() != 4 or not all([await principle.is_visible() for principle in await principles.all()]):
+        raise RuntimeError("Missing or hidden founding charter summaries")
+    boundary = "独立的生产验收仍未得到验证" if chinese else "independent production acceptance remain unverified"
+    await section.get_by_text(boundary, exact=False).wait_for(state="visible")
+    if not await section.evaluate("el => Boolean(el.querySelector('h2').compareDocumentPosition(el.querySelector('h3')) & Node.DOCUMENT_POSITION_FOLLOWING)"):
+        raise RuntimeError("Founding charter must follow the vision")
     # Measure the same verified publication link, independent of presentation classes.
     metrics = await link.evaluate("""link => {
         const el=link.closest('#greater-vision');

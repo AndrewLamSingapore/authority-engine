@@ -1,0 +1,61 @@
+{
+  "charterUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026",
+  "en": {
+    "heading": "The Greater Vision",
+    "lead": "Born in Singapore. Built for humanity.",
+    "description": "Our goal is an independent, local-first digital colleague that can be installed on a person's computer and reliably complete real work across existing applications.",
+    "direction": "An open-source core, local control of knowledge and the freedom to use qualified technologies from anywhere in the world.",
+    "charterHeading": "Our Founding Charter",
+    "charterIntro": "The founding charter sets the enduring commitments that guide ORQEVIA's development. These are its principles, not claims of finished capabilities.",
+    "principles": [
+      {
+        "title": "Human sovereignty",
+        "description": "Act proactively within granted permissions, while people retain the ability to inspect, stop and decide."
+      },
+      {
+        "title": "Technological independence",
+        "description": "One intelligence, many interfaces. Essential work should not depend on a single model, provider or operating system."
+      },
+      {
+        "title": "Integrity and accountability",
+        "description": "Earn trust through evidence, be truthful about limitations and make consequential actions accountable."
+      },
+      {
+        "title": "Purposeful simplicity",
+        "description": "Respect human time. Keep complexity inside ORQEVIA and use only the resources needed for the right outcome."
+      }
+    ],
+    "charterLink": "Read the complete founding charter",
+    "publicationLink": "Read the 19 December 2026 publication",
+    "boundary": "This is the product direction. Installable, cross-application execution and independent production acceptance remain unverified."
+  },
+  "zh": {
+    "heading": "未来愿景",
+    "lead": "源自新加坡，服务全人类。",
+    "description": "我们的目标是打造一个独立、本地优先的数字同事，可安装在个人电脑上，并能够跨现有应用可靠地完成实际工作。",
+    "direction": "坚持开源核心、知识的本地自主掌控，以及自由选用世界各地经过验证的技术。",
+    "charterHeading": "我们的创始宪章",
+    "charterIntro": "创始宪章确立了指导 ORQEVIA 发展的长远承诺。这些是发展原则，而非已实现的功能声明。",
+    "principles": [
+      {
+        "title": "人类自主权",
+        "description": "在授予的权限内主动行动，同时保留人们核查、停止和作出决定的权利。"
+      },
+      {
+        "title": "技术独立",
+        "description": "一个智能，多种界面。核心工作不应依赖单一模型、服务商或操作系统。"
+      },
+      {
+        "title": "诚信与问责",
+        "description": "以证据赢得信任，如实说明局限，并确保具有实际后果的行动可追责。"
+      },
+      {
+        "title": "有目的的简洁",
+        "description": "尊重人的时间，将复杂性留在 ORQEVIA 内部，仅使用达成正确结果所需的资源。"
+      }
+    ],
+    "charterLink": "阅读完整创始宪章（英文）",
+    "publicationLink": "阅读 2026 年 12 月 19 日发布文章",
+    "boundary": "这是产品发展方向。可安装、跨应用执行及独立的生产验收仍未得到验证。"
+  }
+}
