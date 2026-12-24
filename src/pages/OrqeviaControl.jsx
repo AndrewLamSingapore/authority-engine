@@ -193,7 +193,7 @@ function GatewayStudio({ zh }) {
     <section aria-labelledby="gateway-title" className="oq-landing border-b border-white/10">
       <div className="oq-hero-layout">
         <div className="oq-manifesto">
-          <p className="oq-hero-mission">{t("Intelligence in Service of Humanity.")}</p>
+          <p className="oq-hero-mission">{t("Intelligence in Service of Humanity.")}<span>{t("Maximise human benefit.")} {t("Minimise human cost.")}</span></p>
           <h1 id="gateway-title"><span className="oq-hero-name">ORQEVIA</span><span>{t("Intelligence that acts.")} <em>{t("Results you can verify.")}</em></span></h1>
           <p className="oq-hero-summary">{t("Turn an objective into a plan, a working prototype or a decision you can inspect.")}</p>
           <div className="oq-landing-actions">
@@ -309,7 +309,6 @@ export default function OrqeviaControl() {
       <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-t border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-3xl">
           <h2 id="greater-vision-title" className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{t("The Greater Vision")}</h2>
-          <p className="oq-vision-copy mt-5">{t("Maximise human benefit.")} {t("Minimise human cost.")}</p>
           <p className="mt-3"><a className="underline underline-offset-4" href={zh ? "/orqevia-publication-20261219.html#zh" : "/orqevia-publication-20261219.html"}>{zh ? "阅读最新发布（2026年12月19日）" : "Read the latest publication (19 December 2026)"}</a></p>
           <p className="mt-3"><a className="underline underline-offset-4" href="https://github.com/AndrewLamSingapore/orqevia/blob/4b8489d58270328203869a06ca5d9713f11e844b/docs/STRATEGIC-MISSION.md">{zh ? "查看战略使命源码" : "Inspect the strategic mission source"}</a></p>
 

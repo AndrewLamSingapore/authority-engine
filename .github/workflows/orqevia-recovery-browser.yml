@@ -167,6 +167,8 @@ jobs:
                               hero = page.locator(".oq-hero-layout")
                               copy = hero.locator(".oq-manifesto")
                               expect(hero.get_by_role("heading", level=1)).to_contain_text("Results you can verify.")
+                              for phrase in ("Intelligence in Service of Humanity.", "Maximise human benefit.", "Minimise human cost."):
+                                  expect(copy.get_by_text(phrase, exact=False).first).to_be_visible()
                               expect(hero.get_by_role("link", name="Create a working app")).to_have_attribute("href", "#creation-engine")
                               expect(hero.get_by_role("link", name="Explore the decision walkthrough")).to_have_attribute("href", "#try-orqevia")
                               expect(planner.get_by_role("heading", name="Plan a project")).to_be_visible()

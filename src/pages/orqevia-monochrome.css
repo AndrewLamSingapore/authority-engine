@@ -62,19 +62,6 @@
   line-height: 1.25;
   font-weight: 600;
 }
-.orqevia-public #greater-vision .oq-vision-copy {
-  max-inline-size: 64ch;
-  font-size: clamp(1.125rem, 1.075rem + .25vw, 1.25rem);
-  line-height: 1.75;
-  font-weight: 400;
-  letter-spacing: normal;
-  color: #dedede;
-  overflow-wrap: anywhere;
-}
-.orqevia-public:lang(zh) #greater-vision .oq-vision-copy {
-  max-inline-size: 36em;
-  line-height: 1.85;
-}
 .orqevia-public :is(button,a,input,textarea,summary):focus-visible {
   outline: 2px solid #fff; outline-offset: 3px;
 }
@@ -143,6 +130,13 @@
   color: #c1d4e7;
   font-size: 1rem;
   font-weight: 650;
+}
+.orqevia-public .oq-hero-mission span {
+  display: block;
+  margin-top: .25rem;
+  color: var(--oq-muted);
+  font-weight: 500;
+  font-size: .875rem;
 }
 .orqevia-public .oq-hero-name {
   display: block;
