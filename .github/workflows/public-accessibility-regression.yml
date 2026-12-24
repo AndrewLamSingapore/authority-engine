@@ -321,6 +321,8 @@ jobs:
                   await page.evaluate('() => document.fonts.ready')
                   assert await page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+1'),(engine,path,width)
                   if path=='/orqevia':
+                    for phrase in ('让智能服务于人类。','最大化人类福祉。','最小化人类代价。'):
+                      await expect(page.locator('.oq-manifesto').get_by_text(phrase,exact=False).first).to_be_visible()
                     reasoning=page.locator('#decision-reasoning')
                     await expect(reasoning).to_be_visible()
                     await expect(reasoning.get_by_role('heading',name='分析思路',exact=True)).to_be_visible()
