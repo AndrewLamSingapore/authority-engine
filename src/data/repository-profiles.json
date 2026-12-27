@@ -133,7 +133,7 @@
     "details": "/sky-tablet",
     "description": "Sky Tablet — Project Genesis | Exploratory civilisation research, evidence registry, historical sources, astronomy, numerical experiments and immersive education. Hypotheses and collection concepts remain unqualified.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet",
-    "displayDescription": "Project Genesis: exploratory evidence registry, historical sources, astronomy, numerical experiments and immersive education. No independent scientific discovery or qualified commerce claimed.",
+    "displayDescription": "Project Genesis: exploratory research and education programme. At the dated reviewed revision, Cosmic Address Laboratory was merged and tested in source, with website publication pending. No independent scientific discovery or qualified commerce claimed.",
     "engine": {
       "input": "Inputs: public evidence records and numerical parameters.",
       "logic": "SQLite provenance → graph and astronomical model → generated HTML/JSON.",
