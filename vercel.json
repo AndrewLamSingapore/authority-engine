@@ -2,6 +2,8 @@
   "git": { "deploymentEnabled": { "main": true, "*": false } },
   "trailingSlash": false,
   "redirects": [
+    { "source": "/cinematic-assets/orqevia.svg", "destination": "/brands/identity-candidates/orqevia.svg", "permanent": true },
+    { "source": "/cinematic-assets/velyqua.svg", "destination": "/brands/identity-candidates/velyqua.svg", "permanent": true },
     {
       "source": "/(.*)",
       "has": [
