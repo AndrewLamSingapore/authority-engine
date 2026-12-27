@@ -184,6 +184,7 @@ function GatewayStudio({ zh }) {
           <p className="oq-hero-mission">{t("Intelligence in Service of Humanity.")}<span>{t("Maximise human benefit.")} {t("Minimise human cost.")}</span></p>
           <h1 id="gateway-title"><span className="oq-hero-name">ORQEVIA</span><span>{t("Intelligence that acts.")} <em>{t("Results you can verify.")}</em></span></h1>
           <p className="oq-hero-summary">{t("Turn an objective into a plan, a working prototype or a decision you can inspect.")}</p>
+          <p className="oq-hero-summary">{t("ORQEVIA (奥启维亚) is Andrew Lam’s governed AI orchestration software project.")} <a href="https://github.com/AndrewLamSingapore/orqevia" className="underline">{t("Official source and documentation")}</a></p>
           <div className="oq-landing-actions">
             <a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             <a href="#try-orqevia" className="ghost-button inline-flex min-h-12 items-center justify-center px-6 font-semibold">{t("Explore the decision walkthrough")}</a>
