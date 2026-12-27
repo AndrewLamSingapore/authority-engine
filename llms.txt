@@ -15,6 +15,8 @@ Professional positioning reviewed: 17 December 2026. Product descriptions are sc
 - Name: ORQEVIA (奥启维亚), Andrew Lam’s governed AI orchestration software project for accountable execution, durable memory and verifiable results.
 - Canonical public page: https://authority-engine-app.vercel.app/orqevia
 - Official source: https://github.com/AndrewLamSingapore/orqevia
+- Author research identifier: https://orcid.org/0009-0007-8611-3004
+- Developer community: https://huggingface.co/Orqevia-1 (organization profile; no hosted demonstration asserted).
 - Scope: this identity refers to the documented software project, not other similarly named products. Public prototypes and source evidence do not establish production qualification.
 
 ## SilverCare SG — team capstone
