@@ -7,8 +7,8 @@ export const projects = [
     path: '/portal', href: 'https://the-portal-ten.vercel.app/', external: true, linkLabel: 'Open The Portal',
   },
   {
-    id: 'orqevia', name: 'ORQEVIA', category: 'Intelligence that acts. Results you can verify.',
-    description: 'Coordinate authorized work across AI models and tools, record decisions and produce verifiable execution receipts. Explore the public prototypes and evidence.',
+    id: 'orqevia', name: 'ORQEVIA', category: 'The Human Capability Accelerator',
+    description: 'Access, coordinate and apply intelligence beyond personal limitations. Explore authorized task planning and illustrative execution evidence.',
     status: 'Source and public prototypes', boundary: 'The public walkthrough does not execute private AI tasks. Commercial Results as a Service and independent cloud acceptance are not established.',
     path: '/orqevia', href: '/orqevia', external: false, linkLabel: 'Explore the walkthrough',
   },
