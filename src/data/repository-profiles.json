@@ -5,9 +5,9 @@
     "kind": "Container operations learning prototype",
     "site": "https://maxwell-operations-toolkit.vercel.app/",
     "details": "/maxwell-excel",
-    "description": "Maxwell Operations Toolkit | Applied Python and operations intelligence for Singapore container-handling workflows. Explainable workload calculations, input validation and illustrative cost estimates. A practical engineering learning project.",
+    "description": "Maxwell Operations Toolkit | Explainable Python and browser-based container workload estimates, worker-hour planning, validation and illustrative cost calculations. Learning prototype, not a commercial quotation system.",
     "repository": "https://github.com/AndrewLamSingapore/maxwell-operations-toolkit",
-    "displayDescription": "Python container-workload learning toolkit with explicit assumptions, input validation and illustrative estimates; not commercial quotations.",
+    "displayDescription": "Python and browser workload learning tools with explicit assumptions, worker-hour planning, input validation and illustrative estimates; not commercial quotations.",
     "engine": {
       "input": "Inputs: operation, size, cartons, SKUs, crew.",
       "logic": "Validate input → apply illustrative policy → calculate worker-hours, cost breakdown and markup.",
@@ -23,9 +23,9 @@
     "kind": "Flask and SQLite demonstration",
     "site": "https://lamportfolio.pythonanywhere.com/",
     "details": "/",
-    "description": "Flask & SQLite Portfolio | Practical cloud engineering and DevOps coursework covering Python web development, database persistence, input validation, automated testing, Docker and deployment fundamentals.",
+    "description": "Lam Flask Portfolio | Historical Flask and SQLite coursework demonstrating authentication, persistence, validation, automated tests and deployment. Separate local database learning extension; not a production-scale backend.",
     "repository": "https://github.com/AndrewLamSingapore/lam-flask-portfolio",
-    "displayDescription": "Mini Project B: Flask and SQLite authenticated scratchpad, password hashing, database migration, automated tests and PythonAnywhere deployment; submitted 3 December 2026.",
+    "displayDescription": "Historical Mini Project B coursework with Flask and SQLite authentication, persistence, tests and PythonAnywhere deployment; separate local learning extension is not a production backend.",
     "engine": {
       "input": "Inputs: coursework account credentials and authenticated comment.",
       "logic": "Verify password hash → session user lookup → server-side authorisation → CSRF and validation → SQLite → escaped template.",
@@ -41,9 +41,9 @@
     "kind": "Aquarium software",
     "site": "https://velyqua.vercel.app/",
     "details": "/velyqua",
-    "description": "VELYQUA — Intelligence for Living Water | Aquarium care intelligence with explainable decision rules, local-first records, water-quality analysis and cloud synchronisation. Advancing towards validated animal–environment intelligence.",
+    "description": "VELYQUA — Intelligence for Living Water | Manual freshwater aquarium records, explainable care guidance, local-first storage and optional authenticated sync. Physical sensing and diagnosis remain research goals.",
     "repository": "https://github.com/AndrewLamSingapore/velyqua",
-    "displayDescription": "Manual-first aquarium intelligence with local records, explainable care rules, estimates and account-scoped sync; sensing research remains unvalidated.",
+    "displayDescription": "Manual freshwater aquarium intelligence: local records, explainable care rules, estimates and optional account-scoped sync; physical sensing and diagnosis are unvalidated.",
     "engine": {
       "input": "Inputs: manual measurements and keeper observations.",
       "logic": "Freshness and care rules → local record/outbox → optional authenticated sync.",
@@ -59,14 +59,14 @@
     "kind": "Product introduction",
     "site": "https://velyqua-website.vercel.app/",
     "details": "/velyqua",
-    "description": "VELYQUA | Cinematic product experience introducing aquarium care intelligence, transparent research directions, accessible design and the VELYQUA application.",
+    "description": "VELYQUA — Intelligence for Living Water | Bilingual product introduction and fictional educational evidence exercise. Explore aquarium-care capabilities and research directions; the separate VELYQUA app owns tank records and care logic.",
     "repository": "https://github.com/AndrewLamSingapore/velyqua-website",
-    "displayDescription": "Accessible cinematic product introduction, labelled illustrative examples and direct navigation to the aquarium application.",
+    "displayDescription": "Bilingual product introduction, labelled fictional record-coverage exercise and direct navigation to the separate aquarium application.",
     "engine": {
       "input": "Inputs: public page request.",
       "logic": "Render explanatory components and labelled illustrations → app link.",
       "boundary": "Public product explanation, not telemetry or tank data processing.",
-      "source": "app/page.tsx",
+      "source": "app/(en)/page.tsx",
       "guide": "docs/DESIGN-SYSTEM.md",
       "ref": "main"
     }
@@ -95,13 +95,13 @@
     "kind": "Discovery and research prototype",
     "site": "https://the-portal-ten.vercel.app/",
     "details": "/portal",
-    "description": "THE PORTAL — Open Collective Evolutionary Intelligence | Evidence-aware discovery, semantic retrieval, knowledge connections, competing hypotheses, collective exploration and an inspectable research Observatory.",
+    "description": "THE PORTAL — Open Collective Evolutionary Intelligence | Browser-local discovery, competing hypotheses, experiment planning, knowledge connections and an inspectable research Observatory. Exploratory intelligence, not established discoveries.",
     "repository": "https://github.com/AndrewLamSingapore/the-portal",
-    "displayDescription": "Discovery research prototype with guided exploration, retrieval, competing hypotheses, consent-based discussion and inspectable Observatory.",
+    "displayDescription": "Discovery research prototype: browser-local investigation plans, competing hypotheses, knowledge links and a separate inspectable Observatory. Proposals are not scientific discoveries.",
     "engine": {
       "input": "Inputs: encounter, observation or question.",
-      "logic": "Structured artifact → retrieval → hypothesis → proposed experiment → lineage.",
-      "boundary": "Generated hypotheses need independent evidence; optional model calls bounded.",
+      "logic": "Browser-local deterministic plan or shared archive inquiry → competing hypotheses → proposed experiment → lineage.",
+      "boundary": "Local discovery needs no model or archive call. Proposals are not scientific discoveries; related hosted functions have separate evidence.",
       "source": "ARCHITECTURE.md",
       "guide": "RELEASE.md",
       "ref": "main"
@@ -113,13 +113,13 @@
     "kind": "Persistent role-playing prototype",
     "site": "https://living-worlds-andrew-lam-singapore.vercel.app/",
     "details": "/living-worlds",
-    "description": "Living Worlds — A World That Remembers | AI-assisted narrative experiences, persistent campaign design, living characters, deterministic game mechanics and interactive tabletop practice. Exploratory game intelligence and transparent system architecture.",
+    "description": "Living Worlds — Your Choices Shape the World | Narrative RPG prototype with deterministic tabletop practice, optional device-local journals and authenticated campaign design. Independent game mechanics and research.",
     "repository": "https://github.com/AndrewLamSingapore/living-worlds",
-    "displayDescription": "Narrative RPG and tabletop practice prototype with campaign memory design, deterministic rules and bounded creative assistance.",
+    "displayDescription": "Narrative RPG prototype with deterministic tabletop practice, optional browser-local journals and separate authenticated campaign design.",
     "engine": {
       "input": "Inputs: player choice.",
-      "logic": "Action envelope → policy → deterministic rule or bounded creative reasoning → state and narrative.",
-      "boundary": "Browser practice distinct from hosted saved tabletop play.",
+      "logic": "Action envelope → policy → deterministic rules or narrator → state and narrative.",
+      "boundary": "Browser practice and device-local journals are distinct from hosted campaigns and server-authoritative saved tabletop play.",
       "source": "README.md",
       "guide": "docs/FRESH_INSTALL.md",
       "ref": "main"
@@ -131,9 +131,9 @@
     "kind": "Cultural education and Genesis development",
     "site": "https://sky-tablet.vercel.app/",
     "details": "/sky-tablet",
-    "description": "Sky Tablet — Project Genesis | Scientific research, ancient civilisations, mathematical experiments, knowledge graphs, astronomy, cloud engineering and immersive education. Exploratory research and transparent evidence.",
+    "description": "Sky Tablet — Project Genesis | Exploratory civilisation research, evidence registry, historical sources, astronomy, numerical experiments and immersive education. Hypotheses and collection concepts remain unqualified.",
     "repository": "https://github.com/AndrewLamSingapore/sky-tablet",
-    "displayDescription": "Project Genesis: published research and education programme; Cosmic Address Laboratory merged and tested in source, with website publication pending.",
+    "displayDescription": "Project Genesis: exploratory evidence registry, historical sources, astronomy, numerical experiments and immersive education. No independent scientific discovery or qualified commerce claimed.",
     "engine": {
       "input": "Inputs: public evidence records and numerical parameters.",
       "logic": "SQLite provenance → graph and astronomical model → generated HTML/JSON.",
@@ -149,16 +149,16 @@
     "kind": "Portfolio and evidence hub",
     "site": "https://authority-engine-app.vercel.app/",
     "details": "/",
-    "description": "Authority Engine | Andrew Lam’s professional journey in operations intelligence, applied AI, data analytics and cloud engineering. Explore real-world evidence, explainable decision frameworks, cinematic experiences and transparent project architectures.",
+    "description": "Authority Engine — Andrew Lam | Operations intelligence and applied AI portfolio grounded in 20+ years of logistics and supply-chain experience. Anonymised operating evidence, explainable decisions and independent projects.",
     "repository": "https://github.com/AndrewLamSingapore/authority-engine",
-    "displayDescription": "Operations intelligence and applied AI portfolio: operating evidence, analytical frameworks, professional journey and transparent public repository directory.",
+    "displayDescription": "Operations intelligence and applied AI portfolio grounded in logistics and supply-chain experience, anonymised evidence, analytical frameworks and independent project context.",
     "engine": {
       "input": "Inputs: anonymised operating records and separately labelled synthetic examples.",
       "logic": "Evidence grading → analytical presentation → visitor exploration.",
       "boundary": "Dataset coverage is not measured profit or savings.",
       "source": "src/v2/data/content.js",
       "guide": "src/data/cinematic-journey.js",
-      "ref": "growth/opportunity-intelligence"
+      "ref": "main"
     }
   },
   {
@@ -167,9 +167,9 @@
     "kind": "Profile and shared contracts",
     "site": "https://authority-engine-app.vercel.app/",
     "details": "/about",
-    "description": "Andrew Lam | Living between Singapore and China. 20+ years in logistics and supply chain, now exploring applied AI, data analytics and cloud engineering. Continuous learning, creative innovation and transparent public development.",
+    "description": "Andrew Lam | Operations intelligence and applied AI. 20+ years in logistics and supply chain; Python, SQL, Power BI, Excel and Cloud Support & DevOps. Seeking Singapore-based roles. Public project and evidence portfolio.",
     "repository": "https://github.com/AndrewLamSingapore/AndrewLamSingapore",
-    "displayDescription": "Professional work and study journey, public repository directory, credentials and evidence boundaries.",
+    "displayDescription": "Professional profile, Singapore employment focus, credentials, public projects and evidence boundaries.",
     "engine": {
       "input": "Inputs: owning project references, credentials and source status.",
       "logic": "Editorial directory → links to owning source and verification.",
