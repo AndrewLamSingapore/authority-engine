@@ -74,12 +74,12 @@
   {
     "slug": "orqevia",
     "name": "ORQEVIA",
-    "kind": "AI orchestration workspace",
+    "kind": "Human capability accelerator (in development)",
     "site": "https://authority-engine-app.vercel.app/orqevia",
     "details": "/orqevia",
     "description": "ORQEVIA — Governed AI Orchestration | Bounded task execution, intelligent coordination, durable memory, explainable decisions, evidence verification and recoverable workflows. Public architecture with protected operational execution.",
     "repository": "https://github.com/AndrewLamSingapore/orqevia",
-    "displayDescription": "Governed AI orchestration with bounded execution, durable memory, evidence receipts and authenticated workspace; public walkthrough is illustrative.",
+    "displayDescription": "Human capability acceleration through authorized work and verifiable evidence; public walkthrough is illustrative and private execution remains authenticated.",
     "engine": {
       "input": "Inputs: authorized task envelope.",
       "logic": "Scope and policy checks → bounded capability → verification and receipt.",

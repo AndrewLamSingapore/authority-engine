@@ -9,8 +9,6 @@ import { STUDIO_MODES as gatewayModes, createProjectBrief, serializeProjectBrief
 const CANONICAL_URL = '/data/orqevia-public-state.json';
 const CONTACT_URL = '/contact?source=orqevia&intent=collaboration';
 const zhCopy = {
-  "Intelligence that acts.": "让智能落实到行动，",
-  "Results you can verify.": "让成果可以验证。",
   "ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.": "ORQEVIA 协调 AI 模型与工具之间的授权任务，包括受控模型上下文协议（MCP）与命令行接口（CLI）的工程方向，并记录决策及生成可验证凭证。按验收成果付费是拟议商业模式；完整生产 MCP 互操作、商业运营及独立云端验收尚未确立。",
   "Create a working app": "创建应用原型",
   "Plan a project": "规划项目",
@@ -83,7 +81,6 @@ const zhCopy = {
   "Do not substitute a model guess for the missing source.": "不要以模型猜测替代缺失的证据。",
   "Request the original evidence. Keep the decision open until it can be reviewed.": "请求原始证据，在完成复核前保留决策。",
   "Next step proposed": "已提出下一步建议",
-  "Intelligence in Service of Humanity.": "让智能服务于人类。",
   "Maximise human benefit.": "最大化人类福祉。",
   "Minimise human cost.": "最小化人类代价。",
   "Related projects": "探索相关项目",
@@ -181,11 +178,11 @@ function GatewayStudio({ zh }) {
     <section aria-labelledby="gateway-title" className="oq-landing border-b border-white/10">
       <div className="oq-hero-layout">
         <div className="oq-manifesto">
-          <p className="oq-hero-mission">{t("Intelligence in Service of Humanity.")}<span>{t("Maximise human benefit.")} {t("Minimise human cost.")}</span></p>
-          <h1 id="gateway-title"><span className="oq-hero-name">ORQEVIA</span><span>{t("Intelligence that acts.")} <em>{t("Results you can verify.")}</em></span></h1>
+          <p className="oq-hero-mission">{t("Maximise human benefit.")} {t("Minimise human cost.")}</p>
+          <h1 id="gateway-title"><span className="oq-hero-name">ORQEVIA</span><span>{visionCopy[zh ? "zh" : "en"].identity}</span></h1>
           <p className="oq-hero-summary">{t("Turn an objective into a plan, a working prototype or a decision you can inspect.")}</p>
           <p className="oq-hero-summary">{t("ORQEVIA (奥启维亚) is Andrew Lam’s governed AI orchestration software project.")} <a href="https://github.com/AndrewLamSingapore/orqevia" className="underline">{t("Official source and documentation")}</a> · <a href="https://orcid.org/0009-0007-8611-3004" className="underline">ORCID</a> · <a href="https://huggingface.co/Orqevia-1" className="underline">Hugging Face</a></p>
-          <p className="oq-hero-summary"><a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases">{t("Release directory")}</a> · <a className="underline" href="https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab">{t("Interactive browser laboratory")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.1.0">{t("Portable Python prerelease")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/52112124751">{t("Portable laboratory qualification evidence")}</a>. {t("The portable prerelease and separate browser demonstration are owner-confirmed; independent acceptance remains pending.")}</p>
+          <p className="oq-hero-summary"><a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases">{t("Release directory")}</a> · <a className="underline" href="https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab">{t("Interactive browser laboratory")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.1.0">{t("Portable Python prerelease")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/52174135294">{t("Portable laboratory qualification evidence")}</a>. {t("The portable prerelease and separate browser demonstration are owner-confirmed; independent acceptance remains pending.")}</p>
           <div className="oq-landing-actions">
             <a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             <a href="#try-orqevia" className="ghost-button inline-flex min-h-12 items-center justify-center px-6 font-semibold">{t("Explore the decision walkthrough")}</a>
@@ -252,7 +249,7 @@ export default function OrqeviaControl() {
     return () => controller.abort();
   }, []);
   return <>
-    <SEO title={zh?'ORQEVIA — 受控 AI 任务协调':'ORQEVIA — Governed AI orchestration'} description={zh?'探索受控 AI 任务协调、执行证据及公开模板原型。成果即服务仍是拟议商业模式。':'Explore governed AI orchestration, execution evidence and public template-based prototypes. Commercial Results as a Service remains proposed.'} favicon="/brands/identity-candidates/orqevia.svg" />
+    <SEO title={'ORQEVIA — ' + vision.identity} description={zh?'探索以人类为中心的目标规划、执行证据及公开模板原型。独立生产验收仍待验证。':undefined} overridePage={zh} favicon="/brands/identity-candidates/orqevia.svg" />
     <div className="orqevia-public overflow-hidden" lang={zh ? "zh-CN" : "en"}>
       <GatewayStudio zh={zh} />
       <section id="greater-vision" aria-labelledby="greater-vision-title" className="border-b border-white/10 px-4 py-12 sm:px-6 sm:py-20 lg:px-8">

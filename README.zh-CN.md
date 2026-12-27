@@ -21,13 +21,13 @@
 
 ## ORQEVIA 奥启维亚与智能生态
 
-**超越 AI 智能体：构建互联智能生态。** ORQEVIA 的设计目标是将人的需求转化为可核验的成果。模型上下文协议（MCP）为 AI 连接工具与资源提供标准接口，命令行接口（CLI）支持明确的工程任务；连接本身并不授予执行权限。架构包括 ORQEVIA Core、21 个已登记智能体身份、36 个 Fabric 契约、Academy、Library、God’s Eye、Trust Fabric、DOT 和 ORQEVIA Studio。拟议的成果即服务（RaaS）模式以约定并验收的成果为计费依据，而非模型调用次数；商业运营尚未建立，完整生产 MCP 互操作仍需验证。
+**ORQEVIA — 人类能力加速器。**
 
-[战略方向](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md) · [MCP 与 CLI 验证范围](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/audits/2026-12-10/CLI-MCP-QUALIFICATION.md)。
+让普通人能够获取、协调和运用超越自身局限的智能。让智能服务于人类，最大化人类收益，最小化人类成本。
 
-ORQEVIA 协调授权任务、模型与工具；各应用独立管理领域逻辑与数据，Authority Engine 展示公开作品和证据。实时跨系统互操作、集体学习和自主改进尚需验证。
+[公开规划预览](https://authority-engine-app.vercel.app/orqevia?lang=zh-CN) · [开源框架](https://github.com/AndrewLamSingapore/orqevia) · [战略使命](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md)。
 
-[了解生态架构](https://authority-engine-app.vercel.app/ecosystem-architecture.html#chinese) · [体验 ORQEVIA](https://authority-engine-app.vercel.app/orqevia?lang=zh-CN) · [查看验证证据（英文）](https://authority-engine-app.vercel.app/verification-centre.html)。
+通用目标加速是发展方向，尚非已验证的生产能力。各项目保留自身数据与发布权限，Authority Engine 展示公开证据。
 
 ## 从一个业务问题开始
 
@@ -139,7 +139,7 @@ VELYQUA 目前提供手动水族水质测试、观察与照护历史。AI 辅助
 | 仓库 | 用途 | 公开目标 | 源码 |
 | --- | --- | --- | --- |
 | **THE PORTAL** | 发现与研究原型 | https://the-portal-ten.vercel.app/ | https://github.com/AndrewLamSingapore/the-portal |
-| **ORQEVIA** | AI 编排工作区 | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
+| **ORQEVIA** | 人类能力加速器（开发中） | https://authority-engine-app.vercel.app/orqevia | https://github.com/AndrewLamSingapore/orqevia |
 | **VELYQUA · 应用** | 水族软件 | https://velyqua.vercel.app/ | https://github.com/AndrewLamSingapore/velyqua |
 | **Living Worlds** | 持久角色扮演原型 | https://living-worlds-andrew-lam-singapore.vercel.app/ | https://github.com/AndrewLamSingapore/living-worlds |
 | **Sky Tablet — Project Genesis** | 研究、电影级教育与藏品概念 | https://sky-tablet.vercel.app/ | https://github.com/AndrewLamSingapore/sky-tablet |
@@ -153,10 +153,6 @@ VELYQUA 目前提供手动水族水质测试、观察与照护历史。AI 辅助
 | **Andrew Lam · GitHub 主页** | 主页与共享契约 | https://github.com/AndrewLamSingapore | https://github.com/AndrewLamSingapore/AndrewLamSingapore |
 | **Maxwell Operations Toolkit** | 集装箱作业量估算学习原型 | https://maxwell-operations-toolkit.vercel.app/ | https://github.com/AndrewLamSingapore/maxwell-operations-toolkit |
 | **Lam 的 Flask 作品集** | Flask 与 SQLite 学习演示 | https://lamportfolio.pythonanywhere.com/ | https://github.com/AndrewLamSingapore/lam-flask-portfolio |
-
-Sky Tablet — Project Genesis 在[合并源码 PR #40](https://github.com/AndrewLamSingapore/sky-tablet/pull/40) 中整合研究、沉浸式教育、资质阶段藏品与云学习。其软件可公开检视，证据等级为 E2；其简化的历史映射仍是教育性的，不会仅因界面可用就升格为学术证据。
-
-Living Worlds 的叙事访客预览已公开部署。其原始六区域桌游棋盘可作为只读界面预览；另提供独立的仅浏览器练习冒险，而托管可存档桌游玩法仍被门槛化。所属仓库记录[11 月 29 日生产观察与发布标准](https://github.com/AndrewLamSingapore/living-worlds/blob/main/docs/PRODUCTION_DEPLOYMENT_STATUS_20261129.md)。Authority Engine 链接该产品与证据，但不拥有其运行时或玩家数据。
 
 ## 技术实现
 
@@ -176,8 +172,6 @@ Living Worlds 的叙事访客预览已公开部署。其原始六区域桌游棋
 - 文章故障显示重试状态。缺失文章返回真实 HTTP 404；上游故障返回 HTTP 503。直接文章响应包含转义标题、描述与规范元数据。
 - 未使用的旧首页组件与初始素材已移除；活动首页、关于与证据路由使用 `src/v2`。
 - `src/v2/refresh.css` 提供共享响应式呈现；既有仪表盘、公开演示、声音控件、文章处理与私有访问边界保持独立。此前的客户端访问模拟已退役；该路由现引导访客前往公开证据或合法咨询。
-
-仓库清单刷新于 2026 年 12 月 1 日。`src/data/repository-profiles.json` 列出全部十个公开仓库及其规范目标；首页与关于页渲染同一目录。已审查所属源码：ORQEVIA `ced0853b9bd903ea6b2b82bde8a7aca7de73abcb`、VELYQUA `017393cd79f98ab9b9b5194643991b033389acf2`、其网站 `446b07420ba53ef9a65b6e132f1c4ea14e0005f7` 与 THE PORTAL `b463131ba587a55e78b54923f9c4904224893af3`。这些是源码引用，而非私有运行时验收声明。
 
 发布前运行 `npm run lint`、`npm run check:server`、`npm run test:authority` 与 `npm run build`。构建生成所有公开站点地图路由，并在内容服务可达时加入已发布文章 URL；内容请求失败会产生显式静态路由回退。浏览器验收与部署回执是独立于成功本地构建的检查。
 

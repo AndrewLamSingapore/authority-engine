@@ -37,17 +37,21 @@ test('the public vision precedes one linked canonical charter and shares its edi
  const page=read('src/pages/OrqeviaControl.jsx');
  const generator=read('scripts/generate-public-pages.mjs');
  const vision=JSON.parse(read('src/data/orqevia-vision.json'));
- assert.equal(vision.charterUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026');
+ assert.equal(vision.charterUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#guiding-principles');
  assert.equal(vision.efficiencyEvidenceUrl,'https://github.com/AndrewLamSingapore/orqevia/blob/1821ab45ab7f929d8dcacdf054d3ce9feb7df1ce/docs/ESTATE-SWEEP-20261106.md#verification-scope');
  for(const locale of ['en','zh']) {
    const copy=vision[locale];
-   for(const key of ['heading','lead','description','direction','efficiencyPrinciple','efficiencyExample','efficiencyConclusion','efficiencyEvidenceLink','charterHeading','charterIntro','charterLink','entryLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
+   for(const key of ['identity','heading','lead','description','direction','efficiencyPrinciple','efficiencyExample','efficiencyConclusion','efficiencyEvidenceLink','charterHeading','charterIntro','charterLink','entryLink','boundary']) assert.ok(copy[key]?.trim(),locale+' '+key);
    assert.ok(!('publicationLink' in copy));
-   assert.equal(copy.principles.length,4);
-   assert.equal(new Set(copy.principles.map(item=>item.title)).size,4);
+   assert.equal(copy.principles.length,7);
+   assert.equal(new Set(copy.principles.map(item=>item.title)).size,7);
    assert.ok(copy.principles.every(item=>item.title.trim()&&item.description.trim()));
  }
+ assert.equal(vision.en.identity,'Human Capability Accelerator');
+ assert.equal(vision.zh.identity,'人类能力加速器');
+ assert.deepEqual(vision.en.principles.map(item=>item.title),['Human outcomes first','Accessible by design','Minimum necessary complexity','One execution architecture','Evidence over assertions','Human sovereignty and safety','Continuous improvement']);
  assert.match(vision.en.description,/Our goal is an independent, local-first digital colleague/);
+ assert.match(vision.en.description,/ordinary individuals access, coordinate and apply intelligence beyond their personal limitations/);
  assert.match(vision.en.efficiencyExample,/five-problem probability test.*6 November 2026.*all five correctly.*12-billion-parameter.*answered one/);
  assert.match(vision.zh.efficiencyExample,/2026 年 11 月 6 日.*五道概率题.*全部答对.*120 亿参数.*仅答对一道/);
  assert.match(vision.en.efficiencyConclusion,/does not establish general reasoning superiority/);

@@ -281,17 +281,17 @@ async def observe_greater_vision(page, item, filename, chinese=False):
     heading = "未来愿景" if chinese else "The Greater Vision"
     await section.get_by_role("heading", name=heading, exact=True).wait_for(state="visible")
     hero = page.locator(".oq-manifesto")
-    expected = ["让智能服务于人类。", "最大化人类福祉。", "最小化人类代价。"] if chinese else [
-        "Intelligence in Service of Humanity.", "Maximise human benefit.", "Minimise human cost."]
+    expected = ["人类能力加速器", "最大化人类福祉。", "最小化人类代价。"] if chinese else [
+        "Human Capability Accelerator", "Maximise human benefit.", "Minimise human cost."]
     for phrase in expected:
         await hero.get_by_text(phrase, exact=False).first.wait_for(state="visible", timeout=10000)
     if await section.locator('a[href^="' + PUBLICATION + '"]').count():
         raise RuntimeError("The current vision must not promote a historical publication")
-    charter = section.locator('a[href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026"]')
+    charter = section.locator('a[href="https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#guiding-principles"]')
     await charter.wait_for(state="visible", timeout=10000)
     if await section.locator('a[href*="docs/STRATEGIC-MISSION.md"]').count() != 1:
         raise RuntimeError("Expected one canonical founding charter link")
-    charter_heading = "我们的创始宪章" if chinese else "Our Founding Charter"
+    charter_heading = "指导原则" if chinese else "Guiding principles"
     await section.get_by_role("heading", name=charter_heading, exact=True).wait_for(state="visible")
     vision_text = "独立、本地优先的数字同事" if chinese else "independent, local-first digital colleague"
     await section.get_by_text(vision_text, exact=False).wait_for(state="visible")
@@ -313,8 +313,11 @@ async def observe_greater_vision(page, item, filename, chinese=False):
         raise RuntimeError("Probability test evidence link readability regression")
     item["effective_intelligence"] = evidence_metrics
     principles = section.locator('ul[aria-labelledby="founding-charter-title"] > li')
-    if await principles.count() != 4 or not all([await principle.is_visible() for principle in await principles.all()]):
-        raise RuntimeError("Missing or hidden founding charter summaries")
+    if len(locale["principles"]) != 7 or await principles.count() != len(locale["principles"]) or not all([await principle.is_visible() for principle in await principles.all()]):
+        raise RuntimeError("Missing or hidden guiding principle summaries")
+    for principle in locale["principles"]:
+        await principles.get_by_text(principle["title"], exact=True).wait_for(state="visible", timeout=10000)
+        await principles.get_by_text(principle["description"], exact=True).wait_for(state="visible", timeout=10000)
     boundary = "独立的生产验收仍未得到验证" if chinese else "independent production acceptance remain unverified"
     await section.get_by_text(boundary, exact=False).wait_for(state="visible")
     if not await section.evaluate("el => Boolean(el.querySelector('h2').compareDocumentPosition(el.querySelector('h3')) & Node.DOCUMENT_POSITION_FOLLOWING)"):
