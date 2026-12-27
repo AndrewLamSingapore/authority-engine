@@ -8,6 +8,8 @@
 
 > 简体中文：[README.zh-CN.md](README.zh-CN.md)
 
+<a name="operations-experience-an-emerging-industrial-ai-focus"></a>
+
 ## First-time visitor
 
 Explore how 20+ years of logistics and supply-chain experience translate into practical analytics and applied AI. Start with the real Maxwell container-operations case, compare the evidence behind each project, or discuss a role in Singapore. The public portfolio is separate from private ORQEVIA execution.

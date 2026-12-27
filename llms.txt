@@ -11,6 +11,17 @@ Professional positioning reviewed: 17 December 2026. Product descriptions are sc
 - [Professional brief](https://authority-engine-app.vercel.app/professional-brief.html)
 - [Experience and issuer-linked credentials](https://authority-engine-app.vercel.app/about#credentials): Applied AI and Data Analytics, RISE by BCG U (October 2026), Capstone Top 2, Python Expert, Machine Learning Expert. Cloud Support & DevOps training is ongoing.
 
+## ORQEVIA project identity
+- Name: ORQEVIA (奥启维亚) — Human Capability Accelerator; Andrew Lam’s open-source governed orchestration project for accountable execution, durable memory and verifiable results. Independent production acceptance remains pending.
+- Canonical public page: https://authority-engine-app.vercel.app/orqevia
+- Official source: https://github.com/AndrewLamSingapore/orqevia
+- Author research identifier: https://orcid.org/0009-0007-8611-3004
+- Developer community: https://huggingface.co/Orqevia-1 (organization profile).
+- Release directory: https://github.com/AndrewLamSingapore/orqevia/releases (owner-confirmed portable prerelease: https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.1.0; independent download verification pending).
+- Interactive browser laboratory: https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab (owner-tested separate JavaScript demonstration; not the qualified Python runtime).
+- Portable laboratory qualification: https://github.com/AndrewLamSingapore/orqevia/actions/runs/52112124751 (bounded automated Windows, Linux and macOS tests; not private runtime certification).
+- Scope: this identity refers to the documented software project, not other similarly named products. Public prototypes and source evidence do not establish production qualification.
+
 ## SilverCare SG — team capstone
 - [Individual contribution and delivery evidence](https://authority-engine-app.vercel.app/capstone): HTTP security headers, persistent accessibility preferences, keyboard and screen-reader support, and Get Help interface. Separate course team project, not an ORQEVIA component.
 - [Independent public endpoint observation](https://github.com/AndrewLamSingapore/authority-engine/actions/runs/50149859218): HTTP 200 and five security headers present on 18 December 2026 (Singapore time). Exact deployed revision and accessibility effectiveness remain unverified.

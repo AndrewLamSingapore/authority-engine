@@ -72,7 +72,9 @@ test('generated public pages retain canonical identity and evidence without Java
     assert.equal(section.split('href="'+vision.efficiencyEvidenceUrl+'"').length,2);
     for (const key of ['efficiencyPrinciple','efficiencyExample','efficiencyConclusion','efficiencyEvidenceLink']) assert.ok(section.includes(vision.en[key]),key);
     assert.ok(section.indexOf('id="effective-intelligence"')<section.indexOf(vision.en.charterHeading));
-    assert.equal((section.match(/<li>/g) ?? []).length,4);
+    assert.equal(vision.en.principles.length,7);
+    assert.equal((section.match(/<li>/g) ?? []).length,vision.en.principles.length);
+    assert.ok(orqevia.includes("<h1>ORQEVIA — Human Capability Accelerator</h1>"));
     for(const principle of vision.en.principles) assert.ok(section.includes(principle.title));
     assert.ok(section.indexOf(vision.en.heading)<section.indexOf(vision.en.charterHeading));
     const pages = JSON.parse(await readFile(join(dir,'src/data/public-pages.json'),'utf8'));

@@ -1,70 +1,96 @@
 {
-  "charterUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#founding-charter--24-december-2026",
+  "charterUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md#guiding-principles",
   "efficiencyEvidenceUrl": "https://github.com/AndrewLamSingapore/orqevia/blob/1821ab45ab7f929d8dcacdf054d3ce9feb7df1ce/docs/ESTATE-SWEEP-20261106.md#verification-scope",
   "en": {
     "heading": "The Greater Vision",
     "lead": "Born in Singapore. Built for humanity.",
-    "description": "Our goal is an independent, local-first digital colleague that can be installed on a person's computer and reliably complete real work across existing applications.",
-    "direction": "An open-source core, local control of knowledge and the freedom to use qualified technologies from anywhere in the world.",
+    "description": "Our goal is an independent, local-first digital colleague that helps ordinary individuals access, coordinate and apply intelligence beyond their personal limitations. Installable cross-application execution remains a qualification objective.",
+    "direction": "An open-source core, local control of knowledge, accessible interfaces and the freedom to use qualified technologies from anywhere in the world.",
     "efficiencyPrinciple": "Intelligence should be measured not by its computational power, but by its ability to achieve the right outcome with the least necessary resources.",
     "efficiencyExample": "In a five-problem probability test recorded on 6 November 2026, ORQEVIA’s deterministic solver answered all five correctly, while its local 12-billion-parameter language model answered one.",
     "efficiencyConclusion": "This small, bounded test supports selecting the most appropriate intelligence for each task, rather than defaulting to the most powerful model. It does not establish general reasoning superiority.",
     "efficiencyEvidenceLink": "Inspect the recorded probability test",
-    "charterHeading": "Our Founding Charter",
-    "charterIntro": "The founding charter sets the enduring commitments that guide ORQEVIA's development. These are its principles, not claims of finished capabilities.",
+    "charterHeading": "Guiding principles",
+    "charterIntro": "The canonical strategic mission is the authority for these seven commitments. They guide development, not claims of finished capabilities.",
     "principles": [
       {
-        "title": "Human sovereignty",
-        "description": "Act proactively within granted permissions, while people retain the ability to inspect, stop and decide."
+        "title": "Human outcomes first",
+        "description": "Define the goal, constraints, authority and measurable acceptance; judge useful results, human effort, time and actual cost."
       },
       {
-        "title": "Technological independence",
-        "description": "One intelligence, many interfaces. Essential work should not depend on a single model, provider or operating system."
+        "title": "Accessible by design",
+        "description": "Pursue easy installation, launch and use, multilingual accessibility and clear progress, failure and recovery states."
       },
       {
-        "title": "Integrity and accountability",
-        "description": "Earn trust through evidence, be truthful about limitations and make consequential actions accountable."
+        "title": "Minimum necessary complexity",
+        "description": "Prefer deterministic execution where sufficient, otherwise select qualified intelligence and reuse existing workflows."
       },
       {
-        "title": "Purposeful simplicity",
-        "description": "Respect human time. Keep complexity inside ORQEVIA and use only the resources needed for the right outcome."
+        "title": "One execution architecture",
+        "description": "Reuse the Core coordinator and owning product interfaces. Each product retains its data, contracts and release authority."
+      },
+      {
+        "title": "Evidence over assertions",
+        "description": "Distinguish source, tests, merge, deployment and independently accepted outcomes; record failures and unknowns."
+      },
+      {
+        "title": "Human sovereignty and safety",
+        "description": "People retain control of authorization, privacy, stop, data integrity and recovery; essential local work should not require a subscription."
+      },
+      {
+        "title": "Continuous improvement",
+        "description": "Learn from verified outcomes and failures; qualify changes against unchanged criteria and measure human capability gains."
       }
     ],
-    "charterLink": "Read the complete founding charter",
-    "entryLink": "Explore ORQEVIA’s Vision",
-    "boundary": "This is the product direction. Installable, cross-application execution and independent production acceptance remain unverified."
+    "charterLink": "Read the canonical strategic mission",
+    "entryLink": "Explore ORQEVIA — Human Capability Accelerator",
+    "boundary": "This is the product direction. Installable, cross-application execution and independent production acceptance remain unverified.",
+    "identity": "Human Capability Accelerator"
   },
   "zh": {
     "heading": "未来愿景",
     "lead": "源自新加坡，服务全人类。",
-    "description": "我们的目标是打造一个独立、本地优先的数字同事，可安装在个人电脑上，并能够跨现有应用可靠地完成实际工作。",
-    "direction": "坚持开源核心、知识的本地自主掌控，以及自由选用世界各地经过验证的技术。",
+    "description": "我们的目标是打造一个独立、本地优先的数字同事，让普通人能够获取、协调和运用超越自身局限的智能。可安装及跨应用执行仍是资格验证目标。",
+    "direction": "坚持开源核心、知识的本地自主掌控、无障碍界面，以及自由选用世界各地经过验证的技术。",
     "efficiencyPrinciple": "衡量智能的标准，不应是算力有多强，而应是能否以最少的必要资源取得正确的结果。",
     "efficiencyExample": "在 2026 年 11 月 6 日记录的一项包含五道概率题的测试中，ORQEVIA 的确定性求解器全部答对，而其本地 120 亿参数语言模型仅答对一道。",
     "efficiencyConclusion": "这项范围有限的小规模测试支持为每项任务选择最合适的智能，而非默认使用最强大的模型。它不能证明通用推理能力更优。",
     "efficiencyEvidenceLink": "查阅概率测试记录（英文）",
-    "charterHeading": "我们的创始宪章",
-    "charterIntro": "创始宪章确立了指导 ORQEVIA 发展的长远承诺。这些是发展原则，而非已实现的功能声明。",
+    "charterHeading": "指导原则",
+    "charterIntro": "规范战略使命确立以下七项承诺。这些是发展原则，而非已实现的功能声明。",
     "principles": [
       {
-        "title": "人类自主权",
-        "description": "在授予的权限内主动行动，同时保留人们核查、停止和作出决定的权利。"
+        "title": "人类成果优先",
+        "description": "明确目标、约束、权限与可衡量的验收标准，以实际成果、人工投入、时间和真实成本衡量价值。"
       },
       {
-        "title": "技术独立",
-        "description": "一个智能，多种界面。核心工作不应依赖单一模型、服务商或操作系统。"
+        "title": "无障碍设计",
+        "description": "追求快速安装、启动和应用，支持多语言无障碍体验，并明确显示进度、失败与恢复状态。"
       },
       {
-        "title": "诚信与问责",
-        "description": "以证据赢得信任，如实说明局限，并确保具有实际后果的行动可追责。"
+        "title": "最小必要复杂度",
+        "description": "在足够时优先采用确定性执行，否则选择经过验证的智能，复用现有工作流。"
       },
       {
-        "title": "有目的的简洁",
-        "description": "尊重人的时间，将复杂性留在 ORQEVIA 内部，仅使用达成正确结果所需的资源。"
+        "title": "统一执行架构",
+        "description": "复用 Core 协调器及各产品所属接口；各产品保留自身数据、契约与发布权限。"
+      },
+      {
+        "title": "证据优于断言",
+        "description": "区分源码、测试、合并、部署及独立验收成果，如实记录失败与未知项。"
+      },
+      {
+        "title": "人类自主权与安全",
+        "description": "保留授权、隐私、停止、数据完整性和恢复控制权；基础本地工作不应强制依赖订阅。"
+      },
+      {
+        "title": "持续改进",
+        "description": "从已验证的成果和失败中学习，依据不变的验收标准验证改进，并衡量人类能力提升。"
       }
     ],
-    "charterLink": "阅读完整创始宪章（英文）",
-    "entryLink": "探索 ORQEVIA 愿景",
-    "boundary": "这是产品发展方向。可安装、跨应用执行及独立的生产验收仍未得到验证。"
+    "charterLink": "阅读规范战略使命（英文）",
+    "entryLink": "探索 ORQEVIA — 人类能力加速器",
+    "boundary": "这是产品发展方向。可安装、跨应用执行及独立的生产验收仍未得到验证。",
+    "identity": "人类能力加速器"
   }
 }
