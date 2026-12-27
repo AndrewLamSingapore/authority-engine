@@ -29,3 +29,7 @@ test('retired film is absent while the journey remains accessible',()=>{
  for(const name of ['film.mp4','film-480p.mp4','captions.vtt','poster.jpg','receipt.json'])assert.ok(existsSync(new URL('living-frontier-20261210/'+name,root)),name);
  assert.match(readFileSync(new URL('../src/pages/cinematic-showcase.css',import.meta.url),'utf8'),/prefers-reduced-motion:reduce/);
 });
+
+test('cinematic brand marks use canonical shared assets',()=>{
+ for(const c of chapters.filter(c=>c.art?.endsWith('.svg'))) assert.ok(existsSync(new URL('../public/brands/identity-candidates/'+c.art,import.meta.url)),c.art);
+});
