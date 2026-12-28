@@ -9,6 +9,12 @@ test('historical ORQEVIA publication remains standalone, discoverable through In
  assert.ok(html.includes('rel="canonical" href="https://authority-engine-app.vercel.app'+publication+'"'));
  for(const path of ['src/pages/Insights.jsx','scripts/generate-sitemap.js','public/sitemap.xml','scripts/generate-public-pages.mjs']) assert.ok(read(path).includes(publication),path);
  assert.match(read('src/pages/Insights.jsx'),/Historical publication/);
+ assert.match(read('src/pages/Insights.jsx'),/ORQEVIA — Historical mission and qualification/);
+ assert.ok(html.includes('Current positioning: <a href="/orqevia">ORQEVIA — Human Capability Accelerator</a>'));
+ assert.ok(html.includes('现行定位：'));
+ assert.ok(html.includes('<title>ORQEVIA — Historical mission and qualification'));
+ assert.ok(!read('src/pages/Insights.jsx').includes('Intelligence in Service of Humanity'));
+ assert.equal(JSON.parse(read('src/data/public-pages.json'))['/orqevia'].title,'ORQEVIA — Human Capability Accelerator');
  for(const path of ['src/v2/pages/HomeV2.jsx','src/pages/OrqeviaControl.jsx','public/gateway.html','public/gateway-zh.html','public/zh-CN.html']) assert.ok(!read(path).includes(publication),path);
  assert.ok(read('src/v2/pages/HomeV2.jsx').includes('/orqevia#greater-vision'));
  assert.ok(read('public/zh-CN.html').includes('/orqevia?lang=zh-CN#greater-vision'));

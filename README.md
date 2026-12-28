@@ -97,7 +97,7 @@ This is a planning-only source capability: product, revision, channel and locale
 
 ## ORQEVIA and the ecosystem
 
-**ORQEVIA — The Human Capability Accelerator.** Its mission is to enable ordinary individuals to access, coordinate and apply intelligence beyond their personal limitations. Maximise human benefit. Minimise human cost.
+**ORQEVIA — Human Capability Accelerator.** Its mission is to enable ordinary individuals to access, coordinate and apply intelligence beyond their personal limitations. Maximise human benefit. Minimise human cost.
 
 [Public planning preview](https://authority-engine-app.vercel.app/orqevia) · [Open-source framework](https://github.com/AndrewLamSingapore/orqevia) · [Strategic mission](https://github.com/AndrewLamSingapore/orqevia/blob/main/docs/STRATEGIC-MISSION.md).
 
