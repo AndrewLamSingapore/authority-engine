@@ -4,7 +4,7 @@ import { Link, useOutletContext } from 'react-router-dom';
 
 const REPOSITORY_URL = 'https://github.com/AndrewLamSingapore/maxwell-operations-toolkit';
 
-// These teaching assumptions mirror config/demo_policy.json in the Python project.
+// These teaching assumptions mirror maxwell_toolkit/demo_policy.json in the Python project.
 // They are invented examples, NOT Maxwell commercial rates or measured productivity.
 const DEMO = Object.freeze({
   cartonsPerWorkerHour: 70,
