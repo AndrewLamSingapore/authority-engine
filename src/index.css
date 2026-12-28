@@ -355,11 +355,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid
 /* Contact controls are dark in both themes; keep their focus ring independent of shell tokens. */
 main form .contact-field:focus {
   border-color: #6ee7b7;
-  outline-style: solid;
-  outline-width: 3px;
-  outline-color: #6ee7b7;
-  outline-offset: 2px;
+  /* Keep keyboard focus immediate and independent of shell/theme outline rules. */
+  outline: 3px solid #6ee7b7 !important;
+  outline-offset: 2px !important;
+  transition: none;
 }
 @media (forced-colors: active) {
-  main form .contact-field:focus { outline-color: Highlight; }
+  main form .contact-field:focus { outline-color: Highlight !important; }
 }
