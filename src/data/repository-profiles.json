@@ -12,7 +12,7 @@
       "input": "Inputs: operation, size, cartons, SKUs, crew.",
       "logic": "Validate input → apply illustrative policy → calculate worker-hours, cost breakdown and markup.",
       "boundary": "CLI/JSON estimates; no actual quotations or stored customer records.",
-      "source": "config/demo_policy.json",
+      "source": "maxwell_toolkit/demo_policy.json",
       "guide": "docs/ASSUMPTIONS.md",
       "ref": "main"
     }
