@@ -17,9 +17,10 @@ Professional positioning reviewed: 17 December 2026. Product descriptions are sc
 - Official source: https://github.com/AndrewLamSingapore/orqevia
 - Author research identifier: https://orcid.org/0009-0007-8611-3004
 - Developer community: https://huggingface.co/Orqevia-1 (organization profile).
-- Release directory: https://github.com/AndrewLamSingapore/orqevia/releases (owner-confirmed portable prerelease: https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.1.0; independent download verification pending).
+- Published portable prerelease v0.2.0: https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.2.0 (bounded offline batch-planning laboratory, Python 3.12+; unsigned PARTIAL evidence; independent device and private-runtime acceptance pending).
+- Quick Install / Launch / Apply ZIP: https://github.com/AndrewLamSingapore/orqevia/releases/download/portable-v0.2.0/orqevia-quickstart.zip; verify against https://github.com/AndrewLamSingapore/orqevia/releases/download/portable-v0.2.0/SHA256SUMS before extraction.
 - Interactive browser laboratory: https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab (owner-tested separate JavaScript demonstration; not the qualified Python runtime).
-- Portable laboratory qualification: https://github.com/AndrewLamSingapore/orqevia/actions/runs/52174135294 (bounded automated Windows, Linux and macOS tests; not private runtime certification).
+- Portable laboratory qualification: https://github.com/AndrewLamSingapore/orqevia/actions/runs/52415476117 (bounded automated Windows, Linux and macOS tests; not private runtime certification).
 - Scope: this identity refers to the documented software project, not other similarly named products. Public prototypes and source evidence do not establish production qualification.
 
 ## SilverCare SG — team capstone

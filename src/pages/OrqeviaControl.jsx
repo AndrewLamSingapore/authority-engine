@@ -9,6 +9,11 @@ import { STUDIO_MODES as gatewayModes, createProjectBrief, serializeProjectBrief
 const CANONICAL_URL = '/data/orqevia-public-state.json';
 const CONTACT_URL = '/contact?source=orqevia&intent=collaboration';
 const zhCopy = {
+  "Quickstart ZIP (v0.2.0)": "快速启动 ZIP（v0.2.0）",
+  "Portable Python prerelease v0.2.0": "便携式 Python 预发布版 v0.2.0",
+  "Interactive browser laboratory": "交互式浏览器实验室",
+  "Portable laboratory qualification evidence": "便携式实验室验证证据",
+  "Published v0.2.0 is a bounded offline batch-planning lab requiring Python 3.12+. Evidence is unsigned and PARTIAL; independent device and private-runtime acceptance remain pending.": "已发布的 v0.2.0 仅为有界离线批次规划实验室，须使用 Python 3.12 或更新版本。证据未签名且验证状态为 PARTIAL；独立设备及私有运行时验收仍待完成。",
   "ORQEVIA coordinates authorized work across AI models and tools, including a governed Model Context Protocol (MCP) and command-line interface (CLI) engineering direction. It records decisions and produces verifiable execution receipts. Its proposed business model is payment for accepted outcomes; full production MCP interoperability, commercial operation and independent cloud acceptance are not established.": "ORQEVIA 协调 AI 模型与工具之间的授权任务，包括受控模型上下文协议（MCP）与命令行接口（CLI）的工程方向，并记录决策及生成可验证凭证。按验收成果付费是拟议商业模式；完整生产 MCP 互操作、商业运营及独立云端验收尚未确立。",
   "Create a working app": "创建应用原型",
   "Plan a project": "规划项目",
@@ -182,7 +187,7 @@ function GatewayStudio({ zh }) {
           <h1 id="gateway-title"><span className="oq-hero-name">ORQEVIA</span><span>{visionCopy[zh ? "zh" : "en"].identity}</span></h1>
           <p className="oq-hero-summary">{t("Turn an objective into a plan, a working prototype or a decision you can inspect.")}</p>
           <p className="oq-hero-summary">{t("ORQEVIA (奥启维亚) is Andrew Lam’s governed AI orchestration software project.")} <a href="https://github.com/AndrewLamSingapore/orqevia" className="underline">{t("Official source and documentation")}</a> · <a href="https://orcid.org/0009-0007-8611-3004" className="underline">ORCID</a> · <a href="https://huggingface.co/Orqevia-1" className="underline">Hugging Face</a></p>
-          <p className="oq-hero-summary"><a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases">{t("Release directory")}</a> · <a className="underline" href="https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab">{t("Interactive browser laboratory")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.1.0">{t("Portable Python prerelease")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/52174135294">{t("Portable laboratory qualification evidence")}</a>. {t("The portable prerelease and separate browser demonstration are owner-confirmed; independent acceptance remains pending.")}</p>
+          <p className="oq-hero-summary"><a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases/download/portable-v0.2.0/orqevia-quickstart.zip">{t("Quickstart ZIP (v0.2.0)")}</a> · <a className="underline" href="https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab">{t("Interactive browser laboratory")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.2.0">{t("Portable Python prerelease v0.2.0")}</a> · <a className="underline" href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/52415476117">{t("Portable laboratory qualification evidence")}</a>. {t("Published v0.2.0 is a bounded offline batch-planning lab requiring Python 3.12+. Evidence is unsigned and PARTIAL; independent device and private-runtime acceptance remain pending.")}</p>
           <div className="oq-landing-actions">
             <a href="#creation-engine" className="premium-button inline-flex min-h-12 items-center justify-center gap-2 px-6 font-bold">{t("Create a working app")} <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
             <a href="#try-orqevia" className="ghost-button inline-flex min-h-12 items-center justify-center px-6 font-semibold">{t("Explore the decision walkthrough")}</a>
