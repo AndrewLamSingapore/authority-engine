@@ -63,6 +63,7 @@ const fallbackEvidence = new Map([
   ['/capstone', '<p>My individual contribution: HTTP security headers, persistent accessibility preferences, keyboard focus, screen-reader support and Get Help.</p><p><a href="https://app-silvercare-6u6bnx.azurewebsites.net">Open the team application</a> · <a href="https://github.com/AndrewLamSingapore/authority-engine/blob/main/docs/SILVERCARE-CAPSTONE.md">Delivery record and team source</a></p><p>23/23 tests reported passing; public endpoint observed on 18 December 2026. Current revision and accessibility effectiveness remain unverified. Use test data only.</p>'],
   ['/insights', publicationLink],
   ['/orqevia', '<section id="project-identity"><h2>ORQEVIA project identity</h2><p>ORQEVIA (奥启维亚) is Andrew Lam’s Human Capability Accelerator project, focused on accountable execution, durable memory and verifiable results. This identity refers to the software documented in the official repository, not other similarly named products.</p><p><a href="https://github.com/AndrewLamSingapore/orqevia">Official source and technical documentation</a> · <a href="/about">About Andrew Lam</a> · <a href="https://orcid.org/0009-0007-8611-3004">Author ORCID</a> · <a href="https://huggingface.co/Orqevia-1">Developer community</a></p><p><a href="https://github.com/AndrewLamSingapore/orqevia/releases">Release directory</a> · <a href="https://github.com/AndrewLamSingapore/orqevia/actions/runs/52415476117">Portable laboratory qualification evidence</a>. <a href="https://huggingface.co/spaces/Andrew3657/ORQEVIA-Lab">Interactive browser laboratory</a> · <a href="https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.2.0">Portable Python prerelease v0.2.0</a> · <a href="https://github.com/AndrewLamSingapore/orqevia/releases/download/portable-v0.2.0/orqevia-quickstart.zip">Quickstart ZIP</a>. Bounded offline batch planning requires Python 3.12+; evidence is unsigned and PARTIAL. Independent acceptance pending. The browser demonstration is a separate JavaScript implementation, not the qualified Python runtime.</p></section>' + visionFallback],
+  ['/velyqua', '<section id="velyqua-project-identity"><h2>VELYQUA · 维澜 — freshwater aquarium care and research</h2><p>Andrew Lam develops VELYQUA as a manual-first aquarium records and explainable decision-support software prototype. Water tests, observations and care history are supported; physical sensor validation, camera-based behaviour analysis, automated intervention and commercial outcomes remain unqualified.</p><p><a href="https://velyqua-website.vercel.app/">Product introduction</a> · <a href="https://velyqua-website.vercel.app/zh-CN">中文产品介绍</a> · <a href="https://velyqua.vercel.app/">Working aquarium application</a> · <a href="https://github.com/AndrewLamSingapore/velyqua">Application source</a> · <a href="https://github.com/AndrewLamSingapore/velyqua-website">Product website source</a></p></section>'],
   ['/about', sections[1] + '<p id="repositories"><a href="/#repositories">All repository profiles</a></p>'],
   ['/evidence', sections[0]],
 ]);
@@ -112,6 +113,21 @@ for (const [route, page] of Object.entries(pages)) {
         author: { '@id': person },
       });
       node.mainEntity = { '@id': projectId };
+    }
+    if (route === '/velyqua') {
+      const projectId = 'https://velyqua.vercel.app/#software';
+      if (schema['@graph'].some(entry => entry['@id'] === projectId)) throw new Error('Duplicate VELYQUA identity');
+      schema['@graph'].push({
+        '@type': 'SoftwareApplication',
+        '@id': projectId,
+        name: 'VELYQUA',
+        alternateName: '维澜',
+        applicationCategory: 'LifestyleApplication',
+        url: 'https://velyqua.vercel.app/',
+        description: 'Manual-first freshwater aquarium records and explainable decision-support prototype.',
+        author: { '@id': person },
+      });
+      node.about = { '@id': projectId };
     }
     schema['@graph'].push(node);
     schemaInjected = true;
