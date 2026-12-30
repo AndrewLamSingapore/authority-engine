@@ -79,7 +79,11 @@ test('generated public pages retain canonical identity and evidence without Java
     assert.ok(section.indexOf(vision.en.heading)<section.indexOf(vision.en.charterHeading));
     const pages = JSON.parse(await readFile(join(dir,'src/data/public-pages.json'),'utf8'));
     assert.ok(pages['/orqevia'].description.length <= 155, 'Keep ORQEVIA search description concise');
-    assert.ok(orqevia.includes('https://github.com/AndrewLamSingapore/orqevia/actions/runs/52174135294'));
+    assert.ok(orqevia.includes('https://github.com/AndrewLamSingapore/orqevia/actions/runs/52415476117'));
+    assert.ok(orqevia.includes('https://github.com/AndrewLamSingapore/orqevia/releases/tag/portable-v0.2.0'));
+    assert.ok(orqevia.includes('https://github.com/AndrewLamSingapore/orqevia/releases/download/portable-v0.2.0/orqevia-quickstart.zip'));
+    assert.ok(!orqevia.includes('portable-v0.1.0'));
+    assert.ok(orqevia.includes('unsigned and PARTIAL'));
     const origin = 'https://authority-engine-app.vercel.app';
     for (const [route,page] of Object.entries(pages)) {
       const html = await readFile(join(dir, route === '/' ? 'dist/index.html' : 'dist'+route+'.html'),'utf8');
