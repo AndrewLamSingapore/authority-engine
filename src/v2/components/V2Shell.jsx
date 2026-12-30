@@ -4,6 +4,7 @@ import { applyShell, applyTheme, preferredTheme } from '../theme';
 import { products, profile } from '../data/content';
 import SoundControl from '../../components/SoundControl';
 import EcosystemLinks from '../../components/EcosystemLinks';
+import GoogleAnalyticsPreference from '../../components/GoogleAnalyticsPreference';
 
 const LANG_KEY = 'ae-lang';
 
@@ -215,6 +216,7 @@ function V2Footer({ lang, copy }) {
         <p className="v2-footer-note">
           {copy.footerNote}
         </p>
+        <GoogleAnalyticsPreference lang={lang} />
         <p className="v2-copyright">© {new Date().getFullYear()} Andrew Lam. {copy.copyright}</p>
       </div>
     </footer>
