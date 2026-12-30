@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { publicPage, syncAnalytics, revokeAnalytics, ID, HOST } from '../src/components/ga4-policy.mjs';
+const loc = pathname => ({ hostname: HOST, protocol: 'https:', pathname, search: '', hash: '' });
+test('allowlist excludes sensitive, unknown, query and fragment URLs', () => {
+  for (const path of ['/demo','/locked-demo','/contact','/orqevia','/orqevia/agents','/insights/unknown','/admin']) assert.equal(publicPage(loc(path)), null);
+  assert.equal(publicPage({...loc('/about'),search:'?email=private'}),null);
+  assert.equal(publicPage({...loc('/about'),hash:'#private'}),null);
+  assert.equal(publicPage({...loc('/'),hostname:'preview.vercel.app'}),null);
+  assert.equal(publicPage(loc('/capstone')).page_location,'https://' + HOST + '/capstone');
+});
+test('no script before consent, manual deduplicated page views, disabled on excluded route and revoke', () => {
+  const w = {location:loc('/')};
+  const scripts = [];
+  const d = {createElement:()=>({}),head:{appendChild:s=>scripts.push(s)},cookie:''};
+  syncAnalytics(w,d,false);
+  assert.equal(scripts.length,0);
+  assert.equal(w['ga-disable-'+ID],true);
+  syncAnalytics(w,d,true);
+  syncAnalytics(w,d,true);
+  assert.equal(scripts.length,1);
+  const events=()=>w.dataLayer.filter(x=>x[0]==='event');
+  assert.equal(events().length,1);
+  assert.equal(events()[0][2].page_referrer,'');
+  w.location=loc('/contact');
+  syncAnalytics(w,d,true);
+  assert.equal(w['ga-disable-'+ID],true);
+  assert.equal(events().length,1);
+  w.location=loc('/about');
+  syncAnalytics(w,d,true);
+  assert.equal(events().length,2);
+  revokeAnalytics(w,d);
+  assert.equal(w['ga-disable-'+ID],true);
+  assert.equal(events().length,2);
+});
