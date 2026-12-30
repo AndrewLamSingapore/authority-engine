@@ -97,6 +97,17 @@ test('generated public pages retain canonical identity and evidence without Java
       assert.equal(graph.filter(node => node['@type'] === 'Person').length, 1);
       assert.ok(html.includes('rel="canonical" href="'+origin+route+'"'));
       assert.ok(html.includes('name="robots" content="'+(page.noindex?'noindex,nofollow':'index,follow,max-image-preview:large')+'"'));
+      if (route === '/velyqua') {
+        const projectId = 'https://velyqua.vercel.app/#software';
+        const project = graph.find(entry => entry['@id'] === projectId);
+        assert.equal(project['@type'], 'SoftwareApplication');
+        assert.equal(project.author['@id'], origin+'/#andrew-lam');
+        assert.equal(node.about['@id'], projectId);
+        const fallback = html.match(/<section id="velyqua-project-identity">[\s\S]*?<\/section>/)?.[0];
+        assert.ok(fallback);
+        for (const href of ['https://velyqua-website.vercel.app/', 'https://velyqua-website.vercel.app/zh-CN', 'https://velyqua.vercel.app/', 'https://github.com/AndrewLamSingapore/velyqua', 'https://github.com/AndrewLamSingapore/velyqua-website']) assert.ok(fallback.includes('href="'+href+'"'),href);
+        assert.ok(fallback.includes('remain unqualified'));
+      }
       if (route === '/' || route === '/evidence') assert.ok(html.includes('<section aria-labelledby="proof">'));
       if (route === '/' || route === '/about') assert.ok(html.includes('<section aria-labelledby="skills">'));
     }
