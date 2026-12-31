@@ -1,3 +1,4 @@
+import {TaskFeedback} from '../vendor/task-feedback/react.mjs';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, FlaskConical, Search } from 'lucide-react';
@@ -81,11 +82,10 @@ export default function Insights() {
         </div>
 
         <div className="mt-8" aria-busy={loading}>
-          {loading ? <div role="status" className="text-slate-500 py-10">Loading evidence…</div> : error ? (
-            <div className="rounded-3xl border border-amber-300/20 bg-amber-300/[0.03] p-8">
-              <p role="alert" className="text-slate-300">Published articles could not load. The featured evidence above is still available.</p>
-              <button type="button" onClick={retry} className="mt-4 text-amber-300 font-semibold underline underline-offset-4">Try loading articles again</button>
-            </div>
+          {loading ? <TaskFeedback state="running" detail="Loading evidence…" /> : error ? (
+            <TaskFeedback state="failed" failure="Published articles could not load. The featured evidence above is still available."
+              recovery="Try loading the articles again when connected."
+              actions={[{id:'reload',label:'Try loading articles again',run:retry}]} />
           ) : filtered.length === 0 ? (
             <div role="status" className="rounded-3xl border border-white/[0.07] bg-white/[0.02] p-10 text-slate-400">
               {search ? 'No articles match your search. Try another term or clear the search.' : 'No published articles are available yet. Explore the featured evidence above.'}
@@ -93,7 +93,7 @@ export default function Insights() {
             </div>
           ) : (
             <>
-              <p role="status" className="sr-only">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'} found.</p>
+              <TaskFeedback state="completed" result={`${filtered.length} ${filtered.length === 1 ? 'article' : 'articles'} found.`} />
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {filtered.map((article) => (
                   <article key={article._id} className="system-card rounded-3xl p-7 flex flex-col">

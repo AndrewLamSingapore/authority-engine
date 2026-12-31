@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import App from './App.jsx';
 import '@fontsource-variable/bricolage-grotesque/standard.css';
 import './index.css';
+import './vendor/task-feedback/feedback.css';
 import './v2/v2.css';
 import './v2/refresh.css';
 import './pages/orqevia-monochrome.css';
