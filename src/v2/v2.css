@@ -129,6 +129,13 @@ body[data-shell='v2'] {
 }
 
 .v2-section { padding-block: clamp(56px, 8vw, 104px); }
+
+/* Keep the footer below the initial viewport while route content is lazy-loading. */
+#v2-main > .v2-wrap.v2-section[role="status"] {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100svh;
+}
 .v2-section-tight { padding-block: clamp(40px, 5vw, 64px); }
 .v2-hairline { border-top: 1px solid var(--line); }
 
