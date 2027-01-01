@@ -13,9 +13,9 @@ h3{font-size:1.2rem;font-weight:650;line-height:1.45;margin-bottom:.4rem}
 .wrap{max-width:1120px;margin-inline:auto;padding-inline:clamp(16px,4vw,44px)}
 .top{background:var(--panel);border-bottom:1px solid var(--line)}
 .nav{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;padding-block:4px}
-.nav nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.nav nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(50px,1fr));gap:4px}
 .nav a{display:inline-flex;align-items:center;min-height:44px}
-.nav nav a{justify-content:center;font-size:1rem;white-space:nowrap}
+.nav nav a{justify-content:center;font-size:1rem;text-align:center;line-height:1.2;white-space:normal}
 .brand{font-size:1.125rem;font-weight:750;text-decoration:none}
 .language{font-size:1rem;justify-self:end}
 .skip{position:absolute;top:-10rem;left:1rem;background:var(--panel);padding:1rem;z-index:5}
