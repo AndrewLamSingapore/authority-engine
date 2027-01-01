@@ -75,6 +75,7 @@ export default function HomeV2() {
             <a className="v2-btn v2-btn-accent v2-impact-secondary" href="#builds">{hc.explore}</a>
             <a className="v2-value-brief-link" href="#latest-engineering">{latestEngineering.title[locale]} · {latestEngineering.dateLabel[locale]}</a>
             <a className="v2-btn v2-impact-primary" href={isZh ? "/capstone?lang=zh-CN" : "/capstone"}>{isZh ? "查看结业项目" : "Explore my capstone"}</a>
+            <Link className="v2-btn v2-impact-secondary" to={isZh ? "/cinematic?lang=zh-CN" : "/cinematic"}>{isZh ? "观看影片 · 87 秒" : "Watch the film · 87 seconds"}</Link>
             <a className="v2-value-brief-link" href="/professional-brief.html">{hc.professionalBrief}</a>
             <a className="v2-value-brief-link" href={isZh ? "/orqevia?lang=zh-CN#greater-vision" : "/orqevia#greater-vision"}>{visionCopy[locale].entryLink}</a>
           </div>

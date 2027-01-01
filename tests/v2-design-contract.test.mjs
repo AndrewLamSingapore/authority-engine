@@ -218,13 +218,29 @@ test('ORQEVIA monochrome control boundaries and reading text meet source contras
   assert.ok(css.includes('--control-line: #767676'));
 });
 
-test('shared header has seven visible navigation links including Insights; projects remain in content and footer',()=>{
+test('shared header has eight visible navigation links including Insights and the film; projects remain in content and footer',()=>{
  const header=shellSource.slice(shellSource.indexOf('function V2Header('),shellSource.indexOf('function OrqeviaProductHeader('));
  assert.equal((header.match(/<nav\b/g)||[]).length,1);
- assert.equal((header.match(/<li>/g)||[]).length,7);
+ assert.equal((header.match(/<li>/g)||[]).length,8);
  assert.ok(header.includes('to="/insights"'),'Insights is directly discoverable');
  assert.ok(header.includes('/capstone')&&header.includes('/#builds'));
- assert.doesNotMatch(header,/v2-project-navigation|v2-brand-detail|ContainerEndMark|<details|products\.map|\/cinematic|\/public-browser-evidence\.html/);
+ assert.ok(header.includes('/cinematic?lang=zh-CN') && header.includes('Watch the film') && header.includes('观看影片'));
+ assert.ok(header.includes("isCurrent('/cinematic')"));
+ assert.doesNotMatch(header,/v2-project-navigation|v2-brand-detail|ContainerEndMark|<details|products\.map|\/public-browser-evidence\.html/);
  const footer=shellSource.slice(shellSource.indexOf('function V2Footer('));
  assert.ok(footer.includes('products.slice(0, 3)')&&footer.includes('products.slice(3)'));
+});
+
+
+test('film is directly discoverable on both homepages and playback remains opt-in', () => {
+  assert.match(homeSource, /Watch the film · 87 seconds/);
+  assert.match(homeSource, /观看影片 · 87 秒/);
+  const chinese = read('public/zh-CN.html');
+  assert.equal((chinese.match(/href="\/cinematic\?lang=zh-CN"/g) || []).length, 2);
+  const player = read('src/pages/DocumentaryPlayer.jsx');
+  assert.match(player, /activated&&<video[^>]+controls[^>]+playsInline/);
+  assert.doesNotMatch(player, /<video[^>]+autoPlay/i);
+  assert.match(player, /kind="captions" srcLang="en"/);
+  assert.match(player, /kind="subtitles" srcLang="zh-CN"/);
+  assert.match(player, /watch-beyond-boundaries\.html/);
 });

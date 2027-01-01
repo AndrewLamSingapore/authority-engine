@@ -128,6 +128,7 @@ function V2Header({ theme, onToggle, legacy, lang, toggleLang }) {
             <li><a href={lang === "zh" ? "/?lang=zh-CN#builds" : "/#builds"}>{lang === "zh" ? "生态" : "Ecosystem"}</a></li>
             <li><Link to="/evidence" aria-current={isCurrent('/evidence') ? 'page' : undefined}>{lang === 'zh' ? '证据' : 'Evidence'}</Link></li>
             <li><Link to="/insights" aria-current={isCurrent('/insights') ? 'page' : undefined}>{lang === 'zh' ? '洞察' : 'Insights'}</Link></li>
+            <li><Link to={lang === 'zh' ? '/cinematic?lang=zh-CN' : '/cinematic'} aria-current={isCurrent('/cinematic') ? 'page' : undefined}>{lang === 'zh' ? '观看影片' : 'Watch the film'}</Link></li>
             <li><Link to="/about" aria-current={isCurrent('/about') ? 'page' : undefined}>{lang === 'zh' ? '关于' : 'About'}</Link></li>
             <li><Link to="/contact" aria-current={isCurrent('/contact') ? 'page' : undefined}>{lang === 'zh' ? '联系' : 'Contact'}</Link></li>
           </ul>

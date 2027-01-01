@@ -103,6 +103,8 @@ This is a planning-only source capability: product, revision, channel and locale
 
 Authority Engine presents public evidence; each application retains its own data and runtime authority. Universal goal acceleration, live interoperability and independent outcomes require qualification.
 
+[Orqevia source qualification](https://github.com/AndrewLamSingapore/orqevia/pull/1149) — benchmark evidence now distinguishes deterministic correctness, synthetic model experiments and genuine open-weight acceptance. No production or independent acceptance is claimed.
+
 ## What this system proves
 
 | Evidence | Scale | What it demonstrates |

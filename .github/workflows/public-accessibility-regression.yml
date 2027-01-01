@@ -112,7 +112,7 @@ jobs:
                   await expect(header.locator('.v2-brand-name')).to_be_visible()
                   await expect(header.locator('.v2-brand-detail, .v2-project-navigation')).to_have_count(0)
                   await expect(header.locator('nav')).to_have_count(1)
-                  await expect(header.locator('nav a')).to_have_count(7)
+                  await expect(header.locator('nav a')).to_have_count(8)
                   bounds=await header.bounding_box()
                   assert bounds and bounds['height'] <= (204 if width<=360 else 180 if width<=600 else 150),(engine,width,bounds)
                   await expect(header.locator('details, .v2-menu-toggle')).to_have_count(0)
@@ -123,13 +123,13 @@ jobs:
                       await expect(link).to_be_visible()
                       rect=await link.bounding_box()
                       assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1,(engine,href,width,rect)
-                  for anchor, selector in [('capstone','a[href^="/capstone"]'), ('builds','a[href$="#builds"]')]:
+                  for anchor, selector in [('capstone','a[href^="/capstone"]'), ('builds','a[href$="#builds"]'), ('film','a[href^="/cinematic"]')]:
                       link=header.locator('nav '+selector)
                       await expect(link).to_have_count(1)
                       await expect(link).to_be_visible()
                       rect=await link.bounding_box()
                       assert rect and rect['height']>=44 and rect['x']>=0 and rect['x']+rect['width']<=width+1,(engine,anchor,width,rect)
-                  for href in ['/cinematic','/public-browser-evidence.html','/portal','/orqevia','/velyqua','/living-worlds','/sky-tablet','/maxwell-excel']:
+                  for href in ['/public-browser-evidence.html','/portal','/orqevia','/velyqua','/living-worlds','/sky-tablet','/maxwell-excel']:
                       await expect(header.locator(f'nav a[href="{href}"]')).to_have_count(0)
                   for control in await header.locator('.v2-header-actions button').all():
                       await expect(control).to_be_visible()
@@ -494,7 +494,9 @@ jobs:
                       await expect(page.locator('main h1')).to_contain_text('Operations intelligence.')
                       await page.goto(ORIGIN+path,wait_until='domcontentloaded')
                       await expect(page.locator('main h1')).to_contain_text('用 AI 解决实际问题。')
-                      await expect(page.locator('.hero .actions a')).to_have_count(2)
+                      await expect(page.locator('.hero .actions a')).to_have_count(3)
+                      await expect(page.locator('.hero .actions a[href="/cinematic?lang=zh-CN"]')).to_be_visible()
+                      await expect(page.locator('header nav a[href="/cinematic?lang=zh-CN"]')).to_be_visible()
                       await page.locator('.hero .primary').click()
                       assert page.url.endswith('#projects')
                       await page.get_by_role('link',name='了解研发合作',exact=True).click()
@@ -525,7 +527,8 @@ jobs:
                       await expect(page.locator('#builds details, #builds [hidden], #builds [aria-expanded], #builds article')).to_have_count(0)
                       assert await page.locator('.v2-impact-hero-art').count()==0
                       assert await page.evaluate("() => Boolean(document.querySelector('#public-evidence-title').compareDocumentPosition(document.querySelector('#home-evolution-title')) & Node.DOCUMENT_POSITION_FOLLOWING)")
-                      assert await page.locator('.v2-hero-actions a').count()==5
+                      assert await page.locator('.v2-hero-actions a').count()==6
+                      await expect(page.locator('.v2-hero-actions a[href="/cinematic"]')).to_be_visible()
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia#greater-vision"]')).to_be_visible()
                       await observe_repository_navigation(page, {}, chinese=False)
                       await expect(page.locator('#audience a[href="/contact?source=authority-engine&intent=role"]')).to_be_visible()
@@ -585,6 +588,7 @@ jobs:
                       await verify_black_home()
                       await expect(page.locator('#builds h2')).to_have_text('生态系统')
                       await expect(page.locator('.v2-hero-actions a[href="/orqevia?lang=zh-CN#greater-vision"]')).to_be_visible()
+                      await expect(page.locator('.v2-hero-actions a[href="/cinematic?lang=zh-CN"]')).to_be_visible()
                       await expect(page.locator('main a[href^="/orqevia-publication-20261219.html"]')).to_have_count(0)
                       await expect(page.locator('#latest-engineering h2')).to_have_text('最新工程进展')
                       await expect(page.locator('#latest-engineering article')).to_have_count(2)
