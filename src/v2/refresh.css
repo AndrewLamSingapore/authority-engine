@@ -396,6 +396,11 @@ html[lang='zh-CN'] .v2-root :is(h1,h2,h3){font-family:var(--font-body);letter-sp
 .v2-visible-header .v2-nav li { min-width:0; }
 .v2-visible-header .v2-nav a { display:flex; align-items:center; min-height:44px; padding:6px 8px; white-space:normal; overflow-wrap:anywhere; font-size:1rem; line-height:1.4; color:#ccc; }
 .v2-visible-header .v2-nav a:hover,.v2-visible-header .v2-nav a[aria-current='page']{color:#fff;border-bottom-color:#fff}
+/* Keep two visible navigation rows within the existing tablet header budget. */
+@media(min-width:601px) and (max-width:1049px){
+ .v2-visible-header .v2-header-inner {padding-block:4px;row-gap:2px}
+ .v2-visible-header .v2-nav ul {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}
+}
 @media(min-width:1050px){
  .v2-visible-header .v2-header-inner {grid-template-columns:minmax(0,1fr) auto auto;gap:16px;min-height:72px}
  .v2-visible-header .v2-nav{grid-column:2;grid-row:1;border:0}
